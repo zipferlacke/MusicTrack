@@ -10,7 +10,8 @@ Live-Bewertung
 Deine Noten
 • Klare Notenschrift für jedes Stück, auch mehrstimmig
 • Stücke als MusicXML laden (.mxl, .musicxml, .xml) – etwa aus MuseScore
-• Instrumente ein- und ausblenden, transponieren
+• Für jede Stimme einstellen, ob sie angezeigt, vorgespielt oder bewertet wird – etwa die eigene Stimme üben und die anderen dazu spielen lassen
+• Transponieren und Notennamen einblenden
 • Anmerkungen direkt über die Noten schreiben
 • Abspielen mit echtem Instrumentenklang, damit du hörst, wie es klingen soll
 
