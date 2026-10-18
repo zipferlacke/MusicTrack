@@ -438,6 +438,55 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
+      "out": "../appdata/werbung/breit-5-laden.png",
+      "formats": [
+        "promo-wide"
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)",
+      "elements": [
+        {
+          "type": "stack",
+          "left": 5,
+          "right": 62,
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": "MusicXML"
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": "Eigene Noten\nmitbringen"
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
+              "size": 2.8
+            }
+          ]
+        },
+        {
+          "type": "tablet",
+          "screen": "../appdata/screenshot-wide-1.png",
+          "left": 46,
+          "right": 3,
+          "top": 14,
+          "bottom": 14
+        },
+        {
+          "type": "phone",
+          "screen": "../appdata/screenshot-narrow-1.png",
+          "left": 39,
+          "top": 20,
+          "height": 74
+        }
+      ]
+    },
+    {
       "out": "../appdata/werbung/social.png",
       "formats": [
         "social"
