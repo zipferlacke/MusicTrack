@@ -1,0 +1,24 @@
+MusicTrack ist dein Übungspartner für Instrument und Gesang. Du öffnest deine Noten, spielst los – und MusicTrack hört über das Mikrofon mit. Jede Note färbt sich, sobald du sie spielst: grün für getroffen, gelb für knapp daneben. So siehst du sofort, was sitzt und wo du noch üben willst.
+
+Live-Bewertung
+• Erkennt die Tonhöhe genau auf den Cent und vergleicht sie mit den Noten
+• Jede Note bekommt ihre Farbe, nach dem Durchgang gibt es Punkte für das ganze Stück
+• Ton-Diagramme zeigen deinen Tonverlauf – auf Wunsch auch im Nachhinein auf einer eigenen Seite
+• Schwierige Stellen übst du Note für Note: einfach auf die Note tippen
+• Vorzählen und automatisches Überspringen von Pausen
+
+Deine Noten
+• Klare Notenschrift für jedes Stück, auch mehrstimmig
+• Stücke als MusicXML laden (.mxl, .musicxml, .xml) – etwa aus MuseScore
+• Instrumente ein- und ausblenden, transponieren
+• Anmerkungen direkt über die Noten schreiben
+• Abspielen mit echtem Instrumentenklang, damit du hörst, wie es klingen soll
+
+Fortschritt im Blick
+Für jedes Stück zeigt MusicTrack deine Punkte – so merkst du, wie du dich von Durchgang zu Durchgang steigerst.
+
+Für Tablet und Handy
+MusicTrack ist für das Tablet am Notenständer gemacht und läuft genauso auf dem Handy. Es gibt die App auch im Browser unter app.wuefl.de/musicTrack.
+
+Deine Daten bleiben bei dir
+Noten und Fortschritt liegen nur auf deinem Gerät, ohne Konto und ohne Werbung. Die Mikrofonaufnahme wird direkt auf dem Gerät ausgewertet und nie hochgeladen. Aus dem Netz lädt MusicTrack nur die Instrumentenklänge zum Abspielen.
