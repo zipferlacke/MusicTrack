@@ -8,6 +8,7 @@ import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
+import { escapeHtml } from "./utils.js";
 import * as Types from "./types.js";
 // import { AudioContext } from 'https://jspm.dev/standardized-audio-context';
 // import { Soundfont } from 'https://cdn.jsdelivr.net/npm/smplr@0.16.3/+esm'
@@ -15,13 +16,34 @@ import * as Types from "./types.js";
 
 
 
-export class MusicEngine{
+/**
+ * Meldet Änderungen als Events: "sheet" (Stück geladen), "state" (Zustand),
+ * "section" (Abschnitt) und "finished" (Durchgang beendet).
+ */
+export class MusicEngine extends EventTarget{
     /**
      * @type {{sound:Boolean, analyse:Boolean, state:"idle"|"running"|"paused"|"waiting"|"review"|"edit", playIndex:number, edit:boolean, load:boolean, listinigQualityMs:number, centOptions:{analyseRadius:number,yellowRadius:number, greenRadius:number}}}
      */
-    options = {sound:false, analyse:true, state:"idle", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
+    options = {sound:false, analyse:true, together:false, state:"idle", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
     /** Hält beim Spielen den Bildschirm an */
     #wakeLock = new ScreenWakeLock();
+
+    #defaultOptions = {mode:"normal", bpm:120, defaultBPM:120, firstOpen:true, skipRest:"auto", noteAnalyse:"declining", showNoteNames:[], showNoteDiagramsOnAnalyse:false, showNoteDiagramOnTab:false, showReview:true};
+
+    /** Bereits geladene Klänge nach Name */
+    #sounds = {};
+
+    /** Zeitpunkt (performance.now), an dem der nächste Schritt fällig ist */
+    #nextStepAt = 0;
+
+    /** @type {number|null} Zeitstempel-Index, an dem der Abschnitt endet */
+    #endIndex = null;
+
+    /** @type {{from:number, to:number}|null} Gewählter Abschnitt (Taktindex) */
+    section = null;
+
+    /** @type {{id:string, n:string}[]} Alle Takte vom aktiven Stück */
+    measures = [];
 
     /** Laufender Timer für Vorzählen bzw. nächsten Schritt */
     #stepTimer = null;
@@ -64,7 +86,7 @@ export class MusicEngine{
         score:{scoresSum:0, scoresAmount:0, value:0},
         finished:false, 
         sheetId:null,
-        options:{mode:"normal", bpm:120, defaultBPM:120, firstOpen:true, skipRest:"auto", noteAnalyse:"declining", showNoteNames:[], showNoteDiagramsOnAnalyse:false, showNoteDiagramOnTab:false, showReview:true},
+        options:{...this.#defaultOptions},
         instruments: [],
         noteAnnotations:[],
         staffInstrumentMap : {},
@@ -94,6 +116,7 @@ export class MusicEngine{
      * @param {*} options
      */
     constructor(sheetElm, micGraphElm, options){
+        super();
 
         /**
          * @type {MusicSheet}
@@ -105,42 +128,23 @@ export class MusicEngine{
         this.db_helper = new MusicDB();
 	}
 
-	async init(){
+    /**
+     * Richtet Ton, Mikrofon und Bedienelemente ein und lädt das aktive Stück.
+     * @param {{allowEmpty?:boolean}} [param0] Ohne Stück starten (Gemeinsame Probe)
+     */
+	async init({allowEmpty=false}={}){
         // Ohne ausgewähltes Stück (z.B. app.html direkt geöffnet) zurück zur Übersicht
-        if(!await this.db_helper.getActiveSheetMetaData()){
+        const hasSheet = Boolean(await this.db_helper.getActiveSheetMetaData());
+        if(!hasSheet && !allowEmpty){
             window.location.replace("index.html");
             return;
         }
 
-        this.#showLoadingAnimation(true);
         this.audioCTX = new AudioContext();
 
         this.micAnalyser = new MicAnalyser(this.audioCTX, this.sheetData.htmlElm.micGraphElm, {listinigQualityMs:this.options.listinigQualityMs, centVarianceAnalyse:this.options.centOptions.analyseRadius});
         this.diagramHelper = new MusicDiagrams();
 
-        this.sheetData.pageLoaded = true;
-        await this.db_helper.updateLastUsed()
-
-		const rawSheetMataData = await this.db_helper.getActiveSheetMetaData();
-		const rawSheetString = await this.db_helper.getActiveSheetBuffer();
-        let  sheet = rawSheetString.sheetBuffer;
-
-		this.sheetData.sheetId = rawSheetMataData.id;
-		this.sheetData.score.value = rawSheetMataData.score;
-		this.sheetData.options = {...this.sheetData.options, ...rawSheetMataData.options}
-
-		this.sheetData.noteAnnotations = rawSheetMataData.noteAnnotations;
-        this.sheetData.instruments = rawSheetMataData.instruments;
-        this.sheetData.staffInstrumentMap = rawSheetMataData.staffInstrumentMap;
-		this.sheetData.htmlElm.sheetScore.innerHTML = `<progress max="1" value="${this.sheetData.score.value}"></progress><span>${(this.sheetData.score.value*100).toFixed(0)}/100</span>`;
-        for (const staffId of Object.keys(this.sheetData.staffInstrumentMap)){
-            if(staffId == "internal") continue;
-            // this.musicData.instrumentFontByStaff[staffId] = await new Soundfont(this.audioCTX, {instrument: midiInstumentTable[this.sheetData.staffInstrumentMap[staffId].midiNumber], kit: "FluidR3_GM"}).load;
-            this.musicData.instrumentFontByStaff[staffId] = await new Soundfont.instrument(this.audioCTX, midiInstumentTable[this.sheetData.staffInstrumentMap[staffId].midiNumber], { 
-                format: 'mp3',
-                soundfont: 'MusyngKite' // Oder 'FluidR3_GM'
-            })
-        }
         if (navigator.maxTouchPoints > 1 && (/iPad|iPhone|iPod|MacIntel/.test(navigator.userAgent)||/iPad|iPhone|iPod|MacIntel/.test(navigator.platform))) {
             showBanner("Na Apple Nutzer :/<br> Kein Ton? Die die rote Glocke im Kontrollzentrum deaktiviert?", "warning", 5000);
         }
@@ -152,40 +156,8 @@ export class MusicEngine{
             <li><span data-color="red"></span><span>bis ${this.options.centOptions.analyseRadius} cent Abweichung</span></li>
         `
 
-        if(sheet == null){
-            userDialog({
-                type:"error",
-                title:"Fehler",
-                content:`Keine Daten zum Anzeigen in der Datei gefunden :/. <br> Datei bitte überprüfen.`,
-                confirmText:"Ok",
-                onlyConfirm:true
-            });
-            return;
-        }
-
-        //Initial Zustand für Visible/Analyse Select wird gesetzt
-        await this.setInstrumentVisibility(this.sheetData.instruments);
-
-        this.sheetData.htmlElm.sheetTitle.innerHTML = rawSheetMataData.title;
-		this.sheetData.htmlElm.sheetComposer.innerHTML = rawSheetMataData.composer;
-
-        this.sheetData.htmlElm.sheetBPM.value = this.sheetData.options.bpm;
-		this.sheetData.htmlElm.sheetBPM.max = this.sheetData.options.defaultBPM*4;
-		this.sheetData.htmlElm.sheetBPM.min = this.sheetData.options.defaultBPM*0.2;
 		this.sheetData.htmlElm.sheetBPM.addEventListener("change", async(e)=>{
-            let value = parseInt(this.sheetData.htmlElm.sheetBPM.value);
-            const min = parseInt(this.sheetData.htmlElm.sheetBPM.min);
-            const max = parseInt(this.sheetData.htmlElm.sheetBPM.max);
-
-            if (value < min) value = min;
-            if (value > max) value = max;
-     
-            this.sheetData.options.bpm = value;
-            this.sheetData.htmlElm.sheetBPM.value = value;
-            this.musicSheet.setBPMFactor(this.sheetData.options.bpm/this.sheetData.options.defaultBPM);
-            await this.stop();
-            this.#loadPayerData();
-
+            await this.setBPM(parseInt(this.sheetData.htmlElm.sheetBPM.value) || this.sheetData.options.defaultBPM);
             await this.db_helper.setSheetOptions(this.sheetData.sheetId, this.sheetData.options);
         });
         this.sheetData.htmlElm.sheetSettings.addEventListener("click", ()=>{this.settings()});
@@ -193,21 +165,147 @@ export class MusicEngine{
 		this.sheetData.htmlElm.sheetNotes.addEventListener("click", this.#noteTab.bind(this));
 		this.sheetData.htmlElm.sheetEdit.addEventListener("click", () => {
             if(this.options.state != "edit"){
-                this.options.state = "edit"
-                this.sheetData.htmlElm.appContent.dataset.state = "edit";
+                this.#setState("edit");
                 showBanner("Modus: Bearbeiten", "info", 3000);
             }else{
-                this.options.state = "idle"
-                this.sheetData.htmlElm.appContent.dataset.state = "idle";
+                this.#setState("idle");
                 showBanner("Modus: normal", "info", 3000);
             }
-            this.sheetData.htmlElm.sheetEdit.dataset.state = this.options.state;
         });
 
         this.sheetData.htmlElm.sheetCloseReview.addEventListener("click", () => {
-            this.#closeReview();
+            this.closeReview();
         })
-        this.#showLoadingAnimation(false);
+
+        if(hasSheet) await this.loadSheet();
+    }
+
+    /**
+     * Öffnet ein anderes Stück, ohne die Seite neu zu laden
+     * @param {number} sheetId
+     */
+    async openSheet(sheetId){
+        await this.stop({review:false});
+        this.#setState("idle");
+        await this.db_helper.setActiveFileId(sheetId);
+        await this.loadSheet();
+    }
+
+    /**
+     * Lädt das aktive Stück aus der Datenbank
+     */
+    async loadSheet(){
+        this.#showLoadingAnimation(true);
+        try{
+            await this.db_helper.updateLastUsed()
+
+            const rawSheetMataData = await this.db_helper.getActiveSheetMetaData();
+            const rawSheetString = await this.db_helper.getActiveSheetBuffer();
+
+            if(rawSheetString?.sheetBuffer == null){
+                userDialog({
+                    type:"error",
+                    title:"Fehler",
+                    content:`Keine Daten zum Anzeigen in der Datei gefunden :/. <br> Datei bitte überprüfen.`,
+                    confirmText:"Ok",
+                    onlyConfirm:true
+                });
+                return;
+            }
+
+            this.sheetData.sheetId = rawSheetMataData.id;
+            this.sheetData.score.value = rawSheetMataData.score;
+            this.sheetData.options = {...this.#defaultOptions, ...rawSheetMataData.options}
+            this.sheetData.noteAnnotations = rawSheetMataData.noteAnnotations;
+            this.sheetData.instruments = rawSheetMataData.instruments;
+            this.sheetData.staffInstrumentMap = rawSheetMataData.staffInstrumentMap;
+            this.section = null;
+
+            this.sheetData.htmlElm.sheetTitle.textContent = rawSheetMataData.title;
+            this.sheetData.htmlElm.sheetComposer.textContent = rawSheetMataData.composer;
+            this.#showScore();
+
+            this.sheetData.htmlElm.sheetBPM.value = this.sheetData.options.bpm;
+            this.sheetData.htmlElm.sheetBPM.max = this.sheetData.options.defaultBPM*4;
+            this.sheetData.htmlElm.sheetBPM.min = this.sheetData.options.defaultBPM*0.2;
+
+            await this.#loadInstrumentSounds();
+
+            //Initial Zustand für Visible/Analyse Select wird gesetzt
+            await this.setInstrumentVisibility();
+            this.dispatchEvent(new CustomEvent("sheet", {detail:rawSheetMataData}));
+        }finally{
+            this.#showLoadingAnimation(false);
+        }
+    }
+
+    /**
+     * Lädt die Klänge. Ohne Netz bleibt die App nutzbar, nur eben ohne Vorspielen.
+     */
+    async #loadInstrumentSounds(){
+        this.musicData.instrumentFontByStaff = {};
+        try{
+            for (const staffId of Object.keys(this.sheetData.staffInstrumentMap)){
+                if(staffId == "internal") continue;
+                const soundName = midiInstumentTable[this.sheetData.staffInstrumentMap[staffId].midiNumber];
+                this.#sounds[soundName] ??= await Soundfont.instrument(this.audioCTX, soundName, {
+                    format: 'mp3',
+                    soundfont: 'MusyngKite' // Oder 'FluidR3_GM'
+                });
+                this.musicData.instrumentFontByStaff[staffId] = this.#sounds[soundName];
+            }
+        }catch(error){
+            console.warn("Instrumentenklänge nicht geladen:", error);
+            showBanner("Instrumentenklänge konnten nicht geladen werden. Vorspielen und Vorzählen bleiben stumm.", "warning", 5000);
+        }
+    }
+
+    /**
+     * Ändert das Tempo, ohne es zu speichern
+     * @param {number} bpm
+     */
+    async setBPM(bpm){
+        const {min, max} = this.sheetData.htmlElm.sheetBPM;
+        this.sheetData.options.bpm = Math.min(Math.max(bpm, Math.ceil(min)), Math.floor(max));
+        this.sheetData.htmlElm.sheetBPM.value = this.sheetData.options.bpm;
+        this.musicSheet.setBPMFactor(this.sheetData.options.bpm/this.sheetData.options.defaultBPM);
+        await this.stop({review:false});
+        this.#setState("idle");
+        this.#loadPayerData();
+    }
+
+    /**
+     * Beschränkt Spielen und Üben auf einen Abschnitt
+     * @param {{from:number, to:number}|null} section Index vom ersten und letzten Takt, null = ganzes Stück
+     */
+    setSection(section){
+        const last = this.measures.length-1;
+        if(section){
+            const from = Math.min(Math.max(section.from, 0), last);
+            section = {from, to:Math.min(Math.max(section.to, from), last)};
+            if(section.from == 0 && section.to == last) section = null;
+        }
+        this.section = section;
+        this.options.playIndex = 0;
+        this.#markSection();
+        this.dispatchEvent(new CustomEvent("section", {detail:section}));
+    }
+
+    #markSection(){
+        this.sheetData.htmlElm.sheetNotes.querySelectorAll("g.measure").forEach((measure, index) => {
+            measure.classList.toggle("outside", Boolean(this.section) && (index < this.section.from || index > this.section.to));
+        });
+    }
+
+    #setState(state){
+        this.options.state = state;
+        this.sheetData.htmlElm.appContent.dataset.state = state;
+        this.sheetData.htmlElm.sheetEdit.dataset.state = state;
+        this.dispatchEvent(new CustomEvent("state", {detail:state}));
+    }
+
+    #showScore(){
+        this.sheetData.htmlElm.sheetScore.innerHTML = `<progress max="1" value="${this.sheetData.score.value}"></progress><span>${(this.sheetData.score.value*100).toFixed(0)}/100</span>`;
     }
 
     /**
@@ -235,6 +333,14 @@ export class MusicEngine{
     }
 
     /**
+     * Im Lernmodus wartet jeder auf seinen Ton. Das geht nicht, wenn alle zusammen spielen.
+     * @returns {boolean}
+     */
+    #isLearning(){
+        return this.sheetData.options.mode == "learn" && !this.options.together;
+    }
+
+    /**
      * Gibt an, ob mindestens eine sichtbare Stimme geübt wird
      * @returns {boolean}
      */
@@ -244,10 +350,10 @@ export class MusicEngine{
 
     /**
      * Musik Stück wird gestartet
+     * @param {{startAt?:number}} [param0] Zeitpunkt (performance.now) der ersten Note, sonst direkt nach dem Vorzählen
      */
-    async start(){
+    async start({startAt=null}={}){
         this.#showLoadingAnimation(true);
-        console.log("start");
         this.musicData.activeNotes = [];
         this.musicData.activeNotesMap = {};
         this.musicData.activeRests = [];
@@ -261,9 +367,25 @@ export class MusicEngine{
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
             this.sheetData.score.scoresSum = 0;
             this.sheetData.score.scoresAmount = 0;
+            this.#limitToSection();
         }
+        this.#setState("running");
+        this.sheetData.htmlElm.sheetPlayStack.dataset.active = "3";
+
         if(this.options.analyse) {
-            await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
+            try{
+                await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
+            }catch(error){
+                console.warn("Mikrofon nicht verfügbar:", error);
+                showBanner("Kein Zugriff auf das Mikrofon. Das Stück läuft ohne Bewertung.", "warning", 5000);
+            }
+            // Während der Mikrofon-Abfrage gestoppt
+            if(this.options.state != "running"){
+                await this.micAnalyser.stopListinig();
+                this.#showLoadingAnimation(false);
+                return;
+            }
+            clearInterval(this.sheetData.intervallAnalyse);
             this.sheetData.intervallAnalyse = setInterval(
                 ()=>{this.#processActiveNotes()},
                 this.options.listinigQualityMs
@@ -275,8 +397,6 @@ export class MusicEngine{
         if(notesAtTime.restsOn) this.#scrollToNote(notesAtTime.restsOn[0]);
 
         this.#showLoadingAnimation(false);
-        this.options.state = "running";
-        this.sheetData.htmlElm.appContent.dataset.state = "running";
         this.#wakeLock.enable();
 
         let localBPM = this.sheetData.options.bpm;
@@ -285,90 +405,135 @@ export class MusicEngine{
                 localBPM = this.sheetData.options.bpm * (instrument.rhythm[1]/4) 
             }
         }
+        const beat = 60000/localBPM;
+        const countTone = this.#findCountTone();
 
-        const countdown = (number, midi, duration, staffNumber) => {
+        // Alle Zeitpunkte hängen am Start. So summieren sich kleine Verzögerungen nicht auf
+        // und bei der gemeinsamen Probe bleiben alle Geräte zusammen.
+        this.#nextStepAt = startAt ?? performance.now() + 3*beat;
+        const late = performance.now() - this.#nextStepAt;
+        if(late > 0) this.#skipTime(late);
+
+        const countdown = (number) => {
             if(this.options.state != "running") return;
-            this.sheetData.htmlElm.sheetPlayStack.dataset.active = number;
             if(number < 1) {
                 this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
                 this.step();
                 return;
             };
-
-            this.playSound(staffNumber, midi, duration);
-            this.#stepTimer = setTimeout(()=>countdown(number-1, midi, duration, staffNumber), duration);
+            this.sheetData.htmlElm.sheetPlayStack.dataset.active = number;
+            if(countTone) this.playSound(countTone.staff, countTone.pitch, beat);
+            this.#schedule(()=>countdown(number-1), this.#nextStepAt - (number-1)*beat);
         }
-        
-        // Wird keine Stimme geübt, zählt die erste klingende Note vor
-        const practising = this.#isPractising();
-        let countdownStarted = false;
 
-        loopStartCountdown:
-        for(let localIndex = this.options.playIndex; localIndex<this.musicData.timestamps.length; localIndex++){
-            const currentTimeStamp = this.musicData.timestamps[localIndex]; 
-            if(currentTimeStamp.on && currentTimeStamp.on.length != 0){
-                for(let noteIndex = 0; noteIndex<currentTimeStamp.on.length; noteIndex++){
-                    const id = currentTimeStamp.on[noteIndex];
-                    const midi = this.musicSheet.getMIDIValuesForElementId(id);
-                    const realStaff = this.sheetData.staffInstrumentMap.internal[midi.staff];
-                    midi.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
-                    
-                    if(!practising || this.sheetData.staffInstrumentMap[realStaff].analyse){
-                        countdownStarted = true;
-                        countdown(3, midi.pitch, 60000/localBPM, realStaff);
-                        break loopStartCountdown;
-                    }
-                }
+        // Bei wenig Zeit bis zum Start nur noch die restlichen Schläge zählen
+        const beatsLeft = Math.min(3, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
+        this.#schedule(()=>countdown(beatsLeft), this.#nextStepAt - beatsLeft*beat);
+    }
+
+    /**
+     * Führt eine Funktion zu einem festen Zeitpunkt (performance.now) aus
+     */
+    #schedule(callback, at){
+        clearTimeout(this.#stepTimer);
+        this.#stepTimer = setTimeout(callback, Math.max(0, at - performance.now()));
+    }
+
+    /**
+     * Erste Note ab der aktuellen Stelle, die geübt wird (oder überhaupt klingt)
+     * @returns {{staff:number, pitch:number}|null}
+     */
+    #findCountTone(){
+        const practising = this.#isPractising();
+        for(let index = this.options.playIndex; index < this.musicData.timestamps.length; index++){
+            for(const id of this.musicData.timestamps[index].on ?? []){
+                const midi = this.musicSheet.getMIDIValuesForElementId(id);
+                const staff = this.sheetData.staffInstrumentMap.internal[midi.staff];
+                const instrument = this.sheetData.staffInstrumentMap[staff];
+                if(!practising || instrument.analyse) return {staff, pitch:midi.pitch + instrument.transSemi};
             }
         }
+        return null;
+    }
 
-        // Ab hier folgt keine passende Note mehr: ohne Vorzählen starten
-        if(!countdownStarted){
-            this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
-            this.step();
-        }
+    /**
+     * Setzt Start und Ende auf den gewählten Abschnitt
+     */
+    #limitToSection(){
+        this.#endIndex = null;
+        if(!this.section) return;
+
+        const measureIndex = new Map(this.measures.map((measure, index) => [measure.id, index]));
+        const indexOf = (timestamp) => {
+            const id = timestamp.on?.[0] ?? timestamp.restsOn?.[0];
+            const measure = id && this.sheetData.htmlElm.sheetNotes.querySelector(`[id="${id}"]`)?.closest("g.measure");
+            return measure ? measureIndex.get(measure.id) : undefined;
+        };
+        const indices = this.musicData.timestamps.map(indexOf);
+        const start = indices.findIndex(index => index >= this.section.from && index <= this.section.to);
+        if(start == -1) return;
+        const end = indices.findIndex((index, position) => position > start && index > this.section.to);
+
+        this.#endIndex = end == -1 ? null : end;
+        if(this.options.playIndex < start || (end != -1 && this.options.playIndex >= end)) this.options.playIndex = start;
+        this.#markSection();
+    }
+
+    /**
+     * Überspringt bereits vergangene Zeit, wenn das Gerät zu spät dran ist
+     * @param {number} milliseconds
+     */
+    #skipTime(milliseconds){
+        const {timestamps} = this.musicData;
+        const begin = timestamps[this.options.playIndex].tstamp;
+        const last = this.#endIndex ?? timestamps.length-1;
+        let index = this.options.playIndex;
+        while(index < last && timestamps[index].tstamp - begin < milliseconds) index++;
+        this.#nextStepAt += timestamps[index].tstamp - begin;
+        this.options.playIndex = index;
     }
 
     /**
      * Musicstück wird pausiert
      */
     async pause(){
-        if(this.options.state == "running"){
-            this.options.state = "paused"; 
-            this.sheetData.htmlElm.appContent.dataset.state = "paused";
+        if(["running", "waiting"].includes(this.options.state)){
+            this.#setState("paused");
             this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
             clearTimeout(this.#stepTimer);
             this.#wakeLock.disable();
             await this.micAnalyser.stopListinig();
             clearInterval(this.sheetData.intervallAnalyse);
-            console.log("Wiedergabe pausiert");
         }
     }
 
-    async stop(){
+    /**
+     * Musikstück wird beendet
+     * @param {{review?:boolean}} [param0] Feedback danach anzeigen
+     */
+    async stop({review=true}={}){
+        const wasPlaying = ["running", "waiting", "paused"].includes(this.options.state);
         this.options.playIndex=0;
         clearTimeout(this.#stepTimer);
         this.#wakeLock.disable();
         this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
 
-        if(["running", "waiting"].includes(this.options.state)){
-            this.options.state = "review";
-            this.sheetData.htmlElm.appContent.dataset.state = "review";
+        if(wasPlaying){
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
-            if(!this.sheetData.options.showReview){
-                this.#closeReview()
-            }
+            if(review && this.sheetData.options.showReview) this.#setState("review");
+            else this.closeReview();
         }
         
-        if(this.options.analyse) await this.micAnalyser.stopListinig();
+        if(this.options.analyse) await this.micAnalyser?.stopListinig();
         clearInterval(this.sheetData.intervallAnalyse);
+        if(!this.musicSheet.verovioToolkit) return;
         this.musicData.timestamps = this.musicSheet.renderOverview();
+        this.#markSection();
         this.sheetData.htmlElm.sheetNotes.dataset.playing = false
     }
 
-    #closeReview(){
-        this.options.state = "idle";
-        this.sheetData.htmlElm.appContent.dataset.state = "idle";
+    closeReview(){
+        this.#setState("idle");
         this.sheetData.style.notesValidationCss.textContent = "";
         this.musicData.activeNotes = [];
         this.musicData.activeNotesMap = {};
@@ -379,7 +544,7 @@ export class MusicEngine{
         if(this.options.state != "running") return;
         
         const skipToTime = this.musicData.skipRests[this.musicData.timestamps[this.options.playIndex].tstamp] 
-        if(skipToTime){
+        if(skipToTime && !this.section && !this.options.together){
             let i = this.options.playIndex+1; 
             for(i; i<this.musicData.timestamps.length; i++){
                 if(this.musicData.timestamps[i].tstamp > skipToTime) break;
@@ -396,8 +561,11 @@ export class MusicEngine{
 
         const currentTimeStamp = this.musicData.timestamps[this.options.playIndex]; 
 
-        const onEvents = currentTimeStamp.on;
-        const onRestEvents = currentTimeStamp.restsOn;
+        // Am Ende vom Abschnitt werden nur noch die laufenden Noten abgeschlossen
+        const isEnd = this.#endIndex !== null && this.options.playIndex >= this.#endIndex;
+
+        const onEvents = isEnd ? null : currentTimeStamp.on;
+        const onRestEvents = isEnd ? null : currentTimeStamp.restsOn;
         const offEvents = currentTimeStamp.off;
         const offRestEvents = currentTimeStamp.restsOff;
         
@@ -408,7 +576,7 @@ export class MusicEngine{
         if(offEvents){
             this.musicData.previewNotes = this.musicData.previewNotes.filter(id => !offEvents.includes(id));
 
-            if(this.sheetData.options.mode == "learn"){
+            if(this.#isLearning()){
                 let allNotesPassed = true;
                 for(const id of offEvents){
                     if(this.musicData.activeNotesMap[id] && !this.#validateNote(id, first).valid){
@@ -418,14 +586,13 @@ export class MusicEngine{
                 }
 
                 if(!allNotesPassed){
-                    this.options.state = "waiting";
-                    this.sheetData.htmlElm.appContent.dataset.state = "waiting";
+                    this.#setState("waiting");
                     return
                 }
             }
             for(const id of offEvents){
                 if(this.musicData.activeNotesMap[id]){
-                    if(this.sheetData.options.mode != "learn") this.#validateNote(id, first).valid;
+                    if(!this.#isLearning()) this.#validateNote(id, first).valid;
                     for(let i=0; i< this.musicData.activeNotes.length; i++){
                         if(this.musicData.activeNotes[i].id == id){
                             this.musicData.activeNotes.splice(i, 1);
@@ -474,16 +641,19 @@ export class MusicEngine{
         this.musicSheet.highlightNotes(allActiveCompontents);
         
         this.options.playIndex ++;
-        if(this.options.playIndex < this.musicData.timestamps.length){
-            this.#stepTimer = setTimeout(()=>this.step(), this.musicData.timestamps[this.options.playIndex].tstamp - currentTimeStamp.tstamp);
+        if(!isEnd && this.options.playIndex < this.musicData.timestamps.length){
+            this.#nextStepAt += this.musicData.timestamps[this.options.playIndex].tstamp - currentTimeStamp.tstamp;
+            this.#schedule(()=>this.step(), this.#nextStepAt);
         }else{
             // Ohne bewertete Noten (nur Vorspielen) bleibt die bisherige Punktzahl erhalten
-            if(this.sheetData.score.scoresAmount > 0){
+            // und ein einzelner Abschnitt zählt nicht als ganzes Stück
+            if(this.sheetData.score.scoresAmount > 0 && !this.section){
                 this.sheetData.score.value = this.sheetData.score.scoresSum / this.sheetData.score.scoresAmount;
-                this.sheetData.htmlElm.sheetScore.innerHTML = `<progress max="1" value="${this.sheetData.score.value}"></progress><span>${(this.sheetData.score.value*100).toFixed(0)}/100</span>`;
+                this.#showScore();
                 this.db_helper.setSheetScore(this.sheetData.sheetId, this.sheetData.score.value);
             }
-            this.stop();
+            await this.stop();
+            this.dispatchEvent(new CustomEvent("finished"));
         } 
     }
 
@@ -512,7 +682,7 @@ export class MusicEngine{
     async #noteTab(e){
         /**@type {HTMLElement} */
         const note = e.target.closest(".note")
-        if(note && this.options.state != "running"){    
+        if(note && !["running", "waiting"].includes(this.options.state)){    
             const dialog = (header, cleanup)=>{
                 const html = `
                         <div class="dialog" popover id="noteDetailInfo">
@@ -561,7 +731,7 @@ export class MusicEngine{
 
             }else if(this.options.state == "edit"){
                 const item = this.sheetData.noteAnnotations.find(e => e.id === note.id);
-                const html = `<input type="text" value="${item?item.text:""}" name="text">`;
+                const html = `<input type="text" value="${escapeHtml(item?.text)}" name="text">`;
                 const dialogContent = await userDialog({
                     title:"Notenanmerkung",
                     content: html,
@@ -593,7 +763,7 @@ export class MusicEngine{
         if (this.audioCTX.state === 'suspended' || this.audioCTX.state === 'interrupted') {
             await this.audioCTX.resume();
         }
-        this.musicData.instrumentFontByStaff[staff].play(pitch, this.audioCTX.currentTime, {
+        this.musicData.instrumentFontByStaff[staff]?.play(pitch, this.audioCTX.currentTime, {
             gain: 100 / 127,      // Velocity umrechnen (0 bis 1)
             duration: pitchDuration / 1000
         });
@@ -604,17 +774,16 @@ export class MusicEngine{
         for (const noteObj of this.musicData.activeNotes){
             const {valid, score} = this.#validateNote(noteObj.id, false);
             this.diagramHelper.updateNoteDiagram(score, noteObj.centDeviations, noteObj.maxCountDeviations, this.musicData.noteDiagramMap[noteObj.id]);
-            if (this.sheetData.options.mode == "learn"){
+            if (this.#isLearning()){
                 const now = Date.now();
                 if((noteObj.score[noteObj.score.length-1] || 0) < 0.1){
                     noteObj.startTime = now;
                 }
 
                 if(this.options.state == "waiting"){
-                    this.options.state = "running"
-                    this.sheetData.htmlElm.appContent.dataset.state = "running";
-
-                    this.#stepTimer = setTimeout(()=> {this.step(false)}, (noteObj.startTime+noteObj.duration)-now);
+                    this.#setState("running");
+                    this.#nextStepAt = performance.now() + (noteObj.startTime+noteObj.duration)-now;
+                    this.#schedule(()=> {this.step(false)}, this.#nextStepAt);
                 }
             }
         }
@@ -722,6 +891,7 @@ export class MusicEngine{
         const rawSheetString = await this.db_helper.getActiveSheetBuffer();
         const parser = new DOMParser();
         const xml = parser.parseFromString(rawSheetString.sheetBuffer, "text/xml");
+        this.measures = [...xml.querySelectorAll("measure")].map((measure, index) => ({id:measure.getAttribute("xml:id"), n:measure.getAttribute("n") || String(index+1)}));
         
         // Plaziere ggf. Notennamen
         const instrumentsWithNoteNames = this.sheetData.instruments.filter((e)=> this.sheetData.options.showNoteNames.includes(e.id));
@@ -764,7 +934,7 @@ export class MusicEngine{
         //Render ggf eigenen Text
         for(const obj of this.sheetData.noteAnnotations){
             const measureObj = xml.querySelector(`measure:has(note[*|id="${obj.id}"])`);
-            const text = `<dir startid="#${obj.id}" place="above">${obj.text}</dir>`;
+            const text = `<dir startid="#${obj.id}" place="above">${escapeHtml(obj.text)}</dir>`;
             measureObj.insertAdjacentHTML("beforeend", text);
         }
     
@@ -781,7 +951,7 @@ export class MusicEngine{
         this.sheetData.style.noAnalyseCSS.textContent = cssSelectors!= ''?`${cssSelectors}{fill:rgb(120 120 120)}`:"";
 
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM, false);
-        await this.stop();
+        await this.stop({review:false});
         this.#loadPayerData();
         this.#showLoadingAnimation(false);
     }

@@ -43,6 +43,7 @@
 
             <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm">BPM</label>            
             <button class="button" data-shape="square" id="sheet_settings"><span class="msr">settings</span></button>
+            <button class="button" id="sheet_section" title="Abschnitt wählen"><span class="msr">select_all</span><span class="section_label">Alle Takte</span></button>
             <button class="button" data-shape="square" id="sheet_edit"><span class="msr">edit</span></button>
         </div>
         <div class="notes"></div>
@@ -57,6 +58,7 @@
     <script type="module" defer>;
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
+        import {initSection} from "./js/section.js";
         import {MusicDB} from "./js/music_db.js";
         import {initialServiceWorker} from "./js/sw-functions.js"
         
@@ -90,6 +92,8 @@
 					musicEngine.toogleVolume();
 					e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
 				})
+
+                initSection(musicEngine, document.querySelector("#sheet_section"));
 
                 await musicEngine.init();
 			} catch (error) {

@@ -66,6 +66,11 @@
                 }
                 div{gap:0.5rem}
 
+                #sheet_section{
+                    white-space: nowrap;
+                    &[data-limited]{background-color: var(--clr-primary-500);}
+                }
+
                 .button {
                     height: var(--input-height);
                 }
@@ -88,6 +93,7 @@
             .notes{
                 height: max-content;
                 rect.bg_note{fill:transparent; stroke:none!important;}
+                g.measure.outside{opacity:0.3;}
                 &[data-playing="true"]{ 
                     overflow-x:auto;
                     scrollbar-width: none;
