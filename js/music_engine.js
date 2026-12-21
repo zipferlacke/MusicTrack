@@ -242,6 +242,8 @@ export class MusicEngine{
             [...this.sheetData.htmlElm.sheetNotes.querySelectorAll(`.note`)].map(noteElm => noteElm?.style.removeProperty('--note-color'));
             this.sheetData.style.notesValidationCss.textContent = "";
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
+            this.sheetData.score.scoresSum = 0;
+            this.sheetData.score.scoresAmount = 0;
         }
         if(this.options.analyse) {
             await this.micAnalyser.startListinig();
@@ -436,9 +438,12 @@ export class MusicEngine{
         if(this.options.playIndex < this.musicData.timestamps.length){
             setTimeout(()=>this.step(), this.musicData.timestamps[this.options.playIndex].tstamp - currentTimeStamp.tstamp);
         }else{
-            this.sheetData.score.value = this.sheetData.score.scoresSum / this.sheetData.score.scoresAmount;
-            this.sheetData.htmlElm.sheetScore.innerHTML = `<progress max="1" value="${this.sheetData.score.value}"></progress><span>${(this.sheetData.score.value*100).toFixed(0)}/100</span>`;
-            this.db_helper.setSheetScore(this.sheetData.sheetId, this.sheetData.score.value);
+            // Ohne bewertete Noten (nur Vorspielen) bleibt die bisherige Punktzahl erhalten
+            if(this.sheetData.score.scoresAmount > 0){
+                this.sheetData.score.value = this.sheetData.score.scoresSum / this.sheetData.score.scoresAmount;
+                this.sheetData.htmlElm.sheetScore.innerHTML = `<progress max="1" value="${this.sheetData.score.value}"></progress><span>${(this.sheetData.score.value*100).toFixed(0)}/100</span>`;
+                this.db_helper.setSheetScore(this.sheetData.sheetId, this.sheetData.score.value);
+            }
             this.stop();
         } 
     }
