@@ -20,17 +20,21 @@ async function init(){
 
     // Check for PWA Actions
     const urlParams = new URLSearchParams(window.location.search);
-    if(urlParams.get('share_upload')){
+    if(urlParams.has('share_upload')){
+        const ids = [];
         for (const inboxElm of await db_helper.getInbox()) {
-            if(inboxElm.type != "file") continue;
-            const formData = new FormData();
-            formData.append('files', inboxElm.data);
-            const id = uploadFiles(formData, ['mxl', 'musicxml', 'xml', 'mei'])[0];
-            await db_helper.setActiveFileId(id);
-            await db_helper.deleteInbox(id);
-            window.history.replaceState({}, document.title, "/app.html");
-            document.title = "app.html";
-            break;
+            if(inboxElm.type == "file"){
+                ids.push(...await uploadFiles({files:[inboxElm.data]}, ['mxl', 'musicxml', 'xml', 'mei']));
+            }
+            await db_helper.deleteInbox(inboxElm.id);
+        }
+        window.history.replaceState({}, document.title, "index.html");
+
+        // Ein einzelnes Stück direkt öffnen, mehrere in der Übersicht zeigen
+        if(ids.length == 1){
+            await db_helper.setActiveFileId(ids[0]);
+            window.location.href = "app.html";
+            return;
         }
     }
 

@@ -40,13 +40,13 @@ self.addEventListener('fetch', (event) => {
     if (event.request.url.includes('/api/upload') && event.request.method === 'POST') {
         event.respondWith((async () => {
             const formData = await event.request.formData();
-            const file = formData.get('media');
-            if (file) {
-                await saveToInboxClassic(file)
+            for (const file of formData.getAll('media')) {
+                await saveToInboxClassic(file);
             }
             // Datei im Cache oder IndexedDB speichern und App öffnen
-            return Response.redirect('/index.html?share_upload', 303);
+            return Response.redirect(new URL('index.html?share_upload=1', self.registration.scope), 303);
         })());
+        return;
     }
 
 
