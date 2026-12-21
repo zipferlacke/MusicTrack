@@ -1,4 +1,5 @@
-import progressjszipEsm from 'https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm'
+// Wird nur für .mxl gebraucht und erst dann geladen. Sonst startet die App nicht, wenn das CDN fehlt.
+const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm';
 
 export const midiInstumentTable = {
     0: "acoustic_grand_piano",
@@ -284,7 +285,8 @@ export class FileHelper{
             const decoder = new TextDecoder('utf-8');
             return decoder.decode(fileBuffer);
         } else {
-            const jszip = new progressjszipEsm();
+            const {default:JSZip} = await import(JSZIP_URL);
+            const jszip = new JSZip();
             const unzip = await jszip.loadAsync(fileBuffer); 
             for (const [relativePath, fileEntry] of Object.entries(unzip.files)) {
                 if (fileEntry.dir) continue;
