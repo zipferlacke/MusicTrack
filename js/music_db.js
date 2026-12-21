@@ -458,6 +458,33 @@ export class MusicDB {
     }
 
     /**
+     * Gibt alle Cloud-Zugänge aus
+     * @returns {Promise<import("./cloud.js").Cloud[]>}
+     */
+    async getClouds() {
+        const db = await this.dbPromise;
+        return await db.getAll('clouds');
+    }
+
+    /**
+     * @param {import("./cloud.js").Cloud} cloud
+     * @returns {Promise<number>} Id vom Zugang
+     */
+    async saveCloud(cloud) {
+        const db = await this.dbPromise;
+        return await db.put('clouds', cloud);
+    }
+
+    /**
+     * Entfernt einen Zugang. Bereits geholte Stücke bleiben.
+     * @param {number} cloudId
+     */
+    async deleteCloud(cloudId) {
+        const db = await this.dbPromise;
+        await db.delete('clouds', cloudId);
+    }
+
+    /**
      * Löscht ein Musikstück anhand seiner ID aus der Datenbank.
      * @param {number} id - Die ID des zu löschenden Musikstücks.
      * @returns {Promise<void>}

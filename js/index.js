@@ -5,6 +5,7 @@ import {showBanner} from "/wuefl-libs/banner/banner.js";
 import {MusicDB} from "./music_db.js";
 import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
+import {openClouds} from "./cloud_dialog.js";
 import {openMenu} from "./menu.js";
 import {escapeHtml, searchable} from "./utils.js";
 
@@ -59,6 +60,9 @@ async function init(){
     // Start App
     document.querySelector("main").addEventListener("click", handleClick);
     document.querySelectorAll(".addFiles").forEach(button => button.addEventListener("click", addFiles));
+    document.querySelector(".openCloud").addEventListener("click", async () => {
+        if(await openClouds(db_helper)) await refresh();
+    });
     document.querySelector(".addFolder").addEventListener("click", () => editFolder());
     document.querySelector(".addConcert").addEventListener("click", () => createConcert());
     initConcertFold();
