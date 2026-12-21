@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.0.5';
+const APP_VERSION = 'v1.1.0';
 const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json"];
 
 // Alles, was die App ohne Netz braucht (Probe über Bluetooth, native App).
