@@ -98,6 +98,12 @@ export class MusicEngine{
 	}
 
 	async init(){
+        // Ohne ausgewähltes Stück (z.B. app.html direkt geöffnet) zurück zur Übersicht
+        if(!await this.db_helper.getActiveSheetMetaData()){
+            window.location.replace("index.html");
+            return;
+        }
+
         this.#showLoadingAnimation(true);
         this.audioCTX = new AudioContext();
 

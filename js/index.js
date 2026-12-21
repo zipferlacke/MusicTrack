@@ -44,7 +44,10 @@ async function init(){
             }
         }
         if(e.target.closest(".file-active")){
+            // Erst speichern, dann die Seite wechseln. Sonst öffnet app.html ggf. das vorherige Stück.
+            e.preventDefault();
             await db_helper.setActiveFileId(parseInt(e.target.closest(".file").dataset.id));
+            window.location.href = "app.html";
         }
     });
     showSheetData();
