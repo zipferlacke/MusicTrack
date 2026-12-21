@@ -15,6 +15,8 @@ export class MusicSheet{
      * @param {Sting|HTMLElement} elm 
      */
     constructor(elm){
+        /** @type {Function|null} Wird nach jedem Rendern aufgerufen */
+        this.onRender = null;
         this.#sheetData.htmlElemts.sheetElm=elm;
     }
 
@@ -87,6 +89,7 @@ export class MusicSheet{
             const rect = `<rect class="bg_note" x="${bbox.x-25}" y="${bbox.y-height/2+bbox.height/2}" height="${height}" width="${bbox.width+50}"></rect>`
             elm.insertAdjacentHTML("afterbegin", rect)
         }
+        this.onRender?.();
         return timestampData;
     }
 

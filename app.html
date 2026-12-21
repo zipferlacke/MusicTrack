@@ -7,6 +7,7 @@
     <link rel="apple-touch-icon" href="./appdata/mTrack-512.png">
     <link rel="stylesheet" href="./css/controll.css">
     <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="./css/ink.css">
     <link rel="manifest" href="./appdata/manifest.json">
     <script type="module" defer></script>
     <style class="no_analyse_css"></style>
@@ -49,6 +50,7 @@
         </div>
         <div id="practice"></div>
         <div class="notes"></div>
+        <div id="inkTools"></div>
         <div id="noteDiagrams"></div>
         <ul id="legend">
             
@@ -61,6 +63,7 @@
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
         import {initSection} from "./js/section.js";
+        import {initInkTools} from "./js/ink_tools.js";
         import {initPractice} from "./js/practice.js";
         import {initConcert} from "./js/concert_bar.js";
         import {MusicDB} from "./js/music_db.js";
@@ -99,6 +102,8 @@
 
                 initSection(musicEngine, document.querySelector("#sheet_section"));
 
+                const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
+                for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
                 initPractice(musicEngine, document.querySelector("#practice"));
                 await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 

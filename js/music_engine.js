@@ -10,6 +10,7 @@ import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import { escapeHtml } from "./utils.js";
 import { mergeRun } from "./practice.js";
+import { InkLayer } from "./ink.js";
 import * as Types from "./types.js";
 // import { AudioContext } from 'https://jspm.dev/standardized-audio-context';
 // import { Soundfont } from 'https://cdn.jsdelivr.net/npm/smplr@0.16.3/+esm'
@@ -130,6 +131,16 @@ export class MusicEngine extends EventTarget{
         this.sheetData.htmlElm.micGraphElm= micGraphElm;
         
         this.db_helper = new MusicDB();
+
+        /** Handschrift auf den Noten */
+        this.ink = new InkLayer(sheetElm, {
+            staffMap:() => this.sheetData.staffInstrumentMap.internal,
+            onChange:(strokes) => {
+                this.db_helper.updateSheet(this.sheetData.sheetId, sheet => {sheet.ink = strokes});
+                this.dispatchEvent(new CustomEvent("ink"));
+            }
+        });
+        this.musicSheet.onRender = () => this.ink.draw();
 	}
 
     /**
@@ -181,7 +192,27 @@ export class MusicEngine extends EventTarget{
             this.closeReview();
         })
 
+        this.#fitToWidth();
         if(hasSheet) await this.loadSheet();
+    }
+
+    /**
+     * Bricht die Noten neu um, wenn sich die Breite ändert (Drehen, Fenster, Werkzeugleiste)
+     */
+    #fitToWidth(){
+        let width = this.sheetData.htmlElm.sheetNotes.clientWidth;
+        let timer = null;
+        new ResizeObserver(() => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                const current = this.sheetData.htmlElm.sheetNotes.clientWidth;
+                if(current == width || !this.musicSheet.verovioToolkit) return;
+                if(["running", "waiting", "paused"].includes(this.options.state)) return;
+                width = current;
+                this.musicData.timestamps = this.musicSheet.renderOverview();
+                this.#markSection();
+            }, 200);
+        }).observe(this.sheetData.htmlElm.sheetNotes);
     }
 
     /**
@@ -224,6 +255,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.instruments = rawSheetMataData.instruments;
             this.sheetData.staffInstrumentMap = rawSheetMataData.staffInstrumentMap;
             this.sheetData.measureStats = rawSheetMataData.measureStats ?? {};
+            this.ink.strokes = [];
             this.section = null;
 
             this.sheetData.htmlElm.sheetTitle.textContent = rawSheetMataData.title;
@@ -238,6 +270,7 @@ export class MusicEngine extends EventTarget{
 
             //Initial Zustand für Visible/Analyse Select wird gesetzt
             await this.setInstrumentVisibility();
+            this.ink.load(rawSheetMataData.ink);
             this.dispatchEvent(new CustomEvent("sheet", {detail:rawSheetMataData}));
         }finally{
             this.#showLoadingAnimation(false);
@@ -306,6 +339,7 @@ export class MusicEngine extends EventTarget{
         this.options.state = state;
         this.sheetData.htmlElm.appContent.dataset.state = state;
         this.sheetData.htmlElm.sheetEdit.dataset.state = state;
+        this.ink.setActive(state == "edit");
         this.dispatchEvent(new CustomEvent("state", {detail:state}));
     }
 
@@ -724,6 +758,8 @@ export class MusicEngine extends EventTarget{
                         if (e.newState === "closed") {noteDetailInfo.remove(); cleanup()};
                     });
             }
+            // Beim Zeichnen öffnet ein Tipp auf die Note kein Textfeld
+            if(this.options.state == "edit" && this.ink.tool != "text") return;
             const midiValue = this.musicSheet.highlightNotes([note.getAttribute("id")]).list[0];
             if(this.options.state == "idle"){
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midiValue.staff];
