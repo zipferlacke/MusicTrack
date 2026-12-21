@@ -10,7 +10,16 @@ export const validMimeTypes = ["application/x-mei+xml","application/octet-stream
  * @returns {boolean}
  */
 export function isMusicFile(fileName){
-    return validExtensions.includes(fileName.split('.').pop().toLowerCase());
+    return validExtensions.includes(musicFileName(fileName).split('.').pop().toLowerCase());
+}
+
+/**
+ * Geteilte Noten heißen teils „Titel.mei.txt“, weil Chrome .mei nicht teilt
+ * @param {string} fileName
+ * @returns {string}
+ */
+function musicFileName(fileName){
+    return fileName.replace(/\.(mei|musicxml|xml)\.txt$/i, ".$1");
 }
 
 /**
@@ -25,8 +34,9 @@ export async function importFiles(db_helper, files, target={}){
     const musicSheet = new MusicSheet(null);
     const ids = [];
     const failed = [];
-    for(const file of files){
-        if(!isMusicFile(file.name)) continue;
+    for(const original of files){
+        if(!isMusicFile(original.name)) continue;
+        const file = new File([original], musicFileName(original.name), {type:original.type});
         try{
             const fileString = await fileHelper.convertFiletoSting(file.name, await file.arrayBuffer());
             if(!await musicSheet.loadMusic(fileString, 1, false)) throw new Error("nicht lesbar");

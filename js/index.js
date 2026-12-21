@@ -7,6 +7,7 @@ import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
 import {openMenu} from "./menu.js";
+import {shareSheet} from "./share.js";
 import {escapeHtml, searchable} from "./utils.js";
 
 const RECENT_VISIBLE = 3;
@@ -255,6 +256,9 @@ async function handleClick(e){
 
 function sheetActions(sheet){
     return [
+        {icon:"share", label:"Teilen", action:async () => {
+            if(await shareSheet(db_helper, sheet) == "downloaded") showBanner("Direkt teilen geht hier nicht. Das Stück liegt jetzt in den Downloads.", "info", 5000);
+        }},
         {icon:"playlist_add", label:"Zu Konzert hinzufügen", action:() => addToConcert(sheet)},
         {icon:"drive_file_move", label:"In Ordner verschieben", action:() => moveSheet(sheet)},
         {icon:"delete", label:"Löschen", danger:true, action:() => deleteSheet(sheet)},

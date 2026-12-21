@@ -107,6 +107,8 @@
                         ".musicxml", 
                         ".mei", 
                         ".xml",
+                        ".txt",
+                        "text/plain",
                         "application/x-mei+xml",
                         "application/vnd.recordare.musicxml+xml",
                         "application/vnd.recordare.musicxml",
