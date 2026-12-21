@@ -24,6 +24,7 @@
 
     </header>
     <main class="app_content">
+        <div id="concertBar" hidden></div>
         <div class="review">
             <h1 class="heading-2"><span class="msr">leaderboard</span>Feedback</h1> <button class="button" id="sheet_close_review">Feedback schließen</button>
         </div>
@@ -59,6 +60,7 @@
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
         import {initSection} from "./js/section.js";
+        import {initConcert} from "./js/concert_bar.js";
         import {MusicDB} from "./js/music_db.js";
         import {initialServiceWorker} from "./js/sw-functions.js"
         
@@ -94,6 +96,8 @@
 				})
 
                 initSection(musicEngine, document.querySelector("#sheet_section"));
+
+                await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 
                 await musicEngine.init();
 			} catch (error) {

@@ -20,12 +20,13 @@
     <main>
         <label class="library-search">
             <span class="msr">search</span>
-            <input type="text" inputmode="search" enterkeyhint="search" placeholder="Stücke suchen" aria-label="Stücke suchen" autocomplete="off">
+            <input type="text" inputmode="search" enterkeyhint="search" placeholder="Stücke und Konzerte suchen" aria-label="Stücke und Konzerte suchen" autocomplete="off">
             <button class="button" data-shape="no-background" type="button" aria-label="Suche leeren" hidden><span class="msr">close</span></button>
         </label>
 
         <section class="results" hidden>
             <h2 class="heading-2">Suchergebnisse</h2>
+            <div class="concert-list"></div>
             <div class="sheets"></div>
         </section>
 
@@ -39,9 +40,21 @@
                 </details>
             </section>
 
+            <section class="concerts">
+                <div class="section-head">
+                    <details class="fold" open>
+                        <summary><h2 class="heading-2">Konzerte</h2></summary>
+                    </details>
+                    <button class="button addConcert"><span class="msr">playlist_add</span>Konzert</button>
+                </div>
+                <div class="concert-list"></div>
+            </section>
+
             <section class="sidebar">
                 <h2 class="heading-2">Ordner</h2>
                 <nav class="folder-tree" aria-label="Ordner"></nav>
+                <h2 class="heading-2">Konzerte</h2>
+                <nav class="concert-tree" aria-label="Konzerte"></nav>
             </section>
 
             <section class="collection">

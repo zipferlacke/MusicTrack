@@ -327,6 +327,7 @@ export class MusicDB {
             lastUsed: file.lastUsed,
             folderId: file.folderId ?? null,
             source: file.source ?? null,
+            concertTags: file.concertTags ?? [],
             measureStats: file.measureStats ?? {}
         }));
     }
@@ -371,6 +372,89 @@ export class MusicDB {
         }
         await folderStore.delete(folderId);
         await tx.done;
+    }
+
+    /**
+     * Gibt alle Konzerte aus, das zuletzt genutzte zuerst.
+     * Ein Konzert ist ein Tag an den Stücken: concertTags = [{id:Konzert, position:Platz im Programm}].
+     * @returns {Promise<{id:number, name:string, items:number[], lastUsed:number}[]>}
+     */
+    async getConcerts() {
+        const db = await this.dbPromise;
+        const [concerts, sheets] = await Promise.all([db.getAll('concerts'), db.getAll('sheetMetaData')]);
+        return concerts
+            .map(concert => ({...concert, items:this.#concertItems(concert.id, sheets)}))
+            .sort((a, b) => b.lastUsed - a.lastUsed);
+    }
+
+    /**
+     * @param {number} concertId
+     * @returns {Promise<{id:number, name:string, items:number[], lastUsed:number}|undefined>}
+     */
+    async getConcert(concertId) {
+        return (await this.getConcerts()).find(({id}) => id === concertId);
+    }
+
+    /**
+     * Ids der Stücke mit diesem Konzert-Tag in Spielreihenfolge
+     */
+    #concertItems(concertId, sheets) {
+        return sheets
+            .flatMap(sheet => (sheet.concertTags ?? []).filter(({id}) => id === concertId).map(({position}) => ({position, sheetId:sheet.id})))
+            .sort((a, b) => a.position - b.position)
+            .map(({sheetId}) => sheetId);
+    }
+
+    /**
+     * Legt ein Konzert an oder ändert es. Name und Tags werden zusammen gespeichert.
+     * @param {{id?:number, name:string, items:number[]}} concert items = Ids der Stücke in Spielreihenfolge
+     * @returns {Promise<number>} Id vom Konzert
+     */
+    async saveConcert({items, ...concert}) {
+        const db = await this.dbPromise;
+        const tx = db.transaction(['concerts', 'sheetMetaData'], 'readwrite');
+        const concertId = await tx.objectStore('concerts').put({...concert, lastUsed:Date.now()});
+        await this.#tagSheets(tx.objectStore('sheetMetaData'), concertId, items);
+        await tx.done;
+        return concertId;
+    }
+
+    /**
+     * Löscht ein Konzert samt Tags. Die Stücke bleiben erhalten.
+     * @param {number} concertId
+     */
+    async deleteConcert(concertId) {
+        const db = await this.dbPromise;
+        const tx = db.transaction(['concerts', 'sheetMetaData'], 'readwrite');
+        await tx.objectStore('concerts').delete(concertId);
+        await this.#tagSheets(tx.objectStore('sheetMetaData'), concertId, []);
+        await tx.done;
+    }
+
+    async #tagSheets(store, concertId, items) {
+        for (const sheet of await store.getAll()) {
+            const old = sheet.concertTags ?? [];
+            const other = old.filter(({id}) => id !== concertId);
+            const own = items.flatMap((sheetId, position) => sheetId === sheet.id ? [{id:concertId, position}] : []);
+            if (own.length > 0 || other.length !== old.length) await store.put({...sheet, concertTags:[...other, ...own]});
+        }
+    }
+
+    /**
+     * Merkt sich, welches Konzert gerade an welcher Stelle gespielt wird
+     * @param {{id:number, index:number}|null} active null = einzelnes Stück
+     */
+    async setActiveConcert(active) {
+        const db = await this.dbPromise;
+        await db.put('settings', {setting_name:'activeConcert', value:active});
+    }
+
+    /**
+     * @returns {Promise<{id:number, index:number}|null>}
+     */
+    async getActiveConcert() {
+        const db = await this.dbPromise;
+        return (await db.get('settings', 'activeConcert'))?.value ?? null;
     }
 
     /**

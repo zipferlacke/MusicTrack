@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg">
+    <link rel="apple-touch-icon" href="./appdata/mTrack-512.png">
+    <link rel="stylesheet" href="./css/controll.css">
+    <link rel="stylesheet" href="./css/concert.css">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <script type="module" src="./js/concert.js"></script>
+    <title>Konzert – MusicTrack</title>
+</head>
+<body>
+    <header>
+        <a class="button" data-shape="square" href="./index.html" aria-label="Zurück"><span class="msr">arrow_back_ios_new</span></a>
+        <input type="text" id="concert_name" aria-label="Name vom Konzert" maxlength="80">
+        <button class="button" id="concert_start"><span class="msr">play_arrow</span>Starten</button>
+    </header>
+    <main>
+        <section class="programme">
+            <h1 class="heading-2">Programm</h1>
+            <ol class="programme-list"></ol>
+            <p class="programme-empty">Stücke aus der Liste hier hinein ziehen oder mit <span class="msr">add</span> hinzufügen.</p>
+        </section>
+        <section class="pool">
+            <h2 class="heading-2">Stücke hinzufügen</h2>
+            <input type="text" inputmode="search" enterkeyhint="search" id="pool_search" placeholder="Stücke suchen" aria-label="Stücke suchen" autocomplete="off">
+            <ul class="pool-list"></ul>
+        </section>
+    </main>
+</body>
+</html>

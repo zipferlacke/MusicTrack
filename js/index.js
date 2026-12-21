@@ -17,6 +17,9 @@ const elm = {
     searchClear:document.querySelector(".library-search button"),
     results:document.querySelector(".results"),
     library:document.querySelector(".library"),
+    concerts:document.querySelector(".concerts .concert-list"),
+    concertTree:document.querySelector(".concert-tree"),
+    concertFold:document.querySelector(".concerts details"),
     recent:document.querySelector(".recent"),
     tree:document.querySelector(".folder-tree"),
     breadcrumb:document.querySelector(".breadcrumb"),
@@ -26,7 +29,7 @@ const elm = {
 };
 
 /** Aktueller Inhalt der Datenbank */
-const library = {sheets:[], folders:[]};
+const library = {sheets:[], folders:[], concerts:[]};
 
 async function init(){
     //Start ServiceWorker;
@@ -57,6 +60,8 @@ async function init(){
     document.querySelector("main").addEventListener("click", handleClick);
     document.querySelectorAll(".addFiles").forEach(button => button.addEventListener("click", addFiles));
     document.querySelector(".addFolder").addEventListener("click", () => editFolder());
+    document.querySelector(".addConcert").addEventListener("click", () => createConcert());
+    initConcertFold();
     elm.search.addEventListener("input", showResults);
     elm.searchClear.addEventListener("click", () => {
         elm.search.value = "";
@@ -76,7 +81,7 @@ init();
  * Liest die Datenbank neu ein und zeigt alles an
  */
 async function refresh(){
-    [library.sheets, library.folders] = await Promise.all([db_helper.getAllSheetMetadata(), db_helper.getFolders()]);
+    [library.sheets, library.folders, library.concerts] = await Promise.all([db_helper.getAllSheetMetadata(), db_helper.getFolders(), db_helper.getConcerts()]);
     showLibrary();
     showResults();
 }
@@ -114,6 +119,7 @@ const folderLink = (folderId) => folderId === null ? "#" : `#folder=${folderId}`
  */
 function sheetHtml(sheet, {showFolder=false}={}){
     const composer = sheet.composer && sheet.composer != "Unbekannt" ? sheet.composer : null;
+    const tags = library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
     const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
     return `
         <article class="file" data-id="${sheet.id}" draggable="true">
@@ -121,6 +127,7 @@ function sheetHtml(sheet, {showFolder=false}={}){
                 <span class="msr">music_note</span>
                 <h3>${escapeHtml(sheet.title)}</h3>
                 <p>${[composer, place].filter(Boolean).map(escapeHtml).join(" · ")}</p>
+                ${tags ? `<p class="tags">${tags}</p>` : ""}
             </a>
             <div class="file-score"><progress max="1" value="${sheet.score}"></progress><span>${(sheet.score*100).toFixed(0)}/100</span></div>
             <button class="button file-menu" data-shape="round" aria-label="Aktionen für ${escapeHtml(sheet.title)}"><span class="msr">more_vert</span></button>
@@ -139,6 +146,18 @@ function folderHtml(folder){
                 <p>${info}</p>
             </a>
             <button class="button folder-menu" data-shape="round" aria-label="Aktionen für Ordner ${escapeHtml(folder.name)}"><span class="msr">more_vert</span></button>
+        </article>`;
+}
+
+function concertHtml(concert){
+    return `
+        <article class="concert" data-concert-id="${concert.id}">
+            <a href="concert.html?id=${concert.id}">
+                <span class="msr">queue_music</span>
+                <h3>${escapeHtml(concert.name)}</h3>
+                <p>${concert.items.length == 1 ? "1 Stück" : `${concert.items.length} Stücke`}</p>
+            </a>
+            <button class="button concert-menu" data-shape="round" aria-label="Aktionen für Konzert ${escapeHtml(concert.name)}"><span class="msr">more_vert</span></button>
         </article>`;
 }
 
@@ -164,6 +183,9 @@ function showLibrary(){
     elm.recent.hidden = recent.length == 0;
     elm.recent.querySelector("details").hidden = recent.length <= RECENT_VISIBLE;
 
+    elm.concerts.innerHTML = library.concerts.map(concertHtml).join("");
+    elm.concertTree.innerHTML = library.concerts.map(({id, name}) => `<a href="concert.html?id=${id}"><span class="msr">queue_music</span>${escapeHtml(name)}</a>`).join("") || `<p>Noch keine Konzerte</p>`;
+
     // Ordner und Stücke
     const root = `<a href="#" data-folder-id="" ${folderId === null ? `aria-current="page"` : ""}><span class="msr">library_music</span>Alle Noten</a>`;
     elm.tree.innerHTML = root + treeHtml(null, folderId);
@@ -179,7 +201,7 @@ function showLibrary(){
 }
 
 /**
- * Sucht in Titel, Komponist, Dateiname und Ordner. Alle Wörter müssen vorkommen.
+ * Sucht in Titel, Komponist, Dateiname und Ordner sowie in Konzerten. Alle Wörter müssen vorkommen.
  */
 function showResults(){
     const words = searchable(elm.search.value).split(/\s+/).filter(Boolean);
@@ -194,7 +216,9 @@ function showResults(){
         return words.every(word => text.includes(word));
     };
     const sheets = library.sheets.filter(sheet => matches(sheet.title, sheet.subtitle, sheet.composer, sheet.fileName, ...folderPath(sheet.folderId).map(({name}) => name)));
-    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || `<p>Nichts gefunden.</p>`;
+    const concerts = library.concerts.filter(concert => matches(concert.name));
+    elm.results.querySelector(".concert-list").innerHTML = concerts.map(concertHtml).join("");
+    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || (concerts.length ? "" : `<p>Nichts gefunden.</p>`);
 }
 
 /* ===== Aktionen ===== */
@@ -202,6 +226,7 @@ function showResults(){
 async function handleClick(e){
     const file = e.target.closest(".file");
     const folder = e.target.closest(".folder");
+    const concert = e.target.closest(".concert");
     if(file && e.target.closest(".file-menu")){
         const sheet = library.sheets.find(({id}) => id === Number(file.dataset.id));
         openMenu(e.target.closest(".file-menu"), sheetActions(sheet));
@@ -216,17 +241,24 @@ async function handleClick(e){
             {icon:"drive_file_move", label:"Verschieben", action:() => moveFolder(entry)},
             {icon:"delete", label:"Löschen", danger:true, action:() => deleteFolder(entry)},
         ]);
+    }else if(concert && e.target.closest(".concert-menu")){
+        const entry = library.concerts.find(({id}) => id === Number(concert.dataset.concertId));
+        openMenu(e.target.closest(".concert-menu"), [
+            {icon:"delete", label:"Löschen", danger:true, action:() => deleteConcert(entry)},
+        ]);
     }
 }
 
 function sheetActions(sheet){
     return [
+        {icon:"playlist_add", label:"Zu Konzert hinzufügen", action:() => addToConcert(sheet)},
         {icon:"drive_file_move", label:"In Ordner verschieben", action:() => moveSheet(sheet)},
         {icon:"delete", label:"Löschen", danger:true, action:() => deleteSheet(sheet)},
     ];
 }
 
 async function openSheet(id){
+    await db_helper.setActiveConcert(null);
     await db_helper.setActiveFileId(id);
     window.location.href = "app.html";
 }
@@ -308,6 +340,61 @@ async function editFolder(folder){
     const name = String(result.data.name ?? "").trim();
     if(!result.submit || !name) return;
     await db_helper.saveFolder({parentId, ...folder, name});
+    await refresh();
+}
+
+/**
+ * Legt ein Konzert an und öffnet es zum Zusammenstellen
+ * @param {number[]} [items]
+ */
+async function createConcert(items=[]){
+    const result = await userDialog({
+        title:"Neues Konzert",
+        content:`<label>Name <input type="text" name="name" maxlength="80" required></label>`,
+        confirmText:"Anlegen"
+    });
+    const name = String(result.data.name ?? "").trim();
+    if(!result.submit || !name) return;
+    const id = await db_helper.saveConcert({name, items});
+    window.location.href = `concert.html?id=${id}`;
+}
+
+/**
+ * Konzerte in der Hauptspalte zuklappen. Bleibt bis zum nächsten Mal so.
+ */
+function initConcertFold(){
+    const key = "musictrack-concerts-closed";
+    const show = () => {elm.concerts.hidden = !elm.concertFold.open};
+    elm.concertFold.open = localStorage.getItem(key) !== "1";
+    elm.concertFold.addEventListener("toggle", () => {
+        localStorage.setItem(key, elm.concertFold.open ? "0" : "1");
+        show();
+    });
+    show();
+}
+
+async function addToConcert(sheet){
+    if(library.concerts.length == 0) return createConcert([sheet.id]);
+    const result = await userDialog({
+        title:"Zu Konzert hinzufügen",
+        content:`<label>Konzert <div class="select"><select name="concert">
+            ${library.concerts.map(({id, name}) => `<option value="${id}">${escapeHtml(name)}</option>`).join("")}
+            <option value="new">Neues Konzert …</option>
+        </select></div></label>`,
+        confirmText:"Hinzufügen"
+    });
+    if(!result.submit) return;
+    if(result.data.concert === "new") return createConcert([sheet.id]);
+    const concert = await db_helper.getConcert(Number(result.data.concert));
+    await db_helper.saveConcert({...concert, items:[...concert.items, sheet.id]});
+    showBanner(`„${escapeHtml(sheet.title)}“ steht jetzt in „${escapeHtml(concert.name)}“.`, "success", 3000);
+    await refresh();
+}
+
+async function deleteConcert(concert){
+    const result = await userDialog({title:"Konzert löschen", content:`<p>Soll „${escapeHtml(concert.name)}“ gelöscht werden? Die Stücke bleiben erhalten.</p>`, confirmText:"Löschen"});
+    if(!result.submit) return;
+    await db_helper.deleteConcert(concert.id);
     await refresh();
 }
 

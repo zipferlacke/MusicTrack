@@ -113,7 +113,7 @@
             outline-offset: 2px;
         }
 
-        .folders, .sheets {
+        .folders, .sheets, .concert-list {
             display: grid;
             gap: 0.5rem;
             min-width: 0;
@@ -144,6 +144,20 @@
                 }
                 h3:has(+ p:empty) {
                     grid-row: 1/3;
+                }
+                &:has(.tags)>.msr {
+                    grid-row: 1/span 3;
+                }
+                .tags {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.25rem;
+                    span {
+                        padding-inline: 0.5rem;
+                        border-radius: 1rem;
+                        background-color: var(--clr-primary-300);
+                        color: var(--clr-neutral-900);
+                    }
                 }
                 p {
                     grid-column: 2;
