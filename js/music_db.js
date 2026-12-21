@@ -328,6 +328,7 @@ export class MusicDB {
             folderId: file.folderId ?? null,
             source: file.source ?? null,
             concertTags: file.concertTags ?? [],
+            hash: file.hash ?? null,
             measureStats: file.measureStats ?? {}
         }));
     }

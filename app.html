@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/controll.css">
     <link rel="stylesheet" href="./css/app.css">
     <link rel="stylesheet" href="./css/ink.css">
+    <link rel="stylesheet" href="./css/jam.css">
     <link rel="manifest" href="./appdata/manifest.json">
     <script type="module" defer></script>
     <style class="no_analyse_css"></style>
@@ -25,6 +26,7 @@
 
     </header>
     <main class="app_content">
+        <div id="jamPanel" hidden></div>
         <div id="concertBar" hidden></div>
         <div class="review">
             <h1 class="heading-2"><span class="msr">leaderboard</span>Feedback</h1> <button class="button" id="sheet_close_review">Feedback schließen</button>
@@ -65,6 +67,7 @@
         import {initSection} from "./js/section.js";
         import {initInkTools} from "./js/ink_tools.js";
         import {initPractice} from "./js/practice.js";
+        import {Jam} from "./js/jam/jam.js";
         import {initConcert} from "./js/concert_bar.js";
         import {MusicDB} from "./js/music_db.js";
         import {initialServiceWorker} from "./js/sw-functions.js"
@@ -86,14 +89,18 @@
 				
 
 
+				/** @type {Jam|null} */
+				let jam = null;
+
 				document.querySelector(".playstart").addEventListener("click", async (e)=>{
-					await musicEngine.start();
+					await (jam ?? musicEngine).start();
 				})
 				document.querySelector(".playpause").addEventListener("click", async (e)=>{
-                    await musicEngine.pause();
+                    // Eine Pause nur für sich würde die anderen verlieren
+                    await (jam ? jam.stop() : musicEngine.pause());
 				})
 				document.querySelector(".playstop").addEventListener("click", async (e)=>{
-					await musicEngine.stop();
+					await (jam ?? musicEngine).stop();
 				})
 				document.querySelector(".playVolume").addEventListener("click", (e)=>{
 					musicEngine.toogleVolume();
@@ -105,6 +112,17 @@
                 const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
                 for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
                 initPractice(musicEngine, document.querySelector("#practice"));
+
+                const probe = new URLSearchParams(location.search).get("probe");
+                if(probe !== null){
+                    document.querySelector(".app_content").toggleAttribute("data-empty", true);
+                    await db_helper.setActiveFileId(null);
+                    await musicEngine.init({allowEmpty:true});
+                    jam = new Jam(musicEngine, db_helper, {panel:document.querySelector("#jamPanel"), bar:document.querySelector("#concertBar")});
+                    if(!await jam.open(probe)) window.location.replace("index.html");
+                    return;
+                }
+
                 await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 
                 await musicEngine.init();

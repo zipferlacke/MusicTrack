@@ -1,0 +1,117 @@
+@layer custom {
+    #jamPanel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--br-default);
+        background-color: hsl(from var(--clr-primary-600) h s l / 0.2);
+        &[hidden] {
+            display: none;
+        }
+        p {
+            display: grid;
+            margin: 0;
+            overflow-wrap: anywhere;
+            .jam-members, .jam-hint {
+                font-size: var(--fs-200);
+            }
+            .jam-hint:empty {
+                display: none;
+            }
+        }
+        .jam-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+            gap: 0.5rem;
+            .button {
+                height: 2.75rem;
+                &[hidden] {
+                    display: none;
+                }
+            }
+        }
+        @media screen and (max-width: 1200px) {
+            .jam-actions {
+                grid-column: 1/-1;
+                justify-content: start;
+            }
+        }
+    }
+
+    /* Übe-Empfehlungen gelten nur für das eigene Üben */
+    body[data-jam] #practice {
+        display: none !important;
+    }
+    .app_content[data-empty] :is(.controll, #legend, .notes) {
+        display: none !important;
+    }
+
+    .jam-choose {
+        display: grid;
+        gap: 0.25rem;
+        [hidden] {
+            display: none !important;
+        }
+        p {
+            margin: 0;
+        }
+        .jam-error {
+            color: var(--clr-danger-600);
+            font-weight: 600;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: 2.75rem;
+            text-align: left;
+        }
+        [name="code"] {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+        label:not(.jam-field) {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 3rem;
+            cursor: pointer;
+            &:has(:disabled) {
+                opacity: 0.55;
+                cursor: default;
+            }
+            input {
+                flex: none;
+                width: 1.25rem;
+                height: 1.25rem;
+                min-width: 0;
+            }
+        }
+        small {
+            display: block;
+            color: var(--clr-neutral-700);
+        }
+    }
+    .jam-invite {
+        display: grid;
+        justify-items: center;
+        gap: 0.5rem;
+        text-align: center;
+        .jam-qr {
+            width: min(16rem, 60vw);
+            aspect-ratio: 1;
+            :is(div, canvas) {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        strong {
+            font-size: 2.25rem;
+            letter-spacing: 0.2em;
+        }
+        p {
+            margin: 0;
+        }
+    }
+}

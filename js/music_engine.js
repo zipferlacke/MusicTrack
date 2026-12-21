@@ -20,7 +20,7 @@ import * as Types from "./types.js";
 
 /**
  * Meldet Änderungen als Events: "sheet" (Stück geladen), "state" (Zustand),
- * "section" (Abschnitt), "stats" (Ergebnis je Takt) und "finished" (Durchgang beendet).
+ * "section" (Abschnitt), "bpm" (Tempo von Hand geändert), "stats" (Ergebnis je Takt) und "finished" (Durchgang beendet).
  */
 export class MusicEngine extends EventTarget{
     /**
@@ -174,6 +174,7 @@ export class MusicEngine extends EventTarget{
 		this.sheetData.htmlElm.sheetBPM.addEventListener("change", async(e)=>{
             await this.setBPM(parseInt(this.sheetData.htmlElm.sheetBPM.value) || this.sheetData.options.defaultBPM);
             await this.db_helper.setSheetOptions(this.sheetData.sheetId, this.sheetData.options);
+            this.dispatchEvent(new CustomEvent("bpm", {detail:this.sheetData.options.bpm}));
         });
         this.sheetData.htmlElm.sheetSettings.addEventListener("click", ()=>{this.settings()});
 
@@ -439,13 +440,7 @@ export class MusicEngine extends EventTarget{
         this.#showLoadingAnimation(false);
         this.#wakeLock.enable();
 
-        let localBPM = this.sheetData.options.bpm;
-        for (const instrument of this.sheetData.instruments){
-            if(instrument.analyse){
-                localBPM = this.sheetData.options.bpm * (instrument.rhythm[1]/4) 
-            }
-        }
-        const beat = 60000/localBPM;
+        const beat = this.beat;
         const countTone = this.#findCountTone();
 
         // Alle Zeitpunkte hängen am Start. So summieren sich kleine Verzögerungen nicht auf
@@ -469,6 +464,16 @@ export class MusicEngine extends EventTarget{
         // Bei wenig Zeit bis zum Start nur noch die restlichen Schläge zählen
         const beatsLeft = Math.min(3, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
         this.#schedule(()=>countdown(beatsLeft), this.#nextStepAt - beatsLeft*beat);
+    }
+
+    /**
+     * Dauer von einem Schlag beim Vorzählen in ms
+     * @returns {number}
+     */
+    get beat(){
+        // Beim gemeinsamen Spielen zählen alle gleich, egal welche Stimme sie üben
+        const instruments = this.options.together ? this.sheetData.instruments : this.sheetData.instruments.filter(({analyse}) => analyse);
+        return 60000/(this.sheetData.options.bpm * (instruments.at(-1)?.rhythm[1] ?? 4)/4);
     }
 
     /**
