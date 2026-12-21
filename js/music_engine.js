@@ -7,6 +7,7 @@ import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {MusicDiagrams} from "./music_digramms.js";
+import {ScreenWakeLock} from "./wake_lock.js";
 import * as Types from "./types.js";
 // import { AudioContext } from 'https://jspm.dev/standardized-audio-context';
 // import { Soundfont } from 'https://cdn.jsdelivr.net/npm/smplr@0.16.3/+esm'
@@ -19,6 +20,9 @@ export class MusicEngine{
      * @type {{sound:Boolean, analyse:Boolean, state:"idle"|"running"|"paused"|"waiting"|"review"|"edit", playIndex:number, edit:boolean, load:boolean, listinigQualityMs:number, centOptions:{analyseRadius:number,yellowRadius:number, greenRadius:number}}}
      */
     options = {sound:false, analyse:true, state:"idle", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
+    /** Hält beim Spielen den Bildschirm an */
+    #wakeLock = new ScreenWakeLock();
+
     /** Laufender Timer für Vorzählen bzw. nächsten Schritt */
     #stepTimer = null;
 
@@ -273,6 +277,7 @@ export class MusicEngine{
         this.#showLoadingAnimation(false);
         this.options.state = "running";
         this.sheetData.htmlElm.appContent.dataset.state = "running";
+        this.#wakeLock.enable();
 
         let localBPM = this.sheetData.options.bpm;
         for (const instrument of this.sheetData.instruments){
@@ -333,6 +338,7 @@ export class MusicEngine{
             this.sheetData.htmlElm.appContent.dataset.state = "paused";
             this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
             clearTimeout(this.#stepTimer);
+            this.#wakeLock.disable();
             await this.micAnalyser.stopListinig();
             clearInterval(this.sheetData.intervallAnalyse);
             console.log("Wiedergabe pausiert");
@@ -342,6 +348,7 @@ export class MusicEngine{
     async stop(){
         this.options.playIndex=0;
         clearTimeout(this.#stepTimer);
+        this.#wakeLock.disable();
         this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
 
         if(["running", "waiting"].includes(this.options.state)){
