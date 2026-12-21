@@ -332,6 +332,48 @@ export class MusicDB {
     }
 
     /**
+     * Gibt alle Ordner nach Namen sortiert aus
+     * @returns {Promise<{id:number, name:string, parentId:number|null}[]>}
+     */
+    async getFolders() {
+        const db = await this.dbPromise;
+        const folders = await db.getAll('folders');
+        return folders.sort((a, b) => a.name.localeCompare(b.name, "de", {numeric:true}));
+    }
+
+    /**
+     * Legt einen Ordner an oder ändert ihn
+     * @param {{id?:number, name:string, parentId:number|null}} folder
+     * @returns {Promise<number>} Id vom Ordner
+     */
+    async saveFolder(folder) {
+        const db = await this.dbPromise;
+        return await db.put('folders', folder);
+    }
+
+    /**
+     * Löscht einen Ordner. Der Inhalt rutscht eine Ebene nach oben, Stücke gehen nie verloren.
+     * @param {number} folderId
+     */
+    async deleteFolder(folderId) {
+        const db = await this.dbPromise;
+        const tx = db.transaction(['folders', 'sheetMetaData'], 'readwrite');
+        const folderStore = tx.objectStore('folders');
+        const sheetStore = tx.objectStore('sheetMetaData');
+        const folder = await folderStore.get(folderId);
+        const parentId = folder?.parentId ?? null;
+
+        for (const child of await folderStore.getAll()) {
+            if (child.parentId === folderId) await folderStore.put({...child, parentId});
+        }
+        for (const sheet of await sheetStore.getAll()) {
+            if (sheet.folderId === folderId) await sheetStore.put({...sheet, folderId:parentId});
+        }
+        await folderStore.delete(folderId);
+        await tx.done;
+    }
+
+    /**
      * Löscht ein Musikstück anhand seiner ID aus der Datenbank.
      * @param {number} id - Die ID des zu löschenden Musikstücks.
      * @returns {Promise<void>}

@@ -22,6 +22,7 @@ export class MusicSheet{
      * Lädt eine Datei (mei, mxl, musicxml, xml) und stellt diese graphisch dar.
      * @param {string} xmlContent 
      * @param {boolean} [render=true]   
+     * @returns {Promise<boolean>} true wenn das Stück geladen wurde
      */
     async loadMusic(xmlContent, BPMfactor, render=true) {
         try {
@@ -50,11 +51,12 @@ export class MusicSheet{
                 footer: "none"
             });
             
-            if(!render) return
-            this.render();
+            if(render) this.render();
+            return true;
             
         } catch (e) {
             console.error("Fehler beim Laden oder Rendern des Stücks:", e);
+            return false;
         }
     }
 

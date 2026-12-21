@@ -7,6 +7,7 @@
     <link rel="apple-touch-icon" href="./appdata/mTrack-512.png">
     <link rel="stylesheet" href="./css/controll.css">
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/library.css">
     <script type="module" crossorigin src="./js/index.js"></script>
     <link rel="manifest" href="./appdata/manifest.json">
     <title>MusicTrack</title>
@@ -14,11 +15,50 @@
 <body>
     <header>
         <h1 class="heading-1">MusicTrack</h1>
+        <div class="header-actions"></div>
     </header>
     <main>
-        <div class="sheets">
+        <label class="library-search">
+            <span class="msr">search</span>
+            <input type="text" inputmode="search" enterkeyhint="search" placeholder="Stücke suchen" aria-label="Stücke suchen" autocomplete="off">
+            <button class="button" data-shape="no-background" type="button" aria-label="Suche leeren" hidden><span class="msr">close</span></button>
+        </label>
+
+        <section class="results" hidden>
+            <h2 class="heading-2">Suchergebnisse</h2>
+            <div class="sheets"></div>
+        </section>
+
+        <div class="library">
+            <section class="recent" hidden>
+                <h2 class="heading-2">Zuletzt genutzt</h2>
+                <div class="sheets"></div>
+                <details class="fold">
+                    <summary>Weitere zuletzt genutzte</summary>
+                    <div class="sheets"></div>
+                </details>
+            </section>
+
+            <section class="sidebar">
+                <h2 class="heading-2">Ordner</h2>
+                <nav class="folder-tree" aria-label="Ordner"></nav>
+            </section>
+
+            <section class="collection">
+                <div class="section-head">
+                    <nav class="breadcrumb" aria-label="Pfad"></nav>
+                    <button class="button addFolder"><span class="msr">create_new_folder</span>Ordner</button>
+                    <button class="button addFiles"><span class="msr">add</span>Noten</button>
+                </div>
+                <div class="folders"></div>
+                <div class="sheets"></div>
+                <div class="empty" hidden>
+                    <span class="msr">library_music</span>
+                    <p>Hier liegen noch keine Noten.</p>
+                    <button class="button addFiles"><span class="msr">add</span>Noten hinzufügen</button>
+                </div>
+            </section>
         </div>
-        <button class="addFiles button" data-shape="square"><span class="msr">add</span></button>
     </main>
 </body>
 </html>

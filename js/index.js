@@ -1,16 +1,34 @@
 import {userDialogUpload} from "/wuefl-libs/userDialog/userDialogUpload.js";
 import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
+import {showBanner} from "/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
-import {MusicSheet} from "./music_sheet.js"
-import {FileHelper} from "./music_metadata_extender.js"
 import {initialServiceWorker} from "./sw-functions.js"
+import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
+import {openMenu} from "./menu.js";
+import {escapeHtml, searchable} from "./utils.js";
 
-const sheetElm = document.querySelector(".sheets");
+const RECENT_VISIBLE = 3;
+const RECENT_MORE = 10;
+
 const db_helper = new MusicDB();
-async function init(){
-    
+const elm = {
+    search:document.querySelector(".library-search input"),
+    searchClear:document.querySelector(".library-search button"),
+    results:document.querySelector(".results"),
+    library:document.querySelector(".library"),
+    recent:document.querySelector(".recent"),
+    tree:document.querySelector(".folder-tree"),
+    breadcrumb:document.querySelector(".breadcrumb"),
+    folders:document.querySelector(".collection .folders"),
+    sheets:document.querySelector(".collection > .sheets"),
+    empty:document.querySelector(".collection .empty"),
+};
 
+/** Aktueller Inhalt der Datenbank */
+const library = {sheets:[], folders:[]};
+
+async function init(){
     //Start ServiceWorker;
     await initialServiceWorker({
         firstTime:await db_helper.isFirstTime(), 
@@ -23,95 +41,313 @@ async function init(){
     if(urlParams.has('share_upload')){
         const ids = [];
         for (const inboxElm of await db_helper.getInbox()) {
-            if(inboxElm.type == "file"){
-                ids.push(...await uploadFiles({files:[inboxElm.data]}, ['mxl', 'musicxml', 'xml', 'mei']));
-            }
+            if(inboxElm.type == "file") ids.push(...await saveFiles([inboxElm.data], null));
             await db_helper.deleteInbox(inboxElm.id);
         }
         window.history.replaceState({}, document.title, "index.html");
 
         // Ein einzelnes Stück direkt öffnen, mehrere in der Übersicht zeigen
         if(ids.length == 1){
-            await db_helper.setActiveFileId(ids[0]);
-            window.location.href = "app.html";
+            await openSheet(ids[0]);
             return;
         }
     }
 
     // Start App
-    sheetElm.addEventListener("click", async (e) => {
-        if(e.target.closest(".file-delete")){
-            const userDialogRaw = await userDialog({title:"File löschen", content:`Soll das File: ${e.target.closest(".file").querySelector("h3").innerText} wirklich gelöscht werden?`, confirmText:"Löschen"})
-            if(userDialogRaw.submit){
-                await db_helper.deleteFile(parseInt(e.target.closest(".file").dataset.id));
-                e.target.closest(".file").remove();
-            }
-        }
-        if(e.target.closest(".file-active")){
-            // Erst speichern, dann die Seite wechseln. Sonst öffnet app.html ggf. das vorherige Stück.
-            e.preventDefault();
-            await db_helper.setActiveFileId(parseInt(e.target.closest(".file").dataset.id));
-            window.location.href = "app.html";
-        }
+    document.querySelector("main").addEventListener("click", handleClick);
+    document.querySelectorAll(".addFiles").forEach(button => button.addEventListener("click", addFiles));
+    document.querySelector(".addFolder").addEventListener("click", () => editFolder());
+    elm.search.addEventListener("input", showResults);
+    elm.searchClear.addEventListener("click", () => {
+        elm.search.value = "";
+        elm.search.focus();
+        showResults();
     });
-    showSheetData();
+    window.addEventListener("hashchange", showLibrary);
+    // Nach dem Zurückgehen aus einem Stück sind Punkte und Reihenfolge neu
+    window.addEventListener("pageshow", (e) => {if(e.persisted) refresh()});
+    initFolderDrop();
 
-    document.querySelector(".addFiles").addEventListener("click", async ()=>{
-        const validExtensions = ['mxl', 'musicxml', 'xml', 'mei'];
-        const validMimeTypes = ["application/x-mei+xml","application/octet-stream","application/vnd.recordare.musicxml+xml","application/vnd.recordare.musicxml","text/xml"];
-        const formData = await userDialogUpload(validExtensions, validMimeTypes, true);
-        if(!formData.files) return;
-        await uploadFiles(formData, validExtensions);
-        
-        showSheetData();
-    })
+    await refresh();
 }
 init();
 
-
-
-
 /**
- * Speicher die Übergeben Datein ab und gibt die Ids zurück.
- * @param {FormData} formData - Formdata der zuspeichernen Datein
- * @returns {Promise<number[]>} - ids der Datein
+ * Liest die Datenbank neu ein und zeigt alles an
  */
-async function uploadFiles(formData, validExtensions) {
-    const fileHelper = new FileHelper();
-    const musicSheet = new MusicSheet(null);
-    const ids = []
-    for (const file of formData.files){
-        if(!validExtensions.includes(file.name.split('.').pop().toLowerCase())) continue;
-        const fileBuffer = await file.arrayBuffer();
-        const fileString = await fileHelper.convertFiletoSting(file.name, fileBuffer);
-        
-        await musicSheet.loadMusic(fileString, 1, false);
-        const fileMetaData = fileHelper.extendMetaDataMEI(musicSheet.getMEIFile());
-
-        ids.push(await db_helper.saveFile(fileMetaData, musicSheet.getMEIFile(), file));
-    }
-    return ids;
+async function refresh(){
+    [library.sheets, library.folders] = await Promise.all([db_helper.getAllSheetMetadata(), db_helper.getFolders()]);
+    showLibrary();
+    showResults();
 }
 
 /**
- * Fügt die Musicdatein zu Webseite hinzu.
+ * Id vom offenen Ordner (steht in der Adresse, damit „Zurück“ funktioniert)
+ * @returns {number|null}
  */
-async function showSheetData(){
-    sheetElm.textContent = "";
-    const sheetData = await db_helper.getAllSheetMetadata();
-    sheetData.sort((a,b)=>{return a.lastUsed > b.lastUsed? -1:1});
-    for(const elm of sheetData){
-        sheetElm.insertAdjacentHTML("beforeend", `
-            <div class="file" data-id="${elm.id}">
-                <a href="app.html">
-                    <button class="button file-active" data-shape="no-background">
-                        <span class="msr">frame_inspect</span><h3>${elm.title}</h3>
-                        <p>${elm.fileName}</p>
-                    </button>
-                </a>
-                <div><progress max="1" value="${elm.score}"></progress> <span>${(elm.score*100).toFixed(0)}/100</span> </div>
-                <button class="button file-delete" data-shape="round"><span class="msr">delete</span></button>
-            </div>
-        `);
+function currentFolderId(){
+    const id = Number(new URLSearchParams(location.hash.slice(1)).get("folder"));
+    return library.folders.some(folder => folder.id === id) ? id : null;
+}
+
+/**
+ * Alle Ordner vom obersten bis zum angegebenen
+ * @param {number|null} folderId
+ */
+function folderPath(folderId){
+    const path = [];
+    let folder = library.folders.find(({id}) => id === folderId);
+    while(folder && !path.includes(folder)){
+        path.unshift(folder);
+        folder = library.folders.find(({id}) => id === folder.parentId);
     }
+    return path;
+}
+
+const folderLink = (folderId) => folderId === null ? "#" : `#folder=${folderId}`;
+
+/* ===== Anzeige ===== */
+
+/**
+ * @param {object} sheet
+ * @param {{showFolder?:boolean}} [param1] Ordner statt Dateiname anzeigen (Suche, Zuletzt genutzt)
+ */
+function sheetHtml(sheet, {showFolder=false}={}){
+    const composer = sheet.composer && sheet.composer != "Unbekannt" ? sheet.composer : null;
+    const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
+    return `
+        <article class="file" data-id="${sheet.id}" draggable="true">
+            <a class="file-active" href="app.html" draggable="false">
+                <span class="msr">music_note</span>
+                <h3>${escapeHtml(sheet.title)}</h3>
+                <p>${[composer, place].filter(Boolean).map(escapeHtml).join(" · ")}</p>
+            </a>
+            <div class="file-score"><progress max="1" value="${sheet.score}"></progress><span>${(sheet.score*100).toFixed(0)}/100</span></div>
+            <button class="button file-menu" data-shape="round" aria-label="Aktionen für ${escapeHtml(sheet.title)}"><span class="msr">more_vert</span></button>
+        </article>`;
+}
+
+function folderHtml(folder){
+    const amount = library.sheets.filter(({folderId}) => folderId === folder.id).length;
+    const subfolders = library.folders.filter(({parentId}) => parentId === folder.id).length;
+    const info = [amount == 1 ? "1 Stück" : `${amount} Stücke`, subfolders && `${subfolders} Ordner`].filter(Boolean).join(", ");
+    return `
+        <article class="folder" data-folder-id="${folder.id}">
+            <a href="${folderLink(folder.id)}">
+                <span class="msr">folder</span>
+                <h3>${escapeHtml(folder.name)}</h3>
+                <p>${info}</p>
+            </a>
+            <button class="button folder-menu" data-shape="round" aria-label="Aktionen für Ordner ${escapeHtml(folder.name)}"><span class="msr">more_vert</span></button>
+        </article>`;
+}
+
+function treeHtml(parentId, activeId){
+    const children = library.folders.filter(folder => folder.parentId === parentId);
+    if(children.length == 0) return "";
+    return `<ul>${children.map(folder => `
+        <li>
+            <a href="${folderLink(folder.id)}" data-folder-id="${folder.id}" ${folder.id === activeId ? `aria-current="page"` : ""}><span class="msr">folder</span>${escapeHtml(folder.name)}</a>
+            ${treeHtml(folder.id, activeId)}
+        </li>`).join("")}</ul>`;
+}
+
+function showLibrary(){
+    const folderId = currentFolderId();
+    const byName = (a, b) => a.title.localeCompare(b.title, "de", {numeric:true});
+
+    // Zuletzt genutzt: drei immer sichtbar, die nächsten zehn aufklappbar
+    const recent = [...library.sheets].sort((a, b) => b.lastUsed - a.lastUsed);
+    const [visible, more] = elm.recent.querySelectorAll(".sheets");
+    visible.innerHTML = recent.slice(0, RECENT_VISIBLE).map(sheet => sheetHtml(sheet, {showFolder:true})).join("");
+    more.innerHTML = recent.slice(RECENT_VISIBLE, RECENT_VISIBLE + RECENT_MORE).map(sheet => sheetHtml(sheet, {showFolder:true})).join("");
+    elm.recent.hidden = recent.length == 0;
+    elm.recent.querySelector("details").hidden = recent.length <= RECENT_VISIBLE;
+
+    // Ordner und Stücke
+    const root = `<a href="#" data-folder-id="" ${folderId === null ? `aria-current="page"` : ""}><span class="msr">library_music</span>Alle Noten</a>`;
+    elm.tree.innerHTML = root + treeHtml(null, folderId);
+    elm.breadcrumb.innerHTML = [root, ...folderPath(folderId).map(folder => 
+        `<a href="${folderLink(folder.id)}" data-folder-id="${folder.id}" ${folder.id === folderId ? `aria-current="page"` : ""}>${escapeHtml(folder.name)}</a>`
+    )].join(`<span class="msr" aria-hidden="true">chevron_right</span>`);
+
+    const folders = library.folders.filter(folder => folder.parentId === folderId);
+    const sheets = library.sheets.filter(sheet => sheet.folderId === folderId).sort(byName);
+    elm.folders.innerHTML = folders.map(folderHtml).join("");
+    elm.sheets.innerHTML = sheets.map(sheet => sheetHtml(sheet)).join("");
+    elm.empty.hidden = folders.length + sheets.length > 0;
+}
+
+/**
+ * Sucht in Titel, Komponist, Dateiname und Ordner. Alle Wörter müssen vorkommen.
+ */
+function showResults(){
+    const words = searchable(elm.search.value).split(/\s+/).filter(Boolean);
+    const active = words.length > 0;
+    elm.results.hidden = !active;
+    elm.library.hidden = active;
+    elm.searchClear.hidden = !active;
+    if(!active) return;
+
+    const matches = (...texts) => {
+        const text = searchable(texts.join(" "));
+        return words.every(word => text.includes(word));
+    };
+    const sheets = library.sheets.filter(sheet => matches(sheet.title, sheet.subtitle, sheet.composer, sheet.fileName, ...folderPath(sheet.folderId).map(({name}) => name)));
+    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || `<p>Nichts gefunden.</p>`;
+}
+
+/* ===== Aktionen ===== */
+
+async function handleClick(e){
+    const file = e.target.closest(".file");
+    const folder = e.target.closest(".folder");
+    if(file && e.target.closest(".file-menu")){
+        const sheet = library.sheets.find(({id}) => id === Number(file.dataset.id));
+        openMenu(e.target.closest(".file-menu"), sheetActions(sheet));
+    }else if(e.target.closest(".file-active")){
+        // Erst speichern, dann die Seite wechseln. Sonst öffnet app.html ggf. das vorherige Stück.
+        e.preventDefault();
+        await openSheet(Number(file.dataset.id));
+    }else if(folder && e.target.closest(".folder-menu")){
+        const entry = library.folders.find(({id}) => id === Number(folder.dataset.folderId));
+        openMenu(e.target.closest(".folder-menu"), [
+            {icon:"edit", label:"Umbenennen", action:() => editFolder(entry)},
+            {icon:"drive_file_move", label:"Verschieben", action:() => moveFolder(entry)},
+            {icon:"delete", label:"Löschen", danger:true, action:() => deleteFolder(entry)},
+        ]);
+    }
+}
+
+function sheetActions(sheet){
+    return [
+        {icon:"drive_file_move", label:"In Ordner verschieben", action:() => moveSheet(sheet)},
+        {icon:"delete", label:"Löschen", danger:true, action:() => deleteSheet(sheet)},
+    ];
+}
+
+async function openSheet(id){
+    await db_helper.setActiveFileId(id);
+    window.location.href = "app.html";
+}
+
+async function addFiles(){
+    const formData = await userDialogUpload(validExtensions, validMimeTypes, true);
+    if(!formData.files) return;
+    await saveFiles(formData.files, currentFolderId());
+    await refresh();
+}
+
+/**
+ * Speichert Dateien ab und meldet, was nicht lesbar war
+ * @returns {Promise<number[]>} Ids der Stücke
+ */
+async function saveFiles(files, folderId){
+    const {ids, failed} = await importFiles(db_helper, files, {folderId});
+    if(failed.length > 0) showBanner(`Nicht lesbar: ${failed.map(escapeHtml).join(", ")}`, "error", 6000);
+    return ids;
+}
+
+async function deleteSheet(sheet){
+    const result = await userDialog({title:"Stück löschen", content:`<p>Soll „${escapeHtml(sheet.title)}“ mit allen Anmerkungen gelöscht werden?</p>`, confirmText:"Löschen"});
+    if(!result.submit) return;
+    await db_helper.deleteFile(sheet.id);
+    await refresh();
+}
+
+/**
+ * Auswahl für einen Zielordner
+ * @param {string} title
+ * @param {number|null} selected
+ * @param {number|null} [excluded] Ordner, der samt Inhalt nicht wählbar ist
+ * @returns {Promise<number|null|undefined>} undefined = abgebrochen
+ */
+async function askFolder(title, selected, excluded=null){
+    const options = library.folders
+        .map(folder => folderPath(folder.id))
+        .filter(path => !path.some(({id}) => id === excluded))
+        .map(path => ({id:path.at(-1).id, label:path.map(({name}) => name).join(" / ")}))
+        .sort((a, b) => a.label.localeCompare(b.label, "de", {numeric:true}));
+    const result = await userDialog({
+        title,
+        content:`<label>Ordner <div class="select"><select name="folder">
+            <option value="root">Alle Noten (oberste Ebene)</option>
+            ${options.map(({id, label}) => `<option value="${id}" ${id === selected ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
+        </select></div></label>`,
+        confirmText:"Verschieben"
+    });
+    if(!result.submit) return undefined;
+    return result.data.folder === "root" ? null : Number(result.data.folder);
+}
+
+async function moveSheet(sheet){
+    const folderId = await askFolder(`„${escapeHtml(sheet.title)}“ verschieben`, sheet.folderId);
+    if(folderId === undefined) return;
+    await db_helper.updateSheet(sheet.id, data => {data.folderId = folderId});
+    await refresh();
+}
+
+async function moveFolder(folder){
+    const parentId = await askFolder(`Ordner „${escapeHtml(folder.name)}“ verschieben`, folder.parentId, folder.id);
+    if(parentId === undefined) return;
+    await db_helper.saveFolder({...folder, parentId});
+    await refresh();
+}
+
+/**
+ * Legt einen Ordner an oder benennt ihn um
+ * @param {{id:number, name:string, parentId:number|null}} [folder]
+ */
+async function editFolder(folder){
+    const parentId = currentFolderId();
+    const result = await userDialog({
+        title:folder ? "Ordner umbenennen" : "Neuer Ordner",
+        content:`<label>Name <input type="text" name="name" value="${escapeHtml(folder?.name)}" maxlength="80" required></label>`,
+        confirmText:folder ? "Speichern" : "Anlegen"
+    });
+    const name = String(result.data.name ?? "").trim();
+    if(!result.submit || !name) return;
+    await db_helper.saveFolder({parentId, ...folder, name});
+    await refresh();
+}
+
+async function deleteFolder(folder){
+    const result = await userDialog({title:"Ordner löschen", content:`<p>Soll der Ordner „${escapeHtml(folder.name)}“ gelöscht werden? Der Inhalt bleibt erhalten und rutscht eine Ebene nach oben.</p>`, confirmText:"Löschen"});
+    if(!result.submit) return;
+    await db_helper.deleteFolder(folder.id);
+    await refresh();
+}
+
+/**
+ * Stücke lassen sich auf Ordner, Pfad und Ordnerbaum ziehen
+ */
+function initFolderDrop(){
+    const type = "application/x-musictrack-sheet";
+    const main = document.querySelector("main");
+    const targetOf = (e) => e.dataTransfer?.types.includes(type) ? e.target.closest("[data-folder-id]") : null;
+    const clear = () => main.querySelectorAll("[data-drop]").forEach(target => target.removeAttribute("data-drop"));
+
+    main.addEventListener("dragstart", (e) => {
+        const file = e.target.closest?.(".file");
+        if(!file) return;
+        e.dataTransfer.setData(type, file.dataset.id);
+        e.dataTransfer.effectAllowed = "move";
+    });
+    main.addEventListener("dragover", (e) => {
+        clear();
+        const target = targetOf(e);
+        if(!target) return;
+        e.preventDefault();
+        target.setAttribute("data-drop", "");
+    });
+    main.addEventListener("dragend", clear);
+    main.addEventListener("drop", async (e) => {
+        const target = targetOf(e);
+        clear();
+        if(!target) return;
+        e.preventDefault();
+        const folderId = target.dataset.folderId === "" ? null : Number(target.dataset.folderId);
+        await db_helper.updateSheet(Number(e.dataTransfer.getData(type)), data => {data.folderId = folderId});
+        await refresh();
+    });
 }
