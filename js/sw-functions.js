@@ -8,7 +8,7 @@ import updateData from '../appdata/messages.json' with { type: 'json'};
  */
 export async function initialServiceWorker({firstTime, currentVersion, autoupdate=true, funcUpdateVersion}){
 
-    if (!'serviceWorker' in navigator) return;    
+    if (!('serviceWorker' in navigator)) return;    
 
     // navigator.serviceWorker.register('./sw.js', {scope: "/", type: 'module'})
     navigator.serviceWorker.register('./sw.js', {scope: "/musicTrack/", type: 'module'})

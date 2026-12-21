@@ -814,19 +814,19 @@ export class MusicEngine{
             </div>
             <div class="settings_group">
                 <h2 class="heading-2">Ton-Diagramme</h2>
-                <lable>
+                <label>
                     <h3>Beim Üben</h3>
                     <input type="checkbox" name="showNoteDiagramsOnAnalyse" data-shape="toggle" ${this.sheetData.options.showNoteDiagramsOnAnalyse?"checked":""}>
-                </lable>
-                <lable>
+                </label>
+                <label>
                     <h3>Bei Klick auf Note</h3>
                     <input type="checkbox" name="showNoteDiagramOnTab" data-shape="toggle" ${this.sheetData.options.showNoteDiagramOnTab?"checked":""}>
-                </lable>
+                </label>
             </div>
-            <lable>
+            <label>
                 <h3>Feedback anzeigen</h3>
                 <input type="checkbox" name="showReview" data-shape="toggle" ${this.sheetData.options.showReview?"checked":""}>
-            </lable>
+            </label>
             <label for="sheet_mode">
                 <h3 class="heading-3">Spielmodus</h3>
                 <select id="sheet_mode" name="mode"><option value="normal">Normal</option><option value="learn">Lernen</option></select>

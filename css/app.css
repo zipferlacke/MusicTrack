@@ -163,7 +163,7 @@
         details.details{
             padding:0;
             summary{
-                background-color: var(bg-input);
+                background-color: var(--bg-input);
             }
         }    
     }
