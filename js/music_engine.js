@@ -9,6 +9,7 @@ import Soundfont from "./libs/soundfont-player.min.js"
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import { escapeHtml } from "./utils.js";
+import { mergeRun } from "./practice.js";
 import * as Types from "./types.js";
 // import { AudioContext } from 'https://jspm.dev/standardized-audio-context';
 // import { Soundfont } from 'https://cdn.jsdelivr.net/npm/smplr@0.16.3/+esm'
@@ -18,7 +19,7 @@ import * as Types from "./types.js";
 
 /**
  * Meldet Änderungen als Events: "sheet" (Stück geladen), "state" (Zustand),
- * "section" (Abschnitt) und "finished" (Durchgang beendet).
+ * "section" (Abschnitt), "stats" (Ergebnis je Takt) und "finished" (Durchgang beendet).
  */
 export class MusicEngine extends EventTarget{
     /**
@@ -35,6 +36,9 @@ export class MusicEngine extends EventTarget{
 
     /** Zeitpunkt (performance.now), an dem der nächste Schritt fällig ist */
     #nextStepAt = 0;
+
+    /** @type {Object<string, {sum:number, count:number}>} Ergebnis vom laufenden Durchgang je Takt-Id */
+    #run = {};
 
     /** @type {number|null} Zeitstempel-Index, an dem der Abschnitt endet */
     #endIndex = null;
@@ -219,6 +223,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.noteAnnotations = rawSheetMataData.noteAnnotations;
             this.sheetData.instruments = rawSheetMataData.instruments;
             this.sheetData.staffInstrumentMap = rawSheetMataData.staffInstrumentMap;
+            this.sheetData.measureStats = rawSheetMataData.measureStats ?? {};
             this.section = null;
 
             this.sheetData.htmlElm.sheetTitle.textContent = rawSheetMataData.title;
@@ -367,6 +372,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
             this.sheetData.score.scoresSum = 0;
             this.sheetData.score.scoresAmount = 0;
+            this.#run = {};
             this.#limitToSection();
         }
         this.#setState("running");
@@ -524,12 +530,26 @@ export class MusicEngine extends EventTarget{
             else this.closeReview();
         }
         
+        if(wasPlaying) this.#saveRun();
         if(this.options.analyse) await this.micAnalyser?.stopListinig();
         clearInterval(this.sheetData.intervallAnalyse);
         if(!this.musicSheet.verovioToolkit) return;
         this.musicData.timestamps = this.musicSheet.renderOverview();
         this.#markSection();
         this.sheetData.htmlElm.sheetNotes.dataset.playing = false
+    }
+
+    /**
+     * Speichert das Ergebnis je Takt für die Übe-Empfehlung
+     */
+    #saveRun(){
+        const run = this.#run;
+        this.#run = {};
+        if(Object.keys(run).length == 0) return;
+        const stats = mergeRun(this.sheetData.measureStats, run, this.measures);
+        this.sheetData.measureStats = stats;
+        this.db_helper.updateSheet(this.sheetData.sheetId, sheet => {sheet.measureStats = stats});
+        this.dispatchEvent(new CustomEvent("stats", {detail:stats}));
     }
 
     closeReview(){
@@ -859,6 +879,14 @@ export class MusicEngine extends EventTarget{
         if (isFinalCheck) {
             this.sheetData.score.scoresSum += score;
             this.sheetData.score.scoresAmount += 1;
+
+            // Im Lernmodus wird gewartet, bis der Ton stimmt. Das sagt nichts über schwache Takte.
+            const measureId = noteElm?.closest("g.measure")?.id;
+            if(measureId && !this.#isLearning()){
+                this.#run[measureId] ??= {sum:0, count:0};
+                this.#run[measureId].sum += score;
+                this.#run[measureId].count += 1;
+            }
             this.sheetData.style.notesValidationCss.textContent += `[id="${note.id}"]{--note-color:${color}}`
         }
 

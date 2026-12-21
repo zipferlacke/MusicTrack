@@ -47,6 +47,7 @@
             <button class="button" id="sheet_section" title="Abschnitt wählen"><span class="msr">select_all</span><span class="section_label">Alle Takte</span></button>
             <button class="button" data-shape="square" id="sheet_edit"><span class="msr">edit</span></button>
         </div>
+        <div id="practice"></div>
         <div class="notes"></div>
         <div id="noteDiagrams"></div>
         <ul id="legend">
@@ -60,6 +61,7 @@
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
         import {initSection} from "./js/section.js";
+        import {initPractice} from "./js/practice.js";
         import {initConcert} from "./js/concert_bar.js";
         import {MusicDB} from "./js/music_db.js";
         import {initialServiceWorker} from "./js/sw-functions.js"
@@ -97,6 +99,7 @@
 
                 initSection(musicEngine, document.querySelector("#sheet_section"));
 
+                initPractice(musicEngine, document.querySelector("#practice"));
                 await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 
                 await musicEngine.init();

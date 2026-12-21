@@ -111,6 +111,30 @@
                     }
                 }
             }
+            #practice{
+                display: grid;
+                gap: 0.5rem;
+                justify-items: center;
+                p{
+                    display: flex;
+                    gap: 0.5rem;
+                    align-items: center;
+                    margin: 0;
+                }
+                .spots{
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 0.5rem;
+                }
+                .button{
+                    min-height: 2.75rem;
+                    white-space: nowrap;
+                    &[aria-pressed="true"]{background-color: var(--clr-primary-500); font-weight: 700;}
+                }
+            }
+            &:is([data-state="running"], [data-state="waiting"], [data-state="paused"], [data-state="edit"]) #practice{display: none;}
+
             .notes{
                 height: max-content;
                 rect.bg_note{fill:transparent; stroke:none!important;}
