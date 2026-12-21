@@ -259,7 +259,7 @@ export class MusicEngine{
             this.sheetData.score.scoresAmount = 0;
         }
         if(this.options.analyse) {
-            await this.micAnalyser.startListinig();
+            await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
             this.sheetData.intervallAnalyse = setInterval(
                 ()=>{this.#processActiveNotes()},
                 this.options.listinigQualityMs

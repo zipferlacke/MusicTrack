@@ -60,13 +60,17 @@ export class MicAnalyser {
 
     /**
      * Microphone Spur wird eingehangen
+     * @param {{echoCancellation?:boolean}} [param0] Echo-Filter nur einschalten, wenn die App selbst vorspielt
      */
-    async startListinig(){
+    async startListinig({echoCancellation=false}={}){
         // Mikrophone Stream erstellt und fertig gemacht
         if (this.audioCTX.state === 'suspended' || this.audioCTX.state === 'interrupted') {
             await this.audioCTX.resume();
         }
-        this.rawStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        this.rawStream = await navigator.mediaDevices.getUserMedia({
+            // Die Sprachfilter vom Browser verfälschen Instrumententöne
+            audio: { echoCancellation, noiseSuppression: false, autoGainControl: false }
+        });
         this.micSource = this.audioCTX.createMediaStreamSource(this.rawStream);
         
         // 2. Verbinde die Nodes (Processor ist bereits für onaudioprocess konfiguriert)
@@ -98,6 +102,11 @@ export class MicAnalyser {
     analyseMic(noteData){
         const micRawData = new Float32Array(this.micAnalyser.fftSize);
         this.micAnalyser.getFloatTimeDomainData(micRawData);
+
+        // Gesamtpegel: Was weit darunter liegt, ist nur Übersprechen eines anderen Tons
+        const power = micRawData.reduce((sum, sample) => sum + sample*sample, 0) / micRawData.length;
+        const threshold = Math.max(this.options.threshold_db, 10*Math.log10(power + 1e-12) - 40);
+
         this.#applyHanningWindow(micRawData);
 
         // Canvas wird zurück gesetzt
@@ -124,7 +133,7 @@ export class MicAnalyser {
                 }
             }
             // Bewertung ob frequnz getroffen wurde wird erstellt
-            if(maxAmplitude > this.options.threshold_db){
+            if(maxAmplitude > threshold){
                 const centDeviation = Math.abs(maxCent);
                 note.centDeviations.push(maxCent);   
                 note.score.push(1 - centDeviation/this.options.centVarianceAnalyse);
@@ -204,7 +213,8 @@ export class MicAnalyser {
         const N_padded = paddedLength; 
 
         // 1. Bin k und Koeffizienten basierend auf der PADDED Länge berechnen
-        const k_padded = Math.round((targetFrequency * N_padded) / sampleRate);
+        // Nicht runden: 1 Hz Raster wären bei tiefen Tönen schon über 20 Cent.
+        const k_padded = (targetFrequency * N_padded) / sampleRate;
         
         const omega = (2.0 * Math.PI * k_padded) / N_padded;
         const cos_w = 2.0 * Math.cos(omega); // 2 * cos(w) für die Rekursion
