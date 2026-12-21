@@ -2,7 +2,7 @@ import {openDB} from './libs/idb.js'
 import * as Types from "./types.js";
 
 const DB_NAME = 'MusicAppDB';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 export class MusicDB {
     constructor() {
@@ -36,6 +36,19 @@ export class MusicDB {
                 if (!db.objectStoreNames.contains('settings')) {
                     db.createObjectStore('settings', { keyPath: 'setting_name' });
                 }
+
+                // Ordner, Konzerte und Cloud-Zugänge (ab Version 3)
+                for (const name of ['folders', 'concerts', 'clouds']) {
+                    if (!db.objectStoreNames.contains(name)) {
+                        db.createObjectStore(name, { keyPath: 'id', autoIncrement: true });
+                    }
+                }
+            },
+            blocked() {
+                console.warn("Datenbank-Update wartet: MusicTrack ist noch in einem anderen Tab offen.");
+            },
+            blocking(currentVersion, blockedVersion, event) {
+                event.target.close();
             },
         });
     }
@@ -46,9 +59,10 @@ export class MusicDB {
      * @param {{title:string, subtitle:string, composer:string, instruments:Types.Instrument[], staffInstrumentMap:{<number>:Types.Instrument ,internal:{<number>:number}}}} fileMetaData
      * @param {string} fileString
      * @param {File} file
+     * @param {{folderId?:number|null, source?:object|null}} [param3] Zielordner und ggf. Herkunft (Cloud)
      * @returns {Promise<number>} Die ID der neuen Datei
      */
-    async saveFile(fileMetaData, fileString, file) {
+    async saveFile(fileMetaData, fileString, file, {folderId=null, source=null}={}) {
         const db = await this.dbPromise;
 		
         //Metadaten werden geschriben
@@ -63,6 +77,10 @@ export class MusicDB {
             fileName: file.name,
             mimeType: file.type,
             noteAnnotations:[],
+            ink:[],
+            measureStats:{},
+            folderId,
+            source,
             score: 0,
             creationTime: Date.now(),
             lastUsed: Date.now(),
@@ -150,19 +168,27 @@ export class MusicDB {
     }
 
     /**
+     * Ändert Metadaten von einem Stück. Lesen und Schreiben laufen in einer Transaktion,
+     * damit sich gleichzeitige Änderungen nicht überschreiben.
+     * @param {number} sheetId
+     * @param {(sheet:Types.SheetMetaData)=>void} change
+     */
+    async updateSheet(sheetId, change) {
+        const db = await this.dbPromise;
+        const tx = db.transaction('sheetMetaData', 'readwrite');
+        const sheetMetaData = await tx.store.get(sheetId);
+        if (sheetMetaData) {
+            change(sheetMetaData);
+            await tx.store.put(sheetMetaData);
+        }
+        await tx.done;
+    }
+
+    /**
      * Updatet zu Timestamp: lastUsed für Sheet
      */
     async updateLastUsed() {
-        const db = await this.dbPromise;
-        const sheetId = await this.getActiveFileId();
-        const sheetMetaData = await this.getSheetMetaData(sheetId);
-        sheetMetaData.lastUsed = Date.now();
-
-        const tx = db.transaction('sheetMetaData', 'readwrite');
-        
-        await tx.store.put(sheetMetaData);
-        
-        await tx.done;
+        await this.updateSheet(await this.getActiveFileId(), sheet => {sheet.lastUsed = Date.now()});
     }
 
     /**
@@ -171,51 +197,25 @@ export class MusicDB {
      * @param {number} sheetScore
      */
     async setSheetScore(sheetId, sheetScore) {
-        const db = await this.dbPromise;
-        const sheetMetaData = await this.getSheetMetaData(sheetId);
-        sheetMetaData.score = sheetScore;
-        const tx = db.transaction('sheetMetaData', 'readwrite');
-        
-        await tx.store.put(sheetMetaData);
-        
-        await tx.done;
+        await this.updateSheet(sheetId, sheet => {sheet.score = sheetScore});
     }
 
     /**
-     * Setzt einen neuen sheetScore für das Sheet
+     * Speichert die Textanmerkungen vom Sheet
      * @param {number} sheetId
-     * @param {number} noteAnnotations
+     * @param {{id:string, text:string}[]} noteAnnotations
      */
     async setSheetNoteAnnotations(sheetId, noteAnnotations) {
-        const db = await this.dbPromise;
-        const sheetMetaData = await this.getSheetMetaData(sheetId);
-        sheetMetaData.noteAnnotations = noteAnnotations;
-        const tx = db.transaction('sheetMetaData', 'readwrite');
-        
-        await tx.store.put(sheetMetaData);
-        
-        await tx.done;
+        await this.updateSheet(sheetId, sheet => {sheet.noteAnnotations = noteAnnotations});
     }
 
     /**
-     * Setzt einen neuen sheetScore für das Sheet
+     * Setzt neue Einstellungen für das Sheet
      * @param {number} sheetId
      * @param {Types.SheetMetaData.options} sheetOptions
      */
     async setSheetOptions(sheetId, sheetOptions) {
-        const db = await this.dbPromise;
-        const sheetMetaData = await this.getSheetMetaData(sheetId);
-        const newOptions = {
-            ...sheetMetaData.options,  
-            ...sheetOptions
-        };
-        sheetMetaData.options = newOptions;
-        
-        const tx = db.transaction('sheetMetaData', 'readwrite');
-        
-        await tx.store.put(sheetMetaData);
-        
-        await tx.done;
+        await this.updateSheet(sheetId, sheet => {sheet.options = {...sheet.options, ...sheetOptions}});
     }
 
     /**
@@ -224,15 +224,10 @@ export class MusicDB {
      * @param {Types.SheetMetaData} sheetData
      */
     async updateSheetInstruments(sheetId, sheetData) {
-        const db = await this.dbPromise;
-        const sheetMetaData = await this.getSheetMetaData(sheetId);
-        sheetMetaData.instruments = sheetData.instruments;
-        sheetMetaData.staffInstrumentMap = sheetData.staffInstrumentMap;
-        
-        const tx = db.transaction('sheetMetaData', 'readwrite');
-        
-        await tx.store.put(sheetMetaData);
-        await tx.done;
+        await this.updateSheet(sheetId, sheet => {
+            sheet.instruments = sheetData.instruments;
+            sheet.staffInstrumentMap = sheetData.staffInstrumentMap;
+        });
     }
 
     /**
@@ -313,7 +308,7 @@ export class MusicDB {
     
     /**
      * Ruft die ID, den Titel und den Score aller gespeicherten Musikstücke ab.
-     * @returns {Promise<Array<{id: number,fileName:string, title: string, subtitle:string, score: number, lastUsed:Number}>>}
+     * @returns {Promise<Array<{id: number,fileName:string, title: string, subtitle:string, composer:string, score: number, lastUsed:number, folderId:number|null, source:object|null, measureStats:object}>>}
      */
     async getAllSheetMetadata() {
         const db = await this.dbPromise;
@@ -327,8 +322,12 @@ export class MusicDB {
             fileName: file.fileName,
             title: file.title,
             subtitle: file.subtitle,
+            composer: file.composer,
             score: file.score,
-            lastUsed: file.lastUsed
+            lastUsed: file.lastUsed,
+            folderId: file.folderId ?? null,
+            source: file.source ?? null,
+            measureStats: file.measureStats ?? {}
         }));
     }
 

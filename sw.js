@@ -6,12 +6,12 @@ const urlsToCache = [];
 
 async function saveToInboxClassic(file) {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open('MusicAppDB', 2); // Gleiche Version wie in MusicDB
+        const request = indexedDB.open('MusicAppDB'); // Ohne Version: nimmt die vorhandene aus MusicDB
         request.onsuccess = (e) => {
             const db = e.target.result;
             const tx = db.transaction('inbox', 'readwrite');
             tx.objectStore('inbox').put({ type: "file", data: file, ts: Date.now() });
-            tx.oncomplete = () => resolve();
+            tx.oncomplete = () => { db.close(); resolve(); };
         };
         request.onerror = () => reject();
     });
