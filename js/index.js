@@ -7,6 +7,7 @@ import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
 import {openMenu} from "./menu.js";
+import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
 import {escapeHtml, searchable} from "./utils.js";
 
@@ -79,6 +80,12 @@ async function init(){
     initFolderDrop();
 
     await refresh();
+
+    // Native App: Noten, die aus anderen Apps an MusicTrack geteilt wurden
+    if(isNative){
+        takeShared();
+        document.addEventListener("visibilitychange", () => {if(document.visibilityState == "visible") takeShared()});
+    }
 }
 init();
 
@@ -263,6 +270,14 @@ function sheetActions(sheet){
         {icon:"drive_file_move", label:"In Ordner verschieben", action:() => moveSheet(sheet)},
         {icon:"delete", label:"Löschen", danger:true, action:() => deleteSheet(sheet)},
     ];
+}
+
+async function takeShared(){
+    const files = (await callNative("take_shared")).files.map(({name, data}) => new File([fromBase64(data)], name));
+    if(files.length == 0) return;
+    const ids = await saveFiles(files, null);
+    if(ids.length == 1) await openSheet(ids[0]);
+    else await refresh();
 }
 
 async function openSheet(id){

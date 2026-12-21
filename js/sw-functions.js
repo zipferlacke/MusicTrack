@@ -1,4 +1,5 @@
 import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
+import {isNative} from './native.js';
 import updateData from '../appdata/messages.json' with { type: 'json'};
 
 /**
@@ -22,7 +23,7 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
     //Prüfe ob Seite das erstmal angezeigt wird
     if(firstTime){
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-        if(!isStandalone){
+        if(!isStandalone && !isNative){
             await userDialog({
                 title:"Installieren...",
                 content:`

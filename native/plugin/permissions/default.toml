@@ -1,0 +1,16 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Alles, was die MusicTrack-Webseite von der App braucht"
+permissions = [
+    "allow-webdav",
+    "allow-share-file",
+    "allow-take-shared",
+    "allow-host-start",
+    "allow-host-send",
+    "allow-scan-start",
+    "allow-scan-stop",
+    "allow-client-connect",
+    "allow-client-send",
+    "allow-bluetooth-stop",
+]

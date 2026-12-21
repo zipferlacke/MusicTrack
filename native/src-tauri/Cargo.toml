@@ -1,0 +1,21 @@
+[package]
+name = "musictrack"
+description = "MusicTrack – Noten spielen, live sehen, was sitzt"
+version = "1.1.0"
+edition = "2021"
+
+[lib]
+name = "musictrack_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-musictrack = { path = "../plugin" }
+
+# Mikrofon in WebKitGTK freigeben
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "2.0", features = ["v2_40"] }

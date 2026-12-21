@@ -1,0 +1,30 @@
+[package]
+name = "tauri-plugin-musictrack"
+description = "Bluetooth-Proben, Cloud und Teilen für MusicTrack"
+version = "1.1.0"
+edition = "2021"
+links = "tauri-plugin-musictrack"
+exclude = ["/android/build"]
+
+[build-dependencies]
+tauri-plugin = { version = "2", features = ["build"] }
+
+[dependencies]
+tauri = { version = "2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+thiserror = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "charset"] }
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
+btleplug = "0.13"
+uuid = "1"
+futures = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+bluer = { version = "0.17", features = ["bluetoothd"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ble-peripheral-rust = "0.2"
