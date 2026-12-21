@@ -19,6 +19,9 @@ export class MusicEngine{
      * @type {{sound:Boolean, analyse:Boolean, state:"idle"|"running"|"paused"|"waiting"|"review"|"edit", playIndex:number, edit:boolean, load:boolean, listinigQualityMs:number, centOptions:{analyseRadius:number,yellowRadius:number, greenRadius:number}}}
      */
     options = {sound:false, analyse:true, state:"idle", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
+    /** Laufender Timer für Vorzählen bzw. nächsten Schritt */
+    #stepTimer = null;
+
     /**
      * @type {{
      *  htmlElm: {appContent:HTMLElement, sheetNotes:HTMLElement, sheetScore:HTMLElement, sheetTitle:HTMLElement, sheetComposer:HTMLElement, sheetBPM:HTMLInputElement, sheetSettings:HTMLInputElement, micGraphElm:HTMLCanvasElement, sheetEdit:HTMLElement, noteDiagrams:HTMLElement, legend:HTMLElement, sheetCloseReview:HTMLElement, sheetPlayStack:HTMLElement}, 
@@ -72,12 +75,13 @@ export class MusicEngine{
      *  activeNotesMap:Object<number,Types.Note>,
      *  timestamps: {on:string[]|null, off:string[]|null, tstamp:number}[],
      *  activeRests:string[],
+     *  previewNotes:string[],
      *  skipRests:Object<number, number>,
      *  instrumentFontByStaff: Object<string, Soundfont>,
      *  noteDiagramMap: Object<string, SVGElement>
      * }}
      */
-    musicData = {activeNotes:[], activeNotesMap:{}, timestamps:[], activeRests:[], skipRests:[], instrumentFontByStaff:{}, noteDiagramMap:{}};
+    musicData = {activeNotes:[], activeNotesMap:{}, timestamps:[], activeRests:[], previewNotes:[], skipRests:[], instrumentFontByStaff:{}, noteDiagramMap:{}};
 
     /**
      * Eine MusicEngine wird erstellt.
@@ -227,6 +231,14 @@ export class MusicEngine{
     }
 
     /**
+     * Gibt an, ob mindestens eine sichtbare Stimme geübt wird
+     * @returns {boolean}
+     */
+    #isPractising(){
+        return this.sheetData.instruments.some(instrument => instrument.visible && instrument.analyse);
+    }
+
+    /**
      * Musik Stück wird gestartet
      */
     async start(){
@@ -235,6 +247,7 @@ export class MusicEngine{
         this.musicData.activeNotes = [];
         this.musicData.activeNotesMap = {};
         this.musicData.activeRests = [];
+        this.musicData.previewNotes = [];
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
@@ -254,14 +267,14 @@ export class MusicEngine{
         }
         const notesAtTime = this.musicData.timestamps[this.options.playIndex];
 
-        if(notesAtTime.on) this.#scrollToNote(notesAtTime.on[0].id);
-        if(notesAtTime.restsOn) this.#scrollToNote(notesAtTime.restsOn[0].id);
+        if(notesAtTime.on) this.#scrollToNote(notesAtTime.on[0]);
+        if(notesAtTime.restsOn) this.#scrollToNote(notesAtTime.restsOn[0]);
 
         this.#showLoadingAnimation(false);
         this.options.state = "running";
         this.sheetData.htmlElm.appContent.dataset.state = "running";
 
-        let localBPM = 0;
+        let localBPM = this.sheetData.options.bpm;
         for (const instrument of this.sheetData.instruments){
             if(instrument.analyse){
                 localBPM = this.sheetData.options.bpm * (instrument.rhythm[1]/4) 
@@ -269,8 +282,8 @@ export class MusicEngine{
         }
 
         const countdown = (number, midi, duration, staffNumber) => {
-            this.sheetData.htmlElm.sheetPlayStack.dataset.active = number;
             if(this.options.state != "running") return;
+            this.sheetData.htmlElm.sheetPlayStack.dataset.active = number;
             if(number < 1) {
                 this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
                 this.step();
@@ -278,9 +291,13 @@ export class MusicEngine{
             };
 
             this.playSound(staffNumber, midi, duration);
-            setTimeout(()=>countdown(number-1, midi, duration, staffNumber), duration);
+            this.#stepTimer = setTimeout(()=>countdown(number-1, midi, duration, staffNumber), duration);
         }
         
+        // Wird keine Stimme geübt, zählt die erste klingende Note vor
+        const practising = this.#isPractising();
+        let countdownStarted = false;
+
         loopStartCountdown:
         for(let localIndex = this.options.playIndex; localIndex<this.musicData.timestamps.length; localIndex++){
             const currentTimeStamp = this.musicData.timestamps[localIndex]; 
@@ -291,12 +308,19 @@ export class MusicEngine{
                     const realStaff = this.sheetData.staffInstrumentMap.internal[midi.staff];
                     midi.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
                     
-                    if(this.sheetData.staffInstrumentMap[realStaff].analyse){
+                    if(!practising || this.sheetData.staffInstrumentMap[realStaff].analyse){
+                        countdownStarted = true;
                         countdown(3, midi.pitch, 60000/localBPM, realStaff);
                         break loopStartCountdown;
                     }
                 }
             }
+        }
+
+        // Ab hier folgt keine passende Note mehr: ohne Vorzählen starten
+        if(!countdownStarted){
+            this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
+            this.step();
         }
     }
 
@@ -308,6 +332,7 @@ export class MusicEngine{
             this.options.state = "paused"; 
             this.sheetData.htmlElm.appContent.dataset.state = "paused";
             this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
+            clearTimeout(this.#stepTimer);
             await this.micAnalyser.stopListinig();
             clearInterval(this.sheetData.intervallAnalyse);
             console.log("Wiedergabe pausiert");
@@ -316,6 +341,7 @@ export class MusicEngine{
 
     async stop(){
         this.options.playIndex=0;
+        clearTimeout(this.#stepTimer);
         this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
 
         if(["running", "waiting"].includes(this.options.state)){
@@ -373,6 +399,8 @@ export class MusicEngine{
         }
 
         if(offEvents){
+            this.musicData.previewNotes = this.musicData.previewNotes.filter(id => !offEvents.includes(id));
+
             if(this.sheetData.options.mode == "learn"){
                 let allNotesPassed = true;
                 for(const id of offEvents){
@@ -404,6 +432,7 @@ export class MusicEngine{
         }
 
         if(onEvents){
+            const practising = this.#isPractising();
             for(const id of onEvents){
                 const midi = this.musicSheet.getMIDIValuesForElementId(id);
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midi.staff];
@@ -420,6 +449,9 @@ export class MusicEngine{
                     if(this.sheetData.options.showNoteDiagramsOnAnalyse) this.sheetData.htmlElm.noteDiagrams.insertAdjacentElement("beforeend", this.musicData.noteDiagramMap[note.id]);
                 }
 
+                // Reines Vorspielen: Noten nur markieren, nicht bewerten
+                if(!practising) this.musicData.previewNotes.push(id);
+
                 if(this.options.sound){
                     this.playSound(realStaff, midi.pitch, midi.duration)
                 }
@@ -430,13 +462,13 @@ export class MusicEngine{
         }
         
 
-        const allActiveCompontents = this.musicData.activeRests.concat(Object.keys(this.musicData.activeNotesMap));
+        const allActiveCompontents = this.musicData.activeRests.concat(Object.keys(this.musicData.activeNotesMap), this.musicData.previewNotes);
         this.#scrollToNote(allActiveCompontents[allActiveCompontents.length-1]);
         this.musicSheet.highlightNotes(allActiveCompontents);
         
         this.options.playIndex ++;
         if(this.options.playIndex < this.musicData.timestamps.length){
-            setTimeout(()=>this.step(), this.musicData.timestamps[this.options.playIndex].tstamp - currentTimeStamp.tstamp);
+            this.#stepTimer = setTimeout(()=>this.step(), this.musicData.timestamps[this.options.playIndex].tstamp - currentTimeStamp.tstamp);
         }else{
             // Ohne bewertete Noten (nur Vorspielen) bleibt die bisherige Punktzahl erhalten
             if(this.sheetData.score.scoresAmount > 0){
@@ -575,7 +607,7 @@ export class MusicEngine{
                     this.options.state = "running"
                     this.sheetData.htmlElm.appContent.dataset.state = "running";
 
-                    setTimeout(()=> {this.step(false)}, (noteObj.startTime+noteObj.duration)-now);
+                    this.#stepTimer = setTimeout(()=> {this.step(false)}, (noteObj.startTime+noteObj.duration)-now);
                 }
             }
         }
