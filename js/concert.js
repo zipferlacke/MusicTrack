@@ -1,5 +1,6 @@
 import {MusicDB} from "./music_db.js";
 import {DragSort} from "./drag_sort.js";
+import {activeSession, reportActivity} from "./jam/session.js";
 import {escapeHtml, searchable} from "./utils.js";
 
 const db_helper = new MusicDB();
@@ -38,7 +39,10 @@ async function init(){
         concert.items.splice([...elm.list.children].indexOf(e.target.closest("li")), 1);
         await save();
     });
+    const session = activeSession();
+    if(session) reportActivity(() => session.touch());
     elm.start.addEventListener("click", async () => {
+        if(session) return session.openConcert(concert.id);
         await db_helper.setActiveConcert({id:concert.id, index:0});
         await db_helper.setActiveFileId(concert.items[0]);
         window.location.href = "app.html";

@@ -34,6 +34,7 @@ const urlsToCache = [
     "js/jam/qr.js",
     "js/jam/room.js",
     "js/jam/server_transport.js",
+    "js/jam/session.js",
     "js/jam/signal.js",
     "js/jam/transport.js",
     "js/menu.js",

@@ -6,6 +6,7 @@ import {MusicDB} from "./music_db.js";
 import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
+import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
@@ -35,8 +36,12 @@ const elm = {
 const library = {sheets:[], folders:[], concerts:[]};
 
 async function init(){
-    //Start ServiceWorker;
-    await initialServiceWorker({
+    // Läuft eine Session, kümmert sich die Notenansicht um Updates
+    const session = activeSession();
+    if(session){
+        initSessionBar(document.querySelector(".session-bar"), document.querySelector(".openJam"));
+        reportActivity(() => session.touch());
+    }else await initialServiceWorker({
         firstTime:await db_helper.isFirstTime(), 
         currentVersion:await db_helper.getAppVersion(),
         funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
@@ -277,11 +282,13 @@ async function takeShared(){
     const files = (await callNative("take_shared")).files.map(({name, data}) => new File([fromBase64(data)], name));
     if(files.length == 0) return;
     const ids = await saveFiles(files, null);
-    if(ids.length == 1) await openSheet(ids[0]);
+    if(ids.length == 1 && !activeSession()) await openSheet(ids[0]);
     else await refresh();
 }
 
 async function openSheet(id){
+    const session = activeSession();
+    if(session) return session.openSheet(id);
     await db_helper.setActiveConcert(null);
     await db_helper.setActiveFileId(id);
     window.location.href = "app.html";

@@ -3,10 +3,15 @@ import {RoomClock} from "./clock.js";
 const POLL_MS = 700;
 /** Bei direkter Verbindung ist der Server nur noch die Reserve */
 const SLOW_POLL_MS = 5000;
-const MAX_FAILURES = 25;
+/** So lange darf der Server weg sein, zum Beispiel bei einem Funkloch */
+const MAX_OFFLINE_MS = 60_000;
 
-async function call(data){
-    const response = await fetch("./api/jam.php", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
+/**
+ * @param {object} data
+ * @param {RequestInit} [options]
+ */
+async function call(data, options={}){
+    const response = await fetch("./api/jam.php", {...options, method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)}).catch(() => {throw new Error("Kein Internet. Bitte den QR-Code der Session mit der Kamera scannen.")});
     const answer = await response.json().catch(() => ({error:"Der Server für gemeinsame Proben antwortet nicht."}));
     if(!response.ok || answer.error){
         const error = new Error(answer.error ?? `Fehler ${response.status}`);
@@ -31,7 +36,7 @@ export class ServerTransport{
     #timer = null;
 
     static async create(){
-        return new ServerTransport(await call({action:"create"}));
+        return new ServerTransport(await call({action:"create"}, {signal:AbortSignal.timeout(6000)}));
     }
 
     /** @param {string} code */
@@ -54,7 +59,7 @@ export class ServerTransport{
     async open(){
         // Erst die Uhr stellen, dann loslegen
         for(let index = 0; index < 4; index++) await this.#poll();
-        this.#loop(0);
+        this.#loop();
     }
 
     now(){
@@ -74,28 +79,30 @@ export class ServerTransport{
         if(this.#closed) return;
         this.#closed = true;
         clearTimeout(this.#timer);
-        await call({action:"leave", ...this.#access}).catch(() => {});
+        // keepalive: kommt auch noch an, wenn die Seite gerade zugeht
+        await call({action:"leave", ...this.#access}, {keepalive:true, signal:AbortSignal.timeout(3000)}).catch(() => {});
     }
 
-    #loop(failures){
+    /** @param {number|null} offlineSince */
+    #loop(offlineSince=null){
         this.#timer = setTimeout(async () => {
             try{
                 await this.#poll();
-                failures = 0;
+                offlineSince = null;
             }catch(error){
-                failures++;
-                if(error.fatal || failures > MAX_FAILURES){
-                    if(!this.#closed) this.onClose(error.fatal ? "Die Probe wurde beendet." : "Verbindung verloren.");
+                offlineSince ??= performance.now();
+                if(error.fatal || performance.now() - offlineSince > MAX_OFFLINE_MS){
+                    if(!this.#closed) this.onClose(error.fatal ? "Die Session wurde beendet." : "Die Verbindung ist abgerissen.");
                     this.#closed = true;
                 }
             }
-            if(!this.#closed) this.#loop(failures);
+            if(!this.#closed) this.#loop(offlineSince);
         }, this.slow ? SLOW_POLL_MS : POLL_MS);
     }
 
     async #poll(){
         const sent = performance.now();
-        const {messages, since, now} = await call({action:"poll", ...this.#access, since:this.#since});
+        const {messages, since, now} = await call({action:"poll", ...this.#access, since:this.#since}, {signal:AbortSignal.timeout(15_000)});
         this.#clock.add(sent, now);
         this.#since = since;
         for(const {from, message} of messages) this.onMessage(message, from);

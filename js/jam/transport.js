@@ -144,7 +144,7 @@ export class Transport{
             if(this.#closed) return;
             if(!this.#server){
                 if(this.isHost) this.onLeft(id);
-                else this.#lost("Verbindung zum Probenleiter verloren.");
+                else this.#lost("Die Verbindung ist abgerissen.");
             }else if(!this.isHost){
                 this.#server.slow = false;
                 this.#retryDirect();
@@ -288,5 +288,13 @@ export class Transport{
         clearTimeout(this.#retryTimer);
         await Promise.all([...this.#peers.values()].map(peer => peer.finish()));
         await this.#server?.close();
+    }
+
+    /** Sofort weg, wenn die Seite zugeht */
+    abandon(){
+        if(this.#closed) return;
+        this.#closed = true;
+        this.#peers.forEach(peer => peer.close());
+        this.#server?.close();
     }
 }

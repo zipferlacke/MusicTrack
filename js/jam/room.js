@@ -3,6 +3,12 @@ import {hashText} from "../utils.js";
 
 const HELLO_MS = 8000;
 const GONE_MS = 30000;
+/** Ohne Antwort auf so viele Lebenszeichen gilt die Verbindung als abgerissen */
+const MAX_UNANSWERED = 7;
+/** Ohne eine Aktion auf irgendeinem Gerät endet die Session */
+const IDLE_MS = 60*60*1000;
+const LEAVE_MS = 1500;
+const REASONS = {ended:"Die Session wurde beendet.", idle:"Eine Stunde lang ist nichts passiert, deshalb wurde die Session beendet.", lost:"Die Verbindung ist abgerissen."};
 const RETRY_MS = 12000;
 const COLLECT_MS = 400;
 const MAX_SHEET_CHARS = 60_000_000;
@@ -11,6 +17,7 @@ const MAX_SHEET_CHARS = 60_000_000;
  * @typedef {{hash:string, title:string, composer:string}} JamItem
  * @typedef {object} JamState
  * @property {number} rev
+ * @property {string} title Name der Session
  * @property {{id:string, name:string, ready:string|null}[]} members ready = Stück, das dieses Gerät offen hat
  * @property {{name:string|null, items:JamItem[], index:number}|null} programme name = Konzert, null = einzelnes Stück
  * @property {{from:number, to:number}|null} section
@@ -32,20 +39,26 @@ export class JamRoom extends EventTarget{
     #waiting = new Map();
     #requests = new Map();
     #timer;
+    #title;
+    #unanswered = 0;
+    #active = false;
+    #lastAction = Date.now();
 
     /** @type {JamState} */
-    state = {rev:0, members:[], programme:null, section:null, bpm:null, play:{id:0, running:false, startAt:0}};
+    state = {rev:0, title:"", members:[], programme:null, section:null, bpm:null, play:{id:0, running:false, startAt:0}};
 
     /**
      * @param {object} transport siehe transport.js
      * @param {object} param1
      * @param {string} param1.name Name, den die anderen sehen
+     * @param {string} [param1.title] Name der Session, nur beim Eröffnen
      * @param {{load:(hash:string)=>Promise<string|null>, save:(hash:string, data:string)=>Promise<void>}} param1.store Lokale Noten
      */
-    constructor(transport, {name, store}){
+    constructor(transport, {name, title="", store}){
         super();
         this.#transport = transport;
         this.#name = name;
+        this.#title = title;
         this.#store = store;
         transport.onMessage = (message, from) => this.#receive(message, from).catch(error => console.error("Probe:", error));
         transport.onClose = (reason) => this.#closed(reason);
@@ -78,19 +91,49 @@ export class JamRoom extends EventTarget{
 
     async open(){
         await this.#transport.open();
-        if(this.isHost) this.#update(state => {state.members = [{id:this.#transport.id, name:this.#name, ready:null}]});
+        if(this.isHost) this.#update(state => {
+            state.title = this.#title;
+            state.members = [{id:this.#transport.id, name:this.#name, ready:null}];
+        });
         const beat = () => {
-            if(this.isHost) this.#removeGone();
-            else this.#send({type:"hello", name:this.#name, ready:this.#ready});
+            if(this.isHost){
+                this.#removeGone();
+                if(Date.now() - this.#lastAction > IDLE_MS) this.#finish("idle");
+                return;
+            }
+            if(this.#unanswered++ >= MAX_UNANSWERED) return this.#finish("lost");
+            this.#send({type:"hello", name:this.#name, ready:this.#ready, active:this.#active});
+            this.#active = false;
         };
         beat();
         this.#timer = setInterval(beat, HELLO_MS);
     }
 
-    async leave(){
+    async leave(reason="ended"){
         clearInterval(this.#timer);
-        await this.#send(this.isHost ? {type:"end"} : {type:"bye"});
+        // Bei abgerissener Verbindung nicht ewig warten
+        const sent = this.#send(this.isHost ? {type:"end", reason} : {type:"bye"});
+        await Promise.race([sent, new Promise(resolve => setTimeout(resolve, LEAVE_MS))]);
         await this.#transport.close();
+    }
+
+    /** Die Seite geht zu */
+    abandon(){
+        clearInterval(this.#timer);
+        this.#transport.abandon();
+    }
+
+    /** Von selbst beenden */
+    async #finish(reason){
+        const left = this.leave(reason);
+        this.#closed(REASONS[reason]);
+        await left;
+    }
+
+    /** Jemand benutzt das Gerät, die Session ist also nicht verlassen */
+    touch(){
+        this.#active = true;
+        if(this.isHost) this.#lastAction = Date.now();
     }
 
     /** Rechnet Raumzeit in performance.now um */
@@ -229,6 +272,7 @@ export class JamRoom extends EventTarget{
         if(message.type == "sheet") return await this.#acceptSheet(message);
 
         if(this.isHost){
+            if(message.type != "hello" || message.active) this.#lastAction = Date.now();
             if(message.type == "hello") {
                 const known = this.state.members.some(({id}) => id === from);
                 this.#member(from, message.name, message.ready);
@@ -240,6 +284,7 @@ export class JamRoom extends EventTarget{
             return;
         }
         if(from !== this.#transport.hostId) return;
+        this.#unanswered = 0;
         if(message.type == "state" && message.state.rev >= this.state.rev){
             const changed = message.state.rev > this.state.rev;
             this.state = message.state;
@@ -247,7 +292,7 @@ export class JamRoom extends EventTarget{
         }
         if(message.type == "end"){
             await this.#transport.close();
-            this.#closed("Die Probe wurde beendet.");
+            this.#closed(REASONS[message.reason] ?? REASONS.ended);
         }
     }
 

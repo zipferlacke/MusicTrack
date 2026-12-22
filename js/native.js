@@ -1,7 +1,16 @@
 /**
  * Brücke zur nativen App. Im Browser ist sie nicht vorhanden, dann liefert isNative false.
  */
-const tauri = window.__TAURI__?.core;
+const tauri = (window.__TAURI__ ?? outerTauri())?.core;
+
+/** Während einer Session liegt die Übersicht in einem Rahmen, dort gibt es die Brücke nur außen */
+function outerTauri(){
+    try{
+        return window.parent.__TAURI__;
+    }catch{
+        return undefined;
+    }
+}
 
 export const isNative = Boolean(tauri);
 

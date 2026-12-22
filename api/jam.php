@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 const MESSAGE_SECONDS = 120;
-const ROOM_SECONDS = 3 * 3600;
+const ROOM_SECONDS = 3600;
 const MAX_MESSAGE_BYTES = 8 * 1024 * 1024;
 const MAX_ROOM_BYTES = 60 * 1024 * 1024;
 const MAX_ROOMS = 300;
