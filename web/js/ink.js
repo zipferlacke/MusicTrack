@@ -62,7 +62,7 @@ export class InkLayer{
         container.addEventListener("pointermove", (e) => this.#move(e));
         container.addEventListener("pointerup", (e) => this.#up(e));
         container.addEventListener("pointercancel", (e) => this.#cancel(e));
-        container.addEventListener("pointerleave", () => {if(!this.#current) this.#showRing(null)});
+        container.addEventListener("pointerleave", (e) => {if(!this.#current && e.pointerType != "touch") this.#showRing(null)});
         // Der Stift würde sonst die Seite verschieben, sobald Scrollen mit dem Finger erlaubt ist
         const block = (e) => {if(this.#penDown || this.#current) e.preventDefault()};
         container.addEventListener("touchstart", block, {passive:false});
@@ -112,7 +112,6 @@ export class InkLayer{
     #updateMode(){
         const drawing = this.active && this.tool != "text";
         this.#showRing(null);
-        this.#container.toggleAttribute("data-erasing", this.active && this.tool == "eraser");
         this.#container.toggleAttribute("data-drawing", drawing);
         // Wer einen Stift benutzt, scrollt weiter mit dem Finger
         this.#container.style.touchAction = drawing && !this.#penSeen ? "none" : "";
@@ -181,8 +180,7 @@ export class InkLayer{
         this.#layer = document.createElementNS(SVG, "g");
         this.#layer.classList.add("ink");
         page.append(this.#layer);
-        this.#ring?.remove();
-        this.#ring = null;
+        this.#showRing(null);
         this.#measureFrames();
         for(const stroke of this.strokes) this.#drawStroke(stroke);
     }
@@ -385,7 +383,8 @@ export class InkLayer{
         this.#current = null;
 
         if(tool == "eraser"){
-            if(e.pointerType == "touch" || this.tool != "eraser") this.#showRing(null);
+            // Mit dem Finger bleibt der Kreis an der letzten Stelle stehen, sonst sieht man seine Größe nie
+            if(this.tool != "eraser") this.#showRing(null);
             if(strokes !== this.strokes) this.#change(strokes);
             return;
         }
@@ -405,7 +404,9 @@ export class InkLayer{
         path.setAttribute("d", tool == "pen" ? penOutline(points, width) : polyline(points));
     }
 
-    /** Kreis an der Stelle, an der gerade radiert wird */
+    /**
+     * Kreis an der Stelle, an der radiert wird. Liegt über der Seite statt in den Noten, damit er immer zu sehen ist.
+     */
     #showRing(e){
         if(!e || !this.#layer || this.#frames.length == 0){
             this.#ring?.remove();
@@ -413,14 +414,15 @@ export class InkLayer{
             return;
         }
         if(!this.#ring){
-            this.#ring = document.createElementNS(SVG, "circle");
-            this.#ring.classList.add("ink-eraser");
-            this.#layer.after(this.#ring);
+            this.#ring = document.createElement("div");
+            this.#ring.className = "ink-eraser";
+            document.body.append(this.#ring);
         }
         const [x, y] = this.#toSheet(e);
-        this.#ring.setAttribute("cx", x);
-        this.#ring.setAttribute("cy", y);
-        this.#ring.setAttribute("r", this.#eraserRadius(x, y));
+        const size = 2*this.#eraserRadius(x, y)*this.#layer.getScreenCTM().a;
+        this.#ring.style.width = this.#ring.style.height = `${size}px`;
+        this.#ring.style.left = `${e.clientX}px`;
+        this.#ring.style.top = `${e.clientY}px`;
     }
 
     #eraserRadius(x, y){

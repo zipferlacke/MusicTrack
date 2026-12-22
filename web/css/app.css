@@ -108,6 +108,8 @@
                 .button {
                     height: var(--input-height);
                 }
+                /* Von vorn gibt es nur beim Spielen, sonst reicht der Zeiger im Balken */
+                body:not([data-playing]) & #sheet_restart{display: none;}
                 .zoom{
                     gap: 2px;
                     .button{

@@ -56,8 +56,8 @@ export function initInkTools(ink, elm){
                 ${TOOLS.map(({tool, icon, label}) => `<button class="button" data-shape="square" role="radio" data-tool="${tool}" aria-label="${label}" title="${label}"><span class="msr">${icon}</span></button>`).join("")}
             </div>
             <div class="erase" role="radiogroup" aria-label="${t("ink.erase_way")}">
-                <button role="radio" data-erase="stroke">${t("ink.erase_stroke")}</button>
-                <button role="radio" data-erase="exact">${t("ink.erase_exact")}</button>
+                <button role="radio" data-erase="stroke" aria-label="${t("ink.erase_stroke")}" title="${t("ink.erase_stroke")}"><span class="msr">gesture</span><span class="label">${t("ink.erase_stroke")}</span></button>
+                <button role="radio" data-erase="exact" aria-label="${t("ink.erase_exact")}" title="${t("ink.erase_exact")}"><span class="msr">adjust</span><span class="label">${t("ink.erase_exact")}</span></button>
             </div>
             <div class="stroke">
                 <div class="colors" role="radiogroup" aria-label="${t("ink.color")}">
@@ -146,10 +146,10 @@ export function initInkTools(ink, elm){
         show();
     });
 
-    makeMovable(elm, elm.querySelector(".grip"), settings, place);
-    makeMovable(elm, dot, settings, place, () => {
+    makeMovable(elm, elm.querySelector(".grip"), settings, place, {onTurn:show});
+    makeMovable(elm, dot, settings, place, {onTap:() => {
         collapse(false);
-    });
+    }});
     const collapse = (collapsed) => {
         if(isCollapsed == collapsed) return;
         isCollapsed = collapsed;
@@ -163,10 +163,16 @@ export function initInkTools(ink, elm){
     return {show, open:() => collapse(false)};
 }
 
+/** So nah am Rand stellt sich die Leiste hochkant, und so weit davon weg wieder quer */
+const EDGE_PX = 72;
+const LEAVE_PX = 140;
+
 /**
  * Verschiebt die Leiste an einem Griff. Ohne Bewegung zählt es als Tipp.
+ * Am linken und rechten Rand stellt sie sich hochkant, beim Wegziehen wieder quer.
+ * @param {{onTap?:Function, onTurn?:Function}} param4 onTurn = Leiste wurde gedreht, ohne bleibt sie, wie sie ist
  */
-function makeMovable(elm, handle, settings, place, onTap=()=>{}){
+function makeMovable(elm, handle, settings, place, {onTap=()=>{}, onTurn=null}={}){
     const moveTo = (left, top) => {
         const {width, height} = elm.getBoundingClientRect();
         const share = (value, space) => space > 0 ? Math.min(1, Math.max(0, value/space)) : 0;
@@ -175,22 +181,53 @@ function makeMovable(elm, handle, settings, place, onTap=()=>{}){
         place();
     };
     let drag = null;
+    /** Dreht die Leiste, wenn sie gegen den Rand geschoben oder davon weggezogen wird */
+    const turn = ({clientX, clientY}) => {
+        // Es zählt der Finger, nicht die Leiste: quer ist sie so breit, dass sie fast immer an einen Rand stößt
+        const distance = Math.min(clientX, innerWidth - clientX);
+        if(distance > (settings.vertical ? LEAVE_PX : EDGE_PX)){
+            if(!settings.vertical) return;
+            settings.vertical = false;
+        }else{
+            // Auf dem Handy liegt der Griff immer am Rand, da zählt erst ein Schieben zur Seite
+            if(!settings.vertical && Math.abs(clientX - drag.startX) < 24) return;
+            const side = clientX < innerWidth/2 ? 0 : 1;
+            if(settings.vertical && settings.x == side) return;
+            settings.vertical = true;
+            settings.x = side;
+        }
+        onTurn();
+        // Der Griff liegt jetzt woanders in der Leiste, er soll unter dem Finger bleiben
+        const box = elm.getBoundingClientRect();
+        const grip = handle.getBoundingClientRect();
+        Object.assign(drag, {x:clientX, y:clientY, left:clientX - (grip.left + grip.width/2 - box.left), top:clientY - (grip.top + grip.height/2 - box.top)});
+    };
     handle.addEventListener("pointerdown", (e) => {
         if(e.button !== 0) return;
         const box = elm.getBoundingClientRect();
-        drag = {id:e.pointerId, x:e.clientX, y:e.clientY, left:box.left, top:box.top, moved:false};
+        drag = {id:e.pointerId, x:e.clientX, y:e.clientY, left:box.left, top:box.top, startX:e.clientX, moved:false};
         handle.setPointerCapture(e.pointerId);
     });
     handle.addEventListener("pointermove", (e) => {
         if(e.pointerId !== drag?.id) return;
-        const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
-        if(!drag.moved && Math.hypot(dx, dy) < 6) return;
+        if(!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
         drag.moved = true;
-        moveTo(drag.left + dx, drag.top + dy);
+        if(onTurn) turn(e);
+        const side = settings.x;
+        moveTo(drag.left + e.clientX - drag.x, drag.top + e.clientY - drag.y);
+        // Hochkant bleibt sie am Rand und lässt sich nur nach oben und unten schieben
+        if(onTurn && settings.vertical){
+            settings.x = side > 0.5 ? 1 : 0;
+            place();
+        }
     });
     const end = (e) => {
         if(e.pointerId !== drag?.id) return;
-        if(drag.moved) save(settings);
+        if(drag.moved){
+            // Der Punkt am Rand: die Leiste geht dort hochkant auf
+            if(!onTurn) settings.vertical = settings.x < 0.02 || settings.x > 0.98;
+            save(settings);
+        }
         handle.toggleAttribute("data-moved", drag.moved);
         drag = null;
     };

@@ -142,8 +142,8 @@
                 u {
                     position: absolute;
                     inset-block: 0;
-                    border-left: 2px dashed var(--clr-neutral-900);
-                    opacity: 0.45;
+                    width: 3px;
+                    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0 0.3125rem, transparent 0.3125rem 0.5rem);
                     translate: -50% 0;
                 }
                 &[data-current] i {
@@ -273,7 +273,9 @@
             grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: center;
             gap: 0.75rem;
-            padding: calc(0.5rem + env(safe-area-inset-top)) 1rem 0.5rem;
+            box-sizing: border-box;
+            min-height: calc(3.75rem + env(safe-area-inset-top));
+            padding: calc(0.375rem + env(safe-area-inset-top)) 1rem 0.375rem;
             background-color: var(--clr-neutral-100);
             box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
             p {
@@ -286,8 +288,12 @@
                 white-space: nowrap;
             }
             .button {
-                width: 2.75rem;
-                height: 2.75rem;
+                width: 2.25rem;
+                height: 2.25rem;
+            }
+            /* Rechts daneben steht die Leiste mit Ton und Größe */
+            @media screen and (min-width: 601px) {
+                padding-right: 18.5rem;
             }
         }
         .play-more {
@@ -432,13 +438,17 @@
         }
         &[data-open] .controll {
             position: fixed;
-            inset: calc(3.75rem + env(safe-area-inset-top)) 0 auto;
-            z-index: 22;
+            inset: env(safe-area-inset-top) 1rem auto auto;
+            z-index: 23;
             display: flex !important;
+            height: 3.75rem;
             margin: 0 !important;
-            padding: 0.5rem 1rem !important;
-            background-color: var(--clr-neutral-100);
-            box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
+            @media screen and (max-width: 600px) {
+                inset: calc(3.75rem + env(safe-area-inset-top)) 0 auto;
+                height: 3rem;
+                background-color: var(--clr-neutral-100);
+                box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
+            }
             .mode-switch, .info, label, #sheet_settings, #sheet_edit {
                 display: none;
             }
@@ -654,9 +664,10 @@
         .section-handle {
             position: absolute;
             z-index: 2;
-            width: 1.75rem;
-            height: 1.75rem;
-            border: 3px solid var(--clr-neutral-50);
+            width: 1.25rem;
+            height: 1.25rem;
+            box-sizing: border-box;
+            border: 2px solid var(--clr-neutral-50);
             border-radius: 50%;
             background-color: var(--clr-primary-700);
             box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.4);

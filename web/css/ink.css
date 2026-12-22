@@ -7,19 +7,9 @@
         }
         &[data-drawing] {
             cursor: crosshair;
-            &[data-erasing] {
-                cursor: none;
-            }
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
-        }
-        .ink-eraser {
-            pointer-events: none;
-            fill: var(--text-color);
-            fill-opacity: 0.08;
-            stroke: var(--text-color);
-            stroke-width: 24px;
         }
         g.ink {
             pointer-events: none;
@@ -36,6 +26,21 @@
                 }
             }
         }
+    }
+
+    /* Heller und dunkler Rand, damit er auf jedem Untergrund zu sehen ist */
+    .ink-eraser {
+        position: fixed;
+        z-index: 4;
+        box-sizing: border-box;
+        min-width: 0.5rem;
+        min-height: 0.5rem;
+        border: 2px solid black;
+        border-radius: 50%;
+        outline: 2px solid white;
+        background-color: rgb(128 128 128 / 0.25);
+        translate: -50% -50%;
+        pointer-events: none;
     }
 
     #inkTools {
@@ -103,6 +108,10 @@
             padding: 0.1875rem;
             border-radius: 1.25rem;
             background-color: var(--clr-neutral-200);
+            .msr {
+                display: none;
+                font-size: 1.25rem;
+            }
             button {
                 height: 1.875rem;
                 padding-inline: 0.75rem;
@@ -215,8 +224,23 @@
             .widths {
                 gap: 0.125rem;
             }
+            /* Zeichen statt Text, sonst wird die Leiste zu breit */
             .erase {
                 border-radius: 1rem;
+                padding: 0;
+                button {
+                    display: grid;
+                    place-items: center;
+                    width: 2.25rem;
+                    height: 2rem;
+                    padding: 0;
+                }
+                .msr {
+                    display: block;
+                }
+                .label {
+                    display: none;
+                }
             }
         }
     }

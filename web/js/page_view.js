@@ -334,6 +334,7 @@ export class PageView{
         this.#notes.toggleAttribute("data-tall", tooTall);
         this.#notes.scrollTop = top;
         this.#notes.style.clipPath = tooTall ? "" : `inset(0 0 ${Math.max(0, height - (bottom - top))}px 0)`;
+        this.#showHandles();
     }
 
     /**
@@ -750,22 +751,25 @@ export class PageView{
         const range = this.#draft;
         // Was gespielt wird, ist immer hinterlegt. Beim ganzen Stück wäre das alles, also nur beim Auswählen.
         const shown = range ?? section;
-        this.#layer?.querySelectorAll(".section-handle").forEach(handle => handle.remove());
         this.#notes.querySelectorAll("g.measure").forEach(measure => {
             const index = this.#indexOf.get(measure.id);
             const inside = Boolean(shown) && index >= shown.from && index <= shown.to;
             measure.classList.toggle("chosen", inside);
             measure.classList.toggle("outside", Boolean(shown) && !inside);
         });
-        if(!range) return;
-        for(const name of ["from", "to"]){
-            this.#elm.querySelector(`[name="${name}"]`).value = measures[range[name]]?.n;
-            this.#addHandle(name);
-        }
+        if(range) for(const name of ["from", "to"]) this.#elm.querySelector(`[name="${name}"]`).value = measures[range[name]]?.n;
+        this.#showHandles();
+    }
+
+    /** Punkte am Anfang und Ende der Auswahl, zum Ziehen direkt in den Noten */
+    #showHandles(){
+        this.#layer?.querySelectorAll(".section-handle").forEach(handle => handle.remove());
+        if(!this.#layer || this.#engine.options.state != "idle") return;
+        for(const name of ["from", "to"]) if(!this.#isPaged || this.#isVisible(this.#range[name])) this.#addHandle(name);
     }
 
     #addHandle(name){
-        const id = this.#engine.measures[this.#draft[name]]?.id;
+        const id = this.#engine.measures[this.#range[name]]?.id;
         const rect = this.#notes.querySelector(`g.measure[id="${id}"] > .bg_measure`)?.getBoundingClientRect();
         if(!rect) return;
         const box = this.#notes.getBoundingClientRect();
@@ -776,6 +780,8 @@ export class PageView{
         handle.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             e.stopPropagation();
+            const wasChoosing = Boolean(this.#draft);
+            this.#draft = {...this.#range};
             const move = ({clientX, clientY}) => {
                 const measure = document.elementsFromPoint(clientX, clientY).map(elm => elm.closest("g.measure")).find(Boolean);
                 const index = this.#indexOf.get(measure?.id);
@@ -793,12 +799,16 @@ export class PageView{
                 window.removeEventListener("pointermove", move);
                 window.removeEventListener("pointerup", end);
                 window.removeEventListener("pointercancel", end);
-                this.#commit(this.#draft, this.#draft[name]);
+                const draft = this.#draft;
+                if(!wasChoosing) this.#draft = null;
+                this.#commit(draft, draft[name]);
             };
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", end);
             window.addEventListener("pointercancel", end);
         });
+        // Der Tipp auf den Punkt soll nicht noch die Note darunter treffen
+        handle.addEventListener("click", (e) => e.stopPropagation());
         this.#layer.append(handle);
     }
 
@@ -823,6 +833,7 @@ export class PageView{
         // Bei Pause bleiben die Leisten stehen
         this.#open(state == "paused", false);
         this.#layout();
+        this.#showHandles();
     }
 
     /** @param {number|null} number Schlag beim Vorzählen, null = es geht los */
