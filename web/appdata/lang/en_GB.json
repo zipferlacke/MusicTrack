@@ -155,6 +155,7 @@
     "waits_hint": "It only moves on when you hit the right note",
     "listen": "Just listen",
     "listen_hint": "The piece plays for you, without microphone or score",
+    "perform": "Perform",
     "zoom": "Size of the music",
     "zoom_out": "Smaller",
     "zoom_in": "Larger",
@@ -448,7 +449,7 @@
     "sheets": "All your pieces are kept here. Use folders to sort them, for example by orchestra or year.\nTap the three dots to move, share or delete a piece.",
     "programme": "Drag the pieces into the right order. Once you start, they come up one after another.\nThe duration is based on the tempo set for each piece, without breaks between pieces.",
     "jam": "Everyone sees the same music and starts at the same time.\n**Join:** Enter the code or scan it with the camera.\n**Start:** You get a code for the others. Anyone missing a piece is sent it automatically.",
-    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Practise (own tempo):** It only moves on when you hit the right note. Good for learning new music at your own pace.\n**Just listen:** The piece plays for you, without microphone or score.",
+    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Practise (own tempo):** It only moves on when you hit the right note. Good for learning new music at your own pace.\n**Just listen:** The piece plays for you, without microphone or score.\n**Perform** (concerts only): Without microphone or score. After the last bar, the next piece is ready straight away.",
     "tuning": "This is the pitch A4 (a′) is tuned to. Feedback and playback both follow it.\n440 Hz is usual, many orchestras tune to 442 or 443 Hz.",
     "visible": "These parts are shown in the music.",
     "practise": "You get feedback on these parts. Choose your own instrument here.",
@@ -484,7 +485,7 @@
       "play": {
         "title": "Press play and play along",
         "short": "Choose your instrument, let the app listen, score points",
-        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music."
+        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music.\nSwipe left or right to turn pages, even without starting the piece. The frame in the bar at the bottom shows which part you are looking at."
       },
       "modes": {
         "title": "The three ways to practise",
@@ -504,7 +505,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Several pieces in a set order",
-        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Import** under Concerts and has everything in the right order."
+        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nIn a concert, **Perform** is selected by default: no microphone, no score, and after each piece the next one is ready. If you want to practise, choose **In time** at the top.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Import** under Concerts and has everything in the right order."
       },
       "pen": {
         "title": "Annotating with the pen",

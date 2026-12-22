@@ -155,6 +155,7 @@
     "waits_hint": "Det går inte vidare förrän du träffar tonen",
     "listen": "Bara lyssna",
     "listen_hint": "Stycket spelas upp för dig, utan mikrofon och poäng",
+    "perform": "Uppträdande",
     "zoom": "Noternas storlek",
     "zoom_out": "Mindre noter",
     "zoom_in": "Större noter",
@@ -448,7 +449,7 @@
     "sheets": "Här ligger alla dina stycken. Använd mappar för att sortera dem, till exempel efter orkester eller år.\nMed de tre prickarna kan du flytta, dela eller radera ett stycke.",
     "programme": "Dra styckena i rätt ordning. När du startar kommer de efter varandra.\nSpeltiden gäller för det tempo som är inställt för varje stycke, utan pauser mellan styckena.",
     "jam": "Alla ser samma noter och startar samtidigt.\n**Gå med:** Ange koden eller skanna den med kameran.\n**Starta:** Du får en kod till de andra. Om någon saknar ett stycke får de det automatiskt.",
-    "mode": "**I rytmen:** Du får en takts inräkning, sedan går tiden och du spelar med.\n**Öva (eget tempo):** Det går inte vidare förrän du träffar tonen. Bra när du vill lära dig nya noter i lugn och ro.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.",
+    "mode": "**I rytmen:** Du får en takts inräkning, sedan går tiden och du spelar med.\n**Öva (eget tempo):** Det går inte vidare förrän du träffar tonen. Bra när du vill lära dig nya noter i lugn och ro.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.\n**Uppträdande** (bara i konserter): Utan mikrofon och poäng. Efter sista takten ligger nästa stycke redo direkt.",
     "tuning": "Det här är tonhöjden som A4 (a′) är stämt till. Bedömningen och uppspelningen rättar sig efter den.\n440 Hz är vanligt, men många orkestrar stämmer till 442 eller 443 Hz.",
     "visible": "De här stämmorna visas i noterna.",
     "practise": "De här stämmorna bedöms. Välj ditt eget instrument här.",
@@ -484,7 +485,7 @@
       "play": {
         "title": "Spela upp och spela med",
         "short": "Välj instrument, låt appen lyssna, samla poäng",
-        "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek."
+        "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek.\nBläddra genom att svepa åt vänster eller höger, även utan att starta stycket. Ramen i fältet längst ner visar vilken del du ser."
       },
       "modes": {
         "title": "De tre sätten att öva",
@@ -504,7 +505,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flera stycken i fast ordning",
-        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning."
+        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nI en konsert är **Uppträdande** förvalt: utan mikrofon och poäng, och efter varje stycke ligger nästa redo. Vill du öva väljer du **I rytmen** högst upp.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning."
       },
       "pen": {
         "title": "Anteckningar med pennan",

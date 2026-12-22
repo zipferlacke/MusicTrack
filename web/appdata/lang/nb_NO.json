@@ -155,6 +155,7 @@
     "waits_hint": "Det går ikke videre før du treffer tonen",
     "listen": "Bare lytte",
     "listen_hint": "Stykket spilles av for deg, uten mikrofon og poeng",
+    "perform": "Opptreden",
     "zoom": "Størrelse på notene",
     "zoom_out": "Mindre noter",
     "zoom_in": "Større noter",
@@ -448,7 +449,7 @@
     "sheets": "Her ligger alle stykkene dine. Bruk mapper til å sortere dem, for eksempel etter orkester eller år.\nMed de tre prikkene kan du flytte, dele eller slette et stykke.",
     "programme": "Dra stykkene i riktig rekkefølge. Når du starter, kommer de etter hverandre.\nSpilletiden gjelder for tempoet som er valgt for hvert stykke, uten pauser mellom stykkene.",
     "jam": "Alle ser de samme notene og starter samtidig.\n**Bli med:** Skriv inn koden eller skann den med kameraet.\n**Start:** Du får en kode til de andre. Hvis noen mangler et stykke, får de det automatisk.",
-    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Øv (eget tempo):** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.",
+    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Øv (eget tempo):** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\n**Opptreden** (bare i konserter): Uten mikrofon og poeng. Etter siste takt ligger neste stykke klart med en gang.",
     "tuning": "Dette er tonehøyden A4 (a′) er stemt til. Vurderingen og avspillingen retter seg etter den.\n440 Hz er vanlig, men mange orkestre stemmer til 442 eller 443 Hz.",
     "visible": "Disse stemmene vises i notene.",
     "practise": "Disse stemmene blir vurdert. Velg ditt eget instrument her.",
@@ -484,7 +485,7 @@
       "play": {
         "title": "Spill av og spill med",
         "short": "Velg instrument, la appen lytte, samle poeng",
-        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene."
+        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene.\nBla ved å sveipe til venstre eller høyre, også uten å starte stykket. Rammen i feltet nederst viser hvilken del du ser."
       },
       "modes": {
         "title": "De tre øvemåtene",
@@ -504,7 +505,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flere stykker i fast rekkefølge",
-        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Importer** ved konsertene og får alt i riktig rekkefølge."
+        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nI en konsert er **Opptreden** valgt fra før: uten mikrofon og poeng, og etter hvert stykke ligger det neste klart. Vil du øve, velger du **I rytmen** øverst.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Importer** ved konsertene og får alt i riktig rekkefølge."
       },
       "pen": {
         "title": "Notater med pennen",

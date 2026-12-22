@@ -159,6 +159,7 @@
     "waits_hint": "Dalej dopiero wtedy, gdy trafisz w dźwięk",
     "listen": "Tylko słuchaj",
     "listen_hint": "Utwór jest odtwarzany, bez mikrofonu i bez punktów",
+    "perform": "Występ",
     "zoom": "Wielkość nut",
     "zoom_out": "Mniejsze nuty",
     "zoom_in": "Większe nuty",
@@ -458,7 +459,7 @@
     "sheets": "Tu są wszystkie twoje utwory. Możesz je uporządkować w folderach, na przykład według orkiestry lub roku.\nPod trzema kropkami przeniesiesz, udostępnisz lub usuniesz utwór.",
     "programme": "Przeciągnij utwory tak, aby były we właściwej kolejności. Po rozpoczęciu pojawiają się jeden po drugim.\nCzas trwania dotyczy tempa ustawionego w każdym utworze, bez przerw między utworami.",
     "jam": "Wszyscy widzą te same nuty i zaczynają jednocześnie.\n**Dołącz:** wpisz kod albo zeskanuj go aparatem.\n**Utwórz:** dostaniesz kod dla pozostałych. Jeśli komuś brakuje utworu, dostanie go automatycznie.",
-    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.",
+    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\n**Występ** (tylko w koncercie): bez mikrofonu i bez punktów. Po ostatnim takcie od razu czeka następny utwór.",
     "tuning": "Do tej wysokości nastrojony jest dźwięk A4 (a¹). Według niej działają ocena i odtwarzanie utworu.\nZwykle jest to 440 Hz, wiele orkiestr stroi do 442 lub 443 Hz.",
     "visible": "Te partie widać w nutach.",
     "practise": "Te partie są oceniane. Wybierz tu swój instrument.",
@@ -494,7 +495,7 @@
       "play": {
         "title": "Odtwarzanie i granie",
         "short": "Wybierz instrument, graj i zbieraj punkty",
-        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut."
+        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać."
       },
       "modes": {
         "title": "Trzy sposoby ćwiczenia",
@@ -514,7 +515,7 @@
       "concerts": {
         "title": "Koncerty",
         "short": "Kilka utworów w ustalonej kolejności",
-        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Importuj** i ma wszystko we właściwej kolejności."
+        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nW koncercie domyślnie wybrany jest **Występ**: bez mikrofonu i punktów, a po każdym utworze czeka już następny. Jeśli chcesz ćwiczyć, wybierz u góry **W rytmie**.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Importuj** i ma wszystko we właściwej kolejności."
       },
       "pen": {
         "title": "Notatki piórem",

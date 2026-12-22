@@ -7,12 +7,14 @@ export function initMode(engine, elm){
     // Zum Anhören geht der Ton von selbst an und danach wieder aus
     let wasSilent = false;
     const show = () => {
-        const isListening = engine.sheetData.options.mode == "listen";
+        // Beim Auftritt spielt man selbst, da soll das Gerät nicht von allein losspielen
+        const isListening = engine.mode == "listen" && !engine.inConcert;
         if(isListening != wasSilent && isListening != engine.options.sound){
             wasSilent = isListening;
             document.querySelector(".playVolume").click();
         }else if(!isListening) wasSilent = false;
-        elm.querySelectorAll("[data-mode]").forEach(button => button.setAttribute("aria-checked", button.dataset.mode == engine.sheetData.options.mode));
+        document.body.dataset.way = engine.mode;
+        elm.querySelectorAll("[data-mode]").forEach(button => button.setAttribute("aria-checked", button.dataset.mode == engine.mode));
     };
     elm.addEventListener("click", (e) => {
         const mode = e.target.closest("[data-mode]")?.dataset.mode;

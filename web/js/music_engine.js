@@ -58,6 +58,8 @@ export class MusicEngine extends EventTarget{
     /** @type {{id:string, n:string}[]} Alle Takte vom aktiven Stück */
     measures = [];
 
+    /** Modus, solange ein Konzert läuft, sonst null */
+    #concertMode = null;
     /** Laufender Timer für Vorzählen bzw. nächsten Schritt */
     #stepTimer = null;
 
@@ -405,14 +407,37 @@ export class MusicEngine extends EventTarget{
      */
     async setMode(mode){
         if(this.#isPlaying) return;
+        if(this.#concertMode){
+            // Gilt für das ganze Konzert und ändert nichts an den Einstellungen der Stücke
+            this.#concertMode = mode;
+            this.dispatchEvent(new CustomEvent("mode", {detail:mode}));
+            return;
+        }
         this.sheetData.options.mode = mode;
         this.dispatchEvent(new CustomEvent("mode", {detail:mode}));
         await this.db_helper.setSheetOptions(this.sheetData.sheetId, this.sheetData.options);
     }
 
-    /** In der gemeinsamen Probe spielen alle im Rhythmus */
+    /** @returns {"normal"|"learn"|"listen"} */
+    get mode(){
+        return this.#concertMode ?? this.sheetData.options.mode;
+    }
+
+    get inConcert(){
+        return this.#concertMode !== null;
+    }
+
+    /** Im Konzert geht es ohne Mikrofon und Punkte durch die Stücke, bis jemand etwas anderes wählt */
+    set inConcert(active){
+        if(active == this.inConcert) return;
+        this.#concertMode = active ? "listen" : null;
+        document.body.toggleAttribute("data-concert", active);
+        this.dispatchEvent(new CustomEvent("mode", {detail:this.mode}));
+    }
+
+    /** In der gemeinsamen Probe spielen alle im Rhythmus, nur im Konzert geht es auch da ohne Bewertung */
     get #isListening(){
-        return this.sheetData.options.mode == "listen" && !this.options.together;
+        return this.mode == "listen" && (!this.options.together || this.inConcert);
     }
 
     /**
@@ -420,7 +445,7 @@ export class MusicEngine extends EventTarget{
      * @returns {boolean}
      */
     #isLearning(){
-        return this.sheetData.options.mode == "learn" && !this.options.together;
+        return this.mode == "learn" && !this.options.together;
     }
 
     /**

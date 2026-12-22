@@ -4,7 +4,7 @@
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         gap: 0.5rem 1rem;
-        padding: 0.75rem 1rem;
+        padding: 0.375rem 0.5rem 0.375rem 1rem;
         border-radius: var(--br-default);
         background-color: hsl(from var(--clr-primary-600) h s l / 0.2);
         &[hidden] {
@@ -27,13 +27,13 @@
             justify-content: end;
             gap: 0.5rem;
             .button {
-                height: 2.75rem;
+                height: var(--input-height);
                 &[hidden] {
                     display: none;
                 }
             }
         }
-        @media screen and (max-width: 1200px) {
+        @media screen and (max-width: 700px) {
             .jam-actions {
                 grid-column: 1/-1;
                 justify-content: start;

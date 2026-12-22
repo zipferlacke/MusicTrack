@@ -36,18 +36,21 @@
                 grid-template-columns: auto minmax(0, 1fr) auto;
                 align-items: center;
                 gap: 0.75rem;
-                padding: 0.5rem;
+                padding: 0.25rem 0.5rem;
                 border-radius: var(--br-default);
                 background-color: var(--clr-neutral-100);
                 &[hidden]{display: none;}
                 .button{
-                    height: 2.75rem;
+                    height: var(--input-height);
                     &:disabled{opacity: 0.35; pointer-events: none;}
                 }
+                /* Name und Stück in einer Zeile, das lässt Platz für die Noten */
                 label{
-                    gap: 0.125rem;
-                    justify-items: center;
-                    text-align: center;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.125rem 0.75rem;
                     .concert-name{font-size: var(--fs-200);}
                     .select{max-width: 100%;}
                 }
@@ -103,7 +106,9 @@
                         &[aria-checked="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 600;}
                     }
                     /* In einer Session spielen alle im selben Rhythmus */
-                    body[data-jam] &{display: none;}
+                    body[data-jam]:not([data-concert]) &{display: none;}
+                    body[data-jam] & [data-mode="learn"]{display: none;}
+                    body:not([data-concert]) & .stage, body[data-concert] & .solo{display: none;}
                 }
                 .button {
                     height: var(--input-height);
@@ -139,6 +144,8 @@
                     }
                 }
             }
+            /* Beim Auftritt ist kein Platz für Übe-Tipps */
+            body[data-concert][data-way="listen"] & #practice{display: none !important;}
             #practice{
                 font-size: var(--fs-200);
                 display: grid;

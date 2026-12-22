@@ -155,6 +155,7 @@
     "waits_hint": "La suite ne vient que lorsque tu joues la bonne note",
     "listen": "Écouter seulement",
     "listen_hint": "Le morceau est joué pour toi, sans micro ni points",
+    "perform": "Sur scène",
     "zoom": "Taille de la partition",
     "zoom_out": "Plus petit",
     "zoom_in": "Plus grand",
@@ -448,7 +449,7 @@
     "sheets": "Tous tes morceaux se trouvent ici. Classe-les dans des dossiers, par exemple par orchestre ou par année.\nLes trois points permettent de déplacer, partager ou supprimer un morceau.",
     "programme": "Fais glisser les morceaux dans le bon ordre. Au démarrage, ils s’enchaînent l’un après l’autre.\nLa durée correspond au tempo réglé pour chaque morceau, sans les pauses entre les morceaux.",
     "jam": "Tout le monde voit les mêmes partitions et démarre en même temps.\n**Rejoindre :** saisis le code ou scanne-le avec l’appareil photo.\n**Créer :** tu reçois un code à donner aux autres. S’il manque un morceau à quelqu’un, il est envoyé automatiquement.",
-    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.",
+    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\n**Sur scène** (concerts seulement) : sans micro ni points. Après la dernière mesure, le morceau suivant est aussitôt prêt.",
     "tuning": "C’est la hauteur du la3 (A4). L’évaluation et le son du morceau s’y adaptent.\n440 Hz est la valeur courante, beaucoup d’orchestres s’accordent à 442 ou 443 Hz.",
     "visible": "Ces parties sont affichées dans la partition.",
     "practise": "Ces parties sont évaluées. Choisis ici ton propre instrument.",
@@ -484,7 +485,7 @@
       "play": {
         "title": "Lancer la lecture et jouer",
         "short": "Choisir l’instrument, jouer et marquer des points",
-        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition."
+        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée."
       },
       "modes": {
         "title": "Les trois façons de travailler",
@@ -504,7 +505,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Plusieurs morceaux dans un ordre fixe",
-        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre."
+        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre."
       },
       "pen": {
         "title": "Annoter au stylo",

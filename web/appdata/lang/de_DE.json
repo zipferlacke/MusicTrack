@@ -155,6 +155,7 @@
     "waits_hint": "Es geht erst weiter, wenn du den Ton triffst",
     "listen": "Nur hören",
     "listen_hint": "Das Stück spielt vor, ohne Mikrofon und ohne Punkte",
+    "perform": "Auftritt",
     "zoom": "Größe der Noten",
     "zoom_out": "Noten kleiner",
     "zoom_in": "Noten größer",
@@ -448,7 +449,7 @@
     "sheets": "Hier liegen alle deine Stücke. Mit Ordnern sortierst du sie, zum Beispiel nach Orchester oder Jahr.\nÜber die drei Punkte verschiebst, teilst oder löschst du ein Stück.",
     "programme": "Zieh die Stücke in die richtige Reihenfolge. Beim Starten kommen sie nacheinander.\nDie Dauer gilt für das Tempo, das beim Stück eingestellt ist, ohne Pausen zwischen den Stücken.",
     "jam": "Alle sehen dieselben Noten und starten gleichzeitig.\n**Beitreten:** Code eingeben oder mit der Kamera scannen.\n**Eröffnen:** Du bekommst einen Code für die anderen. Fehlt jemandem ein Stück, wird es automatisch ausgeteilt.",
-    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.",
+    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\n**Auftritt** (nur im Konzert): Ohne Mikrofon und Punkte. Nach dem letzten Takt liegt gleich das nächste Stück bereit.",
     "tuning": "Auf diese Tonhöhe ist das A4 (a′) gestimmt. Danach richten sich die Bewertung und das Vorspielen.\n440 Hz ist üblich, viele Orchester stimmen auf 442 oder 443 Hz.",
     "visible": "Diese Stimmen sind in den Noten zu sehen.",
     "practise": "Diese Stimmen werden bewertet. Wähle hier dein eigenes Instrument.",
@@ -484,7 +485,7 @@
       "play": {
         "title": "Abspielen und mitspielen",
         "short": "Instrument wählen, zuhören lassen, Punkte sammeln",
-        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße."
+        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße.\nBlättern geht mit einem Wisch nach links oder rechts, auch ohne das Stück zu starten. Der Rahmen im Balken unten zeigt, welcher Teil gerade zu sehen ist."
       },
       "modes": {
         "title": "Die drei Arten zu üben",
@@ -504,7 +505,7 @@
       "concerts": {
         "title": "Konzerte",
         "short": "Mehrere Stücke in fester Reihenfolge",
-        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Importieren** und hat alles in der richtigen Reihenfolge."
+        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nIm Konzert ist **Auftritt** voreingestellt: ohne Mikrofon und Punkte, und nach jedem Stück liegt gleich das nächste bereit. Willst du üben, wähle oben **Im Rhythmus**.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Importieren** und hat alles in der richtigen Reihenfolge."
       },
       "pen": {
         "title": "Notizen mit dem Stift",

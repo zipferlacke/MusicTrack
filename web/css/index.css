@@ -43,7 +43,7 @@
             gap: 0.5rem;
             .button {
                 height: auto;
-                min-height: 3.25rem;
+                min-height: 2.75rem;
             }
             .session-notes {
                 flex: 1 0 auto;

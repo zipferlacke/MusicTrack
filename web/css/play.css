@@ -146,9 +146,6 @@
                     background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0 0.3125rem, transparent 0.3125rem 0.5rem);
                     translate: -50% 0;
                 }
-                &[data-current] i {
-                    outline: 2px solid var(--clr-primary-700);
-                }
             }
             /* Bei vielen Seiten wird es eng: kleinere Lücken und keine Bildschirme mehr */
             &[data-many] {
@@ -166,6 +163,18 @@
             &[data-crowded] button:not(:nth-child(5n), :first-child, [data-current]) b {
                 visibility: hidden;
             }
+        }
+        /* Rahmen um den Bildschirm, der gerade zu sehen ist */
+        .strip-view {
+            position: absolute;
+            top: calc(0.75rem - 3px);
+            box-sizing: border-box;
+            height: calc(1.5rem + 6px);
+            min-width: 0.75rem;
+            border: 3px solid var(--clr-neutral-900);
+            border-radius: 0.5rem;
+            pointer-events: none;
+            transition: left 0.2s, width 0.2s;
         }
         .play-turn, .play-buttons {
             display: flex;
@@ -540,19 +549,6 @@
             }
             .controll {
                 margin-bottom: 0;
-            }
-        }
-        /* Quer passt die Session in eine Zeile, das lässt Platz für die Noten */
-        @media screen and (min-width: 1000px) {
-            #jamPanel {
-                padding-block: 0.375rem;
-                .jam-actions {
-                    grid-column: auto;
-                    flex-wrap: nowrap;
-                    .button {
-                        padding-inline: 0.75rem;
-                    }
-                }
             }
         }
         #practice {

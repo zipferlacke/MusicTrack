@@ -57,10 +57,16 @@ export async function initConcert(engine, db_helper, elm){
 
     const sheets = await db_helper.getAllSheetMetadata();
     const titles = concert.items.map(id => sheets.find(sheet => sheet.id === id)?.title ?? t("common.unknown"));
-    const bar = new ConcertBar(elm, async (index) => {
+    let current = Math.min(active.index, titles.length-1);
+    const open = async (index) => {
+        current = index;
         await db_helper.setActiveConcert({id:concert.id, index});
         bar.show({name:concert.name, titles, index});
         await engine.openSheet(concert.items[index]);
-    });
-    bar.show({name:concert.name, titles, index:Math.min(active.index, titles.length-1)});
+    };
+    const bar = new ConcertBar(elm, open);
+    bar.show({name:concert.name, titles, index:current});
+    engine.inConcert = true;
+    // Beim Auftritt liegt gleich das nächste Stück bereit
+    engine.addEventListener("finished", () => {if(engine.mode == "listen" && current < titles.length-1) open(current+1)});
 }

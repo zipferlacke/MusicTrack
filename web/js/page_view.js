@@ -97,6 +97,7 @@ export class PageView{
                 <button class="button play-where" data-play="overview" title="${t("play.show_all_pages")}"><strong></strong><small></small></button>
                 <div class="play-strip">
                     <div class="strip-pages"></div>
+                    <div class="strip-view" hidden></div>
                     <div class="strip-handle" data-mark="from" role="slider" tabindex="0" aria-label="${t("play.start_mark")}"></div>
                     <div class="strip-handle" data-mark="to" role="slider" tabindex="0" aria-label="${t("play.end_mark")}"></div>
                     <div class="strip-cursor" data-mark="cursor" role="slider" tabindex="0" aria-label="${t("play.cursor")}"></div>
@@ -129,6 +130,10 @@ export class PageView{
         engine.addEventListener("state", () => this.#onState());
         engine.addEventListener("section", ({detail}) => this.#onSection(detail));
         engine.addEventListener("cursor", ({detail}) => this.#onCursor(detail));
+        // Beim Auftritt bleibt die Ansicht zwischen den Stücken groß
+        engine.addEventListener("finished", () => {
+            if(engine.inConcert && engine.mode == "listen" && this.#isPaged) document.body.toggleAttribute("data-focus", true);
+        });
         engine.addEventListener("count", ({detail}) => this.#showCount(detail));
         engine.addEventListener("view", () => this.#applyView());
 
@@ -373,6 +378,7 @@ export class PageView{
         const screens = this.#split(begin, end);
         const index = Math.max(0, screens.findLastIndex(([first]) => first <= active));
         const [first, last] = screens[index];
+        this.#visible = [first, last];
         const next = screens[index+1];
         // Abstand einer Zeile zum oberen Rand ihres Bildschirms in px
         const offset = (system, start) => MARGIN + (this.#systems[system].top - this.#systems[start].top)*unit;
@@ -450,7 +456,9 @@ export class PageView{
     #turn(direction){
         if(!this.#isPaged || this.#isPlaying) return;
         const target = this.#systems[direction > 0 ? this.#visible[1]+1 : this.#visible[0]-1];
-        if(!target) return;
+        // Im Konzert geht es am Ende mit dem nächsten Stück weiter
+        if(!target) return this.#neighbour(direction)?.click();
+        this.#slide(direction);
         if(this.#isScrolling && direction < 0){
             // Eine Bildschirmhöhe nach oben, die bisher oberste Zeile steht dann unten
             const {unit, origin} = this.#scale();
@@ -458,6 +466,21 @@ export class PageView{
         }
         this.goTo(target.from, direction < 0);
         if(direction < 0) this.#anchorTop();
+    }
+
+    /**
+     * Knopf für das Stück davor oder danach im Konzert. In einer Session blättert jeder für sich, da wechselt nur der Knopf selbst.
+     * @returns {HTMLButtonElement|null}
+     */
+    #neighbour(direction){
+        if(this.#engine.options.together) return null;
+        return document.querySelector(`#concertBar:not([hidden]) [data-step="${direction}"]:not(:disabled)`);
+    }
+
+    /** Kurz hereinschieben, damit klar ist, in welche Richtung es ging */
+    #slide(direction){
+        if(this.#isScrolling || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        this.#notes.animate([{translate:`${direction*48}px 0`, opacity:0.3}, {translate:"0 0", opacity:1}], {duration:180, easing:"ease-out"});
     }
 
     /** Nach dem Zurückblättern zählt die oberste Zeile als aktuelle Stelle */
@@ -501,13 +524,20 @@ export class PageView{
                 <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:number(start)}))}"><i></i><b>${index+1}</b></button>`).join("");
         }
         this.#showScreens(strip);
+        const view = this.#elm.querySelector(".strip-view");
+        view.hidden = !this.#isPaged || this.#systems.length == 0;
+        if(!view.hidden){
+            const left = this.#stripX(this.#systems[this.#visible[0]].from);
+            view.style.left = `${left - 3}px`;
+            view.style.width = `${this.#stripX(this.#systems[this.#visible[1]].to, true) - left + 6}px`;
+        }
         [...strip.children].forEach((button, index) => {
             button.toggleAttribute("data-current", index == page);
             button.disabled = playing;
         });
         this.#showMarks();
-        this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#visible[0] == 0;
-        this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#visible[1] >= this.#systems.length-1;
+        this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#visible[0] == 0 && !this.#neighbour(-1);
+        this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#visible[1] >= this.#systems.length-1 && !this.#neighbour(1);
     }
 
     /** Gestrichelte Linien im Balken: hier fängt ein neuer Bildschirm an */
@@ -935,12 +965,13 @@ export class PageView{
 
         let start = null;
         this.#notes.addEventListener("pointerdown", (e) => {
-            // Mit dem Finger wird gerade gezeichnet
-            const drawing = this.#notes.hasAttribute("data-drawing") && this.#notes.style.touchAction == "none";
-            start = e.pointerType == "touch" && e.isPrimary && !drawing ? {x:e.clientX, y:e.clientY} : null;
+            // Beim Zeichnen blättert nur noch der Finger, und auch der nur, wenn ein Stift benutzt wird
+            const drawing = this.#notes.hasAttribute("data-drawing") && (e.pointerType != "touch" || this.#notes.style.touchAction == "none");
+            start = e.isPrimary && e.button === 0 && !drawing ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null;
         });
-        this.#notes.addEventListener("pointerup", (e) => {
-            if(!start || e.pointerType != "touch") return;
+        // Am Fenster, damit das Wischen auch zählt, wenn es neben den Noten endet
+        window.addEventListener("pointerup", (e) => {
+            if(e.pointerId !== start?.id) return;
             const [dx, dy] = [e.clientX - start.x, e.clientY - start.y];
             start = null;
             if(Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) this.#turn(dx < 0 ? 1 : -1);

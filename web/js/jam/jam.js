@@ -125,6 +125,11 @@ export class Jam{
         this.#engine.addEventListener("bpm", ({detail}) => {
             if(!this.#applying) this.#room.setBPM(detail);
         });
+        // Beim Auftritt geht es nach dem letzten Takt für alle gleich mit dem nächsten Stück weiter
+        this.#engine.addEventListener("finished", () => {
+            const {programme} = this.#room.state;
+            if(this.#room.isHost && this.#engine.inConcert && this.#engine.mode == "listen" && programme.index < programme.items.length-1) this.#room.goTo(programme.index+1);
+        });
         document.body.toggleAttribute("data-jam", true);
         this.#elm.panel.hidden = false;
         this.#elm.panel.addEventListener("click", (e) => this.#click(e.target.closest("[data-action]")?.dataset.action));
@@ -341,10 +346,17 @@ export class Jam{
                 <div class="jam-actions">
                     <button class="button" data-action="choose"><span class="msr">library_music</span>${t("jam.choose")}</button>
                     <button class="button" data-action="keep" hidden><span class="msr">playlist_add_check</span>${t("jam.keep")}</button>
-                    <button class="button" data-action="session"><span class="msr">qr_code_2</span>${t("jam.session")}</button>
                     <button class="button" data-action="leave"><span class="msr">logout</span>${t("jam.leave")}</button>
                 </div>`;
             document.querySelector(".app_content").toggleAttribute("data-empty", !this.#room.current);
+            const button = document.createElement("button");
+            button.className = "button";
+            button.dataset.shape = "square";
+            button.dataset.action = "session";
+            button.title = button.ariaLabel = t("jam.session");
+            button.innerHTML = `<span class="msr">qr_code_2</span>`;
+            button.addEventListener("click", () => this.#showSession());
+            document.querySelector("body>header").append(button);
         }
         const {state, code, current} = this.#room;
         const ready = state.members.filter(member => current && member.ready === current.hash).length;
@@ -359,6 +371,7 @@ export class Jam{
         window.musicTrackSession?.onChange?.();
         panel.querySelector(`[data-action="keep"]`).hidden = !state.programme?.name;
         document.querySelector(".app_content").toggleAttribute("data-empty", !current);
+        this.#engine.inConcert = Boolean(state.programme?.name);
         this.#bar.show(state.programme?.name ? {name:state.programme.name, titles:state.programme.items.map(({title}) => title), index:state.programme.index} : null);
     }
 
