@@ -50,6 +50,7 @@ const urlsToCache = [
     "js/share.js",
     "js/sw-functions.js",
     "js/types.js",
+    "js/tuning.js",
     "js/utils.js",
     "js/wake_lock.js",
     "js/libs/idb.js",

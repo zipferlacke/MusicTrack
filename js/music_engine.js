@@ -6,6 +6,7 @@ import { userDialog } from "/wuefl-libs/userDialog/userDialog.js";
 import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
+import {DEFAULT_TUNING, getTuning, setTuning, TUNING_RANGE, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import { escapeHtml } from "./utils.js";
@@ -826,7 +827,8 @@ export class MusicEngine extends EventTarget{
         }
         this.musicData.instrumentFontByStaff[staff]?.play(pitch, this.audioCTX.currentTime, {
             gain: 100 / 127,      // Velocity umrechnen (0 bis 1)
-            duration: pitchDuration / 1000
+            duration: pitchDuration / 1000,
+            cents: tuningCents()
         });
     }
 
@@ -876,9 +878,8 @@ export class MusicEngine extends EventTarget{
      * @returns {number}
      */
     #midiToFrequency(midiNoteNumber) {
-        const A4_FREQ = 440.0;
         const A4_MIDI = 69;
-        return A4_FREQ * Math.pow(2, (midiNoteNumber - A4_MIDI) / 12);
+        return getTuning() * Math.pow(2, (midiNoteNumber - A4_MIDI) / 12);
     }
 
     /**
@@ -1097,6 +1098,11 @@ export class MusicEngine extends EventTarget{
 
                     `).join(" ")}
                 </div>
+                <label>
+                    <h3 class="heading-3">Kammerton (A4 in Hz)</h3>
+                    <input type="number" name="tuning" min="${TUNING_RANGE.min}" max="${TUNING_RANGE.max}" step="0.1" value="${getTuning()}" placeholder="${DEFAULT_TUNING}" required>
+                    <small>Gilt für alle Stücke auf diesem Gerät. Üblich sind 440 bis 443.</small>
+                </label>
                 <label for="sheet_noteanalyse_method">
                     <h3 class="heading-3">Toncharakteristik</h3>
                     <select id="sheet_noteanalyse_method" name="noteAnalyse"><option value="holding">gleichmäßig</option><option value="declining">abfallend</option></select>
@@ -1163,6 +1169,7 @@ export class MusicEngine extends EventTarget{
             const data = dialogContent.data;
             console.log(data);
 
+            setTuning(data.tuning);
             this.sheetData.options.mode = data.mode;
             this.sheetData.options.skipRest = data.skipRest;
             this.sheetData.options.noteAnalyse = data.noteAnalyse;
