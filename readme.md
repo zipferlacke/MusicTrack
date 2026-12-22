@@ -28,6 +28,11 @@ Oder die Android App [MusicTrack](https://play.google.com/store/apps/details?id=
 Unter `native/` liegt eine Hülle mit Tauri. Sie lädt immer die Webseite, ein Update der Webseite ist also auch ein
 Update der App. Dazu kommen direkter Cloud-Zugriff und das Teilen-Menü. Mehr in [native/README.md](native/README.md).
 
+## Takte und Seiten
+Gezählt wird in Takten und Papierseiten, geblättert nach Bildschirm (`js/page_view.js`). Eine Seite kann also anderthalb
+Tablet-Ansichten lang sein, liegt aber auf jedem Gerät an denselben Takten. Die Seiten kommen aus den Umbrüchen in der
+Notendatei. Fehlen sie, teilt `js/paper_pages.js` die ganze Partitur auf A4 auf.
+
 ## Gemeinsame Probe
 Einer eröffnet, die anderen geben den Code ein oder scannen den QR-Code. Das geht in jedem aktuellen Browser, auch auf
 iPhone und iPad. Im selben WLAN sprechen die Geräte über WebRTC direkt miteinander, sonst über `api/jam.php`.

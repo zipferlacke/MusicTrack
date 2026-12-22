@@ -45,7 +45,8 @@
     body[data-jam] #practice {
         display: none !important;
     }
-    .app_content[data-empty] :is(.controll, #legend, .notes) {
+    .app_content[data-empty] :is(.controll, #legend, .notes),
+    .app_content[data-empty] ~ #playView {
         display: none !important;
     }
 

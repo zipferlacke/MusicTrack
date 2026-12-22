@@ -104,10 +104,13 @@ export class MusicSheet{
     }
 
     renderOverview(){
+        const {sheetElm} = this.#sheetData.htmlElemts;
+        const {paddingLeft, paddingRight} = getComputedStyle(sheetElm);
+        const width = sheetElm.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
         this.verovioToolkit.setOptions({
             breaks:"auto",
             pageHeight: 60000,
-            pageWidth:this.#sheetData.htmlElemts.sheetElm.clientWidth * 100/this.verovioToolkit.getOptions().scale,
+            pageWidth:Math.max(width, 100) * 100/this.verovioToolkit.getOptions().scale,
             adjustPageWidth: false,
             adjustPageHeight: true,
         });

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./css/app.css">
     <link rel="stylesheet" href="./css/ink.css">
     <link rel="stylesheet" href="./css/jam.css">
+    <link rel="stylesheet" href="./css/play.css">
     <link rel="manifest" href="./appdata/manifest.json">
     <script type="module" defer></script>
     <style class="no_analyse_css"></style>
@@ -47,7 +48,7 @@
 
             <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm">BPM</label>            
             <button class="button" data-shape="square" id="sheet_settings"><span class="msr">settings</span></button>
-            <button class="button" id="sheet_section" title="Abschnitt wählen"><span class="msr">select_all</span><span class="section_label">Alle Takte</span></button>
+            <button class="button" id="sheet_section" title="Abschnitt wählen"><span class="msr">select_all</span><span class="section_label">Ganzes Stück</span></button>
             <button class="button" data-shape="square" id="sheet_edit"><span class="msr">edit</span></button>
         </div>
         <div id="practice"></div>
@@ -58,6 +59,7 @@
             
         </ul>
     </main>
+    <div id="playView"></div>
     
     
     
@@ -65,6 +67,7 @@
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
         import {initSection} from "./js/section.js";
+        import {PageView} from "./js/page_view.js";
         import {initInkTools} from "./js/ink_tools.js";
         import {initPractice} from "./js/practice.js";
         import {Jam} from "./js/jam/jam.js";
@@ -107,7 +110,8 @@
 					e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
 				})
 
-                initSection(musicEngine, document.querySelector("#sheet_section"));
+                const pageView = new PageView(musicEngine, db_helper, document.querySelector(".notes"), document.querySelector("#playView"));
+                initSection(musicEngine, pageView, document.querySelector("#sheet_section"));
 
                 const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
                 for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);

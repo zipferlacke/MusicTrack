@@ -73,7 +73,7 @@ export function initInkTools(ink, elm){
         const {width, height} = elm.getBoundingClientRect();
         const margin = 8;
         elm.style.left = `${margin + settings.x*Math.max(0, innerWidth - width - 2*margin)}px`;
-        elm.style.top = `${margin + settings.y*Math.max(0, innerHeight - height - 2*margin)}px`;
+        elm.style.top = `${margin + settings.y*Math.max(0, freeHeight() - height - 2*margin)}px`;
     };
 
     const show = () => {
@@ -146,7 +146,7 @@ function makeMovable(elm, handle, settings, place, onTap=()=>{}){
         const {width, height} = elm.getBoundingClientRect();
         const share = (value, space) => space > 0 ? Math.min(1, Math.max(0, value/space)) : 0;
         settings.x = share(left - 8, innerWidth - width - 16);
-        settings.y = share(top - 8, innerHeight - height - 16);
+        settings.y = share(top - 8, freeHeight() - height - 16);
         place();
     };
     let drag = null;
@@ -183,6 +183,11 @@ function makeMovable(elm, handle, settings, place, onTap=()=>{}){
         moveTo(left + step[0], top + step[1]);
         save(settings);
     });
+}
+
+/** Die Leiste zum Blättern bleibt frei */
+function freeHeight(){
+    return innerHeight - (document.querySelector("#playView .play-bar")?.offsetHeight ?? 0);
 }
 
 function load(){

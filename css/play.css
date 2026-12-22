@@ -1,0 +1,504 @@
+@layer custom {
+    #playView {
+        --play-bar: 6rem;
+        [hidden] {
+            display: none !important;
+        }
+        .play-bar {
+            display: none;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 0.5rem 1.25rem;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: var(--play-bar);
+            padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+            background-color: var(--clr-neutral-100);
+            border-top: 1px solid var(--clr-neutral-300);
+        }
+        .play-where {
+            display: grid;
+            gap: 0;
+            justify-items: start;
+            align-content: center;
+            min-width: 11rem;
+            height: 4rem;
+            text-align: left;
+            background-color: transparent;
+            &:disabled {
+                pointer-events: none;
+            }
+            strong {
+                font-size: 1.5rem;
+                line-height: 1.2;
+                font-variant-numeric: tabular-nums;
+            }
+            small {
+                color: var(--clr-neutral-700);
+            }
+        }
+        .play-strip {
+            display: flex;
+            gap: 0.25rem;
+            button {
+                position: relative;
+                flex: 1 1 0;
+                display: grid;
+                justify-items: center;
+                min-width: 0;
+                padding: 0;
+                border: none;
+                background: none;
+                color: var(--text-color);
+                cursor: pointer;
+                &:disabled {
+                    pointer-events: none;
+                }
+                b {
+                    position: relative;
+                    display: grid;
+                    place-items: center;
+                    width: 100%;
+                    height: 2.25rem;
+                }
+                i {
+                    position: absolute;
+                    inset: 0 0 auto;
+                    height: 2.25rem;
+                    border-radius: 0.5rem;
+                    background: linear-gradient(to right, var(--clr-primary-500) var(--done, 0%), var(--clr-neutral-300) var(--done, 0%));
+                }
+                &[data-current] i {
+                    outline: 3px solid var(--clr-primary-700);
+                }
+                small {
+                    max-width: 100%;
+                    margin-top: 0.25rem;
+                    overflow: hidden;
+                    white-space: nowrap;
+                    color: var(--clr-neutral-700);
+                }
+            }
+            &[data-many] small {
+                display: none;
+            }
+        }
+        .play-turn, .play-buttons {
+            display: flex;
+            gap: 0.5rem;
+            .button {
+                width: 3rem;
+                height: 3rem;
+                &:disabled {
+                    opacity: 0.35;
+                    pointer-events: none;
+                }
+            }
+        }
+        .play-buttons {
+            display: none;
+            .button {
+                width: 4.25rem;
+                height: 4.25rem;
+                border-radius: 50%;
+                .msr {
+                    font-size: 2.25rem;
+                }
+            }
+            [data-play="stop"] {
+                background-color: var(--clr-primary-500);
+            }
+            [data-play="resume"] {
+                display: none;
+            }
+        }
+        &[data-state="paused"] {
+            [data-play="resume"] {
+                display: flex;
+            }
+            [data-play="pause"] {
+                display: none;
+            }
+        }
+
+        .play-top, .play-more {
+            display: none;
+            position: fixed;
+            z-index: 22;
+        }
+        .play-top {
+            inset: 0 0 auto;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.75rem;
+            padding: calc(0.5rem + env(safe-area-inset-top)) 1rem 0.5rem;
+            background-color: var(--clr-neutral-100);
+            box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
+            p {
+                margin: 0;
+            }
+            strong, small {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .button {
+                width: 2.75rem;
+                height: 2.75rem;
+            }
+        }
+        .play-more {
+            inset: auto 0 calc(var(--play-bar) + 1rem + env(safe-area-inset-bottom));
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            padding-inline: 1rem;
+            pointer-events: none;
+            .button {
+                height: 3rem;
+                pointer-events: auto;
+                box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.25);
+            }
+        }
+        &[data-open] {
+            .play-top {
+                display: grid;
+            }
+            .play-more {
+                display: flex;
+            }
+        }
+
+        .play-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1rem;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+            background-color: var(--clr-neutral-100);
+            border-top: 1px solid var(--clr-neutral-300);
+            label {
+                display: flex;
+                flex: none;
+                align-items: center;
+                gap: 0.5rem;
+                width: auto;
+                font-weight: 600;
+            }
+            input {
+                width: 5rem;
+                height: 2.75rem;
+                font-size: 1.25rem;
+                text-align: center;
+            }
+            .button {
+                height: 2.75rem;
+                &[type="submit"] {
+                    background-color: var(--clr-primary-500);
+                }
+            }
+            small {
+                color: var(--clr-neutral-700);
+            }
+        }
+
+        @media screen and (max-width: 1000px) {
+            .play-strip small {
+                display: none;
+            }
+        }
+        @media screen and (max-width: 700px) {
+            .play-bar {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+            .play-strip {
+                grid-row: 1;
+                grid-column: 1/-1;
+                button small, button b {
+                    display: none;
+                }
+                button, button i {
+                    height: 0.5rem;
+                }
+            }
+        }
+    }
+
+    /* Noten im Vollbild, solange gespielt wird */
+    body[data-playing] {
+        overflow: hidden;
+        .notes {
+            position: fixed;
+            inset: 0 0 calc(6rem + env(safe-area-inset-bottom));
+            z-index: 20;
+            box-sizing: border-box;
+            width: 100%;
+            height: auto;
+            background-color: var(--bg-default);
+        }
+        #playView .play-bar {
+            display: grid;
+            position: fixed;
+            inset: auto 0 0;
+            z-index: 21;
+        }
+        #playView .play-buttons {
+            display: flex;
+        }
+        #playView .play-turn {
+            display: none;
+        }
+        #noteDiagrams {
+            position: fixed;
+            inset: auto 0 calc(6.5rem + env(safe-area-inset-bottom));
+            z-index: 21;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            pointer-events: none;
+            svg {
+                width: min(18rem, 40vw);
+                height: auto;
+            }
+        }
+        /* Eine Pause nur für sich würde die anderen verlieren */
+        &[data-jam] #playView [data-play="pause"] {
+            display: none;
+        }
+    }
+    body[data-playing][data-view="line"] .notes {
+        display: grid;
+        align-content: center;
+    }
+    body[data-choosing] {
+        #playView .play-bar {
+            grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .controll, #practice, .app_content #practice {
+            display: none !important;
+        }
+        &[data-view="line"] #playView {
+            position: sticky;
+            bottom: 0;
+            z-index: 6;
+            width: 100%;
+        }
+    }
+
+    /* Bildschirmweise blättern */
+    body[data-view="pages"] {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 0;
+        height: 100dvh;
+        padding: 0;
+        overflow: hidden;
+        &>* {
+            width: 100%;
+        }
+        &>main {
+            grid-row: 2;
+        }
+        #playView {
+            grid-row: 3;
+        }
+        &>header {
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            .sheet_title {
+                font-size: 1.375rem;
+            }
+            .sheet_composer {
+                flex: 1;
+                min-width: 0;
+                margin: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                color: var(--clr-neutral-700);
+            }
+        }
+        .app_content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-height: 0;
+            padding-bottom: 0;
+            overflow-y: auto;
+            &>*:not(.notes) {
+                flex: none;
+            }
+            &>*:not(.notes, #inkTools) {
+                margin-inline: 1rem;
+            }
+            .controll {
+                margin-bottom: 0;
+            }
+        }
+        #practice {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .notes {
+            position: relative;
+            flex: 1 1 12rem;
+            box-sizing: border-box;
+            min-height: 12rem;
+            padding: 0 1rem;
+            overflow: hidden !important;
+            touch-action: pinch-zoom;
+            /* Damit sich auch die letzte Zeile ganz nach oben holen lässt */
+            &>svg {
+                margin-bottom: 100dvh;
+            }
+            &[data-tall] {
+                overflow-y: auto !important;
+                touch-action: pan-y pinch-zoom;
+            }
+        }
+        &[data-playing] .notes {
+            position: fixed;
+            &>svg {
+                margin-bottom: 0;
+            }
+        }
+        #playView .play-bar {
+            display: grid;
+        }
+        #legend {
+            display: none;
+        }
+        .app_content[data-state="review"] #legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem 1.25rem;
+            margin-block: 0;
+            padding: 0;
+            font-size: var(--fs-200);
+            li {
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+        /* Ein Tipp neben die Noten schafft Platz */
+        &[data-focus] {
+            &>header, #jamPanel, #concertBar, .controll, #practice, .app_content #practice {
+                display: none !important;
+            }
+        }
+    }
+    body[data-choosing][data-view="pages"] #playView .play-where {
+        pointer-events: none;
+    }
+
+    .notes {
+        position: relative;
+        .bg_measure {
+            fill: transparent;
+            stroke: none !important;
+            pointer-events: all;
+        }
+        g.measure.now>.bg_measure {
+            fill: var(--clr-info-500);
+            opacity: 0.18;
+        }
+        g.measure.chosen>.bg_measure {
+            fill: var(--clr-primary-500);
+            opacity: 0.35;
+        }
+        /* Taktnummern am Zeilenanfang, daran orientieren sich alle */
+        g.mNum text, g.mNum tspan {
+            font-size: 420px;
+            font-style: normal;
+            font-weight: 700;
+        }
+        .page_mark {
+            font-size: 320px;
+            font-weight: 600;
+            fill: var(--clr-primary-800);
+        }
+        .page-layer {
+            position: absolute;
+            inset: 0 auto auto 0;
+            width: 100%;
+            height: 0;
+        }
+        .page-ahead {
+            position: absolute;
+            inset: 0 0 auto;
+            box-sizing: border-box;
+            border-bottom: 3px solid var(--clr-primary-700);
+            background-color: hsl(from var(--clr-primary-500) h s l / 0.12);
+            pointer-events: none;
+            span {
+                position: absolute;
+                right: 1rem;
+                bottom: 0;
+                translate: 0 50%;
+                padding: 0.125rem 0.875rem;
+                border-radius: 1rem;
+                background-color: var(--clr-primary-800);
+                color: var(--clr-neutral-50);
+                font-weight: 600;
+            }
+        }
+        .section-handle {
+            position: absolute;
+            z-index: 2;
+            width: 1.75rem;
+            height: 1.75rem;
+            border: 3px solid var(--clr-neutral-50);
+            border-radius: 50%;
+            background-color: var(--clr-primary-700);
+            box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.4);
+            translate: -50% -50%;
+            touch-action: none;
+            cursor: grab;
+            /* Mehr Fläche für den Finger */
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -0.75rem;
+            }
+        }
+    }
+
+    dialog:has(.paper-pages) {
+        width: min(75rem, 96vw);
+        max-width: none;
+    }
+    .paper-pages {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+        gap: 1rem;
+        .button {
+            display: grid;
+            gap: 0.5rem;
+            height: auto;
+            padding: 0.5rem;
+            background-color: transparent;
+            &[data-current] {
+                background-color: var(--clr-primary-500);
+            }
+            img {
+                width: 100%;
+                aspect-ratio: 210/297;
+                object-fit: contain;
+                border-radius: 0.5rem;
+                background-color: white;
+            }
+            strong {
+                display: block;
+            }
+        }
+    }
+}

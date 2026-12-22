@@ -6,6 +6,7 @@ import { userDialog } from "/wuefl-libs/userDialog/userDialog.js";
 import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
+import {getView, setView} from "./page_view.js";
 import {DEFAULT_TUNING, getTuning, setTuning, TUNING_RANGE, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
@@ -27,7 +28,7 @@ export class MusicEngine extends EventTarget{
     /**
      * @type {{sound:Boolean, analyse:Boolean, state:"idle"|"running"|"paused"|"waiting"|"review"|"edit", playIndex:number, edit:boolean, load:boolean, listinigQualityMs:number, centOptions:{analyseRadius:number,yellowRadius:number, greenRadius:number}}}
      */
-    options = {sound:false, analyse:true, together:false, state:"idle", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
+    options = {sound:false, analyse:true, together:false, state:"idle", view:"line", playIndex:0, edit:false, load:true, loadingScreen:[], centOptions:{analyseRadius:75, yellowRadius:25, greenRadius:10}, listinigQualityMs:25}
     /** Hält beim Spielen den Bildschirm an */
     #wakeLock = new ScreenWakeLock();
 
@@ -141,7 +142,10 @@ export class MusicEngine extends EventTarget{
                 this.dispatchEvent(new CustomEvent("ink"));
             }
         });
-        this.musicSheet.onRender = () => this.ink.draw();
+        this.musicSheet.onRender = () => {
+            this.ink.draw();
+            this.dispatchEvent(new CustomEvent("render"));
+        };
 	}
 
     /**
@@ -209,12 +213,22 @@ export class MusicEngine extends EventTarget{
             timer = setTimeout(() => {
                 const current = this.sheetData.htmlElm.sheetNotes.clientWidth;
                 if(current == width || !this.musicSheet.verovioToolkit) return;
-                if(["running", "waiting", "paused"].includes(this.options.state)) return;
+                // Beim Spielen in einer Zeile spielt die Breite keine Rolle
+                if(this.#isPlaying && this.options.view != "pages") return;
                 width = current;
-                this.musicData.timestamps = this.musicSheet.renderOverview();
-                this.#markSection();
+                this.refresh();
             }, 200);
         }).observe(this.sheetData.htmlElm.sheetNotes);
+    }
+
+    get #isPlaying(){
+        return ["running", "waiting", "paused"].includes(this.options.state);
+    }
+
+    /** Bricht die Noten neu um, auch mitten im Spielen */
+    refresh(){
+        this.musicData.timestamps = this.musicSheet.renderOverview();
+        this.#markSection();
     }
 
     /**
@@ -402,7 +416,8 @@ export class MusicEngine extends EventTarget{
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
-            this.musicData.timestamps = this.musicSheet.renderPlay();
+            this.#setState("running");
+            this.musicData.timestamps = this.options.view == "pages" ? this.musicSheet.renderOverview() : this.musicSheet.renderPlay();
             [...this.sheetData.htmlElm.sheetNotes.querySelectorAll(`.note`)].map(noteElm => noteElm?.style.removeProperty('--note-color'));
             this.sheetData.style.notesValidationCss.textContent = "";
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
@@ -574,9 +589,8 @@ export class MusicEngine extends EventTarget{
         if(this.options.analyse) await this.micAnalyser?.stopListinig();
         clearInterval(this.sheetData.intervallAnalyse);
         if(!this.musicSheet.verovioToolkit) return;
-        this.musicData.timestamps = this.musicSheet.renderOverview();
-        this.#markSection();
-        this.sheetData.htmlElm.sheetNotes.dataset.playing = false
+        this.sheetData.htmlElm.sheetNotes.dataset.playing = false;
+        this.refresh();
     }
 
     /**
@@ -861,6 +875,8 @@ export class MusicEngine extends EventTarget{
 
     
     #scrollToNote(noteId) {
+        this.dispatchEvent(new CustomEvent("position", {detail:noteId}));
+        if(this.options.view == "pages") return;
         const noteElement = this.sheetData.htmlElm.sheetNotes.querySelector(`[id="${noteId}"]`);
         
         if (noteElement) {
@@ -1067,6 +1083,10 @@ export class MusicEngine extends EventTarget{
                 <h3>Feedback anzeigen</h3>
                 <input type="checkbox" name="showReview" data-shape="toggle" ${this.sheetData.options.showReview?"checked":""}>
             </label>
+            <label for="sheet_view">
+                <h3 class="heading-3">Ansicht</h3>
+                <select id="sheet_view" name="view"><option value="auto">automatisch</option><option value="pages">Seiten zum Blättern</option><option value="line">Durchlaufende Zeile</option></select>
+            </label>
             <label for="sheet_mode">
                 <h3 class="heading-3">Spielmodus</h3>
                 <select id="sheet_mode" name="mode"><option value="normal">Normal</option><option value="learn">Lernen</option></select>
@@ -1111,6 +1131,7 @@ export class MusicEngine extends EventTarget{
         `;
         const onInsertFunc = () =>{
             document.querySelector('#sheet_mode').value = this.sheetData.options.mode;
+            document.querySelector('#sheet_view').value = getView();
             document.querySelector('#sheet_noteanalyse_method').value = this.sheetData.options.noteAnalyse;
             document.querySelector('#sheet_skipRest_method').value = this.sheetData.options.skipRest;
     
@@ -1123,6 +1144,9 @@ export class MusicEngine extends EventTarget{
                 title:"Instrumente analysieren",
             });
             
+            selctpicker.create(document.querySelector("#sheet_view"), {
+                title:"Ansicht wählen",
+            });
             selctpicker.create(document.querySelector("#sheet_mode"), {
                 title:"Abspiel Modus wählen ",
             });
@@ -1170,6 +1194,8 @@ export class MusicEngine extends EventTarget{
             console.log(data);
 
             setTuning(data.tuning);
+            setView(data.view);
+            this.dispatchEvent(new CustomEvent("view"));
             this.sheetData.options.mode = data.mode;
             this.sheetData.options.skipRest = data.skipRest;
             this.sheetData.options.noteAnalyse = data.noteAnalyse;

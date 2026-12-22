@@ -181,11 +181,14 @@ export class InkLayer{
         const lines = this.#resolve(stroke);
         if(lines.length == 0) return;
         const unit = lines[0].unit;
-        const path = document.createElementNS(SVG, "path");
-        path.classList.add(`ink-${stroke.tool}`);
-        this.#style(path, stroke.tool, stroke.color, stroke.width*unit);
-        path.setAttribute("d", lines.map(({points}) => stroke.tool == "pen" ? penOutline(points, stroke.width*unit) : polyline(points)).join(" "));
-        this.#layer.append(path);
+        // Je Notenzeile ein Pfad, weil sich die Zeilen beim Blättern einzeln verschieben
+        for(const {points} of lines){
+            const path = document.createElementNS(SVG, "path");
+            path.classList.add(`ink-${stroke.tool}`);
+            this.#style(path, stroke.tool, stroke.color, stroke.width*unit);
+            path.setAttribute("d", stroke.tool == "pen" ? penOutline(points, stroke.width*unit) : polyline(points));
+            this.#layer.append(path);
+        }
         this.#drawn.set(stroke.id, {points:lines.flatMap(({points}) => points), radius:Math.max(unit, stroke.width*unit/2)});
     }
 
