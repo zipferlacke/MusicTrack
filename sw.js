@@ -1,7 +1,7 @@
 const APP_VERSION = 'v1.1.0';
 const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json"];
 
-// Alles, was die App ohne Netz braucht (Probe über Bluetooth, native App).
+// Alles, was die App ohne Netz braucht (Probe ohne Internet, native App).
 // Neue Dateien hier eintragen, tools/check-offline.mjs prüft die Liste.
 // Was hier fehlt, landet beim ersten Aufruf im Cache.
 const urlsToCache = [
@@ -27,12 +27,15 @@ const urlsToCache = [
     "js/index.js",
     "js/ink.js",
     "js/ink_tools.js",
-    "js/jam/bluetooth_transport.js",
     "js/jam/clock.js",
     "js/jam/frames.js",
     "js/jam/jam.js",
+    "js/jam/peer.js",
+    "js/jam/qr.js",
     "js/jam/room.js",
     "js/jam/server_transport.js",
+    "js/jam/signal.js",
+    "js/jam/transport.js",
     "js/menu.js",
     "js/music_db.js",
     "js/music_digramms.js",
@@ -49,6 +52,7 @@ const urlsToCache = [
     "js/utils.js",
     "js/wake_lock.js",
     "js/libs/idb.js",
+    "js/libs/jsQR.js",
     "js/libs/soundfont-player.min.js",
     "js/libs/node_modules/verovio/dist/verovio.mjs",
     "js/libs/node_modules/verovio/dist/verovio-module.mjs",

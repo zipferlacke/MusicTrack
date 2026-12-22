@@ -16,16 +16,6 @@ export function callNative(command, args={}){
     return tauri.invoke(`plugin:musictrack|${command}`, args);
 }
 
-/**
- * Kanal, über den die native App laufend Daten schickt
- * @param {(message:*)=>void} onMessage
- */
-export function nativeChannel(onMessage){
-    const channel = new tauri.Channel();
-    channel.onmessage = onMessage;
-    return channel;
-}
-
 /** @param {Uint8Array} bytes */
 export function toBase64(bytes){
     let text = "";

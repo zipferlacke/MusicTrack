@@ -1,6 +1,8 @@
 import {RoomClock} from "./clock.js";
 
 const POLL_MS = 700;
+/** Bei direkter Verbindung ist der Server nur noch die Reserve */
+const SLOW_POLL_MS = 5000;
 const MAX_FAILURES = 25;
 
 async function call(data){
@@ -18,8 +20,8 @@ async function call(data){
  * Verbindung über das Internet. Alle fragen den Server regelmäßig nach neuen Nachrichten.
  */
 export class ServerTransport{
-    /** Vorlauf vor dem Start, damit die Nachricht überall rechtzeitig ankommt */
-    minLead = 3500;
+    /** Seltener nachfragen */
+    slow = false;
     onMessage = () => {};
     onClose = () => {};
     #access;
@@ -88,7 +90,7 @@ export class ServerTransport{
                 }
             }
             if(!this.#closed) this.#loop(failures);
-        }, POLL_MS);
+        }, this.slow ? SLOW_POLL_MS : POLL_MS);
     }
 
     async #poll(){

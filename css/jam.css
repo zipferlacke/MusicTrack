@@ -67,6 +67,18 @@
             height: 2.75rem;
             text-align: left;
         }
+        .jam-join {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 0.75rem;
+            .jam-field {
+                flex: 1 1 10rem;
+            }
+            .button {
+                height: 2.75rem;
+            }
+        }
         [name="code"] {
             text-transform: uppercase;
             letter-spacing: 0.2em;
@@ -98,8 +110,24 @@
         justify-items: center;
         gap: 0.5rem;
         text-align: center;
+        .jam-error {
+            color: var(--clr-danger-600);
+            font-weight: 600;
+        }
+        .jam-camera {
+            width: min(24rem, 100%);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 1rem;
+            background-color: black;
+        }
         .jam-qr {
-            width: min(16rem, 60vw);
+            /* Heller Rand gehört zum QR-Code, sonst finden ihn manche Kameras nicht */
+            box-sizing: border-box;
+            width: min(22rem, 100%, 50dvh);
+            padding: 0.75rem;
+            border-radius: 1rem;
+            background-color: white;
             aspect-ratio: 1;
             :is(div, canvas) {
                 width: 100%;

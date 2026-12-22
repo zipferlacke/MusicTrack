@@ -114,12 +114,15 @@
                 initPractice(musicEngine, document.querySelector("#practice"));
 
                 const probe = new URLSearchParams(location.search).get("probe");
+                // Einladung ohne Internet steht hinter dem #, sie gilt nur einmal
+                const invitation = location.hash.slice(1);
+                if(invitation) history.replaceState(null, "", location.pathname + location.search);
                 if(probe !== null){
                     document.querySelector(".app_content").toggleAttribute("data-empty", true);
                     await db_helper.setActiveFileId(null);
                     await musicEngine.init({allowEmpty:true});
                     jam = new Jam(musicEngine, db_helper, {panel:document.querySelector("#jamPanel"), bar:document.querySelector("#concertBar")});
-                    if(!await jam.open(probe)) window.location.replace("index.html");
+                    if(!await jam.open(probe || invitation)) window.location.replace("index.html");
                     return;
                 }
 

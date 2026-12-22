@@ -1,5 +1,5 @@
 /**
- * Zerlegt Nachrichten in kleine Pakete für Bluetooth und setzt sie wieder zusammen.
+ * Zerlegt Nachrichten in kleine Pakete für die direkte Verbindung und setzt sie wieder zusammen.
  * Paket: [Kennzeichen, laufende Nummer, Daten …]. Steuerbefehle und Noten laufen auf getrennten
  * Bahnen, damit ein Start nicht auf eine große Datei warten muss.
  */

@@ -20,7 +20,7 @@ const MAX_SHEET_CHARS = 60_000_000;
 
 /**
  * Eine gemeinsame Probe. Der Probenleiter hält den Stand, alle anderen schicken Wünsche an ihn.
- * Bedienen darf jeder. Meldet "state" und "closed".
+ * Bedienen darf jeder. Meldet "state", "status" (Art der Verbindung) und "closed".
  */
 export class JamRoom extends EventTarget{
     #transport;
@@ -37,7 +37,7 @@ export class JamRoom extends EventTarget{
     state = {rev:0, members:[], programme:null, section:null, bpm:null, play:{id:0, running:false, startAt:0}};
 
     /**
-     * @param {object} transport ServerTransport, BluetoothHost oder BluetoothClient
+     * @param {object} transport siehe transport.js
      * @param {object} param1
      * @param {string} param1.name Name, den die anderen sehen
      * @param {{load:(hash:string)=>Promise<string|null>, save:(hash:string, data:string)=>Promise<void>}} param1.store Lokale Noten
@@ -49,6 +49,8 @@ export class JamRoom extends EventTarget{
         this.#store = store;
         transport.onMessage = (message, from) => this.#receive(message, from).catch(error => console.error("Probe:", error));
         transport.onClose = (reason) => this.#closed(reason);
+        transport.onStatus = () => this.dispatchEvent(new CustomEvent("status"));
+        transport.onLeft = (id) => this.#update(state => {state.members = state.members.filter(member => member.id !== id)});
     }
 
     get isHost(){
@@ -57,6 +59,16 @@ export class JamRoom extends EventTarget{
 
     get code(){
         return this.#transport.code;
+    }
+
+    /** Anzahl der direkten Verbindungen im selben Netz */
+    get direct(){
+        return this.#transport.direct;
+    }
+
+    /** Einladung per QR-Code ohne Internet, siehe Transport.invite */
+    invite(){
+        return this.#transport.invite();
     }
 
     get current(){

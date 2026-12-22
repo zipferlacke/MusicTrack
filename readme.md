@@ -28,8 +28,18 @@ Oder die Android App [MusicTrack](https://play.google.com/store/apps/details?id=
 Unter `native/` liegt eine Hülle mit Tauri. Sie lädt immer die Webseite, ein Update der Webseite ist also auch ein
 Update der App. Dazu kommen Bluetooth-Proben, direkter Cloud-Zugriff und das Teilen-Menü. Mehr in [native/README.md](native/README.md).
 
+## Gemeinsame Probe
+Einer eröffnet, die anderen geben den Code ein oder scannen den QR-Code. Das geht in jedem aktuellen Browser, auch auf
+iPhone und iPad. Im selben WLAN sprechen die Geräte über WebRTC direkt miteinander, sonst über `api/jam.php`.
+
+Ganz ohne Internet reicht ein gemeinsames WLAN oder ein Hotspot. Dann wird jedes Gerät einzeln gekoppelt: Einladung
+scannen, Antwort zurückscannen. MusicTrack muss dafür vorher einmal mit Internet geöffnet worden sein.
+
+Klappt die direkte Verbindung nicht, liegt es meist an der fehlenden Mikrofon-Freigabe (ohne sie verrät der Browser seine
+Adresse im WLAN nicht), an der iOS-Einstellung „Lokales Netzwerk“ oder an einem Gäste-WLAN, das Geräte voneinander trennt.
+
 ## Server
-`api/webdav.php` (Cloud lesen) und `api/jam.php` (gemeinsame Probe über das Internet) brauchen PHP ab 8.1 mit `curl`.
+`api/webdav.php` (Cloud lesen) und `api/jam.php` (Vermittlung für die gemeinsame Probe) brauchen PHP ab 8.1 mit `curl`.
 Ohne PHP läuft alles andere weiter.
 
 ## Technische Basis

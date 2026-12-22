@@ -2,11 +2,12 @@ import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
 import {ConcertBar} from "../concert_bar.js";
 import {FileHelper} from "../music_metadata_extender.js";
-import {isNative} from "../native.js";
 import {escapeHtml, hashText, searchable} from "../utils.js";
-import {BluetoothClient, BluetoothHost, canHostBluetooth, canJoinBluetooth, scanForHosts} from "./bluetooth_transport.js";
+import {hasWebRTC} from "./peer.js";
+import {scanQr, showQr} from "./qr.js";
 import {JamRoom} from "./room.js";
 import {ServerTransport} from "./server_transport.js";
+import {Transport} from "./transport.js";
 
 const NAME_KEY = "musictrack-jam-name";
 const FOLDER = "Proben";
@@ -100,6 +101,7 @@ export class Jam{
         await this.#engine.audioCTX.resume();
         this.#room = new JamRoom(transport, {name:localStorage.getItem(NAME_KEY) || "Gast", store:this.#store});
         this.#room.addEventListener("state", () => this.#apply());
+        this.#room.addEventListener("status", () => {if(this.#elm.panel.firstElementChild) this.#showPanel()});
         this.#room.addEventListener("closed", ({detail}) => this.#end(detail));
         try{
             await this.#room.open();
@@ -230,12 +232,20 @@ export class Jam{
         }
         const {state, code, current} = this.#room;
         const ready = state.members.filter(member => current && member.ready === current.hash).length;
-        panel.querySelector(".jam-title").textContent = code ? `Probe ${code}` : "Probe über Bluetooth";
-        panel.querySelector(".jam-members").textContent = `${state.members.map(({name}) => name).join(", ")}${current ? ` · ${ready} von ${state.members.length} bereit` : ""}`;
-        panel.querySelector(`[data-action="invite"]`).hidden = !code;
+        panel.querySelector(".jam-title").textContent = code ? `Probe ${code}` : "Probe ohne Internet";
+        panel.querySelector(".jam-members").textContent = `${state.members.map(({name}) => name).join(", ")}${current ? ` · ${ready} von ${state.members.length} bereit` : ""}${this.#connectionText()}`;
+        // Ohne Raumcode kann nur der Probenleiter koppeln
+        panel.querySelector(`[data-action="invite"]`).hidden = !code && !this.#room.isHost;
         panel.querySelector(`[data-action="keep"]`).hidden = !state.programme?.name;
         document.querySelector(".app_content").toggleAttribute("data-empty", !current);
         this.#bar.show(state.programme?.name ? {name:state.programme.name, titles:state.programme.items.map(({title}) => title), index:state.programme.index} : null);
+    }
+
+    #connectionText(){
+        const {direct, isHost, state} = this.#room;
+        if(!isHost) return direct ? " · direkt verbunden" : " · über das Internet";
+        const others = state.members.length - 1;
+        return others > 0 ? ` · ${Math.min(direct, others)} von ${others} direkt verbunden` : "";
     }
 
     async #click(action){
@@ -302,36 +312,109 @@ export class Jam{
     }
 
     async #invite(){
-        const link = new URL(`app.html?probe=${this.#room.code}`, location.href).href;
+        if(!this.#room.code) return await this.#pairNext();
         await userDialog({
             title:"Einladen",
-            content:`<div class="jam-invite"><div class="jam-qr" data-content="${escapeHtml(link)}"></div><p>Code</p><strong>${this.#room.code}</strong><p>QR-Code scannen oder in MusicTrack unter „Gemeinsame Probe“ den Code eingeben.</p></div>`,
+            content:`<div class="jam-invite"><div class="jam-qr"></div><p>Code</p><strong>${this.#room.code}</strong><p>QR-Code scannen oder in MusicTrack unter „Gemeinsame Probe“ den Code eingeben.</p></div>`,
             confirmText:"Fertig",
             onlyConfirm:true,
+            onInsert:(id) => showQr(document.getElementById(id).querySelector(".jam-qr"), new URL(`app.html?probe=${this.#room.code}`, location.href).href)
+        });
+    }
+
+    /**
+     * Probenleiter ohne Internet: Code zeigen, Antwort scannen, nächstes Gerät
+     */
+    async #pairNext(error=""){
+        let invite;
+        try{
+            invite = await this.#room.invite();
+        }catch(problem){
+            showBanner(escapeHtml(problem.message), "error", 6000);
+            return;
+        }
+        const link = new URL("app.html?probe", location.href);
+        link.hash = invite.text;
+        const shown = await userDialog({
+            title:"Gerät koppeln",
+            content:`<div class="jam-invite">${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}<div class="jam-qr"></div><p><b>1.</b> Das andere Gerät scannt diesen Code unter „Gemeinsame Probe“, „Beitreten“.</p><p><b>2.</b> Danach zeigt es selbst einen Code. Den scannst du mit „Antwort scannen“.</p></div>`,
+            confirmText:"Antwort scannen",
+            onInsert:(id) => showQr(document.getElementById(id).querySelector(".jam-qr"), link.href)
+        });
+        if(!shown.submit) return invite.cancel();
+
+        const answer = await this.#askScan("Antwort scannen", (text) => /^a_/.test(text) ? text : null);
+        if(!answer) return invite.cancel();
+        try{
+            await invite.accept(answer);
+        }catch(problem){
+            invite.cancel();
+            return await this.#pairNext(problem.message);
+        }
+        const next = await userDialog({title:"Verbunden", content:"<p>Das Gerät ist dabei. Soll noch eins dazukommen?</p>", confirmText:"Nächstes Gerät"});
+        if(next.submit) await this.#pairNext();
+    }
+
+    /**
+     * Kamera öffnen, bis ein passender Code im Bild ist
+     * @param {string} title
+     * @param {(text:string)=>string|null} pick Holt das Gesuchte aus dem Code, null = passt nicht
+     * @returns {Promise<string|null>} null = abgebrochen
+     */
+    async #askScan(title, pick){
+        let found = null;
+        let stop = () => {};
+        let done = false;
+        await userDialog({
+            title,
+            content:`<div class="jam-invite"><video class="jam-camera" muted playsinline></video><p class="jam-scan-hint" role="status">Kamera auf den QR-Code halten.</p></div>`,
+            confirmText:"Abbrechen",
+            onlyConfirm:true,
             onInsert:async (id) => {
+                const dialog = document.getElementById(id);
+                const hint = dialog.querySelector(".jam-scan-hint");
                 try{
-                    const {default:QRCodes} = await import("/wuefl-libs/qrcode/qrcode-min.js");
-                    const target = document.getElementById(id).querySelector(".jam-qr");
-                    // qrcode-min.js liest „obj“ statt „qrcodeObj“. Kann weg, sobald das in den wuefl-libs behoben ist.
-                    globalThis.obj = target;
-                    QRCodes([target]);
-                }catch(error){
-                    console.warn("QR-Code nicht verfügbar:", error);
+                    stop = await scanQr(dialog.querySelector("video"), (text) => {
+                        found = pick(text);
+                        if(found) dialog.querySelector(".dialog_submit").click();
+                        else hint.textContent = "Dieser Code gehört nicht zu dieser Probe.";
+                        return Boolean(found);
+                    });
+                    // Schon abgebrochen, während die Kamera noch startete
+                    if(done) stop();
+                }catch(problem){
+                    hint.textContent = problem.message;
                 }
             }
         });
+        done = true;
+        stop();
+        return found;
     }
 
     /* ===== Eröffnen und beitreten ===== */
 
+    /**
+     * Einladungen erkennen: Link mit Raumcode, Link mit Verbindungsdaten oder der Code allein
+     * @param {string} text
+     * @returns {string|null}
+     */
+    #readInvitation(text){
+        const direct = text.match(/(?:^|#)(o_[^#\s]+)$/)?.[1];
+        if(direct) return direct;
+        const code = (text.match(/[?&]probe=([A-Za-z0-9]{6})(?:[&#]|$)/)?.[1] ?? text).toUpperCase().replace(/[^A-Z0-9]/g, "");
+        return /^[A-Z2-9]{6}$/.test(code) ? code : null;
+    }
+
     async #askTransport(code, error=""){
+        const local = hasWebRTC();
         const ways = [
-            {value:"host-bluetooth", icon:"bluetooth", title:"Probe eröffnen, über Bluetooth", info:canHostBluetooth() ? "Ohne Internet und WLAN" : "Nur in der App für PC und Android", off:!canHostBluetooth()},
-            {value:"host-server", icon:"language", title:"Probe eröffnen, über das Internet", info:"Alle treten mit einem Code bei"},
-            {value:"join-bluetooth", icon:"bluetooth_searching", title:"Beitreten, über Bluetooth", info:canJoinBluetooth() ? "Probe in der Nähe suchen" : "Dieser Browser kann kein Bluetooth. Chrome, Edge oder die App nehmen.", off:!canJoinBluetooth()},
-            {value:"join-server", icon:"login", title:"Beitreten, mit Code", info:"Über das Internet"},
+            {value:"host", icon:"add_circle", title:"Probe eröffnen", info:"Die anderen kommen mit Code oder QR-Code dazu"},
+            {value:"join", icon:"login", title:"Beitreten", info:"Code eingeben oder QR-Code scannen"},
+            {value:"host-local", icon:"wifi_off", title:"Probe eröffnen, ganz ohne Internet", info:local ? "Alle im selben WLAN oder Hotspot, Geräte einzeln per QR-Code koppeln" : "Geht in dieser App nicht, bitte Chrome oder Safari nehmen", off:!local},
         ];
-        const checked = code ? "join-server" : ways.find(({off}) => !off).value;
+        const checked = code ? "join" : "host";
+        let scan = false;
         const result = await userDialog({
             title:"Gemeinsame Probe",
             content:`
@@ -340,60 +423,72 @@ export class Jam{
                     <label class="jam-field">Dein Name <input type="text" name="name" maxlength="40" value="${escapeHtml(localStorage.getItem(NAME_KEY))}" placeholder="z. B. Anna, Flöte"></label>
                     ${ways.map(({value, icon, title, info, off}) => `
                         <label><input type="radio" name="way" value="${value}" ${value == checked ? "checked" : ""} ${off ? "disabled" : ""}><span class="msr">${icon}</span><span>${title}<small>${info}</small></span></label>`).join("")}
-                    <label class="jam-field" data-code>Code <input type="text" name="code" value="${escapeHtml(code)}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+                    <div class="jam-join">
+                        <label class="jam-field">Code <input type="text" name="code" value="${escapeHtml(code.startsWith("o_") ? "" : code)}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+                        <button type="button" class="button jam-scan"><span class="msr">qr_code_scanner</span>QR-Code scannen</button>
+                    </div>
                 </div>`,
             confirmText:"Weiter",
             onInsert:(id) => {
                 const dialog = document.getElementById(id);
-                const show = () => {dialog.querySelector("[data-code]").hidden = dialog.querySelector(`[name="way"]:checked`).value != "join-server"};
+                const show = () => {dialog.querySelector(".jam-join").hidden = dialog.querySelector(`[name="way"]:checked`).value != "join"};
                 dialog.addEventListener("change", show);
+                dialog.querySelector(".jam-scan").addEventListener("click", () => {
+                    scan = true;
+                    dialog.querySelector(".dialog_submit").click();
+                });
                 show();
             },
             onSubmit:(id) => {
                 // Direkt aus dem Feld: userDialog macht aus dem Code „234567“ sonst eine Zahl
                 const form = new FormData(document.getElementById(id).querySelector("form"));
-                code = String(form.get("code") ?? "");
+                const typed = String(form.get("code") ?? "").trim();
+                if(typed) code = typed;
                 localStorage.setItem(NAME_KEY, String(form.get("name") ?? "").trim());
             }
         });
         if(!result.submit) return null;
         try{
-            switch(result.data.way){
-                case "host-bluetooth": return await BluetoothHost.create();
-                case "host-server": return await ServerTransport.create();
-                case "join-server": return await ServerTransport.join(code);
-                case "join-bluetooth": {
-                    const transport = isNative ? await this.#askDevice() : await BluetoothClient.fromBrowser();
-                    return transport ?? await this.#askTransport("");
-                }
+            if(result.data.way == "host") return new Transport({server:await ServerTransport.create()});
+            if(result.data.way == "host-local") return new Transport();
+
+            if(scan || !code){
+                code = await this.#askScan("Einladung scannen", (text) => this.#readInvitation(text)) ?? "";
+                if(!code) return await this.#askTransport("");
             }
+            const invitation = this.#readInvitation(code);
+            if(!invitation) throw new Error("Der Code hat sechs Zeichen, zum Beispiel ABC234.");
+            if(!invitation.startsWith("o_")) return new Transport({server:await ServerTransport.join(invitation)});
+            return await this.#showAnswer(invitation) ?? await this.#askTransport("");
         }catch(problem){
-            // Auswahl im Bluetooth-Fenster abgebrochen
-            const text = problem.name == "NotFoundError" ? "Keine Probe ausgewählt." : String(problem.message ?? problem);
-            return await this.#askTransport(code, text);
+            // Eine benutzte Einladung ohne Internet gilt nicht noch einmal
+            return await this.#askTransport(code.startsWith("o_") ? "" : code, String(problem.message ?? problem));
         }
     }
 
-    /** Liste der Proben in der Nähe (native App) */
-    async #askDevice(){
-        let stopScan = async () => {};
-        let list;
-        const show = (devices) => {
-            const selected = list.querySelector("input:checked")?.value;
-            list.innerHTML = devices.map(({id, name}, index) => `<label><input type="radio" name="device" value="${escapeHtml(id)}" ${selected ? (id == selected ? "checked" : "") : (index == 0 ? "checked" : "")}><span class="msr">bluetooth</span><span>${escapeHtml(name)}</span></label>`).join("");
-        };
-        let device = null;
-        const result = await userDialog({
-            title:"Proben in der Nähe",
-            content:`<div class="jam-choose"><p>Es wird gesucht …</p><div class="jam-devices"></div></div>`,
-            confirmText:"Beitreten",
+    /**
+     * Mitspieler ohne Internet: Antwort zeigen, bis der Probenleiter sie gescannt hat
+     * @returns {Promise<Transport|null>} null = abgebrochen
+     */
+    async #showAnswer(offer){
+        if(!hasWebRTC()) throw new Error("Ohne Internet geht es in dieser App nicht, bitte Chrome oder Safari nehmen.");
+        const {answer, opened, cancel} = await Transport.answer(offer);
+        let transport = null;
+        await userDialog({
+            title:"Diesen Code zeigen",
+            content:`<div class="jam-invite"><div class="jam-qr"></div><p>Der Probenleiter tippt auf „Antwort scannen“ und hält die Kamera hierauf. Danach geht es von selbst weiter.</p></div>`,
+            confirmText:"Abbrechen",
+            onlyConfirm:true,
             onInsert:(id) => {
-                list = document.getElementById(id).querySelector(".jam-devices");
-                scanForHosts(show).then(stop => {stopScan = stop}, error => {list.textContent = String(error.message ?? error)});
-            },
-            onSubmit:() => {device = list.querySelector("input:checked")?.value ?? null}
+                const dialog = document.getElementById(id);
+                showQr(dialog.querySelector(".jam-qr"), answer);
+                opened.then(result => {
+                    transport = result;
+                    dialog.querySelector(".dialog_submit").click();
+                });
+            }
         });
-        await stopScan();
-        return result.submit && device ? BluetoothClient.fromNative(device) : null;
+        if(!transport) cancel();
+        return transport;
     }
 }
