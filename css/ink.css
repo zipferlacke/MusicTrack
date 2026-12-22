@@ -21,7 +21,7 @@
                 stroke-linecap: butt;
                 opacity: 0.4;
                 mix-blend-mode: multiply;
-                @media (prefers-color-scheme: dark) {
+                :root[data-dark] & {
                     mix-blend-mode: normal;
                 }
             }
@@ -94,6 +94,7 @@
             background-color: transparent;
             &[aria-checked="true"] {
                 background-color: var(--clr-primary-500);
+                color: var(--clr-on-primary);
             }
             &:disabled {
                 opacity: 0.35;

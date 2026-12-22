@@ -97,7 +97,7 @@
                         font: inherit;
                         white-space: nowrap;
                         cursor: pointer;
-                        &[aria-checked="true"]{background-color: var(--clr-primary-500); font-weight: 600;}
+                        &[aria-checked="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 600;}
                     }
                     /* In einer Session spielen alle im selben Rhythmus */
                     body[data-jam] &{display: none;}
@@ -140,7 +140,7 @@
                 .button{
                     min-height: 2.75rem;
                     white-space: nowrap;
-                    &[aria-pressed="true"]{background-color: var(--clr-primary-500); font-weight: 700;}
+                    &[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 700;}
                 }
             }
             &:is([data-state="running"], [data-state="waiting"], [data-state="paused"], [data-state="edit"]) #practice{display: none;}

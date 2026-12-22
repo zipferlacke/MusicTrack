@@ -2,6 +2,7 @@ import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
 import {ConcertBar} from "../concert_bar.js";
 import {FileHelper} from "../music_metadata_extender.js";
+import {NAME_KEY} from "../profile.js";
 import {escapeHtml, hashText, searchable} from "../utils.js";
 import {ScreenWakeLock} from "../wake_lock.js";
 import {hasWebRTC} from "./peer.js";
@@ -11,7 +12,6 @@ import {ServerTransport} from "./server_transport.js";
 import {reportActivity} from "./session.js";
 import {Transport} from "./transport.js";
 
-const NAME_KEY = "musictrack-jam-name";
 const FOLDER = "Proben";
 
 /**

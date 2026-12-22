@@ -7,7 +7,7 @@ import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {getView, setView} from "./page_view.js";
-import {DEFAULT_TUNING, getTuning, setTuning, TUNING_RANGE, tuningCents} from "./tuning.js";
+import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import { escapeHtml } from "./utils.js";
@@ -1170,11 +1170,6 @@ export class MusicEngine extends EventTarget{
 
                     `).join(" ")}
                 </div>
-                <label>
-                    <h3 class="heading-3">Kammerton (A4 in Hz)</h3>
-                    <input type="number" name="tuning" min="${TUNING_RANGE.min}" max="${TUNING_RANGE.max}" step="0.1" value="${getTuning()}" placeholder="${DEFAULT_TUNING}" required>
-                    <small>Gilt für alle Stücke auf diesem Gerät. Üblich sind 440 bis 443.</small>
-                </label>
                 <label for="sheet_noteanalyse_method">
                     <h3 class="heading-3">Toncharakteristik</h3>
                     <select id="sheet_noteanalyse_method" name="noteAnalyse"><option value="holding">gleichmäßig</option><option value="declining">abfallend</option></select>
@@ -1241,7 +1236,6 @@ export class MusicEngine extends EventTarget{
             const data = dialogContent.data;
             console.log(data);
 
-            setTuning(data.tuning);
             setView(data.view);
             this.dispatchEvent(new CustomEvent("view"));
             this.sheetData.options.skipRest = data.skipRest;

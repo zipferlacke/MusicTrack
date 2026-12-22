@@ -1,0 +1,178 @@
+@layer custom {
+    body {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        justify-items: center;
+        gap: 1rem;
+        min-height: 100dvh;
+        padding: 1rem;
+        background-color: var(--bg-default);
+
+        &>* {
+            width: clamp(0px, 100%, 800px);
+        }
+        &>header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            .button {
+                width: 2.75rem;
+                height: 2.75rem;
+            }
+        }
+        &>main {
+            display: grid;
+            align-content: start;
+            gap: 2rem;
+            min-width: 0;
+        }
+        [hidden] {
+            display: none !important;
+        }
+        small {
+            display: block;
+            font-size: var(--fs-200);
+            font-weight: 400;
+            color: var(--clr-neutral-700);
+        }
+    }
+
+    .settings {
+        display: grid;
+        padding: 0.5rem 1.25rem;
+        border-radius: var(--br-default);
+        background-color: var(--clr-neutral-100);
+    }
+    .setting {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 22rem);
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin: 0;
+        padding: 0.875rem 0;
+        border: none;
+        border-radius: 0;
+        background: none;
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--clr-neutral-300);
+        }
+        &>span, legend {
+            font-weight: 600;
+        }
+        /* Eine legend liegt sonst außerhalb vom Raster */
+        legend {
+            float: left;
+            padding: 0;
+        }
+        input:is([type="text"], [type="number"]), .select {
+            width: 100%;
+            height: 2.75rem;
+            text-align: left;
+        }
+        @media screen and (max-width: 600px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .swatches {
+        display: flex;
+        gap: 0.75rem;
+        @media screen and (max-width: 600px) {
+            gap: 0.5rem;
+        }
+        label {
+            position: relative;
+            flex: 0 1 2.75rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: var(--swatch);
+            cursor: pointer;
+            &:has(:checked) {
+                outline: 3px solid var(--text-color);
+                outline-offset: 3px;
+            }
+            &:has(:focus-visible) {
+                outline: 3px dashed var(--text-color);
+                outline-offset: 3px;
+            }
+        }
+        input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+
+    .segments {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 1.75rem;
+        background-color: var(--clr-neutral-200);
+        label {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 2.5rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            &:has(:checked) {
+                background-color: var(--clr-primary-500);
+                color: var(--clr-on-primary);
+                font-weight: 600;
+            }
+            &:has(:focus-visible) {
+                outline: 3px solid var(--clr-primary-700);
+            }
+        }
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    .versions {
+        display: grid;
+        gap: 0.75rem;
+        .versions-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1rem;
+            .button {
+                height: 2.75rem;
+            }
+        }
+        details {
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--br-default);
+            background-color: var(--clr-neutral-100);
+            &:not(:last-child) {
+                margin-bottom: 0.5rem;
+            }
+        }
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            small {
+                display: inline;
+                margin-left: 0.5rem;
+            }
+        }
+        ul {
+            display: grid;
+            gap: 0.25rem;
+            margin: 0.5rem 0 0;
+            padding-left: 1.25rem;
+            list-style: disc;
+        }
+    }
+}
