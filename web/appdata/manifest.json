@@ -32,7 +32,7 @@
             "purpose": "maskable"
         },
         {
-            "src": "../appdata/mTrack-512.png",
+            "src": "../appdata/mTrack-maskable-512.png",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
