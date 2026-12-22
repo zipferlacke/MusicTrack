@@ -2,7 +2,7 @@
 #
 # Nur nötig, wenn sich unter native/ etwas ändert. Neue Fassungen der Webseite kommen von selbst in die App.
 #
-# Start: von Hand unter "Actions" oder durch einen Tag wie app-v1.1.0, dann hängen die Dateien am Release.
+# Start: von Hand unter "Actions" oder durch einen Tag wie app-v2.0.0, dann hängen die Dateien am Release.
 #
 # Android signieren: Secrets ANDROID_KEYSTORE (Datei als base64), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS
 # und ANDROID_KEY_PASSWORD anlegen. Ohne sie entsteht eine Debug-APK zum Ausprobieren.
