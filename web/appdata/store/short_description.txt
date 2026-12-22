@@ -1,0 +1,27 @@
+<de-DE>
+Noten spielen und live sehen, welcher Ton sitzt – lokal, ohne Konto
+</de-DE>
+
+<en-GB>
+Play from sheet music and see live which notes are right – local, no account
+</en-GB>
+
+<da-DK>
+Spil efter noder, og se live, hvilke toner der sidder – lokalt, uden konto
+</da-DK>
+
+<fr-FR>
+Joue tes partitions et vois en direct les notes justes – en local, sans compte
+</fr-FR>
+
+<no-NO>
+Spill etter noter og se live hvilke toner som sitter – lokalt, uten konto
+</no-NO>
+
+<pl-PL>
+Graj z nut i od razu zobacz, które dźwięki są czyste – lokalnie, bez konta
+</pl-PL>
+
+<sv-SE>
+Spela efter noter och se direkt vilka toner som sitter – lokalt, utan konto
+</sv-SE>
