@@ -78,19 +78,11 @@
         --br-input: var(--br-default);
         --input-height: 2.25rem;
         
-        --bg-picker: var(--bg-default);
-        --bg-picker-trigger: var(--bg-input);
-        --clr-picker: var(--clr-input);
+        --clr-picker: var(--clr-neutral);
         --fs-picker-header: 1rem;
         --fs-input-picker: 0.9rem;
         --br-picker: var(--br-default);
-        --height-input-picker:2rem;
-        --bg-input-picker: var(--bg-input);
-        --bg-hover-input-picker: var(--bg-input-hover);
-        --bg-option-picker: var(--bg-input);
-        --bg-hover-option-picker: var(--bg-input-hover);
-        --bg-selected-option-picker: var(--bg-input-selected);
-        --bg-selected-hover-option-picker: light-dark(hsl(from var(--bg-input-selected) h s calc(l + 5)), hsl(from var(--bg-input-selected) h s calc(l - 5)));
+        --height-input-picker: 2rem;
         
         --slideshow-ratio: none;
     }
@@ -106,5 +98,15 @@
         color: var(--text-color);
         fill: var(--text-color);
         font-family: var(--font-family);
+    }
+
+    /* Auswahlfelder in der Farbe der App. Die Schrift ist dunkel, weiß wäre auf Orange kaum lesbar. */
+    .sp_trigger, .sp_popover {
+        --_clr-picker-trigger-800: var(--bg-input);
+        --_clr-picker-trigger-700: var(--bg-input-hover);
+        --_clr-picker-trigger-100: var(--text-color);
+        --_clr-picker-input-500: var(--clr-primary-500);
+        --_clr-picker-input-600: var(--clr-primary-400);
+        --_clr-picker-input-900: var(--clr-on-primary);
     }
 }

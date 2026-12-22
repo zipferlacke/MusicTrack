@@ -95,7 +95,7 @@ const librariesToCache = [
     "libs/wuefl-libs/userDialog/userDialogUpload_addon.css",
     "libs/wuefl-libs/banner/banner.js",
     "libs/wuefl-libs/banner/banner.css",
-    "libs/wuefl-libs/selectpicker/selectpicker.min.js",
+    "libs/wuefl-libs/selectpicker/selectpicker.js",
     "libs/wuefl-libs/qrcode/qrcode-min.js",
     "https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm"
 ];
