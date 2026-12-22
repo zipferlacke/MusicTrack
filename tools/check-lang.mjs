@@ -23,7 +23,9 @@ const pages = readdirSync(root).filter(name => name.endsWith(".html"));
 const code = [...files, ...pages].map(read).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
 const used = new Set([...code.matchAll(/\bt\("([\w.]+)"/g), ...code.matchAll(/data-i18n(?:-[\w-]+)?="([\w.]+)"/g)].map(([, key]) => key));
 // Zusammengesetzte Schlüssel wie t(`practice.${kind}`)
-const built = ["server.", ...[...code.matchAll(/\bt\(`([\w.]+)\$\{/g)].map(([, key]) => key)];
+const built = ["server.", "info.", ...[...code.matchAll(/\bt\(`([\w.]+)\$\{/g)].map(([, key]) => key)];
+// Erklärungen am (i)
+for(const [, key] of code.matchAll(/(?:data-info="|infoButton\(")(\w+)"/g)) used.add(`info.${key}`);
 for(const key of used) if(!source.has(key)) errors.push(`${SOURCE}: ${key} fehlt`);
 for(const key of source.keys()) if(!used.has(key) && !key.startsWith("_meta") && !built.some(start => key.startsWith(start))) errors.push(`${SOURCE}: ${key} wird nicht benutzt`);
 

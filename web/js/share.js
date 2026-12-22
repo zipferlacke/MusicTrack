@@ -2,20 +2,28 @@ import {t} from "./i18n.js";
 import {callNative, isNative, toBase64} from "./native.js";
 
 /**
- * Gibt ein Stück an andere Geräte weiter (Quick Share, AirDrop, Messenger …).
- * Kann der Browser keine Dateien teilen, wird es heruntergeladen.
+ * Gibt ein Stück an andere Geräte weiter
  * @param {import("./music_db.js").MusicDB} db_helper
  * @param {{id:number, title:string}} sheet
- * @returns {Promise<"shared"|"downloaded"|"cancelled">}
  */
 export async function shareSheet(db_helper, sheet){
     const {sheetBuffer} = await db_helper.getSheetBuffer(sheet.id);
-    const name = `${sheet.title.replace(/[^\p{L}\p{N} ._-]+/gu, " ").trim().slice(0, 80) || t("home.download_name")}.mei`;
+    return await shareFile({name:sheet.title, extension:".mei", data:sheetBuffer, type:"application/xml"});
+}
+
+/**
+ * Teilt eine Textdatei (Quick Share, AirDrop, Messenger …).
+ * Kann der Browser keine Dateien teilen, wird sie heruntergeladen.
+ * @param {{name:string, extension:string, data:string, type:string}} file
+ * @returns {Promise<"shared"|"downloaded"|"cancelled">}
+ */
+export async function shareFile({name:title, extension, data, type}){
+    const name = `${title.replace(/[^\p{L}\p{N} ._-]+/gu, " ").trim().slice(0, 80) || t("home.download_name")}${extension}`;
 
     if(isNative){
         try{
             // Auf Android öffnet sich das Teilen-Menü (Quick Share), auf dem PC landet es in den Downloads
-            return await callNative("share_file", {name, data:toBase64(new TextEncoder().encode(sheetBuffer))});
+            return await callNative("share_file", {name, data:toBase64(new TextEncoder().encode(data))});
         }catch(error){
             console.warn("Teilen über das System nicht möglich:", error);
         }
@@ -23,10 +31,10 @@ export async function shareSheet(db_helper, sheet){
 
     // Chrome teilt nur bekannte Endungen. Mit .txt am Ende geht es, MusicTrack erkennt die Datei trotzdem.
     for(const fileName of [name, `${name}.txt`]){
-        const files = [new File([sheetBuffer], fileName, {type:fileName.endsWith(".txt") ? "text/plain" : "application/xml"})];
+        const files = [new File([data], fileName, {type:fileName.endsWith(".txt") ? "text/plain" : type})];
         if(!navigator.canShare?.({files})) continue;
         try{
-            await navigator.share({files, title:sheet.title});
+            await navigator.share({files, title});
             return "shared";
         }catch(error){
             if(error.name == "AbortError") return "cancelled";
@@ -34,7 +42,7 @@ export async function shareSheet(db_helper, sheet){
     }
 
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([sheetBuffer], {type:"application/xml"}));
+    link.href = URL.createObjectURL(new Blob([data], {type}));
     link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);

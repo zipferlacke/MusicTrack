@@ -7,10 +7,12 @@ import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
+import "./info.js";
 import {openJam} from "./jam/join.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
+import {importConcert, isConcertFile, shareConcert} from "./concert_file.js";
 import {composerName, escapeHtml, searchable} from "./utils.js";
 
 const RECENT_VISIBLE = 3;
@@ -28,7 +30,6 @@ const elm = {
     recent:document.querySelector(".recent"),
     tree:document.querySelector(".folder-tree"),
     breadcrumb:document.querySelector(".breadcrumb"),
-    folders:document.querySelector(".collection .folders"),
     sheets:document.querySelector(".collection > .sheets"),
     empty:document.querySelector(".collection .empty"),
 };
@@ -42,11 +43,19 @@ async function init(){
     if(session){
         initSessionBar(document.querySelector(".session-bar"), document.querySelector(".openJam"));
         reportActivity(() => session.touch());
-    }else await initialServiceWorker({
-        firstTime:await db_helper.isFirstTime(), 
-        currentVersion:await db_helper.getAppVersion(),
-        funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
-    });
+    }else{
+        const firstTime = await db_helper.isFirstTime();
+        await initialServiceWorker({
+            firstTime,
+            currentVersion:await db_helper.getAppVersion(),
+            funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
+        });
+        // Beim ersten Mal kurz zeigen, wie es geht. Wer über eine Einladung oder mit geteilten Noten kommt, will gleich los.
+        if(firstTime && !location.search){
+            window.location.href = "help.html";
+            return;
+        }
+    }
 
     // Check for PWA Actions
     const urlParams = new URLSearchParams(window.location.search);
@@ -74,6 +83,7 @@ async function init(){
     document.querySelector(".openJam").addEventListener("click", () => openJam());
     document.querySelector(".addFolder").addEventListener("click", () => editFolder());
     document.querySelector(".addConcert").addEventListener("click", () => createConcert());
+    document.querySelector(".importConcert").addEventListener("click", chooseConcertFile);
     initConcertFold();
     elm.search.addEventListener("input", showResults);
     elm.searchClear.addEventListener("click", () => {
@@ -142,10 +152,10 @@ const folderLink = (folderId) => folderId === null ? "#" : `#folder=${folderId}`
 
 /**
  * @param {object} sheet
- * @param {{showFolder?:boolean, showTags?:boolean}} [param1] Ordner statt Dateiname anzeigen (Suche, Zuletzt genutzt),
+ * @param {{showFolder?:boolean, showTags?:boolean, extra?:string[]}} [param1] Ordner statt Dateiname anzeigen (Suche, Zuletzt genutzt),
  * Konzert-Tags anzeigen (nicht bei Zuletzt genutzt, das spart Platz)
  */
-function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
+function sheetHtml(sheet, {showFolder=false, showTags=true, extra=[]}={}){
     const tags = showTags && library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
     const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
     return `
@@ -153,7 +163,7 @@ function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
             <a class="file-active" href="app.html" draggable="false">
                 <span class="msr">music_note</span>
                 <h3>${escapeHtml(sheet.title)}</h3>
-                <p>${[composerName(sheet.composer), place].filter(Boolean).map(escapeHtml).join(" · ")}</p>
+                <p>${[composerName(sheet.composer), place, extra.join(", ")].filter(Boolean).map(escapeHtml).join(" · ")}</p>
                 ${tags ? `<p class="tags">${tags}</p>` : ""}
             </a>
             <div class="file-score"><progress max="1" value="${sheet.score}"></progress><span>${(sheet.score*100).toFixed(0)}/100</span></div>
@@ -161,19 +171,38 @@ function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
         </article>`;
 }
 
+const CLOSED_FOLDERS = "musictrack-folders-closed";
+/** Zugeklappte Ordner in „Alle Noten“. Bleibt bis zum nächsten Mal so. */
+const closedFolders = new Set(JSON.parse(localStorage.getItem(CLOSED_FOLDERS) ?? "[]"));
+
+/** Ordner als Zeile, der Inhalt steht eingerückt darunter */
 function folderHtml(folder){
+    const content = contentHtml(folder.id);
+    const open = !closedFolders.has(folder.id);
     const amount = library.sheets.filter(({folderId}) => folderId === folder.id).length;
     const subfolders = library.folders.filter(({parentId}) => parentId === folder.id).length;
     const info = [t("common.pieces", {n:amount}), subfolders && t("home.subfolders", {n:subfolders})].filter(Boolean).join(", ");
     return `
         <article class="folder" data-folder-id="${folder.id}">
+            ${content ? `<button class="button folder-toggle" data-shape="round" aria-expanded="${open}" aria-label="${escapeHtml(t("home.folder_content", {name:folder.name}))}"><span class="msr">chevron_right</span></button>` : "<span></span>"}
             <a href="${folderLink(folder.id)}">
                 <span class="msr">folder</span>
                 <h3>${escapeHtml(folder.name)}</h3>
                 <p>${info}</p>
             </a>
             <button class="button folder-menu" data-shape="round" aria-label="${escapeHtml(t("home.actions", {name:folder.name}))}"><span class="msr">more_vert</span></button>
-        </article>`;
+        </article>
+        ${content ? `<div class="folder-content" ${open ? "" : "hidden"}>${content}</div>` : ""}`;
+}
+
+/**
+ * Unterordner und Stücke von einem Ordner, mit allem darunter
+ * @param {number|null} folderId
+ */
+function contentHtml(folderId){
+    const folders = library.folders.filter(({parentId}) => parentId === folderId);
+    const sheets = library.sheets.filter(sheet => sheet.folderId === folderId).sort((a, b) => compareNames(a.title, b.title));
+    return folders.map(folderHtml).join("") + sheets.map(sheet => sheetHtml(sheet)).join("");
 }
 
 function concertHtml(concert){
@@ -200,7 +229,6 @@ function treeHtml(parentId, activeId){
 
 function showLibrary(){
     const folderId = currentFolderId();
-    const byName = (a, b) => compareNames(a.title, b.title);
 
     // Zuletzt genutzt: drei immer sichtbar, die nächsten zehn aufklappbar
     const recent = [...library.sheets].sort((a, b) => b.lastUsed - a.lastUsed);
@@ -220,15 +248,12 @@ function showLibrary(){
         `<a href="${folderLink(folder.id)}" data-folder-id="${folder.id}" ${folder.id === folderId ? `aria-current="page"` : ""}>${escapeHtml(folder.name)}</a>`
     )].join(`<span class="msr" aria-hidden="true">chevron_right</span>`);
 
-    const folders = library.folders.filter(folder => folder.parentId === folderId);
-    const sheets = library.sheets.filter(sheet => sheet.folderId === folderId).sort(byName);
-    elm.folders.innerHTML = folders.map(folderHtml).join("");
-    elm.sheets.innerHTML = sheets.map(sheet => sheetHtml(sheet)).join("");
-    elm.empty.hidden = folders.length + sheets.length > 0;
+    elm.sheets.innerHTML = contentHtml(folderId);
+    elm.empty.hidden = elm.sheets.childElementCount > 0;
 }
 
 /**
- * Sucht in Titel, Komponist, Dateiname und Ordner sowie in Konzerten. Alle Wörter müssen vorkommen.
+ * Sucht in Titel, Komponist, Instrumenten, Dateiname, Ordner und Konzert sowie in den Konzerten selbst. Alle Wörter müssen vorkommen.
  */
 function showResults(){
     const words = searchable(elm.search.value).split(/\s+/).filter(Boolean);
@@ -242,10 +267,14 @@ function showResults(){
         const text = searchable(texts.join(" "));
         return words.every(word => text.includes(word));
     };
-    const sheets = library.sheets.filter(sheet => matches(sheet.title, sheet.subtitle, sheet.composer, sheet.fileName, ...folderPath(sheet.folderId).map(({name}) => name)));
+    const concertNames = (sheet) => library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => name);
+    const sheets = library.sheets.filter(sheet => 
+        matches(sheet.title, sheet.subtitle, composerName(sheet.composer), sheet.fileName, ...sheet.instruments, ...concertNames(sheet), ...folderPath(sheet.folderId).map(({name}) => name)));
+    // Über ein Instrument gefunden: dazuschreiben, sonst ist nicht klar, warum es hier steht
+    const foundInstruments = (sheet) => sheet.instruments.filter(name => words.some(word => searchable(name).includes(word)));
     const concerts = library.concerts.filter(concert => matches(concert.name));
     elm.results.querySelector(".concert-list").innerHTML = concerts.map(concertHtml).join("");
-    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || (concerts.length ? "" : `<p>${t("common.nothing_found")}</p>`);
+    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true, extra:foundInstruments(sheet)})).join("") || (concerts.length ? "" : `<p>${t("common.nothing_found")}</p>`);
 }
 
 /* ===== Aktionen ===== */
@@ -261,6 +290,14 @@ async function handleClick(e){
         // Erst speichern, dann die Seite wechseln. Sonst öffnet app.html ggf. das vorherige Stück.
         e.preventDefault();
         await openSheet(Number(file.dataset.id));
+    }else if(folder && e.target.closest(".folder-toggle")){
+        const button = e.target.closest(".folder-toggle");
+        const id = Number(folder.dataset.folderId);
+        const open = closedFolders.delete(id);
+        if(!open) closedFolders.add(id);
+        localStorage.setItem(CLOSED_FOLDERS, JSON.stringify([...closedFolders]));
+        button.setAttribute("aria-expanded", open);
+        folder.nextElementSibling.hidden = !open;
     }else if(folder && e.target.closest(".folder-menu")){
         const entry = library.folders.find(({id}) => id === Number(folder.dataset.folderId));
         openMenu(e.target.closest(".folder-menu"), [
@@ -271,6 +308,9 @@ async function handleClick(e){
     }else if(concert && e.target.closest(".concert-menu")){
         const entry = library.concerts.find(({id}) => id === Number(concert.dataset.concertId));
         openMenu(e.target.closest(".concert-menu"), [
+            {icon:"share", label:t("home.menu.share"), action:async () => {
+                if(await shareConcert(db_helper, entry) == "downloaded") showBanner(t("concert.file.downloaded"), "info", 5000);
+            }},
             {icon:"delete", label:t("common.delete"), danger:true, action:() => deleteConcert(entry)},
         ]);
     }
@@ -304,7 +344,7 @@ async function openSheet(id){
 }
 
 async function addFiles(){
-    const formData = await uploadDialog(validExtensions, validMimeTypes);
+    const formData = await uploadDialog([...validExtensions, "mtrack"], validMimeTypes);
     if(!formData.files) return;
     await saveFiles(formData.files, currentFolderId());
     await refresh();
@@ -315,9 +355,31 @@ async function addFiles(){
  * @returns {Promise<number[]>} Ids der Stücke
  */
 async function saveFiles(files, folderId){
-    const {ids, failed} = await importFiles(db_helper, files, {folderId});
+    files = [...files];
+    const {ids, failed} = await importFiles(db_helper, files.filter(({name}) => !isConcertFile(name)), {folderId});
+    // Erst die Noten, dann findet das Konzert sie gleich
+    for(const file of files.filter(({name}) => isConcertFile(name))) await openConcertFile(file);
     if(failed.length > 0) showBanner(t("home.unreadable", {names:failed.map(escapeHtml).join(", ")}), "error", 6000);
     return ids;
+}
+
+/** Konzert-Datei einlesen und das Konzert öffnen */
+async function openConcertFile(file){
+    try{
+        const id = await importConcert(db_helper, file);
+        if(id !== null) window.location.href = `concert.html?id=${id}`;
+    }catch(error){
+        console.error(error);
+        showBanner(escapeHtml(error.message), "error", 6000);
+    }
+}
+
+/** Ohne Einschränkung auf die Endung: iPads grauen unbekannte Dateien sonst aus */
+function chooseConcertFile(){
+    const input = document.createElement("input");
+    input.type = "file";
+    input.addEventListener("change", () => {if(input.files[0]) openConcertFile(input.files[0])});
+    input.click();
 }
 
 async function deleteSheet(sheet){

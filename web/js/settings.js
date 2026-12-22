@@ -3,6 +3,7 @@ import updateData from "../appdata/messages.json" with {type:"json"};
 import {activeSession, reportActivity} from "./jam/session.js";
 import {chosenLanguage, deviceLanguage, languages, setLanguage, t} from "./i18n.js";
 import {MusicDB} from "./music_db.js";
+import "./info.js";
 import {NAME_KEY} from "./profile.js";
 import {initialServiceWorker} from "./sw-functions.js";
 import {getTuning, setTuning, TUNING_RANGE} from "./tuning.js";

@@ -105,7 +105,8 @@
                     "accept": [
                         ".mxl", 
                         ".musicxml", 
-                        ".mei", 
+                        ".mei",
+                        ".mtrack",
                         ".xml",
                         ".txt",
                         "text/plain",

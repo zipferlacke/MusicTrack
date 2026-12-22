@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Norsk bokmål", "locale": "nb-NO"},
+  "_meta": {
+    "name": "Norsk bokmål",
+    "locale": "nb-NO"
+  },
   "common": {
     "back": "Tilbake",
     "cancel": "Avbryt",
@@ -18,7 +21,10 @@
     "nothing_selected": "Ingenting valgt …",
     "of": "{x} av {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} stykke", "other": "{n} stykker"},
+    "pieces": {
+      "one": "{n} stykke",
+      "other": "{n} stykker"
+    },
     "remove": "Fjern {name}",
     "reset": "Tilbakestill",
     "save": "Lagre",
@@ -30,7 +36,7 @@
   "home": {
     "together": "Felles øvelse",
     "cloud": "Sky",
-    "search": "Søk i stykker og konserter",
+    "search": "Tittel, komponist, instrument …",
     "clear_search": "Tøm søket",
     "results": "Søkeresultater",
     "recent": "Sist brukt",
@@ -40,12 +46,16 @@
     "no_concerts": "Ingen konserter ennå",
     "folders": "Mapper",
     "folder": "Mappe",
+    "folder_content": "Vis eller skjul innholdet i {name}",
     "path": "Bane",
     "sheets": "Noter",
     "all_sheets": "Alle noter",
     "empty": "Her er det ingen noter ennå.",
     "add_sheets": "Legg til noter",
-    "subfolders": {"one": "{n} mappe", "other": "{n} mapper"},
+    "subfolders": {
+      "one": "{n} mappe",
+      "other": "{n} mapper"
+    },
     "actions": "Handlinger for {name}",
     "unreadable": "Kan ikke leses: {names}",
     "download_name": "Noter",
@@ -56,9 +66,18 @@
       "rename": "Gi nytt navn"
     },
     "downloaded": "Direkte deling fungerer ikke her. Stykket ligger nå i Nedlastinger.",
-    "delete_sheet": {"title": "Slett stykke", "text": "Vil du slette «{name}» med alle notater?"},
-    "delete_concert": {"title": "Slett konsert", "text": "Vil du slette «{name}»? Stykkene blir beholdt."},
-    "delete_folder": {"title": "Slett mappe", "text": "Vil du slette mappen «{name}»? Innholdet blir beholdt og flyttes ett nivå opp."},
+    "delete_sheet": {
+      "title": "Slett stykke",
+      "text": "Vil du slette «{name}» med alle notater?"
+    },
+    "delete_concert": {
+      "title": "Slett konsert",
+      "text": "Vil du slette «{name}»? Stykkene blir beholdt."
+    },
+    "delete_folder": {
+      "title": "Slett mappe",
+      "text": "Vil du slette mappen «{name}»? Innholdet blir beholdt og flyttes ett nivå opp."
+    },
     "move_title": "Flytt «{name}»",
     "top_level": "Alle noter (øverste nivå)",
     "rename_folder": "Gi mappen nytt navn",
@@ -66,7 +85,12 @@
     "new_concert": "Ny konsert",
     "add": "Legg til",
     "added_to_concert": "«{sheet}» er nå med i «{concert}».",
-    "upload": {"title": "Legg til noter", "text": "Velg filer fra enheten", "confirm": "Legg til"}
+    "upload": {
+      "title": "Legg til noter",
+      "text": "Velg filer fra enheten",
+      "confirm": "Legg til"
+    },
+    "help": "Hjelp"
   },
   "concert": {
     "page_title": "Konsert – MusicTrack",
@@ -75,13 +99,28 @@
     "programme": "Program",
     "empty": "Dra stykker hit fra listen, eller legg dem til med +.",
     "add_pieces": "Legg til stykker",
-    "search": "Søk i stykker",
+    "search": "Tittel, komponist, instrument …",
     "move": "Flytt {name}",
     "add": "Legg til {name}",
     "in_programme": "i programmet",
     "previous": "Forrige stykke",
     "next": "Neste stykke",
-    "piece": "Stykke i konserten"
+    "piece": "Stykke i konserten",
+    "duration": "{time} i tempo {bpm}",
+    "total": "Spilletid {time}",
+    "share": "Del konsert",
+    "file": {
+      "import": "Importer konsert",
+      "import_confirm": "Importer",
+      "import_partly": "Importer uten dem som mangler",
+      "complete": "Alle stykkene er på plass.",
+      "found": "{x} av {total} stykker er på plass.",
+      "missing": "mangler",
+      "different": "mangler, du har en annen versjon",
+      "missing_hint": "Legg til notene som mangler, og importer filen på nytt.",
+      "unreadable": "Dette er ikke en konsertfil fra MusicTrack.",
+      "downloaded": "Konsertfilen ligger nå i Nedlastinger."
+    }
   },
   "play": {
     "measure": "Takt {n}",
@@ -226,7 +265,10 @@
     "select_all": "Velg alle",
     "fetch": "Hent",
     "fetching": "Henter noter … {x} av {total}",
-    "fetched": {"one": "{n} stykke hentet.", "other": "{n} stykker hentet."},
+    "fetched": {
+      "one": "{n} stykke hentet.",
+      "other": "{n} stykker hentet."
+    },
     "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen må begynne med https.",
     "no_share_link": "Dette er ikke en delingslenke fra Nextcloud (…/s/…).",
@@ -274,7 +316,10 @@
     "concert_saved": "Konserten «{name}» er lagret.",
     "choose_title": "Hva skal dere øve på?",
     "choose_hint": "De som mangler notene, får dem automatisk.",
-    "choose_concert": {"one": "Konsert, {n} stykke", "other": "Konsert, {n} stykker"},
+    "choose_concert": {
+      "one": "Konsert, {n} stykke",
+      "other": "Konsert, {n} stykker"
+    },
     "open_for_all": "Åpne for alle",
     "no_sheets": "Det er ingen noter på denne enheten ennå.",
     "offline_host": "Økt uten internett. Du kobler til nye enheter én og én med QR-kode.",
@@ -313,7 +358,11 @@
       "gray": "Grå"
     },
     "scheme": "Lyst eller mørkt",
-    "schemes": {"auto": "Automatisk", "light": "Lyst", "dark": "Mørkt"},
+    "schemes": {
+      "auto": "Automatisk",
+      "light": "Lyst",
+      "dark": "Mørkt"
+    },
     "language": "Språk",
     "language_auto": "Automatisk ({name})",
     "name": "Navnet ditt",
@@ -338,7 +387,7 @@
     "welcome": "Velkommen",
     "welcome_text": "MusicTrack hjelper deg med å øve på stykker. Alle filer blir på enheten din.",
     "welcome_privacy": "Ingenting sendes ut, med mindre du starter en felles øvelse eller kobler til en sky.",
-    "welcome_go": "Bare legg til de første notene.",
+    "welcome_go": "Nå får du en kort innføring i hvordan det fungerer.",
     "begin": "Start",
     "update": "Oppdatering",
     "update_confirm": "Oppdater",
@@ -364,5 +413,86 @@
     "denied": "Ingen tilgang",
     "no_file": "Fant ikke mappen eller filen",
     "status": "Skyen svarer med status {code}"
+  },
+  "info": {
+    "label": "Forklaring",
+    "concerts": "I en konsert ligger flere stykker etter hverandre. Du slipper å lete frem hvert stykke og går enkelt og trygt videre til det neste mens du spiller.\nDu kan dele en konsert. De som har de samme notene, importerer filen og får alle stykkene i riktig rekkefølge.",
+    "sheets": "Her ligger alle stykkene dine. Bruk mapper til å sortere dem, for eksempel etter orkester eller år.\nMed de tre prikkene kan du flytte, dele eller slette et stykke.",
+    "programme": "Dra stykkene i riktig rekkefølge. Når du starter, kommer de etter hverandre.\nSpilletiden gjelder for tempoet som er valgt for hvert stykke, uten pauser mellom stykkene.",
+    "jam": "Alle ser de samme notene og starter samtidig.\n**Bli med:** Skriv inn koden eller skann den med kameraet.\n**Start:** Du får en kode til de andre. Hvis noen mangler et stykke, får de det automatisk.",
+    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Venter på deg:** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.",
+    "tuning": "Dette er tonehøyden A4 (a′) er stemt til. Vurderingen og avspillingen retter seg etter den.\n440 Hz er vanlig, men mange orkestre stemmer til 442 eller 443 Hz.",
+    "visible": "Disse stemmene vises i notene.",
+    "practise": "Disse stemmene blir vurdert. Velg ditt eget instrument her.",
+    "diagram_practise": "Viser en kurve for hver tone mens du spiller. Der ser du om du lå for høyt eller for lavt.",
+    "diagram_tap": "Trykker du på en note før du spiller, får du høre den, og et diagram viser direkte om du ligger for høyt, for lavt eller treffer helt. Fint for enkelttoner som er vanskelige.",
+    "feedback": "Til slutt ser du i notene hvor godt du traff hver tone: grønt, gult eller rødt.\nNår dette er slått av, kommer du rett tilbake til notene uten denne vurderingen.",
+    "view": "Gjelder for alle stykker.\n**Automatisk:** Sider på nettbrett og PC, én linje på mobilen.\n**Sider å bla i:** Som på papir. Når du spiller, blar appen av seg selv.\n**Sammenhengende linje:** Notene glir forbi på én lang linje.",
+    "skip_rests": "Dette skjer ved lange pauser:\n**Automatisk:** Hopper av seg selv til like før neste innsats.\n**Spør:** Viser en knapp, og du bestemmer.\n**Aldri:** Alle pauser varer i full lengde.\nI et utdrag og i en felles øvelse hoppes det aldri.",
+    "note_names": "Skriver navnet ved hver note i disse stemmene.",
+    "transpose": "For instrumenter som klinger annerledes enn det står i notene. Oppgis i halvtoner.\nEksempel: En B-klarinett klinger to halvtoner lavere, altså −2. Står det allerede i filen, er verdien fylt ut på forhånd.",
+    "tone": "Hvordan en tone utvikler seg på instrumentet ditt. Vurderingen retter seg etter det.\n**Jevnt:** Tonen holder samme styrke, for eksempel på fløyte eller fiolin. Hele lengden teller like mye.\n**Avtagende:** Tonen blir svakere etter anslaget, for eksempel på klaver eller gitar. Starten teller mest.",
+    "cloud_type": "**Nextcloud (innlogging):** Din egen konto.\n**Nextcloud (delingslenke):** Noen har delt en mappe med deg. Du trenger ingen konto.\n**Annen sky (WebDAV):** Alle andre som tilbyr WebDAV.",
+    "cloud_server": "Adressen du også bruker til skyen din i nettleseren.\nFor andre skyer er det WebDAV-adressen. Den står som regel på hjelpesidene til leverandøren.",
+    "cloud_password": "Helst et app-passord som bare gjelder for MusicTrack. I Nextcloud finner du det i innstillingene under «Sikkerhet».\nDer kan du når som helst slette det igjen uten å endre det vanlige passordet ditt.",
+    "cloud_path": "Appen leter bare etter noter i denne mappen og undermappene. Det går raskere enn å søke gjennom hele skyen."
+  },
+  "help": {
+    "title": "Hjelp",
+    "intro_title": "Slik kommer du i gang",
+    "intro": "MusicTrack viser deg notene, lytter mens du øver og forteller deg hvilke steder som ikke sitter ennå.",
+    "start_1": "Legg til noter",
+    "start_2": "Velg instrument",
+    "start_3": "Spill av og spill med",
+    "how": "Trykk på et kort, så åpner det seg og viser steg for steg hvordan du gjør det. Trykk en gang til for å lukke det.",
+    "info": "Dette tegnet finner du mange steder i appen. Trykk på det for å få en kort forklaring.",
+    "home": "Til hovedsiden",
+    "topics": {
+      "add": {
+        "title": "Legg til noter",
+        "short": "Fra enheten eller fra en annen app",
+        "steps": "Trykk på **Noter** på hovedsiden og velg én eller flere filer.\nDu kan bruke MusicXML (.musicxml, .xml, .mxl) og MEI (.mei). De fleste noteprogrammer kan lagre i disse formatene, for eksempel MuseScore.\nPDF og bilder fungerer ikke, for appen må kjenne de enkelte tonene."
+      },
+      "play": {
+        "title": "Spill av og spill med",
+        "short": "Velg instrument, la appen lytte, samle poeng",
+        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg."
+      },
+      "modes": {
+        "title": "De to øvemåtene",
+        "short": "I rytmen eller i ditt eget tempo",
+        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Venter på deg:** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**."
+      },
+      "section": {
+        "title": "Øv på bare ett sted",
+        "short": "Velg takter og gjenta dem målrettet",
+        "steps": "Dra de to punktene på linjen nederst til den første og den siste takten.\nEller trykk på **Alt** og skriv inn taktnumrene.\nNår du har spilt gjennom hele stykket én gang, foreslår appen de svakeste stedene. Trykk på et forslag for å velge det."
+      },
+      "folders": {
+        "title": "Mapper",
+        "short": "Sorter notene og finn dem igjen",
+        "steps": "Trykk på **Mappe** på hovedsiden og skriv inn et navn. Gjør du det inne i en mappe, får du en undermappe.\nDu flytter et stykke med de tre prikkene og **Flytt til mappe**.\nPilen foran en mappe åpner og lukker den.\nSøket øverst finner stykker i alle mapper, også etter komponist, instrument eller konsert."
+      },
+      "concerts": {
+        "title": "Konserter",
+        "short": "Flere stykker i fast rekkefølge",
+        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Importer** ved konsertene og får alt i riktig rekkefølge."
+      },
+      "pen": {
+        "title": "Notater med pennen",
+        "short": "Skriv, uthev og understrek",
+        "steps": "Trykk på **pennen** over notene. Da kommer det frem en verktøylinje som du kan flytte.\nVelg penn, utheving eller understreking, og skriv rett i notene med penn eller finger. Farge og tykkelse velger du selv.\nTrykk på **Ferdig** for å gå tilbake. Notatene blir lagret på enheten din."
+      },
+      "jam": {
+        "title": "Felles øvelse",
+        "short": "Alle ser det samme og starter samtidig",
+        "steps": "Én person trykker på **Felles øvelse**, så på **Start**, og viser koden til de andre.\nDe andre trykker på **Bli med** og skriver inn koden eller skanner den.\nEtter det gjelder start, pause og stopp for alle. Stykker som mangler, blir delt ut automatisk.\nUten internett må alle være på samme Wi-Fi eller hotspot. Da kobler du til enhetene én og én med QR-kode."
+      },
+      "cloud": {
+        "title": "Noter fra skyen",
+        "short": "Hent fra Nextcloud og andre skyer",
+        "steps": "Trykk på **Sky** på hovedsiden og fyll inn adressen og innloggingen.\nVelg stykkene og trykk på **Hent**. Mappene følger med.\nEtterpå ligger stykkene som egne kopier på enheten din. Ingenting blir endret i skyen."
+      }
+    }
   }
 }

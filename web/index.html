@@ -21,6 +21,7 @@
         <div class="header-actions">
             <button class="button openJam"><span class="msr">groups</span><span data-i18n="home.together">Gemeinsame Probe</span></button>
             <button class="button openCloud"><span class="msr">cloud_download</span><span data-i18n="home.cloud">Cloud</span></button>
+            <a class="button" data-shape="square" href="help.html" data-i18n-aria-label="home.help" data-i18n-title="home.help"><span class="msr">question_mark</span></a>
             <a class="button" data-shape="square" href="settings.html" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></a>
         </div>
     </header>
@@ -52,6 +53,8 @@
                     <details class="fold" open>
                         <summary><h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2></summary>
                     </details>
+                    <button type="button" class="info" data-info="concerts"></button>
+                    <button class="button importConcert" data-i18n-title="concert.file.import"><span class="msr">file_open</span><span data-i18n="concert.file.import_confirm">Importieren</span></button>
                     <button class="button addConcert"><span class="msr">playlist_add</span><span data-i18n="home.concert">Konzert</span></button>
                 </div>
                 <div class="concert-list"></div>
@@ -67,10 +70,10 @@
             <section class="collection">
                 <div class="section-head">
                     <nav class="breadcrumb" data-i18n-aria-label="home.path"></nav>
-                    <button class="button addFolder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
+                    <button type="button" class="info" data-info="sheets"></button>
+                    <button class="button addFolder" data-i18n-aria-label="home.new_folder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
                     <button class="button addFiles"><span class="msr">add</span><span data-i18n="home.sheets">Noten</span></button>
                 </div>
-                <div class="folders"></div>
                 <div class="sheets"></div>
                 <div class="empty" hidden>
                     <span class="msr">library_music</span>

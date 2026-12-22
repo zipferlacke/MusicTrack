@@ -44,9 +44,6 @@
             }
         }
 
-        .folders {
-            grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
-        }
         .sheets {
             gap: 0;
         }
@@ -60,7 +57,18 @@
                 background-color: var(--clr-neutral-100);
             }
         }
-        .folder, .concert {
+        .folder {
+            grid-template-columns: var(--row-height) minmax(0, 1fr) auto;
+            gap: 0.25rem;
+            padding-left: 0;
+        }
+        /* Inhalt eingerückt, die Linie zeigt, wozu er gehört */
+        .folder-content {
+            margin-left: calc(var(--row-height) / 2);
+            padding-left: 0.75rem;
+            border-left: 1px solid var(--clr-neutral-300);
+        }
+        .concert {
             grid-template-columns: minmax(0, 1fr) auto;
             border: 1px solid var(--clr-neutral-300);
             border-radius: 0.75rem;

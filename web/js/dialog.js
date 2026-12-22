@@ -13,6 +13,9 @@ export const userDialog = (options) => openDialog({cancelText:t("common.cancel")
 export function uploadDialog(extensions, mimeTypes){
     const result = userDialogUpload(extensions, mimeTypes, true);
     const dialog = [...document.querySelectorAll("dialog.userDialog")].at(-1);
+    // Die Bibliothek merkt sich die Dateien vom letzten Mal und würde sie noch einmal hinzufügen
+    dialog?.querySelector("input[type=file]")?.dispatchEvent(new Event("change"));
+    for(let old; old = dialog?.querySelector(".upload_delete");) old.click();
     const set = (selector, text) => {
         const elm = dialog?.querySelector(selector);
         if(elm) elm.textContent = text;

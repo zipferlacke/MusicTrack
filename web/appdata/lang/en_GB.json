@@ -30,7 +30,7 @@
   "home": {
     "together": "Group rehearsal",
     "cloud": "Cloud",
-    "search": "Search pieces and concerts",
+    "search": "Title, composer, instrument …",
     "clear_search": "Clear search",
     "results": "Search results",
     "recent": "Recently used",
@@ -40,6 +40,7 @@
     "no_concerts": "No concerts yet",
     "folders": "Folders",
     "folder": "Folder",
+    "folder_content": "Show or hide the contents of {name}",
     "path": "Path",
     "sheets": "Sheet music",
     "all_sheets": "All sheet music",
@@ -66,7 +67,8 @@
     "new_concert": "New concert",
     "add": "Add",
     "added_to_concert": "“{sheet}” is now in “{concert}”.",
-    "upload": {"title": "Add sheet music", "text": "Choose files from your device", "confirm": "Add"}
+    "upload": {"title": "Add sheet music", "text": "Choose files from your device", "confirm": "Add"},
+    "help": "Help"
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -75,13 +77,28 @@
     "programme": "Programme",
     "empty": "Drag pieces here from the list or add them with +.",
     "add_pieces": "Add pieces",
-    "search": "Search pieces",
+    "search": "Title, composer, instrument …",
     "move": "Move {name}",
     "add": "Add {name}",
     "in_programme": "in programme",
     "previous": "Previous piece",
     "next": "Next piece",
-    "piece": "Piece in the concert"
+    "piece": "Piece in the concert",
+    "duration": "{time} at tempo {bpm}",
+    "total": "Duration {time}",
+    "share": "Share concert",
+    "file": {
+      "import": "Import concert",
+      "import_confirm": "Import",
+      "import_partly": "Import without the missing ones",
+      "complete": "All the pieces are here.",
+      "found": "{x} of {total} pieces are here.",
+      "missing": "missing",
+      "different": "missing, you have a different version",
+      "missing_hint": "Add the missing sheet music, then import the file again.",
+      "unreadable": "This is not a MusicTrack concert file.",
+      "downloaded": "The concert file is now in your downloads."
+    }
   },
   "play": {
     "measure": "Bar {n}",
@@ -338,7 +355,7 @@
     "welcome": "Welcome",
     "welcome_text": "MusicTrack helps you practise pieces. All files stay on your device.",
     "welcome_privacy": "Nothing leaves your device unless you start a group rehearsal or connect a cloud.",
-    "welcome_go": "Just add your first sheet music.",
+    "welcome_go": "A short introduction will now show you how it works.",
     "begin": "Start",
     "update": "Update",
     "update_confirm": "Update",
@@ -364,5 +381,86 @@
     "denied": "Access denied",
     "no_file": "Folder or file not found",
     "status": "The cloud responded with status {code}"
+  },
+  "info": {
+    "label": "Explanation",
+    "concerts": "A concert puts several pieces one after another. There’s no need to look each one up: while playing, you move on to the next with ease and without worry.\nYou can share a concert. Anyone with the same sheet music can import the file and has all the pieces in the right order.",
+    "sheets": "All your pieces are kept here. Use folders to sort them, for example by orchestra or year.\nTap the three dots to move, share or delete a piece.",
+    "programme": "Drag the pieces into the right order. Once you start, they come up one after another.\nThe duration is based on the tempo set for each piece, without breaks between pieces.",
+    "jam": "Everyone sees the same music and starts at the same time.\n**Join:** Enter the code or scan it with the camera.\n**Start:** You get a code for the others. Anyone missing a piece is sent it automatically.",
+    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Waits for you:** It only moves on when you hit the right note. Good for learning new music at your own pace.",
+    "tuning": "This is the pitch A4 (a′) is tuned to. Feedback and playback both follow it.\n440 Hz is usual, many orchestras tune to 442 or 443 Hz.",
+    "visible": "These parts are shown in the music.",
+    "practise": "You get feedback on these parts. Choose your own instrument here.",
+    "diagram_practise": "Shows a curve for each note as you play, so you can see whether you were sharp or flat.",
+    "diagram_tap": "Tap a note before you start playing to hear it. A chart then shows live whether you are sharp, flat or spot on. Good for single tricky notes.",
+    "feedback": "At the end, the music shows how accurately you hit each note: green, yellow or red.\nWhen switched off, you go straight back to the music without this feedback.",
+    "view": "Applies to all pieces.\n**Automatic:** Pages on tablets and computers, a single line on phones.\n**Pages to turn:** Just like on paper. While you play, the pages turn by themselves.\n**Continuous line:** The music moves past in one long line.",
+    "skip_rests": "What happens at long rests:\n**Automatic:** Jumps to just before your next entry by itself.\n**Ask:** Shows a button and you decide.\n**Never:** Every rest runs its full length.\nRests are never skipped when you play a section or in a group rehearsal.",
+    "note_names": "Writes the name next to every note in these parts.",
+    "transpose": "For instruments that sound different from what is written. Given in semitones.\nExample: a B-flat clarinet sounds two semitones lower, so −2. If the file already says so, the value is filled in for you.",
+    "tone": "How a note behaves on your instrument. The feedback takes this into account.\n**Sustained:** The note stays equally loud, for example on the flute or violin. Its whole length counts equally.\n**Decaying:** The note gets quieter once struck, for example on the piano or guitar. The beginning counts more.",
+    "cloud_type": "**Nextcloud (sign-in):** Your own account.\n**Nextcloud (share link):** Someone has shared a folder with you. You don’t need an account.\n**Other cloud (WebDAV):** Any other cloud that offers WebDAV.",
+    "cloud_server": "The address you also use for your cloud in the browser.\nFor other clouds, the WebDAV address. You can usually find it in the provider’s help pages.",
+    "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
+    "cloud_path": "Only this folder and its subfolders are searched for sheet music. That is faster than searching the whole cloud."
+  },
+  "help": {
+    "title": "Help",
+    "intro_title": "Getting started",
+    "intro": "MusicTrack shows you the music, listens while you practise and tells you which spots aren’t secure yet.",
+    "start_1": "Add sheet music",
+    "start_2": "Choose your instrument",
+    "start_3": "Press play and play along",
+    "how": "Tap a tile to open it and see how it works, step by step. Tap again to close it.",
+    "info": "You’ll find this symbol in many places in the app. Tap it for a short explanation.",
+    "home": "To the main page",
+    "topics": {
+      "add": {
+        "title": "Add sheet music",
+        "short": "From your device or another app",
+        "steps": "On the main page, tap **Sheet music** and choose one or more files.\nMusicXML (.musicxml, .xml, .mxl) and MEI (.mei) both work. Most notation programs can save these, for example MuseScore.\nPDFs and photos don’t work, because the app needs to know the individual notes."
+      },
+      "play": {
+        "title": "Press play and play along",
+        "short": "Choose your instrument, let the app listen, score points",
+        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you."
+      },
+      "modes": {
+        "title": "The two practice modes",
+        "short": "In time or at your own pace",
+        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Waits for you:** It only moves on when the note is right. This is how you learn new music.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**."
+      },
+      "section": {
+        "title": "Practise just one spot",
+        "short": "Choose bars and repeat them",
+        "steps": "On the slider at the bottom, drag the two dots to the first and last bar.\nOr tap **All** and enter the bar numbers.\nOnce you have played a piece all the way through, the app suggests your weakest spots. Tap one to select it."
+      },
+      "folders": {
+        "title": "Folders",
+        "short": "Sort your sheet music and find it again",
+        "steps": "On the main page, tap **Folder** and enter a name. This also works inside a folder and creates a subfolder.\nTo move a piece, tap the three dots and then **Move to folder**.\nThe arrow in front of a folder expands and collapses it.\nThe search at the top finds pieces in all folders, also by composer, instrument or concert."
+      },
+      "concerts": {
+        "title": "Concerts",
+        "short": "Several pieces in a set order",
+        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Import** under Concerts and has everything in the right order."
+      },
+      "pen": {
+        "title": "Annotating with the pen",
+        "short": "Write, highlight, underline",
+        "steps": "Tap the **pen** above the music. A toolbar appears, which you can move around.\nChoose pen, highlighter or line and write straight into the music with a stylus or your finger. You can pick any colour and line width.\nTap **Done** to go back. Your annotations stay saved on your device."
+      },
+      "jam": {
+        "title": "Group rehearsal",
+        "short": "Everyone sees the same music and starts together",
+        "steps": "One person taps **Group rehearsal**, then **Start**, and shows the others the code.\nThe others tap **Join** and enter the code or scan it.\nFrom then on, play, pause and stop apply to everyone. Missing pieces are sent out automatically.\nWithout internet, everyone has to be on the same Wi-Fi or hotspot. You then pair each device individually with a QR code."
+      },
+      "cloud": {
+        "title": "Sheet music from the cloud",
+        "short": "Download from Nextcloud and other clouds",
+        "steps": "On the main page, tap **Cloud** and enter the address and your login details.\nSelect the pieces and tap **Download**. Your folders are kept.\nThe pieces are then on your device as your own copy. Nothing is changed in the cloud."
+      }
+    }
   }
 }

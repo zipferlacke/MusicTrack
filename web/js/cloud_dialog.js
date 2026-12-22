@@ -2,6 +2,7 @@ import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import {busy} from "./busy.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
+import {infoButton} from "./info.js";
 import {CLOUD_TYPES, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
 import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
@@ -58,19 +59,19 @@ export async function openClouds(db_helper){
  */
 async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
     let input = {};
-    const field = (name, label, attributes="") => `<label data-field="${name}">${label} <input name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}></label>`;
+    const field = (name, label, attributes="", info="") => `<label data-field="${name}" for="cloud_${name}"><span>${label} ${info && infoButton(info)}</span> <input id="cloud_${name}" name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}></label>`;
     const result = await userDialog({
         title:t("cloud.connect_title"),
         content:`
             <div class="cloud-form">
                 ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
-                <label>${t("cloud.provider")} <div class="select"><select name="type">${Object.entries(CLOUD_TYPES).map(([type, {label}]) => `<option value="${type}" ${type == previous.type ? "selected" : ""}>${label}</option>`).join("")}</select></div></label>
-                ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`)}
+                <label for="cloud_type"><span>${t("cloud.provider")} ${infoButton("cloud_type")}</span> <div class="select"><select id="cloud_type" name="type">${Object.entries(CLOUD_TYPES).map(([type, {label}]) => `<option value="${type}" ${type == previous.type ? "selected" : ""}>${label}</option>`).join("")}</select></div></label>
+                ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`, "cloud_server")}
                 ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://${t("cloud.address_example")}/s/…"`)}
                 ${field("user", t("cloud.user"), `type="text"`)}
-                ${field("password", t("cloud.password"), `type="password"`)}
+                ${field("password", t("cloud.password"), `type="password"`, "cloud_password")}
                 ${field("sharePassword", t("cloud.share_password"), `type="password"`)}
-                ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`)}
+                ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`, "cloud_path")}
                 ${field("name", t("cloud.display_name"), `type="text" maxlength="60"`)}
                 <p>${t("cloud.privacy")}${isNative ? "" : ` ${t("cloud.privacy_web")}`}</p>
             </div>`,

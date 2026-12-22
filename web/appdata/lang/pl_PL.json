@@ -30,7 +30,7 @@
   "home": {
     "together": "Wspólna próba",
     "cloud": "Chmura",
-    "search": "Szukaj utworów i koncertów",
+    "search": "Tytuł, kompozytor, instrument …",
     "clear_search": "Wyczyść wyszukiwanie",
     "results": "Wyniki wyszukiwania",
     "recent": "Ostatnio używane",
@@ -40,6 +40,7 @@
     "no_concerts": "Jeszcze brak koncertów",
     "folders": "Foldery",
     "folder": "Folder",
+    "folder_content": "Pokaż lub ukryj zawartość: {name}",
     "path": "Ścieżka",
     "sheets": "Nuty",
     "all_sheets": "Wszystkie nuty",
@@ -66,7 +67,8 @@
     "new_concert": "Nowy koncert",
     "add": "Dodaj",
     "added_to_concert": "„{sheet}” jest teraz w „{concert}”.",
-    "upload": {"title": "Dodaj nuty", "text": "Wybierz pliki z urządzenia", "confirm": "Dodaj"}
+    "upload": {"title": "Dodaj nuty", "text": "Wybierz pliki z urządzenia", "confirm": "Dodaj"},
+    "help": "Pomoc"
   },
   "concert": {
     "page_title": "Koncert – MusicTrack",
@@ -75,13 +77,28 @@
     "programme": "Program",
     "empty": "Przeciągnij tu utwory z listy albo dodaj je przyciskiem +.",
     "add_pieces": "Dodaj utwory",
-    "search": "Szukaj utworów",
+    "search": "Tytuł, kompozytor, instrument …",
     "move": "Przenieś: {name}",
     "add": "Dodaj: {name}",
     "in_programme": "w programie",
     "previous": "Poprzedni utwór",
     "next": "Następny utwór",
-    "piece": "Utwór w koncercie"
+    "piece": "Utwór w koncercie",
+    "duration": "{time} w tempie {bpm}",
+    "total": "Czas trwania: {time}",
+    "share": "Udostępnij koncert",
+    "file": {
+      "import": "Importuj koncert",
+      "import_confirm": "Importuj",
+      "import_partly": "Importuj bez brakujących",
+      "complete": "Są wszystkie utwory.",
+      "found": "Dostępne utwory: {x} z {total}.",
+      "missing": "brak",
+      "different": "brak, masz inną wersję",
+      "missing_hint": "Dodaj brakujące nuty, a potem zaimportuj plik jeszcze raz.",
+      "unreadable": "To nie jest plik koncertu z MusicTrack.",
+      "downloaded": "Plik koncertu jest teraz w pobranych plikach."
+    }
   },
   "play": {
     "measure": "Takt {n}",
@@ -338,8 +355,8 @@
     "welcome": "Witaj",
     "welcome_text": "MusicTrack pomaga ci ćwiczyć utwory. Wszystkie pliki zostają na twoim urządzeniu.",
     "welcome_privacy": "Nic nie jest wysyłane, chyba że rozpoczniesz wspólną próbę lub połączysz chmurę.",
-    "welcome_go": "Po prostu dodaj pierwsze nuty.",
-    "begin": "Rozpocznij",
+    "welcome_go": "Krótkie wprowadzenie pokaże ci teraz, jak to działa.",
+    "begin": "Start",
     "update": "Aktualizacja",
     "update_confirm": "Zaktualizuj",
     "update_later": "Później"
@@ -364,5 +381,86 @@
     "denied": "Odmowa dostępu",
     "no_file": "Nie znaleziono folderu lub pliku",
     "status": "Chmura odpowiada statusem {code}"
+  },
+  "info": {
+    "label": "Wyjaśnienie",
+    "concerts": "Koncert to kilka utworów jeden po drugim. Nie trzeba szukać każdego osobno: podczas gry wygodnie i bez stresu przechodzisz do następnego.\nKoncert możesz udostępnić. Kto ma te same nuty, importuje plik i ma wszystkie utwory we właściwej kolejności.",
+    "sheets": "Tu są wszystkie twoje utwory. Możesz je uporządkować w folderach, na przykład według orkiestry lub roku.\nPod trzema kropkami przeniesiesz, udostępnisz lub usuniesz utwór.",
+    "programme": "Przeciągnij utwory tak, aby były we właściwej kolejności. Po rozpoczęciu pojawiają się jeden po drugim.\nCzas trwania dotyczy tempa ustawionego w każdym utworze, bez przerw między utworami.",
+    "jam": "Wszyscy widzą te same nuty i zaczynają jednocześnie.\n**Dołącz:** wpisz kod albo zeskanuj go aparatem.\n**Utwórz:** dostaniesz kod dla pozostałych. Jeśli komuś brakuje utworu, dostanie go automatycznie.",
+    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Czeka na ciebie:** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.",
+    "tuning": "Do tej wysokości nastrojony jest dźwięk A4 (a¹). Według niej działają ocena i odtwarzanie utworu.\nZwykle jest to 440 Hz, wiele orkiestr stroi do 442 lub 443 Hz.",
+    "visible": "Te partie widać w nutach.",
+    "practise": "Te partie są oceniane. Wybierz tu swój instrument.",
+    "diagram_practise": "Podczas gry pokazuje wykres przy każdym dźwięku. Widać na nim, czy dźwięk był za wysoki, czy za niski.",
+    "diagram_tap": "Dotknij nuty przed rozpoczęciem gry, a usłyszysz jej dźwięk. Wykres pokaże na żywo, czy grasz go za wysoko, za nisko, czy czysto. Dobre do pojedynczych trudnych dźwięków.",
+    "feedback": "Na koniec widać w nutach, jak dokładnie udało się trafić w każdy dźwięk: na zielono, żółto lub czerwono.\nPo wyłączeniu wracasz do nut bez tej oceny.",
+    "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** strony na tablecie i komputerze, jedna linia na telefonie.\n**Strony do przewracania:** jak na papierze. Podczas gry strony przewracają się same.\n**Jedna ciągła linia:** nuty przesuwają się w jednej długiej linii.",
+    "skip_rests": "Co się dzieje przy długich pauzach:\n**Automatycznie:** samo przeskakuje tuż przed następne wejście.\n**Pytaj:** pokazuje przycisk, a decyzja należy do ciebie.\n**Nigdy:** każda pauza trwa do końca.\nW wybranym fragmencie i podczas wspólnej próby pauzy nigdy nie są pomijane.",
+    "note_names": "Dopisuje w tych partiach nazwę przy każdej nucie.",
+    "transpose": "Dla instrumentów, które brzmią inaczej, niż zapisano w nutach. Wartość w półtonach.\nPrzykład: klarnet B brzmi o dwa półtony niżej, czyli −2. Jeśli plik już to zawiera, wartość jest od razu wpisana.",
+    "tone": "Jak zachowuje się dźwięk na twoim instrumencie. Uwzględnia to ocena.\n**Równomierny:** dźwięk jest cały czas tak samo głośny, na przykład na flecie lub skrzypcach. Cała długość liczy się tak samo.\n**Zanikający:** dźwięk po zagraniu cichnie, na przykład na fortepianie lub gitarze. Początek liczy się bardziej.",
+    "cloud_type": "**Nextcloud (logowanie):** twoje własne konto.\n**Nextcloud (link udostępniania):** ktoś udostępnił ci folder. Nie potrzebujesz konta.\n**Inna chmura (WebDAV):** wszystkie inne, które obsługują WebDAV.",
+    "cloud_server": "Adres, pod którym otwierasz swoją chmurę także w przeglądarce.\nW przypadku innych chmur adres WebDAV. Zwykle można go znaleźć w pomocy dostawcy.",
+    "cloud_password": "Najlepiej hasło aplikacji, które działa tylko dla MusicTrack. W Nextcloud znajdziesz je w ustawieniach w sekcji „Bezpieczeństwo”.\nMożesz je tam w każdej chwili usunąć bez zmiany swojego właściwego hasła.",
+    "cloud_path": "Nuty są wyszukiwane tylko w tym folderze i jego podfolderach. To szybsze niż przeszukiwanie całej chmury."
+  },
+  "help": {
+    "title": "Pomoc",
+    "intro_title": "Pierwsze kroki",
+    "intro": "MusicTrack pokazuje ci nuty, słucha, jak ćwiczysz, i podpowiada, które miejsca jeszcze nie wychodzą.",
+    "start_1": "Dodaj nuty",
+    "start_2": "Wybierz instrument",
+    "start_3": "Odtwórz i graj",
+    "how": "Dotknij kafelka, a rozwinie się i pokaże krok po kroku, jak to zrobić. Dotknij go ponownie, aby go zwinąć.",
+    "info": "Ten znak znajdziesz w wielu miejscach aplikacji. Dotknij go, a pojawi się krótkie wyjaśnienie.",
+    "home": "Do strony głównej",
+    "topics": {
+      "add": {
+        "title": "Dodawanie nut",
+        "short": "Z urządzenia lub z innej aplikacji",
+        "steps": "Na stronie głównej dotknij **Nuty** i wybierz jeden lub kilka plików.\nObsługiwane są formaty MusicXML (.musicxml, .xml, .mxl) i MEI (.mei). Zapisuje w nich większość programów do nut, na przykład MuseScore.\nPliki PDF i zdjęcia nie działają, bo aplikacja musi znać poszczególne dźwięki."
+      },
+      "play": {
+        "title": "Odtwarzanie i granie",
+        "short": "Wybierz instrument, graj i zbieraj punkty",
+        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki."
+      },
+      "modes": {
+        "title": "Dwa sposoby ćwiczenia",
+        "short": "W rytmie lub we własnym tempie",
+        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Czeka na ciebie:** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo."
+      },
+      "section": {
+        "title": "Ćwiczenie jednego fragmentu",
+        "short": "Wybierz takty i powtarzaj tylko je",
+        "steps": "Na pasku u dołu przeciągnij oba punkty na pierwszy i ostatni takt.\nMożesz też dotknąć **Całość** i wpisać numery taktów.\nGdy zagrasz raz cały utwór, aplikacja zaproponuje najsłabsze miejsca. Dotknij jednego z nich, aby je wybrać."
+      },
+      "folders": {
+        "title": "Foldery",
+        "short": "Porządkuj nuty i łatwo je znajduj",
+        "steps": "Na stronie głównej dotknij **Folder** i wpisz nazwę. Wewnątrz folderu też to działa, powstaje wtedy podfolder.\nAby przenieść utwór, dotknij trzech kropek i wybierz **Przenieś do folderu**.\nStrzałka przed folderem rozwija go i zwija.\nWyszukiwarka u góry znajduje utwory we wszystkich folderach, także po kompozytorze, instrumencie lub koncercie."
+      },
+      "concerts": {
+        "title": "Koncerty",
+        "short": "Kilka utworów w ustalonej kolejności",
+        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Importuj** i ma wszystko we właściwej kolejności."
+      },
+      "pen": {
+        "title": "Notatki piórem",
+        "short": "Pisanie, zakreślanie, podkreślanie",
+        "steps": "Nad nutami dotknij ikony **pióra**. Pojawi się pasek, który możesz przesuwać.\nWybierz pióro, zakreślacz lub linię i pisz rysikiem albo palcem prosto w nutach. Kolor i grubość możesz dowolnie zmieniać.\nDotknij **Gotowe**, aby wrócić. Notatki zostają zapisane na twoim urządzeniu."
+      },
+      "jam": {
+        "title": "Wspólna próba",
+        "short": "Wszyscy widzą to samo i zaczynają jednocześnie",
+        "steps": "Jedna osoba dotyka **Wspólna próba**, potem **Utwórz** i pokazuje pozostałym kod.\nPozostali dotykają **Dołącz** i wpisują kod albo go skanują.\nOdtąd start, pauza i stop działają dla wszystkich. Brakujące utwory są rozsyłane automatycznie.\nBez internetu wszyscy muszą być w tej samej sieci Wi-Fi lub hotspocie. Każde urządzenie parujesz wtedy osobno kodem QR."
+      },
+      "cloud": {
+        "title": "Nuty z chmury",
+        "short": "Pobieranie z Nextcloud i innych chmur",
+        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane dostępu.\nWybierz utwory i dotknij **Pobierz**. Układ folderów zostanie zachowany.\nUtwory są potem na twoim urządzeniu jako twoja własna wersja. W chmurze nic się nie zmienia."
+      }
+    }
   }
 }

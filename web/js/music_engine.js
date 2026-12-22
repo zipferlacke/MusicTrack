@@ -8,6 +8,7 @@ import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {getView, setView} from "./page_view.js";
 import {t} from "./i18n.js";
+import {infoButton} from "./info.js";
 import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
@@ -1105,7 +1106,7 @@ export class MusicEngine extends EventTarget{
             <div class="settings_group">
                 <h2 class="heading-2">${t("sheet.instruments")}</h2>
                 <label for="visible_instuments">
-                    <h3 class="heading-3">${t("sheet.visible")}</h3>
+                    <h3 class="heading-3">${t("sheet.visible")} ${infoButton("visible")}</h3>
                     <select id="visible_instuments" multiple name="visible_instuments" data-defaults='${JSON.stringify(instruments.map(instrument => instrument.id))}'>
                     ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${instrument.visible?"selected": ""}>
@@ -1115,7 +1116,7 @@ export class MusicEngine extends EventTarget{
                     </select>
                 </label>
                 <label for="analyse_instuments">
-                    <h3 class="heading-3">${t("sheet.practise")}</h3>
+                    <h3 class="heading-3">${t("sheet.practise")} ${infoButton("practise")}</h3>
                     <select id="analyse_instuments" multiple name="analyse_instuments">
                     ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${instrument.analyse?"selected": ""}>
@@ -1127,31 +1128,31 @@ export class MusicEngine extends EventTarget{
             </div>
             <div class="settings_group">
                 <h2 class="heading-2">${t("sheet.diagrams")}</h2>
-                <label>
-                    <h3>${t("sheet.while_practising")}</h3>
-                    <input type="checkbox" name="showNoteDiagramsOnAnalyse" data-shape="toggle" ${this.sheetData.options.showNoteDiagramsOnAnalyse?"checked":""}>
+                <label for="sheet_diagrams_practise">
+                    <h3>${t("sheet.while_practising")} ${infoButton("diagram_practise")}</h3>
+                    <input type="checkbox" id="sheet_diagrams_practise" name="showNoteDiagramsOnAnalyse" data-shape="toggle" ${this.sheetData.options.showNoteDiagramsOnAnalyse?"checked":""}>
                 </label>
-                <label>
-                    <h3>${t("sheet.on_tap")}</h3>
-                    <input type="checkbox" name="showNoteDiagramOnTab" data-shape="toggle" ${this.sheetData.options.showNoteDiagramOnTab?"checked":""}>
+                <label for="sheet_diagrams_tap">
+                    <h3>${t("sheet.on_tap")} ${infoButton("diagram_tap")}</h3>
+                    <input type="checkbox" id="sheet_diagrams_tap" name="showNoteDiagramOnTab" data-shape="toggle" ${this.sheetData.options.showNoteDiagramOnTab?"checked":""}>
                 </label>
             </div>
-            <label>
-                <h3>${t("sheet.show_feedback")}</h3>
-                <input type="checkbox" name="showReview" data-shape="toggle" ${this.sheetData.options.showReview?"checked":""}>
+            <label for="sheet_feedback">
+                <h3>${t("sheet.show_feedback")} ${infoButton("feedback")}</h3>
+                <input type="checkbox" id="sheet_feedback" name="showReview" data-shape="toggle" ${this.sheetData.options.showReview?"checked":""}>
             </label>
             <label for="sheet_view">
-                <h3 class="heading-3">${t("sheet.view")}</h3>
+                <h3 class="heading-3">${t("sheet.view")} ${infoButton("view")}</h3>
                 <select id="sheet_view" name="view"><option value="auto">${t("sheet.view_auto")}</option><option value="pages">${t("sheet.view_pages")}</option><option value="line">${t("sheet.view_line")}</option></select>
             </label>
             <div class="settings_group">
                 <h2 class="heading-2">${t("sheet.more")}</h2>
                 <label for="sheet_skipRest_method">
-                    <h3 class="heading-3">${t("sheet.skip_rests")}</h3>
-                    <select id="sheet_skipRest_method" name="skipRest"><option value="auto">${t("sheet.skip_auto")}</option><option value="ask">${t("sheet.skip_ask")}</option><option value="never">${t("sheet.skip_never")}</option></select>
+                    <h3 class="heading-3">${t("sheet.skip_rests")} ${infoButton("skip_rests")}</h3>
+                    ${this.options.together ? `<p id="sheet_skipRest_together">${t("sheet.skip_never")}</p>` : `<select id="sheet_skipRest_method" name="skipRest"><option value="auto">${t("sheet.skip_auto")}</option><option value="ask">${t("sheet.skip_ask")}</option><option value="never">${t("sheet.skip_never")}</option></select>`}
                 </label>
                 <label for="sheet_showNoteNames_method">
-                    <h3 class="heading-3">${t("sheet.note_names")}</h3>
+                    <h3 class="heading-3">${t("sheet.note_names")} ${infoButton("note_names")}</h3>
                     <select id="sheet_showNoteNames_method" name="showNoteNames" multiple>
                         ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${this.sheetData.options.showNoteNames.includes(instrument.id)?"selected": ""}>
@@ -1161,7 +1162,7 @@ export class MusicEngine extends EventTarget{
                     </select>
                 </label>
                 <div>
-                    <h3 class="heading-3">${t("sheet.transpose")}</h3>
+                    <h3 class="heading-3">${t("sheet.transpose")} ${infoButton("transpose")}</h3>
                     ${instruments.map(instrument => `
                         <label>
                             <h4 class="heading-4">${instrument.name}</h4>
@@ -1172,7 +1173,7 @@ export class MusicEngine extends EventTarget{
                     `).join(" ")}
                 </div>
                 <label for="sheet_noteanalyse_method">
-                    <h3 class="heading-3">${t("sheet.tone")}</h3>
+                    <h3 class="heading-3">${t("sheet.tone")} ${infoButton("tone")}</h3>
                     <select id="sheet_noteanalyse_method" name="noteAnalyse"><option value="holding">${t("sheet.tone_holding")}</option><option value="declining">${t("sheet.tone_declining")}</option></select>
                 </label>
             </div>
@@ -1180,7 +1181,9 @@ export class MusicEngine extends EventTarget{
         const onInsertFunc = () =>{
             document.querySelector('#sheet_view').value = getView();
             document.querySelector('#sheet_noteanalyse_method').value = this.sheetData.options.noteAnalyse;
-            document.querySelector('#sheet_skipRest_method').value = this.sheetData.options.skipRest;
+            // In der gemeinsamen Probe wird nie gesprungen, da steht nur „nie“
+            const skipRest = document.querySelector('#sheet_skipRest_method');
+            if(skipRest) skipRest.value = this.sheetData.options.skipRest;
     
 
             const selctpicker = new SelectPicker({
@@ -1201,7 +1204,7 @@ export class MusicEngine extends EventTarget{
             selctpicker.create(document.querySelector("#sheet_noteanalyse_method"), {
                 title:t("sheet.tone"),
             });
-            selctpicker.create(document.querySelector("#sheet_skipRest_method"), {
+            if(skipRest) selctpicker.create(skipRest, {
                 title:t("sheet.skip_rests"),
             });
 
@@ -1243,7 +1246,7 @@ export class MusicEngine extends EventTarget{
 
             setView(data.view);
             this.dispatchEvent(new CustomEvent("view"));
-            this.sheetData.options.skipRest = data.skipRest;
+            if(!this.options.together) this.sheetData.options.skipRest = data.skipRest;
             this.sheetData.options.noteAnalyse = data.noteAnalyse;
             this.sheetData.options.showNoteNames = data.showNoteNames? data.showNoteNames.map(Number):[];
             this.sheetData.options.showNoteDiagramsOnAnalyse = data.showNoteDiagramsOnAnalyse;

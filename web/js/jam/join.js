@@ -1,6 +1,7 @@
 import {busy} from "../busy.js";
 import {userDialog} from "../dialog.js";
 import {t} from "../i18n.js";
+import {infoButton} from "../info.js";
 import {NAME_KEY} from "../profile.js";
 import {escapeHtml} from "../utils.js";
 import {hasWebRTC} from "./peer.js";
@@ -50,9 +51,12 @@ async function ask(code, error="", mode="join"){
         title:t("jam.title"),
         content:`
             <div class="jam-start">
-                <div class="jam-switch" role="radiogroup" aria-label="${t("jam.switch")}">
-                    <label><input type="radio" name="mode" value="join" ${mode == "join" ? "checked" : ""}>${t("jam.join")}</label>
-                    <label><input type="radio" name="mode" value="create" ${mode == "create" ? "checked" : ""}>${t("jam.create")}</label>
+                <div class="jam-way">
+                    <div class="jam-switch" role="radiogroup" aria-label="${t("jam.switch")}">
+                        <label><input type="radio" name="mode" value="join" ${mode == "join" ? "checked" : ""}>${t("jam.join")}</label>
+                        <label><input type="radio" name="mode" value="create" ${mode == "create" ? "checked" : ""}>${t("jam.create")}</label>
+                    </div>
+                    ${infoButton("jam")}
                 </div>
                 ${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}
                 <div class="jam-code" data-mode="join">

@@ -43,6 +43,9 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
             confirmText:t("start.begin"),
             onlyConfirm:true
         });
+        // Sonst kommt nach der Begrüßung noch das Fenster mit den Neuigkeiten
+        currentVersion = `v${updateData.changelog[0].version}`;
+        await funcUpdateVersion(currentVersion);
     }
 
     navigator.serviceWorker.addEventListener('message', async(event) => {

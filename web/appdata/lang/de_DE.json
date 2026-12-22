@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Deutsch", "locale": "de-DE"},
+  "_meta": {
+    "name": "Deutsch",
+    "locale": "de-DE"
+  },
   "common": {
     "back": "Zurück",
     "cancel": "Abbrechen",
@@ -18,7 +21,10 @@
     "nothing_selected": "Nichts gewählt …",
     "of": "{x} von {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} Stück", "other": "{n} Stücke"},
+    "pieces": {
+      "one": "{n} Stück",
+      "other": "{n} Stücke"
+    },
     "remove": "{name} entfernen",
     "reset": "Zurücksetzen",
     "save": "Speichern",
@@ -30,7 +36,7 @@
   "home": {
     "together": "Gemeinsame Probe",
     "cloud": "Cloud",
-    "search": "Stücke und Konzerte suchen",
+    "search": "Titel, Komponist, Instrument …",
     "clear_search": "Suche leeren",
     "results": "Suchergebnisse",
     "recent": "Zuletzt genutzt",
@@ -40,12 +46,16 @@
     "no_concerts": "Noch keine Konzerte",
     "folders": "Ordner",
     "folder": "Ordner",
+    "folder_content": "Inhalt von {name} auf- und zuklappen",
     "path": "Pfad",
     "sheets": "Noten",
     "all_sheets": "Alle Noten",
     "empty": "Hier liegen noch keine Noten.",
     "add_sheets": "Noten hinzufügen",
-    "subfolders": {"one": "{n} Ordner", "other": "{n} Ordner"},
+    "subfolders": {
+      "one": "{n} Ordner",
+      "other": "{n} Ordner"
+    },
     "actions": "Aktionen für {name}",
     "unreadable": "Nicht lesbar: {names}",
     "download_name": "Noten",
@@ -56,9 +66,18 @@
       "rename": "Umbenennen"
     },
     "downloaded": "Direkt teilen geht hier nicht. Das Stück liegt jetzt in den Downloads.",
-    "delete_sheet": {"title": "Stück löschen", "text": "Soll „{name}“ mit allen Anmerkungen gelöscht werden?"},
-    "delete_concert": {"title": "Konzert löschen", "text": "Soll „{name}“ gelöscht werden? Die Stücke bleiben erhalten."},
-    "delete_folder": {"title": "Ordner löschen", "text": "Soll der Ordner „{name}“ gelöscht werden? Der Inhalt bleibt erhalten und rutscht eine Ebene nach oben."},
+    "delete_sheet": {
+      "title": "Stück löschen",
+      "text": "Soll „{name}“ mit allen Anmerkungen gelöscht werden?"
+    },
+    "delete_concert": {
+      "title": "Konzert löschen",
+      "text": "Soll „{name}“ gelöscht werden? Die Stücke bleiben erhalten."
+    },
+    "delete_folder": {
+      "title": "Ordner löschen",
+      "text": "Soll der Ordner „{name}“ gelöscht werden? Der Inhalt bleibt erhalten und rutscht eine Ebene nach oben."
+    },
     "move_title": "„{name}“ verschieben",
     "top_level": "Alle Noten (oberste Ebene)",
     "rename_folder": "Ordner umbenennen",
@@ -66,7 +85,12 @@
     "new_concert": "Neues Konzert",
     "add": "Hinzufügen",
     "added_to_concert": "„{sheet}“ steht jetzt in „{concert}“.",
-    "upload": {"title": "Noten hinzufügen", "text": "Dateien vom Gerät auswählen", "confirm": "Hinzufügen"}
+    "upload": {
+      "title": "Noten hinzufügen",
+      "text": "Dateien vom Gerät auswählen",
+      "confirm": "Hinzufügen"
+    },
+    "help": "Hilfe"
   },
   "concert": {
     "page_title": "Konzert – MusicTrack",
@@ -75,13 +99,28 @@
     "programme": "Programm",
     "empty": "Stücke aus der Liste hier hinein ziehen oder mit + hinzufügen.",
     "add_pieces": "Stücke hinzufügen",
-    "search": "Stücke suchen",
+    "search": "Titel, Komponist, Instrument …",
     "move": "{name} verschieben",
     "add": "{name} hinzufügen",
     "in_programme": "im Programm",
     "previous": "Vorheriges Stück",
     "next": "Nächstes Stück",
-    "piece": "Stück im Konzert"
+    "piece": "Stück im Konzert",
+    "duration": "{time} bei Tempo {bpm}",
+    "total": "Dauer {time}",
+    "share": "Konzert teilen",
+    "file": {
+      "import": "Konzert importieren",
+      "import_confirm": "Importieren",
+      "import_partly": "Ohne die fehlenden importieren",
+      "complete": "Alle Stücke sind da.",
+      "found": "{x} von {total} Stücken sind da.",
+      "missing": "fehlt",
+      "different": "fehlt, du hast eine andere Fassung",
+      "missing_hint": "Füge die fehlenden Noten hinzu und importiere die Datei dann noch einmal.",
+      "unreadable": "Das ist keine Konzert-Datei von MusicTrack.",
+      "downloaded": "Die Konzert-Datei liegt jetzt in den Downloads."
+    }
   },
   "play": {
     "measure": "Takt {n}",
@@ -226,7 +265,10 @@
     "select_all": "Alle auswählen",
     "fetch": "Holen",
     "fetching": "Noten werden geholt … {x} von {total}",
-    "fetched": {"one": "{n} Stück geholt.", "other": "{n} Stücke geholt."},
+    "fetched": {
+      "one": "{n} Stück geholt.",
+      "other": "{n} Stücke geholt."
+    },
     "not_fetched": "Nicht geholt: {names}",
     "needs_https": "Die Adresse muss mit https beginnen.",
     "no_share_link": "Das ist kein Freigabe-Link von Nextcloud (…/s/…).",
@@ -274,7 +316,10 @@
     "concert_saved": "Konzert „{name}“ gespeichert.",
     "choose_title": "Was wird geprobt?",
     "choose_hint": "Wer die Noten nicht hat, bekommt sie automatisch.",
-    "choose_concert": {"one": "Konzert, {n} Stück", "other": "Konzert, {n} Stücke"},
+    "choose_concert": {
+      "one": "Konzert, {n} Stück",
+      "other": "Konzert, {n} Stücke"
+    },
     "open_for_all": "Für alle öffnen",
     "no_sheets": "Auf diesem Gerät liegen noch keine Noten.",
     "offline_host": "Session ohne Internet. Neue Geräte koppelst du einzeln per QR-Code.",
@@ -313,7 +358,11 @@
       "gray": "Grau"
     },
     "scheme": "Hell oder dunkel",
-    "schemes": {"auto": "Automatisch", "light": "Hell", "dark": "Dunkel"},
+    "schemes": {
+      "auto": "Automatisch",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
     "language": "Sprache",
     "language_auto": "Automatisch ({name})",
     "name": "Dein Name",
@@ -338,8 +387,8 @@
     "welcome": "Willkommen",
     "welcome_text": "MusicTrack hilft dir beim Üben von Stücken. Alle Dateien bleiben auf deinem Gerät.",
     "welcome_privacy": "Nichts geht nach draußen, außer du startest eine gemeinsame Probe oder verbindest eine Cloud.",
-    "welcome_go": "Füge einfach die ersten Noten hinzu.",
-    "begin": "Starten",
+    "welcome_go": "Eine kurze Einführung zeigt dir jetzt, wie es geht.",
+    "begin": "Start",
     "update": "Update",
     "update_confirm": "Aktualisieren",
     "update_later": "Später"
@@ -364,5 +413,86 @@
     "denied": "Zugang abgelehnt",
     "no_file": "Ordner oder Datei nicht gefunden",
     "status": "Die Cloud antwortet mit Status {code}"
+  },
+  "info": {
+    "label": "Erklärung",
+    "concerts": "Mit einem Konzert hast du mehrere Stücke hintereinander. Du musst sie nicht einzeln heraussuchen, sondern wechselst beim Spielen bequem und ohne Sorge zum nächsten.\nEin Konzert kannst du teilen. Wer dieselben Noten hat, importiert die Datei und hat alle Stücke in der richtigen Reihenfolge.",
+    "sheets": "Hier liegen alle deine Stücke. Mit Ordnern sortierst du sie, zum Beispiel nach Orchester oder Jahr.\nÜber die drei Punkte verschiebst, teilst oder löschst du ein Stück.",
+    "programme": "Zieh die Stücke in die richtige Reihenfolge. Beim Starten kommen sie nacheinander.\nDie Dauer gilt für das Tempo, das beim Stück eingestellt ist, ohne Pausen zwischen den Stücken.",
+    "jam": "Alle sehen dieselben Noten und starten gleichzeitig.\n**Beitreten:** Code eingeben oder mit der Kamera scannen.\n**Eröffnen:** Du bekommst einen Code für die anderen. Fehlt jemandem ein Stück, wird es automatisch ausgeteilt.",
+    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Wartet auf dich:** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.",
+    "tuning": "Auf diese Tonhöhe ist das A4 (a′) gestimmt. Danach richten sich die Bewertung und das Vorspielen.\n440 Hz ist üblich, viele Orchester stimmen auf 442 oder 443 Hz.",
+    "visible": "Diese Stimmen sind in den Noten zu sehen.",
+    "practise": "Diese Stimmen werden bewertet. Wähle hier dein eigenes Instrument.",
+    "diagram_practise": "Zeigt beim Spielen zu jedem Ton eine Kurve. Daran siehst du, ob du zu hoch oder zu tief warst.",
+    "diagram_tap": "Tippst du vor dem Spielen auf eine Note, hörst du sie, und ein Diagramm zeigt live, ob du sie zu hoch, zu tief oder genau triffst. Gut für einzelne schwierige Töne.",
+    "feedback": "Am Ende siehst du in den Noten, wie genau du jeden Ton getroffen hast: grün, gelb oder rot.\nAusgeschaltet geht es ohne diese Auswertung zurück zu den Noten.",
+    "view": "Gilt für alle Stücke.\n**Automatisch:** Seiten auf Tablet und PC, eine Zeile auf dem Handy.\n**Seiten zum Blättern:** Wie auf Papier. Beim Spielen wird von selbst geblättert.\n**Durchlaufende Zeile:** Die Noten ziehen in einer langen Zeile vorbei.",
+    "skip_rests": "Was bei langen Pausen passiert:\n**Automatisch:** Springt von selbst kurz vor den nächsten Einsatz.\n**Nachfragen:** Zeigt einen Knopf, und du entscheidest.\n**Nie:** Jede Pause läuft ganz durch.\nIn einem Abschnitt und in der gemeinsamen Probe wird nie gesprungen.",
+    "note_names": "Schreibt bei diesen Stimmen den Namen an jede Note.",
+    "transpose": "Für Instrumente, die anders klingen, als es in den Noten steht. Angabe in Halbtönen.\nBeispiel: Eine Klarinette in B klingt zwei Halbtöne tiefer, also −2. Steht es schon in der Datei, ist der Wert bereits eingetragen.",
+    "tone": "Wie ein Ton auf deinem Instrument verläuft. Danach richtet sich die Bewertung.\n**Gleichmäßig:** Der Ton bleibt gleich laut, zum Beispiel bei Flöte oder Geige. Die ganze Länge zählt gleich viel.\n**Abfallend:** Der Ton wird nach dem Anschlag leiser, zum Beispiel bei Klavier oder Gitarre. Der Anfang zählt mehr.",
+    "cloud_type": "**Nextcloud (Anmeldung):** Dein eigenes Konto.\n**Nextcloud (Freigabe-Link):** Jemand hat dir einen Ordner freigegeben. Ein Konto brauchst du nicht.\n**Andere Cloud (WebDAV):** Alle anderen, die WebDAV anbieten.",
+    "cloud_server": "Die Adresse, die du auch im Browser für deine Cloud benutzt.\nBei anderen Clouds die WebDAV-Adresse. Sie steht meist in der Hilfe des Anbieters.",
+    "cloud_password": "Am besten ein App-Passwort, das nur für MusicTrack gilt. In Nextcloud findest du es in den Einstellungen unter „Sicherheit“.\nDort kannst du es jederzeit wieder löschen, ohne dein richtiges Passwort zu ändern.",
+    "cloud_path": "Nur in diesem Ordner und seinen Unterordnern wird nach Noten gesucht. Das geht schneller als in der ganzen Cloud."
+  },
+  "help": {
+    "title": "Hilfe",
+    "intro_title": "So geht es los",
+    "intro": "MusicTrack zeigt dir Noten, hört beim Üben zu und sagt dir, welche Stellen noch nicht sitzen.",
+    "start_1": "Noten hinzufügen",
+    "start_2": "Instrument wählen",
+    "start_3": "Abspielen und mitspielen",
+    "how": "Tippe auf eine Kachel, dann klappt sie auf und zeigt Schritt für Schritt, wie es geht. Noch ein Tipp klappt sie wieder zu.",
+    "info": "In der App findest du an vielen Stellen dieses Zeichen. Tippe darauf, dann erscheint eine kurze Erklärung.",
+    "home": "Zur Hauptseite",
+    "topics": {
+      "add": {
+        "title": "Noten hinzufügen",
+        "short": "Vom Gerät oder aus einer anderen App",
+        "steps": "Tippe auf der Hauptseite auf **Noten** und wähle eine oder mehrere Dateien.\nEs gehen MusicXML (.musicxml, .xml, .mxl) und MEI (.mei). Die meisten Notenprogramme können das speichern, zum Beispiel MuseScore.\nPDF und Fotos gehen nicht, denn die App muss die einzelnen Töne kennen."
+      },
+      "play": {
+        "title": "Abspielen und mitspielen",
+        "short": "Instrument wählen, zuhören lassen, Punkte sammeln",
+        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt."
+      },
+      "modes": {
+        "title": "Die zwei Arten zu üben",
+        "short": "Im Rhythmus oder in deinem Tempo",
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Wartet auf dich:** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein."
+      },
+      "section": {
+        "title": "Nur eine Stelle üben",
+        "short": "Takte auswählen und gezielt wiederholen",
+        "steps": "Zieh die beiden Punkte am Balken unten auf den ersten und den letzten Takt.\nOder tippe auf **Alles** und gib die Takte als Zahl ein.\nHast du ein Stück einmal ganz gespielt, schlägt dir die App die schwächsten Stellen vor. Ein Tipp darauf wählt sie aus."
+      },
+      "folders": {
+        "title": "Ordner",
+        "short": "Noten sortieren und wiederfinden",
+        "steps": "Tippe auf der Hauptseite auf **Ordner** und gib einen Namen ein. In einem Ordner geht das auch, dann entsteht ein Unterordner.\nEin Stück verschiebst du über die drei Punkte und **In Ordner verschieben**.\nDer Pfeil vor einem Ordner klappt ihn auf und zu.\nDie Suche oben findet Stücke in allen Ordnern, auch nach Komponist, Instrument oder Konzert."
+      },
+      "concerts": {
+        "title": "Konzerte",
+        "short": "Mehrere Stücke in fester Reihenfolge",
+        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Importieren** und hat alles in der richtigen Reihenfolge."
+      },
+      "pen": {
+        "title": "Notizen mit dem Stift",
+        "short": "Schreiben, markieren, unterstreichen",
+        "steps": "Tippe über den Noten auf den **Stift**. Es erscheint eine Leiste, die du verschieben kannst.\nWähle Stift, Marker oder Linie und schreib mit Stift oder Finger direkt in die Noten. Farbe und Dicke sind frei wählbar.\nMit **Fertig** bist du zurück. Die Notizen bleiben auf deinem Gerät gespeichert."
+      },
+      "jam": {
+        "title": "Gemeinsame Probe",
+        "short": "Alle sehen dasselbe und starten gleichzeitig",
+        "steps": "Eine Person tippt auf **Gemeinsame Probe**, dann auf **Eröffnen** und zeigt den anderen den Code.\nDie anderen tippen auf **Beitreten** und geben den Code ein oder scannen ihn.\nDanach gelten Start, Pause und Stopp für alle. Fehlende Stücke werden automatisch ausgeteilt.\nOhne Internet müssen alle im selben WLAN oder Hotspot sein. Dann koppelst du jedes Gerät einzeln mit einem QR-Code."
+      },
+      "cloud": {
+        "title": "Noten aus der Cloud",
+        "short": "Aus Nextcloud und anderen Clouds holen",
+        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\nWähle die Stücke aus und tippe auf **Holen**. Die Ordner werden übernommen.\nDie Stücke liegen danach als eigene Fassung auf deinem Gerät. In der Cloud wird nichts verändert."
+      }
+    }
   }
 }

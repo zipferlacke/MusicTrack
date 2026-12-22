@@ -30,7 +30,7 @@
   "home": {
     "together": "Répéter ensemble",
     "cloud": "Cloud",
-    "search": "Chercher morceaux et concerts",
+    "search": "Titre, compositeur, instrument …",
     "clear_search": "Effacer la recherche",
     "results": "Résultats",
     "recent": "Récents",
@@ -40,6 +40,7 @@
     "no_concerts": "Pas encore de concerts",
     "folders": "Dossiers",
     "folder": "Dossier",
+    "folder_content": "Afficher ou masquer le contenu de {name}",
     "path": "Chemin",
     "sheets": "Partitions",
     "all_sheets": "Toutes les partitions",
@@ -66,7 +67,8 @@
     "new_concert": "Nouveau concert",
     "add": "Ajouter",
     "added_to_concert": "« {sheet} » est maintenant dans « {concert} ».",
-    "upload": {"title": "Ajouter des partitions", "text": "Choisir des fichiers sur l’appareil", "confirm": "Ajouter"}
+    "upload": {"title": "Ajouter des partitions", "text": "Choisir des fichiers sur l’appareil", "confirm": "Ajouter"},
+    "help": "Aide"
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -75,13 +77,28 @@
     "programme": "Programme",
     "empty": "Fais glisser ici des morceaux de la liste ou ajoute-les avec +.",
     "add_pieces": "Ajouter des morceaux",
-    "search": "Chercher des morceaux",
+    "search": "Titre, compositeur, instrument …",
     "move": "Déplacer {name}",
     "add": "Ajouter {name}",
     "in_programme": "au programme",
     "previous": "Morceau précédent",
     "next": "Morceau suivant",
-    "piece": "Morceau du concert"
+    "piece": "Morceau du concert",
+    "duration": "{time} au tempo {bpm}",
+    "total": "Durée : {time}",
+    "share": "Partager le concert",
+    "file": {
+      "import": "Importer un concert",
+      "import_confirm": "Importer",
+      "import_partly": "Importer sans les morceaux manquants",
+      "complete": "Tous les morceaux sont là.",
+      "found": "Morceaux déjà là : {x} sur {total}.",
+      "missing": "manquant",
+      "different": "manquant, tu as une autre version",
+      "missing_hint": "Ajoute les partitions manquantes, puis importe à nouveau le fichier.",
+      "unreadable": "Ce n’est pas un fichier de concert MusicTrack.",
+      "downloaded": "Le fichier du concert se trouve maintenant dans les téléchargements."
+    }
   },
   "play": {
     "measure": "Mesure {n}",
@@ -338,7 +355,7 @@
     "welcome": "Bienvenue",
     "welcome_text": "MusicTrack t’aide à travailler tes morceaux. Tous les fichiers restent sur ton appareil.",
     "welcome_privacy": "Rien n’en sort, sauf si tu lances « Répéter ensemble » ou connectes un cloud.",
-    "welcome_go": "Ajoute simplement tes premières partitions.",
+    "welcome_go": "Une courte introduction te montre maintenant comment ça marche.",
     "begin": "Commencer",
     "update": "Mise à jour",
     "update_confirm": "Mettre à jour",
@@ -364,5 +381,86 @@
     "denied": "Accès refusé",
     "no_file": "Dossier ou fichier introuvable",
     "status": "Le cloud répond avec le statut {code}"
+  },
+  "info": {
+    "label": "Explication",
+    "concerts": "Un concert réunit plusieurs morceaux à la suite. Plus besoin de les chercher un par un : en jouant, tu passes au suivant facilement et l’esprit tranquille.\nTu peux partager un concert. Avec les mêmes partitions, il suffit d’importer le fichier pour avoir tous les morceaux dans le bon ordre.",
+    "sheets": "Tous tes morceaux se trouvent ici. Classe-les dans des dossiers, par exemple par orchestre ou par année.\nLes trois points permettent de déplacer, partager ou supprimer un morceau.",
+    "programme": "Fais glisser les morceaux dans le bon ordre. Au démarrage, ils s’enchaînent l’un après l’autre.\nLa durée correspond au tempo réglé pour chaque morceau, sans les pauses entre les morceaux.",
+    "jam": "Tout le monde voit les mêmes partitions et démarre en même temps.\n**Rejoindre :** saisis le code ou scanne-le avec l’appareil photo.\n**Créer :** tu reçois un code à donner aux autres. S’il manque un morceau à quelqu’un, il est envoyé automatiquement.",
+    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Attend ta note :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.",
+    "tuning": "C’est la hauteur du la3 (A4). L’évaluation et le son du morceau s’y adaptent.\n440 Hz est la valeur courante, beaucoup d’orchestres s’accordent à 442 ou 443 Hz.",
+    "visible": "Ces parties sont affichées dans la partition.",
+    "practise": "Ces parties sont évaluées. Choisis ici ton propre instrument.",
+    "diagram_practise": "Affiche une courbe pour chaque note pendant que tu joues. Tu y vois si tu étais trop haut ou trop bas.",
+    "diagram_tap": "Avant de jouer, touche une note pour l’entendre : une courbe montre en direct si tu la joues trop haut, trop bas ou juste. Pratique pour travailler une note difficile.",
+    "feedback": "À la fin, la partition montre avec quelle justesse tu as joué chaque note : vert, jaune ou rouge.\nSi l’option est désactivée, tu reviens à la partition sans cette évaluation.",
+    "view": "Valable pour tous les morceaux.\n**Automatique :** des pages sur tablette et ordinateur, une seule ligne sur téléphone.\n**Pages à tourner :** comme sur papier. Quand tu joues, les pages se tournent toutes seules.\n**Ligne continue :** la partition défile sur une seule longue ligne.",
+    "skip_rests": "Ce qui se passe pendant les longs silences :\n**Automatique :** saute tout seul juste avant la prochaine entrée.\n**Demander :** affiche un bouton, et c’est toi qui décides.\n**Jamais :** chaque silence défile en entier.\nDans un passage choisi et quand vous répétez ensemble, aucun silence n’est passé.",
+    "note_names": "Écrit le nom de chaque note dans ces parties.",
+    "transpose": "Pour les instruments dont le son réel diffère de la note écrite. Valeur en demi-tons.\nExemple : une clarinette en si bémol sonne deux demi-tons plus bas, donc −2. Si le fichier l’indique déjà, la valeur est déjà remplie.",
+    "tone": "Comment une note évolue sur ton instrument. L’évaluation en tient compte.\n**Tenu :** le son garde la même intensité, par exemple à la flûte ou au violon. Toute la durée de la note compte autant.\n**Décroissant :** le son faiblit après l’attaque, par exemple au piano ou à la guitare. Le début compte davantage.",
+    "cloud_type": "**Nextcloud (connexion) :** ton propre compte.\n**Nextcloud (lien de partage) :** quelqu’un a partagé un dossier avec toi. Tu n’as pas besoin de compte.\n**Autre cloud (WebDAV) :** tous les autres services qui proposent WebDAV.",
+    "cloud_server": "L’adresse que tu utilises aussi dans le navigateur pour ton cloud.\nPour les autres clouds, l’adresse WebDAV. Elle figure en général dans l’aide du fournisseur.",
+    "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
+    "cloud_path": "Les partitions sont cherchées seulement dans ce dossier et ses sous-dossiers. C’est plus rapide que de parcourir tout le cloud."
+  },
+  "help": {
+    "title": "Aide",
+    "intro_title": "Pour bien commencer",
+    "intro": "MusicTrack affiche tes partitions, t’écoute travailler et te dit quels passages ne sont pas encore en place.",
+    "start_1": "Ajouter des partitions",
+    "start_2": "Choisir l’instrument",
+    "start_3": "Lancer la lecture et jouer",
+    "how": "Touche une carte : elle s’ouvre et te montre pas à pas comment faire. Touche-la encore une fois pour la refermer.",
+    "info": "Tu trouveras ce symbole à de nombreux endroits de l’application. Touche-le pour afficher une courte explication.",
+    "home": "Vers la page d’accueil",
+    "topics": {
+      "add": {
+        "title": "Ajouter des partitions",
+        "short": "Depuis l’appareil ou une autre application",
+        "steps": "Sur la page d’accueil, touche **Partitions** et choisis un ou plusieurs fichiers.\nLes formats possibles sont MusicXML (.musicxml, .xml, .mxl) et MEI (.mei). La plupart des logiciels de notation savent les enregistrer, par exemple MuseScore.\nLes PDF et les photos ne conviennent pas, car l’application doit connaître chaque note."
+      },
+      "play": {
+        "title": "Lancer la lecture et jouer",
+        "short": "Choisir l’instrument, jouer et marquer des points",
+        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau."
+      },
+      "modes": {
+        "title": "Les deux façons de travailler",
+        "short": "En rythme ou à ton propre tempo",
+        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Attend ta note :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**."
+      },
+      "section": {
+        "title": "Travailler un seul passage",
+        "short": "Choisir des mesures et les répéter",
+        "steps": "Sur la barre du bas, fais glisser les deux points sur la première et la dernière mesure.\nOu touche **Tout** et saisis les numéros des mesures.\nQuand tu as joué un morceau une fois en entier, l’application te propose les passages les plus fragiles. Touches-en un pour le sélectionner."
+      },
+      "folders": {
+        "title": "Dossiers",
+        "short": "Classer et retrouver ses partitions",
+        "steps": "Sur la page d’accueil, touche **Dossier** et saisis un nom. Cela marche aussi dans un dossier : tu crées alors un sous-dossier.\nPour déplacer un morceau, touche les trois points, puis **Déplacer vers un dossier**.\nLa flèche devant un dossier permet de l’ouvrir et de le refermer.\nLa recherche en haut trouve les morceaux de tous les dossiers, aussi par compositeur, instrument ou concert."
+      },
+      "concerts": {
+        "title": "Concerts",
+        "short": "Plusieurs morceaux dans un ordre fixe",
+        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre."
+      },
+      "pen": {
+        "title": "Annoter au stylo",
+        "short": "Écrire, surligner, souligner",
+        "steps": "Au-dessus de la partition, touche le **stylo**. Une barre d’outils apparaît, tu peux la déplacer.\nChoisis le stylo, le surligneur ou la ligne, puis écris directement sur la partition, au stylet ou au doigt. La couleur et l’épaisseur sont au choix.\nTouche **Terminé** pour revenir. Les annotations restent enregistrées sur ton appareil."
+      },
+      "jam": {
+        "title": "Répéter ensemble",
+        "short": "Tout le monde voit la même chose et démarre en même temps",
+        "steps": "Une personne touche **Répéter ensemble**, puis **Créer**, et montre le code aux autres.\nLes autres touchent **Rejoindre** et saisissent le code ou le scannent.\nEnsuite, lecture, pause et arrêt valent pour tout le monde. Les morceaux manquants sont envoyés automatiquement.\nSans Internet, tout le monde doit être sur le même Wi-Fi ou partage de connexion. Chaque appareil est alors associé un par un avec un QR code."
+      },
+      "cloud": {
+        "title": "Partitions du cloud",
+        "short": "Depuis Nextcloud et d’autres clouds",
+        "steps": "Sur la page d’accueil, touche **Cloud** et saisis l’adresse et tes identifiants.\nSélectionne les morceaux et touche **Récupérer**. Les dossiers sont repris tels quels.\nLes morceaux se trouvent ensuite sur ton appareil, dans ta propre version. Rien n’est modifié dans le cloud."
+      }
+    }
   }
 }

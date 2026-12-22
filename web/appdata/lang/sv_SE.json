@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Svenska", "locale": "sv-SE"},
+  "_meta": {
+    "name": "Svenska",
+    "locale": "sv-SE"
+  },
   "common": {
     "back": "Tillbaka",
     "cancel": "Avbryt",
@@ -18,7 +21,10 @@
     "nothing_selected": "Inget valt …",
     "of": "{x} av {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} stycke", "other": "{n} stycken"},
+    "pieces": {
+      "one": "{n} stycke",
+      "other": "{n} stycken"
+    },
     "remove": "Ta bort {name}",
     "reset": "Återställ",
     "save": "Spara",
@@ -30,7 +36,7 @@
   "home": {
     "together": "Gemensamt rep",
     "cloud": "Moln",
-    "search": "Sök stycken och konserter",
+    "search": "Titel, kompositör, instrument …",
     "clear_search": "Rensa sökningen",
     "results": "Sökresultat",
     "recent": "Senast använda",
@@ -40,12 +46,16 @@
     "no_concerts": "Inga konserter än",
     "folders": "Mappar",
     "folder": "Mapp",
+    "folder_content": "Visa eller dölj innehållet i {name}",
     "path": "Sökväg",
     "sheets": "Noter",
     "all_sheets": "Alla noter",
     "empty": "Här finns inga noter än.",
     "add_sheets": "Lägg till noter",
-    "subfolders": {"one": "{n} mapp", "other": "{n} mappar"},
+    "subfolders": {
+      "one": "{n} mapp",
+      "other": "{n} mappar"
+    },
     "actions": "Åtgärder för {name}",
     "unreadable": "Kan inte läsas: {names}",
     "download_name": "Noter",
@@ -56,9 +66,18 @@
       "rename": "Byt namn"
     },
     "downloaded": "Det går inte att dela direkt här. Stycket ligger nu bland dina hämtade filer.",
-    "delete_sheet": {"title": "Radera stycke", "text": "Vill du radera ”{name}” med alla anteckningar?"},
-    "delete_concert": {"title": "Radera konsert", "text": "Vill du radera ”{name}”? Styckena finns kvar."},
-    "delete_folder": {"title": "Radera mapp", "text": "Vill du radera mappen ”{name}”? Innehållet finns kvar och flyttas upp en nivå."},
+    "delete_sheet": {
+      "title": "Radera stycke",
+      "text": "Vill du radera ”{name}” med alla anteckningar?"
+    },
+    "delete_concert": {
+      "title": "Radera konsert",
+      "text": "Vill du radera ”{name}”? Styckena finns kvar."
+    },
+    "delete_folder": {
+      "title": "Radera mapp",
+      "text": "Vill du radera mappen ”{name}”? Innehållet finns kvar och flyttas upp en nivå."
+    },
     "move_title": "Flytta ”{name}”",
     "top_level": "Alla noter (översta nivån)",
     "rename_folder": "Byt namn på mappen",
@@ -66,7 +85,12 @@
     "new_concert": "Ny konsert",
     "add": "Lägg till",
     "added_to_concert": "”{sheet}” finns nu i ”{concert}”.",
-    "upload": {"title": "Lägg till noter", "text": "Välj filer från enheten", "confirm": "Lägg till"}
+    "upload": {
+      "title": "Lägg till noter",
+      "text": "Välj filer från enheten",
+      "confirm": "Lägg till"
+    },
+    "help": "Hjälp"
   },
   "concert": {
     "page_title": "Konsert – MusicTrack",
@@ -75,13 +99,28 @@
     "programme": "Program",
     "empty": "Dra hit stycken från listan eller lägg till dem med +.",
     "add_pieces": "Lägg till stycken",
-    "search": "Sök stycken",
+    "search": "Titel, kompositör, instrument …",
     "move": "Flytta {name}",
     "add": "Lägg till {name}",
     "in_programme": "i programmet",
     "previous": "Föregående stycke",
     "next": "Nästa stycke",
-    "piece": "Stycke i konserten"
+    "piece": "Stycke i konserten",
+    "duration": "{time} i tempo {bpm}",
+    "total": "Speltid {time}",
+    "share": "Dela konsert",
+    "file": {
+      "import": "Importera konsert",
+      "import_confirm": "Importera",
+      "import_partly": "Importera utan dem som saknas",
+      "complete": "Alla stycken finns på plats.",
+      "found": "{x} av {total} stycken finns på plats.",
+      "missing": "saknas",
+      "different": "saknas, du har en annan version",
+      "missing_hint": "Lägg till noterna som saknas och importera filen en gång till.",
+      "unreadable": "Det här är ingen konsertfil från MusicTrack.",
+      "downloaded": "Konsertfilen ligger nu bland dina hämtade filer."
+    }
   },
   "play": {
     "measure": "Takt {n}",
@@ -226,7 +265,10 @@
     "select_all": "Markera alla",
     "fetch": "Hämta",
     "fetching": "Hämtar noter … {x} av {total}",
-    "fetched": {"one": "{n} stycke hämtat.", "other": "{n} stycken hämtade."},
+    "fetched": {
+      "one": "{n} stycke hämtat.",
+      "other": "{n} stycken hämtade."
+    },
     "not_fetched": "Inte hämtade: {names}",
     "needs_https": "Adressen måste börja med https.",
     "no_share_link": "Det här är ingen delningslänk från Nextcloud (…/s/…).",
@@ -274,7 +316,10 @@
     "concert_saved": "Konserten ”{name}” har sparats.",
     "choose_title": "Vad ska ni repa?",
     "choose_hint": "Den som saknar noterna får dem automatiskt.",
-    "choose_concert": {"one": "Konsert, {n} stycke", "other": "Konsert, {n} stycken"},
+    "choose_concert": {
+      "one": "Konsert, {n} stycke",
+      "other": "Konsert, {n} stycken"
+    },
     "open_for_all": "Öppna för alla",
     "no_sheets": "Det finns inga noter på den här enheten än.",
     "offline_host": "Session utan internet. Du ansluter nya enheter en i taget med QR-kod.",
@@ -313,7 +358,11 @@
       "gray": "Grå"
     },
     "scheme": "Ljust eller mörkt",
-    "schemes": {"auto": "Automatiskt", "light": "Ljust", "dark": "Mörkt"},
+    "schemes": {
+      "auto": "Automatiskt",
+      "light": "Ljust",
+      "dark": "Mörkt"
+    },
     "language": "Språk",
     "language_auto": "Automatiskt ({name})",
     "name": "Ditt namn",
@@ -338,7 +387,7 @@
     "welcome": "Välkommen",
     "welcome_text": "MusicTrack hjälper dig att öva på stycken. Alla filer stannar på din enhet.",
     "welcome_privacy": "Inget skickas ut, såvida du inte startar ett gemensamt rep eller ansluter ett moln.",
-    "welcome_go": "Lägg bara till de första noterna.",
+    "welcome_go": "Nu får du en kort introduktion till hur det fungerar.",
     "begin": "Starta",
     "update": "Uppdatering",
     "update_confirm": "Uppdatera",
@@ -364,5 +413,86 @@
     "denied": "Åtkomst nekad",
     "no_file": "Hittade inte mappen eller filen",
     "status": "Molnet svarar med status {code}"
+  },
+  "info": {
+    "label": "Förklaring",
+    "concerts": "I en konsert ligger flera stycken efter varandra. Du slipper leta fram varje stycke och går enkelt och tryggt vidare till nästa medan du spelar.\nDu kan dela en konsert. Den som har samma noter importerar filen och får alla stycken i rätt ordning.",
+    "sheets": "Här ligger alla dina stycken. Använd mappar för att sortera dem, till exempel efter orkester eller år.\nMed de tre prickarna kan du flytta, dela eller radera ett stycke.",
+    "programme": "Dra styckena i rätt ordning. När du startar kommer de efter varandra.\nSpeltiden gäller för det tempo som är inställt för varje stycke, utan pauser mellan styckena.",
+    "jam": "Alla ser samma noter och startar samtidigt.\n**Gå med:** Ange koden eller skanna den med kameran.\n**Starta:** Du får en kod till de andra. Om någon saknar ett stycke får de det automatiskt.",
+    "mode": "**I rytmen:** Du får en takts inräkning, sedan går tiden och du spelar med.\n**Väntar på dig:** Det går inte vidare förrän du träffar tonen. Bra när du vill lära dig nya noter i lugn och ro.",
+    "tuning": "Det här är tonhöjden som A4 (a′) är stämt till. Bedömningen och uppspelningen rättar sig efter den.\n440 Hz är vanligt, men många orkestrar stämmer till 442 eller 443 Hz.",
+    "visible": "De här stämmorna visas i noterna.",
+    "practise": "De här stämmorna bedöms. Välj ditt eget instrument här.",
+    "diagram_practise": "Visar en kurva för varje ton medan du spelar. Där ser du om du låg för högt eller för lågt.",
+    "diagram_tap": "Trycker du på en not innan du spelar får du höra den, och ett diagram visar direkt om du ligger för högt, för lågt eller träffar precis. Bra för enstaka toner som är svåra.",
+    "feedback": "I slutet ser du i noterna hur väl du träffade varje ton: grönt, gult eller rött.\nNär det är avstängt kommer du direkt tillbaka till noterna utan den här bedömningen.",
+    "view": "Gäller för alla stycken.\n**Automatiskt:** Sidor på surfplatta och dator, en rad på mobilen.\n**Sidor att bläddra i:** Som på papper. När du spelar bläddrar appen av sig själv.\n**Löpande rad:** Noterna glider förbi på en enda lång rad.",
+    "skip_rests": "Det här händer vid långa pauser:\n**Automatiskt:** Hoppar av sig självt till strax före nästa insats.\n**Fråga:** Visar en knapp, och du bestämmer.\n**Aldrig:** Alla pauser varar i full längd.\nI ett avsnitt och i ett gemensamt rep hoppas pauser aldrig över.",
+    "note_names": "Skriver namnet vid varje not i de här stämmorna.",
+    "transpose": "För instrument som klingar annorlunda än det står i noterna. Anges i halvtoner.\nExempel: En B-klarinett klingar två halvtoner lägre, alltså −2. Står det redan i filen är värdet ifyllt från början.",
+    "tone": "Hur en ton utvecklas på ditt instrument. Bedömningen rättar sig efter det.\n**Jämnt:** Tonen håller samma styrka, till exempel på flöjt eller fiol. Hela längden räknas lika mycket.\n**Avtagande:** Tonen blir svagare efter anslaget, till exempel på piano eller gitarr. Början räknas mest.",
+    "cloud_type": "**Nextcloud (inloggning):** Ditt eget konto.\n**Nextcloud (delningslänk):** Någon har delat en mapp med dig. Du behöver inget konto.\n**Annat moln (WebDAV):** Alla andra som erbjuder WebDAV.",
+    "cloud_server": "Adressen som du också använder till ditt moln i webbläsaren.\nFör andra moln är det WebDAV-adressen. Den står oftast på leverantörens hjälpsidor.",
+    "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
+    "cloud_path": "Appen letar bara efter noter i den här mappen och dess undermappar. Det går snabbare än att söka igenom hela molnet."
+  },
+  "help": {
+    "title": "Hjälp",
+    "intro_title": "Så kommer du igång",
+    "intro": "MusicTrack visar dig noterna, lyssnar när du övar och berättar vilka ställen som inte sitter än.",
+    "start_1": "Lägg till noter",
+    "start_2": "Välj instrument",
+    "start_3": "Spela upp och spela med",
+    "how": "Tryck på ett kort så öppnas det och visar steg för steg hur du gör. Tryck en gång till för att stänga det.",
+    "info": "Det här tecknet hittar du på många ställen i appen. Tryck på det för att få en kort förklaring.",
+    "home": "Till huvudsidan",
+    "topics": {
+      "add": {
+        "title": "Lägg till noter",
+        "short": "Från enheten eller från en annan app",
+        "steps": "Tryck på **Noter** på huvudsidan och välj en eller flera filer.\nDu kan använda MusicXML (.musicxml, .xml, .mxl) och MEI (.mei). De flesta notprogram kan spara i de formaten, till exempel MuseScore.\nPDF och foton fungerar inte, för appen måste känna till de enskilda tonerna."
+      },
+      "play": {
+        "title": "Spela upp och spela med",
+        "short": "Välj instrument, låt appen lyssna, samla poäng",
+        "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig."
+      },
+      "modes": {
+        "title": "De två sätten att öva",
+        "short": "I rytmen eller i ditt eget tempo",
+        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Väntar på dig:** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\nDu byter högst upp, ovanför noterna. Bredvid ställer du in tempot med **BPM**."
+      },
+      "section": {
+        "title": "Öva bara ett ställe",
+        "short": "Välj takter och upprepa dem målinriktat",
+        "steps": "Dra de två punkterna på linjen längst ner till den första och den sista takten.\nEller tryck på **Allt** och ange taktnumren.\nNär du har spelat igenom hela stycket en gång föreslår appen de svagaste ställena. Tryck på ett förslag för att välja det."
+      },
+      "folders": {
+        "title": "Mappar",
+        "short": "Sortera noterna och hitta dem igen",
+        "steps": "Tryck på **Mapp** på huvudsidan och ange ett namn. Gör du det inne i en mapp får du en undermapp.\nDu flyttar ett stycke med de tre prickarna och **Flytta till mapp**.\nPilen framför en mapp fäller ut och ihop den.\nSökningen högst upp hittar stycken i alla mappar, även efter kompositör, instrument eller konsert."
+      },
+      "concerts": {
+        "title": "Konserter",
+        "short": "Flera stycken i fast ordning",
+        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning."
+      },
+      "pen": {
+        "title": "Anteckningar med pennan",
+        "short": "Skriv, markera och stryk under",
+        "steps": "Tryck på **pennan** ovanför noterna. Då visas ett verktygsfält som du kan flytta.\nVälj penna, markering eller understrykning och skriv direkt i noterna med penna eller finger. Färg och tjocklek väljer du själv.\nTryck på **Klar** för att gå tillbaka. Anteckningarna sparas på din enhet."
+      },
+      "jam": {
+        "title": "Gemensamt rep",
+        "short": "Alla ser samma sak och startar samtidigt",
+        "steps": "En person trycker på **Gemensamt rep**, sedan på **Starta**, och visar koden för de andra.\nDe andra trycker på **Gå med** och anger koden eller skannar den.\nDärefter gäller start, paus och stopp för alla. Stycken som saknas delas ut automatiskt.\nUtan internet måste alla vara på samma wifi eller hotspot. Då ansluter du enheterna en i taget med QR-kod."
+      },
+      "cloud": {
+        "title": "Noter från molnet",
+        "short": "Hämta från Nextcloud och andra moln",
+        "steps": "Tryck på **Moln** på huvudsidan och fyll i adressen och inloggningen.\nVälj styckena och tryck på **Hämta**. Mapparna följer med.\nSedan ligger styckena som egna kopior på din enhet. Inget ändras i molnet."
+      }
+    }
   }
 }

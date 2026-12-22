@@ -112,6 +112,12 @@
             height: var(--input-height);
             text-align: left;
         }
+        .jam-way {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.5rem;
+        }
         .jam-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;

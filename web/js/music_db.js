@@ -309,7 +309,7 @@ export class MusicDB {
     
     /**
      * Ruft die ID, den Titel und den Score aller gespeicherten Musikstücke ab.
-     * @returns {Promise<Array<{id: number,fileName:string, title: string, subtitle:string, composer:string, score: number, lastUsed:number, folderId:number|null, source:object|null, measureStats:object}>>}
+     * @returns {Promise<Array<{id: number,fileName:string, title: string, subtitle:string, composer:string, instruments:string[], score: number, lastUsed:number, folderId:number|null, source:object|null, measureStats:object}>>}
      */
     async getAllSheetMetadata() {
         const db = await this.dbPromise;
@@ -324,12 +324,16 @@ export class MusicDB {
             title: file.title,
             subtitle: file.subtitle,
             composer: file.composer,
+            instruments: Object.values(file.instruments ?? {}).map(({name}) => name).filter(Boolean),
             score: file.score,
             lastUsed: file.lastUsed,
             folderId: file.folderId ?? null,
             source: file.source ?? null,
             concertTags: file.concertTags ?? [],
             hash: file.hash ?? null,
+            piece: file.piece ?? null,
+            bpm: file.options?.bpm ?? 120,
+            defaultBPM: file.options?.defaultBPM ?? 120,
             measureStats: file.measureStats ?? {}
         }));
     }
