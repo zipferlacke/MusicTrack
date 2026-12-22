@@ -6,11 +6,16 @@ import {initMode} from "./mode.js";
 import {initInkTools} from "./ink_tools.js";
 import {initPractice} from "./practice.js";
 import {Jam} from "./jam/jam.js";
+import {takeStart} from "./jam/join.js";
 import {initConcert} from "./concert_bar.js";
 import {MusicDB} from "./music_db.js";
 import {initialServiceWorker} from "./sw-functions.js"
 
 async function start(){
+    const isJam = new URLSearchParams(location.search).has("probe");
+    const jamStart = isJam && takeStart();
+    // Einladungslink oder neu geladen: gefragt wird auf der Hauptseite
+    if(isJam && !jamStart) return location.replace(`index.html${location.search}${location.hash}`);
     try{
         const db_helper = new MusicDB();
         await initialServiceWorker({
@@ -40,16 +45,12 @@ async function start(){
         for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
         initPractice(musicEngine, document.querySelector("#practice"));
 
-        const probe = new URLSearchParams(location.search).get("probe");
-        // Einladung ohne Internet steht hinter dem #, sie gilt nur einmal
-        const invitation = location.hash.slice(1);
-        if(invitation) history.replaceState(null, "", location.pathname + location.search);
-        if(probe !== null){
+        if(jamStart){
             document.querySelector(".app_content").toggleAttribute("data-empty", true);
             await db_helper.setActiveFileId(null);
             await musicEngine.init({allowEmpty:true});
             jam = new Jam(musicEngine, db_helper, {panel:document.querySelector("#jamPanel"), bar:document.querySelector("#concertBar")});
-            if(!await jam.open(probe || invitation)) window.location.replace("index.html");
+            if(!await jam.open(jamStart)) window.location.replace("index.html");
             return;
         }
 

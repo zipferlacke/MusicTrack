@@ -1,4 +1,5 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
+import {busy} from "./busy.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {CLOUD_TYPES, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
@@ -178,23 +179,4 @@ async function localFolder(db_helper, names){
         parentId = folder?.id ?? await db_helper.saveFolder({name, parentId});
     }
     return parentId;
-}
-
-/**
- * Hinweis, solange etwas läuft
- * @param {string|(()=>string)} text
- * @param {(update:Function)=>Promise<*>} work
- */
-async function busy(text, work){
-    const hint = document.createElement("div");
-    hint.className = "busy-hint";
-    hint.setAttribute("role", "status");
-    const update = () => {hint.textContent = typeof text == "function" ? text() : text};
-    update();
-    document.body.append(hint);
-    try{
-        return await work(update);
-    }finally{
-        hint.remove();
-    }
 }

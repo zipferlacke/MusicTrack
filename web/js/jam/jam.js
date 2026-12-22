@@ -6,8 +6,8 @@ import {FileHelper} from "../music_metadata_extender.js";
 import {NAME_KEY} from "../profile.js";
 import {composerName, escapeHtml, hashText, searchable} from "../utils.js";
 import {ScreenWakeLock} from "../wake_lock.js";
-import {hasWebRTC} from "./peer.js";
-import {scanQr, showQr} from "./qr.js";
+import {askScan} from "./join.js";
+import {showQr} from "./qr.js";
 import {JamRoom} from "./room.js";
 import {ServerTransport} from "./server_transport.js";
 import {reportActivity} from "./session.js";
@@ -78,8 +78,6 @@ export class Jam{
     #dirty = false;
     #preloading = false;
     #wakeLock = new ScreenWakeLock();
-    /** Name der Session beim Eröffnen */
-    #title = "";
     /** Offenes Session-Fenster, wird bei Änderungen nachgeführt */
     #dialog = null;
     /** Übersicht über den Noten */
@@ -99,27 +97,25 @@ export class Jam{
     }
 
     /**
-     * Öffnet eine Probe oder tritt einer bei
-     * @param {string} [code] Raumcode aus einem Einladungslink
-     * @returns {Promise<boolean>} false = abgebrochen
+     * Öffnet die Probe, die auf der Hauptseite eröffnet oder gefunden wurde
+     * @param {import("./join.js").JamStart} start
+     * @returns {Promise<boolean>} false = abgebrochen oder nicht erreichbar
      */
-    async open(code=""){
-        const transport = await this.#askTransport(code);
-        if(!transport) return false;
-
-        // Der Tipp auf den Knopf erlaubt den Ton. Später, beim gemeinsamen Start, wäre es zu spät.
-        await this.#engine.audioCTX.resume();
-        this.#room = new JamRoom(transport, {name:localStorage.getItem(NAME_KEY) || t("jam.guest"), title:this.#title, store:this.#store});
-        this.#room.addEventListener("state", () => this.#apply());
-        this.#room.addEventListener("status", () => this.#showPanel());
-        this.#room.addEventListener("closed", ({detail}) => this.#end(detail));
+    async open({title="", access, offer}){
+        let transport = null;
         try{
+            transport = offer ? await this.#showAnswer(offer) : new Transport(access ? {server:new ServerTransport(access)} : {});
+            if(!transport) return false;
+            this.#room = new JamRoom(transport, {name:localStorage.getItem(NAME_KEY) || t("jam.guest"), title, store:this.#store});
+            this.#room.addEventListener("state", () => this.#apply());
+            this.#room.addEventListener("status", () => this.#showPanel());
+            this.#room.addEventListener("closed", ({detail}) => this.#end(detail));
             await this.#room.open();
         }catch(error){
             console.error(error);
-            await transport.close();
-            showBanner(escapeHtml(error.message ?? error), "error", 6000);
-            return await this.open(code);
+            await transport?.close();
+            await userDialog({title:t("jam.title"), content:`<p>${escapeHtml(error.message ?? error)}</p>`, confirmText:t("common.to_overview"), onlyConfirm:true});
+            return false;
         }
 
         this.#engine.options.together = true;
@@ -135,8 +131,24 @@ export class Jam{
         this.#showPanel();
         this.#apply();
         this.#keepAlive();
-        if(this.#room.isHost) this.#room.code ? this.#showSession() : this.#pairNext();
+        const isSilent = await this.#unlockSound();
+        if(this.#room.isHost && !this.#room.code) this.#pairNext();
+        else if(this.#room.isHost || isSilent) this.#showSession();
         return true;
+    }
+
+    /**
+     * Safari erlaubt Ton erst nach einem Tipp auf dieser Seite. Beim gemeinsamen Start wäre es dafür zu spät, darum
+     * zeigt die Probe dann das Session-Fenster, das man mit einem Tipp schließt.
+     * @returns {Promise<boolean>} true = es braucht noch einen Tipp
+     */
+    async #unlockSound(){
+        const {audioCTX} = this.#engine;
+        const unlock = () => audioCTX.resume().then(() => document.removeEventListener("click", unlock, true));
+        document.addEventListener("click", unlock, true);
+        unlock();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        return audioCTX.state != "running";
     }
 
     /* ===== Session am Leben halten ===== */
@@ -493,7 +505,7 @@ export class Jam{
         });
         if(!shown.submit) return invite.cancel();
 
-        const answer = await this.#askScan(t("jam.scan_answer"), (text) => /^a_/.test(text) ? text : null);
+        const answer = await askScan(t("jam.scan_answer"), (text) => /^a_/.test(text) ? text : null);
         if(!answer) return invite.cancel();
         try{
             await invite.accept(answer);
@@ -506,137 +518,10 @@ export class Jam{
     }
 
     /**
-     * Kamera öffnen, bis ein passender Code im Bild ist
-     * @param {string} title
-     * @param {(text:string)=>string|null} pick Holt das Gesuchte aus dem Code, null = passt nicht
-     * @returns {Promise<string|null>} null = abgebrochen
-     */
-    async #askScan(title, pick){
-        let found = null;
-        let stop = () => {};
-        let done = false;
-        await userDialog({
-            title,
-            content:`<div class="jam-invite"><video class="jam-camera" muted playsinline></video><p class="jam-scan-hint" role="status">${t("jam.scan_hint")}</p></div>`,
-            confirmText:t("common.cancel"),
-            onlyConfirm:true,
-            onInsert:async (id) => {
-                const dialog = document.getElementById(id);
-                const hint = dialog.querySelector(".jam-scan-hint");
-                try{
-                    stop = await scanQr(dialog.querySelector("video"), (text) => {
-                        found = pick(text);
-                        if(found) dialog.querySelector(".dialog_submit").click();
-                        else hint.textContent = t("jam.scan_wrong");
-                        return Boolean(found);
-                    });
-                    // Schon abgebrochen, während die Kamera noch startete
-                    if(done) stop();
-                }catch(problem){
-                    hint.textContent = problem.message;
-                }
-            }
-        });
-        done = true;
-        stop();
-        return found;
-    }
-
-    /* ===== Eröffnen und beitreten ===== */
-
-    /**
-     * Einladungen erkennen: Link mit Raumcode, Link mit Verbindungsdaten oder der Code allein
-     * @param {string} text
-     * @returns {string|null}
-     */
-    #readInvitation(text){
-        const direct = text.match(/(?:^|#)(o_[^#\s]+)$/)?.[1];
-        if(direct) return direct;
-        const code = (text.match(/[?&]probe=([A-Za-z0-9]{6})(?:[&#]|$)/)?.[1] ?? text).toUpperCase().replace(/[^A-Z0-9]/g, "");
-        return /^[A-Z2-9]{6}$/.test(code) ? code : null;
-    }
-
-    /**
-     * @param {string} code
-     * @param {string} [error]
-     * @param {"join"|"create"} [mode]
-     */
-    async #askTransport(code, error="", mode="join"){
-        let scan = false;
-        const result = await userDialog({
-            title:t("jam.title"),
-            content:`
-                <div class="jam-start">
-                    <div class="jam-switch" role="radiogroup" aria-label="${t("jam.switch")}">
-                        <label><input type="radio" name="mode" value="join" ${mode == "join" ? "checked" : ""}>${t("jam.join")}</label>
-                        <label><input type="radio" name="mode" value="create" ${mode == "create" ? "checked" : ""}>${t("jam.create")}</label>
-                    </div>
-                    ${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}
-                    <div class="jam-code" data-mode="join">
-                        <label>${t("jam.code")} <input type="text" name="code" value="${escapeHtml(code.startsWith("o_") ? "" : code)}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
-                        <button type="button" class="button jam-scan" data-shape="square" aria-label="${t("jam.scan")}" title="${t("jam.scan")}"><span class="msr">photo_camera</span></button>
-                    </div>
-                    <label data-mode="create">${t("jam.session_name")} <input type="text" name="title" maxlength="60" value="${escapeHtml(this.#title)}" placeholder="${t("jam.default_name")}" autocomplete="off"></label>
-                    <label>${t("jam.your_name")} <input type="text" name="name" maxlength="40" value="${escapeHtml(localStorage.getItem(NAME_KEY))}" placeholder="${t("jam.name_example")}"></label>
-                </div>`,
-            confirmText:t("jam.join"),
-            onInsert:(id) => {
-                const dialog = document.getElementById(id);
-                const show = () => {
-                    mode = dialog.querySelector(`[name="mode"]:checked`).value;
-                    dialog.querySelectorAll("[data-mode]").forEach(elm => {elm.hidden = elm.dataset.mode != mode});
-                    dialog.querySelector(".dialog_submit").textContent = mode == "join" ? t("jam.join") : t("jam.create");
-                };
-                dialog.querySelector(".jam-switch").addEventListener("change", show);
-                dialog.querySelector(".jam-scan").addEventListener("click", () => {
-                    scan = true;
-                    dialog.querySelector(".dialog_submit").click();
-                });
-                show();
-            },
-            onSubmit:(id) => {
-                // Direkt aus dem Feld: userDialog macht aus dem Code „234567“ sonst eine Zahl
-                const form = new FormData(document.getElementById(id).querySelector("form"));
-                const text = (name) => String(form.get(name) ?? "").trim();
-                if(text("code") || !code.startsWith("o_")) code = text("code");
-                this.#title = text("title");
-                localStorage.setItem(NAME_KEY, text("name"));
-            }
-        });
-        if(!result.submit) return null;
-        try{
-            if(mode == "create"){
-                this.#title ||= t("jam.default_name");
-                try{
-                    return new Transport({server:await ServerTransport.create()});
-                }catch(problem){
-                    // Ohne Server gibt es keinen kurzen Code, dann werden die Geräte einzeln per QR-Code gekoppelt
-                    if(!hasWebRTC()) throw problem;
-                    console.info("Session ohne Internet:", problem);
-                    return new Transport();
-                }
-            }
-            if(scan){
-                code = await this.#askScan(t("jam.scan"), (text) => this.#readInvitation(text)) ?? "";
-                if(!code) return await this.#askTransport("");
-            }
-            if(!code) throw new Error(t("jam.code_missing"));
-            const invitation = this.#readInvitation(code);
-            if(!invitation) throw new Error(t("jam.code_wrong"));
-            if(!invitation.startsWith("o_")) return new Transport({server:await ServerTransport.join(invitation)});
-            return await this.#showAnswer(invitation) ?? await this.#askTransport("");
-        }catch(problem){
-            // Eine benutzte Einladung ohne Internet gilt nicht noch einmal
-            return await this.#askTransport(code.startsWith("o_") ? "" : code, String(problem.message ?? problem), mode);
-        }
-    }
-
-    /**
      * Mitspieler ohne Internet: Antwort zeigen, bis der Probenleiter sie gescannt hat
      * @returns {Promise<Transport|null>} null = abgebrochen
      */
     async #showAnswer(offer){
-        if(!hasWebRTC()) throw new Error(t("jam.no_webrtc"));
         const {answer, opened, cancel} = await Transport.answer(offer);
         let transport = null;
         await userDialog({

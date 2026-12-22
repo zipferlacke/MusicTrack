@@ -7,6 +7,7 @@ import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
+import {openJam} from "./jam/join.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
@@ -70,6 +71,7 @@ async function init(){
     document.querySelector(".openCloud").addEventListener("click", async () => {
         if(await openClouds(db_helper)) await refresh();
     });
+    document.querySelector(".openJam").addEventListener("click", () => openJam());
     document.querySelector(".addFolder").addEventListener("click", () => editFolder());
     document.querySelector(".addConcert").addEventListener("click", () => createConcert());
     initConcertFold();
@@ -85,6 +87,14 @@ async function init(){
     initFolderDrop();
 
     await refresh();
+
+    // Einladungslink: der Raumcode steht in der Adresse, eine Einladung ohne Internet hinter dem #
+    const code = urlParams.get("probe");
+    if(code !== null && !session){
+        const invitation = code || location.hash.slice(1);
+        window.history.replaceState({}, document.title, "index.html");
+        openJam(invitation);
+    }
 
     // Native App: Noten, die aus anderen Apps an MusicTrack geteilt wurden
     if(isNative){

@@ -36,13 +36,13 @@ export class ServerTransport{
     #closed = false;
     #timer = null;
 
-    static async create(){
-        return new ServerTransport(await call({action:"create"}, {signal:AbortSignal.timeout(6000)}));
-    }
-
-    /** @param {string} code */
-    static async join(code){
-        return new ServerTransport(await call({action:"join", code:code.toUpperCase().replace(/[^A-Z0-9]/g, "")}));
+    /**
+     * Raum anlegen oder betreten
+     * @param {{action:"create"|"join", code?:string}} data
+     * @returns {Promise<object>} Zugang für den Konstruktor
+     */
+    static request(data){
+        return call(data, {signal:AbortSignal.timeout(6000)});
     }
 
     constructor({code, id, token, host, since}){
