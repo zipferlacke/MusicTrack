@@ -108,9 +108,16 @@
                     /* In einer Session spielen alle im selben Rhythmus */
                     body[data-jam] &{display: none;}
                 }
-                #sheet_section{
-                    white-space: nowrap;
-                    &[data-limited]{background-color: var(--clr-primary-500);}
+                [hidden]{display: none;}
+                &>div:has(>#playstack){
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    width: auto;
+                }
+                .playstart, #sheet_section{white-space: nowrap;}
+                .playstart{
+                    background-color: var(--clr-primary-500);
+                    font-weight: 600;
                 }
 
                 .button {

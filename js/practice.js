@@ -79,7 +79,8 @@ export function initPractice(engine, elm){
         elm.innerHTML = `<p><span class="msr">exercise</span><span></span></p><div class="spots"></div>`;
         elm.querySelector("p span:last-child").textContent = text;
 
-        for(const spot of [...spots, {label:"Ganzes Stück"}]){
+        // Zurück zum ganzen Stück braucht es nur, wenn gerade ein Teil eingestellt ist
+        for(const spot of [...spots, ...(engine.section ? [{label:"Ganzes Stück"}] : [])]){
             const button = document.createElement("button");
             button.className = "button";
             const section = spot.from === undefined ? null : {from:spot.from, to:spot.to};

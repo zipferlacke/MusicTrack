@@ -12,15 +12,15 @@ export function sectionLabel(measures, section){
 }
 
 /**
- * Verbindet den Knopf mit der Engine
+ * Verbindet „Takte wählen“ mit der Engine, der Knopf zum Abspielen nennt immer, was gespielt wird
  * @param {import("./music_engine.js").MusicEngine} engine
  * @param {import("./page_view.js").PageView} pageView
  * @param {HTMLButtonElement} button
+ * @param {HTMLElement} label
  */
-export function initSection(engine, pageView, button){
+export function initSection(engine, pageView, button, label){
     const show = () => {
-        button.querySelector(".section_label").textContent = sectionLabel(engine.measures, engine.section);
-        button.toggleAttribute("data-limited", Boolean(engine.section));
+        label.textContent = sectionLabel(engine.measures, engine.section);
     };
     button.addEventListener("click", () => pageView.askSection());
     engine.addEventListener("section", show);
