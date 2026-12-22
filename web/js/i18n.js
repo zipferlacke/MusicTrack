@@ -8,7 +8,8 @@
  *
  * Neue Sprache: Datei dazulegen, in languages.json und sw.js eintragen, node tools/check-lang.mjs prüft sie.
  *
- * Wartet beim Laden auf die Datei (top-level await), so haben alle Module gleich ihre Texte.
+ * js/start.js lädt erst die Texte und dann die Seite, so haben alle Module gleich ihre Texte. Ein await direkt in diesem
+ * Modul (wie in WMap) geht nicht: Safari und GNOME Web starten dann Module, bevor die Texte da sind.
  */
 const KEY = "musictrack-lang";
 const SOURCE = "de_DE";
@@ -25,7 +26,7 @@ async function read(file){
 }
 
 /** @type {{code:string, name:string}[]} */
-export const languages = await read("languages") ?? [];
+export let languages = [];
 
 /**
  * Passende Sprache zu denen vom Gerät: erst genau (en-GB), dann dieselbe Sprache (en-US → en_GB)
@@ -42,11 +43,10 @@ export function matchLanguage(codes, device){
     return DEFAULT;
 }
 
-const codes = languages.map(({code}) => code);
 /** Sprache vom Gerät */
-export const deviceLanguage = matchLanguage(codes, navigator.languages ?? [navigator.language]);
+export let deviceLanguage = SOURCE;
 /** Gewählte Sprache, null = automatisch */
-export const chosenLanguage = codes.find(code => code === localStorage.getItem(KEY)) ?? null;
+export let chosenLanguage = null;
 
 /** @param {string|null} code null = automatisch */
 export function setLanguage(code){
@@ -54,13 +54,27 @@ export function setLanguage(code){
     else localStorage.removeItem(KEY);
 }
 
-const wanted = chosenLanguage ?? deviceLanguage;
-const [own, source] = await Promise.all([read(wanted), wanted == SOURCE ? null : read(SOURCE)]);
-const base = source ?? own;
-
+let own = null;
+let base = null;
 /** Für Sortierung und Zahlen, z. B. "de-DE" */
-export const locale = own?._meta.locale ?? "de-DE";
-const plurals = new Intl.PluralRules(locale);
+export let locale = "de-DE";
+let plurals = new Intl.PluralRules(locale);
+
+/** Lädt die Texte und übersetzt die Seite */
+export async function loadTexts(){
+    languages = await read("languages") ?? [];
+    const codes = languages.map(({code}) => code);
+    deviceLanguage = matchLanguage(codes, navigator.languages ?? [navigator.language]);
+    chosenLanguage = codes.find(code => code === localStorage.getItem(KEY)) ?? null;
+
+    const wanted = chosenLanguage ?? deviceLanguage;
+    const [texts, source] = await Promise.all([read(wanted), wanted == SOURCE ? null : read(SOURCE)]);
+    own = texts;
+    base = source ?? texts;
+    locale = own?._meta.locale ?? "de-DE";
+    plurals = new Intl.PluralRules(locale);
+    translatePage();
+}
 
 const find = (data, key) => key.split(".").reduce((entry, part) => entry?.[part], data);
 
@@ -103,4 +117,3 @@ function translatePage(){
     // Bis hierhin sind die Texte unsichtbar (css/controll.css), sonst blitzt kurz Deutsch auf
     document.documentElement.toggleAttribute("data-translated", true);
 }
-translatePage();

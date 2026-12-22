@@ -1,0 +1,75 @@
+import {userDialog} from "./dialog.js";
+import {t} from "./i18n.js";
+import {MusicEngine} from "./music_engine.js";
+import {PageView} from "./page_view.js";
+import {initMode} from "./mode.js";
+import {initInkTools} from "./ink_tools.js";
+import {initPractice} from "./practice.js";
+import {Jam} from "./jam/jam.js";
+import {initConcert} from "./concert_bar.js";
+import {MusicDB} from "./music_db.js";
+import {initialServiceWorker} from "./sw-functions.js"
+
+async function start(){
+    try{
+        const db_helper = new MusicDB();
+        await initialServiceWorker({
+            firstTime:await db_helper.isFirstTime(), 
+            currentVersion:await db_helper.getAppVersion(),
+            funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
+        });
+
+        /**
+         * @type {MusicEngine}
+        */
+        const musicEngine = new MusicEngine(document.querySelector(".notes"), ".scores");
+
+        /** @type {Jam|null} */
+        let jam = null;
+
+        document.querySelector(".playVolume").addEventListener("click", (e)=>{
+            musicEngine.toogleVolume();
+            e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
+        })
+
+        // In einer Session gelten Start, Pause, Stopp und Zeiger für alle
+        new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
+
+        initMode(musicEngine, document.querySelector(".mode-switch"));
+        const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
+        for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
+        initPractice(musicEngine, document.querySelector("#practice"));
+
+        const probe = new URLSearchParams(location.search).get("probe");
+        // Einladung ohne Internet steht hinter dem #, sie gilt nur einmal
+        const invitation = location.hash.slice(1);
+        if(invitation) history.replaceState(null, "", location.pathname + location.search);
+        if(probe !== null){
+            document.querySelector(".app_content").toggleAttribute("data-empty", true);
+            await db_helper.setActiveFileId(null);
+            await musicEngine.init({allowEmpty:true});
+            jam = new Jam(musicEngine, db_helper, {panel:document.querySelector("#jamPanel"), bar:document.querySelector("#concertBar")});
+            if(!await jam.open(probe || invitation)) window.location.replace("index.html");
+            return;
+        }
+
+        await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
+
+        await musicEngine.init();
+    } catch (error) {
+        // Was passieren soll, wenn ein Fehler auftritt
+        console.error("Es ist ein Fehler passiert:", error);
+        userDialog({
+            title:t("common.error"),
+            type:"error",
+            content:`<p>
+            ${t("common.error_text")}
+            ${error}
+            </p>
+            `,
+            confirmText:t("common.ok"),
+            onlyConfirm:true
+        });
+    }
+}
+start();

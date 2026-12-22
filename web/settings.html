@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./css/controll.css">
     <link rel="stylesheet" href="./css/settings.css">
     <link rel="manifest" href="./appdata/manifest.json">
-    <script type="module" src="./js/settings.js"></script>
+    <script type="module" src="./js/start.js" data-page="settings"></script>
     <title data-i18n="common.settings">Einstellungen</title>
 </head>
 <body>
@@ -19,14 +19,14 @@
     </header>
     <main>
         <section class="settings">
-            <fieldset class="setting">
-                <legend data-i18n="settings.color">Farbe</legend>
-                <div id="set_color" class="swatches"></div>
-            </fieldset>
-            <fieldset class="setting">
-                <legend data-i18n="settings.scheme">Hell oder dunkel</legend>
-                <div id="set_scheme" class="segments"></div>
-            </fieldset>
+            <div class="setting">
+                <span id="label_color" data-i18n="settings.color">Farbe</span>
+                <div id="set_color" class="swatches" role="radiogroup" aria-labelledby="label_color"></div>
+            </div>
+            <div class="setting">
+                <span id="label_scheme" data-i18n="settings.scheme">Hell oder dunkel</span>
+                <div id="set_scheme" class="segments" role="radiogroup" aria-labelledby="label_scheme"></div>
+            </div>
             <label class="setting"><span data-i18n="settings.language">Sprache</span>
                 <div class="select"><select id="set_language"></select></div>
             </label>

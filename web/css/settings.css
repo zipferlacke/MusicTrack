@@ -48,21 +48,12 @@
         grid-template-columns: 1fr minmax(0, 22rem);
         align-items: center;
         gap: 0.5rem 1rem;
-        margin: 0;
         padding: 0.875rem 0;
-        border: none;
-        border-radius: 0;
-        background: none;
         &:not(:last-child) {
             border-bottom: 1px solid var(--clr-neutral-300);
         }
-        &>span, legend {
+        &>span {
             font-weight: 600;
-        }
-        /* Eine legend liegt sonst außerhalb vom Raster */
-        legend {
-            float: left;
-            padding: 0;
         }
         input:is([type="text"], [type="number"]), .select {
             width: 100%;
