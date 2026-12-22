@@ -1,5 +1,5 @@
-import {userDialog as openDialog} from "/wuefl-libs/userDialog/userDialog.js";
-import {userDialogUpload} from "/wuefl-libs/userDialog/userDialogUpload.js";
+import {userDialog as openDialog} from "../libs/wuefl-libs/userDialog/userDialog.js";
+import {userDialogUpload} from "../libs/wuefl-libs/userDialog/userDialogUpload.js";
 import {t} from "./i18n.js";
 
 /** userDialog aus den wuefl-libs mit „Abbrechen“ in der Sprache der App */

@@ -54,6 +54,21 @@ verlässt sie nach gut einer Minute.
 `api/webdav.php` (Cloud lesen) und `api/jam.php` (Vermittlung für die gemeinsame Probe) brauchen PHP ab 8.1 mit `curl`.
 Ohne PHP läuft alles andere weiter.
 
+## wuefl-libs
+Sie liegen unter `libs/wuefl-libs`, wie bei WMap als Verweis auf das Nachbarprojekt und nicht im Repository. Einmal
+anlegen, lokal und auf dem Server, im Ordner von MusicTrack:
+
+```sh
+mkdir -p libs && ln -s ../../wuefl-libs libs/wuefl-libs
+```
+
+Alle Pfade darauf sind relativ.
+
+## Sprachen
+Alle Texte stehen in `appdata/lang/<sprache>.json`, im Code `t("home.recent")`, im HTML `data-i18n` (`js/i18n.js`). Fehlt
+etwas, gilt Deutsch. Neue Sprache: `de_DE.json` kopieren, übersetzen, in `languages.json` und `sw.js` eintragen.
+`node tools/check-lang.mjs` findet fehlende Texte und Platzhalter.
+
 ## Technische Basis
 Dieses Projekt basiert auf folgenden leistungsstarken Bibliotheken:
 - [Verovio](https://www.verovio.org/): Für das High-End-Rendering der Musiknotation (MEI, MusicXML).

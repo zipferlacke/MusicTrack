@@ -1,4 +1,4 @@
-@import "/wuefl-libs/css/import.css";
+@import "../libs/wuefl-libs/css/import.css";
 
 /* Defaults */
 @import "./colors.css"                   layer(defaults);

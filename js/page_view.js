@@ -1,4 +1,4 @@
-import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {PaperPages} from "./paper_pages.js";

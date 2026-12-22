@@ -1,4 +1,4 @@
-import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
 import {uploadDialog, userDialog} from "./dialog.js";

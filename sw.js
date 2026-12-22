@@ -86,20 +86,20 @@ const urlsToCache = [
 // Bibliotheken von außerhalb. Was sie selbst nachladen (@import, url(), import), wird mitgenommen.
 // Klappt etwas davon nicht, wird die App trotzdem installiert.
 const librariesToCache = [
-    "/wuefl-libs/css/import.css",
-    "/wuefl-libs/userDialog/userDialog.js",
-    "/wuefl-libs/userDialog/userDialog.css",
-    "/wuefl-libs/userDialog/userDialogUpload.js",
-    "/wuefl-libs/userDialog/userDialogUpload_addon.css",
-    "/wuefl-libs/banner/banner.js",
-    "/wuefl-libs/banner/banner.css",
-    "/wuefl-libs/selectpicker/selectpicker.min.js",
-    "/wuefl-libs/qrcode/qrcode-min.js",
+    "libs/wuefl-libs/css/import.css",
+    "libs/wuefl-libs/userDialog/userDialog.js",
+    "libs/wuefl-libs/userDialog/userDialog.css",
+    "libs/wuefl-libs/userDialog/userDialogUpload.js",
+    "libs/wuefl-libs/userDialog/userDialogUpload_addon.css",
+    "libs/wuefl-libs/banner/banner.js",
+    "libs/wuefl-libs/banner/banner.css",
+    "libs/wuefl-libs/selectpicker/selectpicker.min.js",
+    "libs/wuefl-libs/qrcode/qrcode-min.js",
     "https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm"
 ];
 
 async function cacheLibraries(cache) {
-    const queue = librariesToCache.map(url => new URL(url, self.location.origin).href);
+    const queue = librariesToCache.map(url => new URL(url, self.location.href).href);
     const seen = new Set();
     while (queue.length > 0 && seen.size < 150) {
         const url = queue.shift();

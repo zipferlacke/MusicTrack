@@ -1,4 +1,4 @@
-import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import updateData from "../appdata/messages.json" with {type:"json"};
 import {activeSession, reportActivity} from "./jam/session.js";
 import {chosenLanguage, deviceLanguage, languages, setLanguage, t} from "./i18n.js";

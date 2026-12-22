@@ -1,9 +1,9 @@
 import { MusicSheet } from "./music_sheet.js";
 import { MicAnalyser } from "./music_mic_analyser.js";
 import { MusicDB } from "./music_db.js";
-import { showBanner } from "/wuefl-libs/banner/banner.js";
+import { showBanner } from "../libs/wuefl-libs/banner/banner.js";
 import {userDialog} from "./dialog.js";
-import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
+import { SelectPicker } from "../libs/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {getView, setView} from "./page_view.js";

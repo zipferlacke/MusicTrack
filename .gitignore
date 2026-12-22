@@ -1,5 +1,6 @@
 .vscode/
 android/
+libs/wuefl-libs
 !/native/plugin/android/
 native/node_modules/
 native/target/

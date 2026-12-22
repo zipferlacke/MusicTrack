@@ -12,8 +12,7 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
 
     if (!('serviceWorker' in navigator)) return;    
 
-    // navigator.serviceWorker.register('./sw.js', {scope: "/", type: 'module'})
-    navigator.serviceWorker.register('./sw.js', {scope: "/musicTrack/", type: 'module'})
+    navigator.serviceWorker.register('./sw.js', {type: 'module'})
         .then(registration => {
             console.log('Service Worker registriert. Scope:', registration.scope);
         })

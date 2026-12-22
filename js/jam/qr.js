@@ -11,7 +11,7 @@ export async function showQr(elm, content){
     elm.replaceChildren();
     elm.dataset.content = content;
     try{
-        const {default:QRCodes} = await import("/wuefl-libs/qrcode/qrcode-min.js");
+        const {default:QRCodes} = await import("../../libs/wuefl-libs/qrcode/qrcode-min.js");
         // qrcode-min.js liest „obj“ statt „qrcodeObj“. Kann weg, sobald das in den wuefl-libs behoben ist.
         globalThis.obj = elm;
         QRCodes([elm]);
