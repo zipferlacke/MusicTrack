@@ -55,7 +55,7 @@
             .review{
                 display: none;
                 grid-template-columns: 1fr auto;
-                h1{justify-self:center;display:flex; align-items:center;  gap:0.5rem; font-size:var(--fs-700)}
+                h1{justify-self:center;display:flex; align-items:center;  gap:0.5rem; font-size:var(--fs-500)}
                 
                 
             }
@@ -122,6 +122,7 @@
                 }
             }
             #practice{
+                font-size: var(--fs-200);
                 display: grid;
                 gap: 0.5rem;
                 justify-items: center;

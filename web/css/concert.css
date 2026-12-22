@@ -61,7 +61,7 @@
             border-radius: var(--br-default);
             background-color: var(--clr-neutral-100);
             #pool_search {
-                height: 2.75rem;
+                height: var(--input-height);
                 text-align: left;
             }
         }

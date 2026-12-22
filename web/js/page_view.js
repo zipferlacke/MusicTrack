@@ -461,7 +461,7 @@ export class PageView{
             mark.setAttribute("aria-valuemin", 1);
             mark.setAttribute("aria-valuemax", measures.length);
             mark.setAttribute("aria-valuenow", index+1);
-            mark.setAttribute("aria-valuetext", `Takt ${measures[index]?.n}`);
+            mark.setAttribute("aria-valuetext", t("play.measure", {n:measures[index]?.n}));
         }
         const isWhole = from == 0 && to == measures.length-1;
         this.#elm.querySelector(".section_label").textContent = sectionLabel(measures, isWhole ? null : {from, to});

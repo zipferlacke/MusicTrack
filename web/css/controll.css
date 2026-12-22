@@ -100,6 +100,33 @@
         font-family: var(--font-family);
     }
 
+    /*
+     * Schriftgrößen wie auf der Hauptseite: Seitentitel --fs-600, Dialoge und Abschnitte --fs-500, darunter Text (--fs-300)
+     * und Beschriftungen (--fs-200). Eingaben bleiben bei --fs-300, sonst zoomt das iPad beim Antippen.
+     */
+    .userDialog {
+        header {
+            font-size: var(--fs-500);
+        }
+        main {
+            h2 {
+                font-size: var(--fs-300);
+                line-height: 1.4;
+            }
+            h3 {
+                font-size: var(--fs-200);
+                line-height: 1.4;
+            }
+        }
+    }
+
+    /* Eingaben so hoch wie die Knöpfe daneben */
+    input:is([type="text"], [type="password"], [type="number"]) {
+        box-sizing: border-box;
+        min-height: var(--input-height);
+        padding: 0 0.75rem;
+    }
+
     /* Auswahlfelder in der Farbe der App. Die Schrift ist dunkel, weiß wäre auf Orange kaum lesbar. */
     .sp_trigger, .sp_popover {
         --_clr-picker-trigger-800: var(--bg-input);
