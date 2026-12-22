@@ -213,6 +213,7 @@
     "clear_text": "Vil du slette alt, hvad der er tegnet i dette stykke? Tekster ved noder bliver bevaret."
   },
   "cloud": {
+    "password_again": "Adgangskoden til denne forbindelse mangler.",
     "title": "Noder fra clouden",
     "new": "Forbind ny cloud",
     "connect_title": "Forbind cloud",
@@ -320,6 +321,26 @@
     "no_network": "Intet netværk fundet. Enheden skal være forbundet til wi-fi eller et hotspot."
   },
   "settings": {
+    "backup": {
+      "title": "Backup",
+      "create": "Opret backup",
+      "restore": "Gendan backup",
+      "hint": "Alt i én fil, til at gemme eller flytte til en anden enhed.",
+      "created": "Din backup ligger i Overførsler.",
+      "failed": "Backuppen mislykkedes.",
+      "unreadable": "Det er ikke en backup fra MusicTrack, eller også er filen beskadiget.",
+      "too_new": "Denne backup kommer fra en nyere version. Opdater appen først.",
+      "from": "Backup fra {date}",
+      "merge": "Tilføj",
+      "merge_hint": "Det, der er her, bliver. For ens stykker gælder den senest brugte udgave.",
+      "replace": "Erstat alt",
+      "replace_hint": "Det, der er her, slettes. Bagefter er alt som i backuppen, også indstillingerne.",
+      "restore_confirm": "Gendan",
+      "concerts": {
+        "one": "{n} koncert",
+        "other": "{n} koncerter"
+      }
+    },
     "color": "Farve",
     "colors": {
       "orange": "Orange",
@@ -383,6 +404,7 @@
     "status": "Clouden svarer med status {code}"
   },
   "info": {
+    "backup": "Den indeholder alle noder, mapper, koncerter, notater, point og indstillinger.\nSådan tager du det hele med, for eksempel fra browseren til appen på computeren: Opret en backup her, flyt filen til den anden enhed, og gendan den dér i indstillingerne.\nAdgangskoder til din cloud er ikke med. Du bliver spurgt, første gang du åbner clouden.",
     "label": "Forklaring",
     "concerts": "Med en koncert har du flere stykker efter hinanden. Du behøver ikke finde dem frem ét ad gangen, men skifter nemt og trygt til det næste, mens du spiller.\nDu kan dele en koncert. De, der har de samme noder, importerer filen og har alle stykker i den rigtige rækkefølge.",
     "sheets": "Her ligger alle dine stykker. Du kan sortere dem i mapper, for eksempel efter orkester eller år.\nMed de tre prikker kan du flytte, dele eller slette et stykke.",

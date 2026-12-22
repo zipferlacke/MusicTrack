@@ -213,6 +213,7 @@
     "clear_text": "Effacer tous les tracés de ce morceau ? Les textes sur les notes sont conservés."
   },
   "cloud": {
+    "password_again": "Il manque encore le mot de passe pour cet accès.",
     "title": "Partitions du cloud",
     "new": "Connecter un nouveau cloud",
     "connect_title": "Connecter un cloud",
@@ -320,6 +321,26 @@
     "no_network": "Aucun réseau trouvé. L’appareil doit être connecté à un Wi-Fi ou à un partage de connexion."
   },
   "settings": {
+    "backup": {
+      "title": "Sauvegarde",
+      "create": "Créer une sauvegarde",
+      "restore": "Restaurer une sauvegarde",
+      "hint": "Tout dans un seul fichier, pour le garder ou passer sur un autre appareil.",
+      "created": "La sauvegarde est dans tes téléchargements.",
+      "failed": "La sauvegarde a échoué.",
+      "unreadable": "Ce n’est pas une sauvegarde MusicTrack, ou le fichier est endommagé.",
+      "too_new": "Cette sauvegarde vient d’une version plus récente. Mets d’abord l’application à jour.",
+      "from": "Sauvegarde du {date}",
+      "merge": "Ajouter",
+      "merge_hint": "Ce qui est ici reste. Pour les morceaux identiques, le dernier état utilisé est conservé.",
+      "replace": "Tout remplacer",
+      "replace_hint": "Ce qui est ici est supprimé. Ensuite, tout est comme dans la sauvegarde, y compris les réglages.",
+      "restore_confirm": "Restaurer",
+      "concerts": {
+        "one": "{n} concert",
+        "other": "{n} concerts"
+      }
+    },
     "color": "Couleur",
     "colors": {
       "orange": "Orange",
@@ -383,6 +404,7 @@
     "status": "Le cloud répond avec le statut {code}"
   },
   "info": {
+    "backup": "Elle contient toutes les partitions, les dossiers, les concerts, les notes, les points et les réglages.\nTu peux ainsi tout emporter, par exemple du navigateur vers l’application pour ordinateur : crée une sauvegarde ici, copie le fichier sur l’autre appareil et restaure-le là-bas dans les réglages.\nLes mots de passe de ton cloud n’y sont pas. Ils te seront demandés à la première ouverture du cloud.",
     "label": "Explication",
     "concerts": "Un concert réunit plusieurs morceaux à la suite. Plus besoin de les chercher un par un : en jouant, tu passes au suivant facilement et l’esprit tranquille.\nTu peux partager un concert. Avec les mêmes partitions, il suffit d’importer le fichier pour avoir tous les morceaux dans le bon ordre.",
     "sheets": "Tous tes morceaux se trouvent ici. Classe-les dans des dossiers, par exemple par orchestre ou par année.\nLes trois points permettent de déplacer, partager ou supprimer un morceau.",

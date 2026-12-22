@@ -51,7 +51,36 @@ export async function openClouds(db_helper){
     if(!result.submit) return false;
     if(result.data.cloud === "new") chosen = await askCloud(db_helper);
     else chosen = (await db_helper.getClouds()).find(({id}) => id === Number(result.data.cloud));
+    if(chosen && chosen.password === undefined) chosen = await askPassword(db_helper, chosen);
     return chosen ? await fetchFrom(db_helper, chosen) : false;
+}
+
+/**
+ * Nach dem Einspielen von einem Backup fehlt das Passwort, es steht absichtlich nicht in der Datei
+ */
+async function askPassword(db_helper, cloud, error=""){
+    let password = "";
+    const result = await userDialog({
+        title:escapeHtml(cloud.name),
+        content:`
+            <div class="cloud-form">
+                ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
+                <p>${t("cloud.password_again")}</p>
+                <label for="cloud_password"><span>${t("cloud.password")} ${infoButton("cloud_password")}</span> <input id="cloud_password" name="password" type="password" autocomplete="off"></label>
+            </div>`,
+        confirmText:t("cloud.connect"),
+        // Direkt aus dem Formular lesen: userDialog macht aus dem Passwort „0123“ sonst die Zahl 123
+        onSubmit:(id) => {password = String(new FormData(document.getElementById(id).querySelector("form")).get("password"))}
+    });
+    if(!result.submit) return null;
+    const complete = {...cloud, password};
+    try{
+        await busy(t("cloud.checking"), () => listCloud(complete));
+        await db_helper.saveCloud(complete);
+        return complete;
+    }catch(problem){
+        return await askPassword(db_helper, cloud, problem.message);
+    }
 }
 
 /**

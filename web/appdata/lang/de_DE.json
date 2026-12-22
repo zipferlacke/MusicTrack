@@ -235,6 +235,7 @@
     "clear_text": "Soll alles Gezeichnete in diesem Stück gelöscht werden? Texte an Noten bleiben erhalten."
   },
   "cloud": {
+    "password_again": "Zu diesem Zugang fehlt noch das Passwort.",
     "title": "Noten aus der Cloud",
     "new": "Neue Cloud verbinden",
     "connect_title": "Cloud verbinden",
@@ -348,6 +349,26 @@
     "no_network": "Kein Netzwerk gefunden. Das Gerät muss mit einem WLAN oder Hotspot verbunden sein."
   },
   "settings": {
+    "backup": {
+      "title": "Backup",
+      "create": "Backup erstellen",
+      "restore": "Backup einspielen",
+      "hint": "Alles in einer Datei, zum Sichern oder für ein anderes Gerät.",
+      "created": "Das Backup liegt in deinen Downloads.",
+      "failed": "Das Backup hat nicht geklappt.",
+      "unreadable": "Das ist kein Backup von MusicTrack, oder die Datei ist beschädigt.",
+      "too_new": "Das Backup stammt aus einer neueren Version. Bitte aktualisiere zuerst die App.",
+      "from": "Backup vom {date}",
+      "merge": "Dazunehmen",
+      "merge_hint": "Was hier ist, bleibt. Bei gleichen Stücken gilt der zuletzt genutzte Stand.",
+      "replace": "Alles ersetzen",
+      "replace_hint": "Was hier ist, wird gelöscht. Danach ist alles wie im Backup, auch die Einstellungen.",
+      "restore_confirm": "Einspielen",
+      "concerts": {
+        "one": "{n} Konzert",
+        "other": "{n} Konzerte"
+      }
+    },
     "color": "Farbe",
     "colors": {
       "orange": "Orange",
@@ -415,6 +436,7 @@
     "status": "Die Cloud antwortet mit Status {code}"
   },
   "info": {
+    "backup": "Darin sind alle Noten, Ordner, Konzerte, Notizen, Punkte und Einstellungen.\nSo nimmst du deinen Stand mit, zum Beispiel vom Browser in die App für den Rechner: hier ein Backup erstellen, die Datei auf das andere Gerät bringen und dort in den Einstellungen einspielen.\nPasswörter für deine Cloud sind nicht dabei. Danach wirst du beim ersten Öffnen der Cloud gefragt.",
     "label": "Erklärung",
     "concerts": "Mit einem Konzert hast du mehrere Stücke hintereinander. Du musst sie nicht einzeln heraussuchen, sondern wechselst beim Spielen bequem und ohne Sorge zum nächsten.\nEin Konzert kannst du teilen. Wer dieselben Noten hat, importiert die Datei und hat alle Stücke in der richtigen Reihenfolge.",
     "sheets": "Hier liegen alle deine Stücke. Mit Ordnern sortierst du sie, zum Beispiel nach Orchester oder Jahr.\nÜber die drei Punkte verschiebst, teilst oder löschst du ein Stück.",

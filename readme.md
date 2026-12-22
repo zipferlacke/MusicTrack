@@ -79,6 +79,10 @@ etwas, gilt Deutsch. Neue Sprache: `de_DE.json` kopieren, übersetzen, in `langu
 Eine Textdatei mit Name, Reihenfolge und Kennung der Stücke, ohne die Noten selbst (`web/js/concert_file.js`). Die Kennung
 wird aus den Tönen gebildet (`web/js/piece.js`): gleiche Noten, gleiche Kennung, egal wie das Stück heißt.
 
+## Backup (.mtrackbackup)
+In den Einstellungen lässt sich alles in eine Datei sichern und auf einem anderen Gerät einspielen (`web/js/backup.js`): Noten,
+Ordner, Konzerte, Notizen, Punkte, Einstellungen und Cloud-Zugänge ohne Passwort. Die Datei ist JSON, mit gzip gepackt.
+
 ## Technische Basis
 Dieses Projekt basiert auf folgenden leistungsstarken Bibliotheken:
 - [Verovio](https://www.verovio.org/): Für das High-End-Rendering der Musiknotation (MEI, MusicXML).

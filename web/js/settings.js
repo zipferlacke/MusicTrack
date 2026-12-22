@@ -1,5 +1,7 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import updateData from "../appdata/messages.json" with {type:"json"};
+import {createBackup, restoreBackup} from "./backup.js";
+import {changesHtml} from "./changelog.js";
 import {activeSession, reportActivity} from "./jam/session.js";
 import {chosenLanguage, deviceLanguage, languages, setLanguage, t} from "./i18n.js";
 import {MusicDB} from "./music_db.js";
@@ -7,6 +9,7 @@ import "./info.js";
 import {NAME_KEY} from "./profile.js";
 import {initialServiceWorker} from "./sw-functions.js";
 import {getTuning, setTuning, TUNING_RANGE} from "./tuning.js";
+import {escapeHtml} from "./utils.js";
 
 const theme = window.musicTrackTheme;
 const db_helper = new MusicDB();
@@ -48,6 +51,36 @@ function initProfile(){
     });
 }
 
+function initBackup(){
+    const create = document.querySelector("#backup_create");
+    create.addEventListener("click", async () => {
+        create.disabled = true;
+        try{
+            if(await createBackup(db_helper) == "downloaded") showBanner(t("settings.backup.created"), "success", 5000);
+        }catch(error){
+            console.error(error);
+            showBanner(t("settings.backup.failed"), "error", 6000);
+        }
+        create.disabled = false;
+    });
+
+    document.querySelector("#backup_restore").addEventListener("click", () => {
+        // Ohne Einschränkung auf die Endung: iPads grauen unbekannte Dateien sonst aus
+        const input = document.createElement("input");
+        input.type = "file";
+        input.addEventListener("change", async () => {
+            if(!input.files[0]) return;
+            try{
+                if(await restoreBackup(db_helper, input.files[0])) location.href = "index.html";
+            }catch(error){
+                console.error(error);
+                showBanner(escapeHtml(error.message), "error", 6000);
+            }
+        });
+        input.click();
+    });
+}
+
 async function initVersions(){
     const {changelog} = updateData;
     const current = (await db_helper.getAppVersion() ?? changelog[0].version).replace(/^v/, "");
@@ -55,7 +88,7 @@ async function initVersions(){
     document.querySelector("#changelog").innerHTML = changelog.map(({version, changes}) => `
         <details ${version == current ? "open" : ""}>
             <summary>${version}${version == current ? `<small>${t("settings.current")}</small>` : ""}</summary>
-            <ul>${changes.map(change => `<li>${change}</li>`).join("")}</ul>
+            <div class="changes">${changesHtml(changes)}</div>
         </details>`).join("");
 
     const button = document.querySelector("#update");
@@ -77,6 +110,7 @@ async function initVersions(){
 
 initAppearance();
 initProfile();
+initBackup();
 await initVersions();
 
 // Läuft eine Session, kümmert sich die Notenansicht um Updates
@@ -84,6 +118,8 @@ const session = activeSession();
 if(session){
     reportActivity(() => session.touch());
     document.querySelector("#update").hidden = true;
+    // Die Probe merkt sich Stücke über ihre Nummer, die ändert sich beim Einspielen
+    document.querySelector("#backup_restore").disabled = true;
 }else await initialServiceWorker({
     firstTime:await db_helper.isFirstTime(),
     currentVersion:await db_helper.getAppVersion(),

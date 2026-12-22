@@ -213,6 +213,7 @@
     "clear_text": "Delete everything drawn in this piece? Text on notes will be kept."
   },
   "cloud": {
+    "password_again": "The password for this connection is missing.",
     "title": "Sheet music from the cloud",
     "new": "Connect new cloud",
     "connect_title": "Connect cloud",
@@ -320,6 +321,26 @@
     "no_network": "No network found. The device must be connected to Wi-Fi or a hotspot."
   },
   "settings": {
+    "backup": {
+      "title": "Backup",
+      "create": "Create backup",
+      "restore": "Restore backup",
+      "hint": "Everything in one file, to keep safe or move to another device.",
+      "created": "The backup is in your downloads.",
+      "failed": "The backup didn’t work.",
+      "unreadable": "This isn’t a MusicTrack backup, or the file is damaged.",
+      "too_new": "This backup comes from a newer version. Please update the app first.",
+      "from": "Backup from {date}",
+      "merge": "Add",
+      "merge_hint": "What is here stays. For identical pieces, the most recently used state applies.",
+      "replace": "Replace everything",
+      "replace_hint": "What is here is deleted. Afterwards everything is as in the backup, including the settings.",
+      "restore_confirm": "Restore",
+      "concerts": {
+        "one": "{n} concert",
+        "other": "{n} concerts"
+      }
+    },
     "color": "Colour",
     "colors": {
       "orange": "Orange",
@@ -383,6 +404,7 @@
     "status": "The cloud responded with status {code}"
   },
   "info": {
+    "backup": "It contains all sheet music, folders, concerts, notes, scores and settings.\nThis is how you take everything with you, for example from the browser to the desktop app: create a backup here, copy the file to the other device and restore it there in the settings.\nPasswords for your cloud are not included. You will be asked the first time you open the cloud.",
     "label": "Explanation",
     "concerts": "A concert puts several pieces one after another. There’s no need to look each one up: while playing, you move on to the next with ease and without worry.\nYou can share a concert. Anyone with the same sheet music can import the file and has all the pieces in the right order.",
     "sheets": "All your pieces are kept here. Use folders to sort them, for example by orchestra or year.\nTap the three dots to move, share or delete a piece.",

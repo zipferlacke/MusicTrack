@@ -1,3 +1,4 @@
+import {changesHtml} from "./changelog.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {isNative} from './native.js';
@@ -60,7 +61,7 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
                 for(const version of currentVersions){
                     html += `
                         <h2 class="heading-2">${t("settings.version")} ${version.version}</h2>
-                        <p>${version.changes.join("<br>")}</p>
+                        <div class="changes">${changesHtml(version.changes)}</div>
                     `;
                 }
                 let result;

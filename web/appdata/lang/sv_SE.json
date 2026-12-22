@@ -235,6 +235,7 @@
     "clear_text": "Vill du radera allt som är ritat i det här stycket? Texter vid noter finns kvar."
   },
   "cloud": {
+    "password_again": "Lösenordet för den här anslutningen saknas.",
     "title": "Noter från molnet",
     "new": "Anslut nytt moln",
     "connect_title": "Anslut moln",
@@ -348,6 +349,26 @@
     "no_network": "Hittade inget nätverk. Enheten måste vara ansluten till ett wifi eller en hotspot."
   },
   "settings": {
+    "backup": {
+      "title": "Säkerhetskopia",
+      "create": "Skapa säkerhetskopia",
+      "restore": "Återställ kopia",
+      "hint": "Allt i en fil, att spara eller flytta till en annan enhet.",
+      "created": "Säkerhetskopian finns bland dina hämtade filer.",
+      "failed": "Säkerhetskopieringen misslyckades.",
+      "unreadable": "Det här är ingen säkerhetskopia från MusicTrack, eller så är filen skadad.",
+      "too_new": "Kopian kommer från en nyare version. Uppdatera appen först.",
+      "from": "Säkerhetskopia från {date}",
+      "merge": "Lägg till",
+      "merge_hint": "Det som finns här blir kvar. För likadana stycken gäller det senast använda läget.",
+      "replace": "Ersätt allt",
+      "replace_hint": "Det som finns här raderas. Sedan är allt som i kopian, även inställningarna.",
+      "restore_confirm": "Återställ",
+      "concerts": {
+        "one": "{n} konsert",
+        "other": "{n} konserter"
+      }
+    },
     "color": "Färg",
     "colors": {
       "orange": "Orange",
@@ -415,6 +436,7 @@
     "status": "Molnet svarar med status {code}"
   },
   "info": {
+    "backup": "Den innehåller alla noter, mappar, konserter, anteckningar, poäng och inställningar.\nSå tar du med dig allt, till exempel från webbläsaren till datorappen: Skapa en säkerhetskopia här, flytta filen till den andra enheten och återställ den där i inställningarna.\nLösenord till ditt moln ingår inte. Du får frågan första gången du öppnar molnet.",
     "label": "Förklaring",
     "concerts": "I en konsert ligger flera stycken efter varandra. Du slipper leta fram varje stycke och går enkelt och tryggt vidare till nästa medan du spelar.\nDu kan dela en konsert. Den som har samma noter importerar filen och får alla stycken i rätt ordning.",
     "sheets": "Här ligger alla dina stycken. Använd mappar för att sortera dem, till exempel efter orkester eller år.\nMed de tre prickarna kan du flytta, dela eller radera ett stycke.",

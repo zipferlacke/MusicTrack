@@ -213,6 +213,7 @@
     "clear_text": "Usunąć wszystkie rysunki w tym utworze? Teksty przy nutach zostaną zachowane."
   },
   "cloud": {
+    "password_again": "Brakuje hasła do tego połączenia.",
     "title": "Nuty z chmury",
     "new": "Połącz nową chmurę",
     "connect_title": "Połącz chmurę",
@@ -320,6 +321,28 @@
     "no_network": "Nie znaleziono sieci. Urządzenie musi być połączone z Wi-Fi lub hotspotem."
   },
   "settings": {
+    "backup": {
+      "title": "Kopia zapasowa",
+      "create": "Utwórz kopię",
+      "restore": "Przywróć kopię",
+      "hint": "Wszystko w jednym pliku, do zachowania lub na inne urządzenie.",
+      "created": "Kopia zapasowa jest w pobranych plikach.",
+      "failed": "Nie udało się utworzyć kopii.",
+      "unreadable": "To nie jest kopia zapasowa MusicTrack albo plik jest uszkodzony.",
+      "too_new": "Ta kopia pochodzi z nowszej wersji. Najpierw zaktualizuj aplikację.",
+      "from": "Kopia z dnia {date}",
+      "merge": "Dołącz",
+      "merge_hint": "To, co jest tutaj, zostaje. Przy takich samych utworach obowiązuje ostatnio używany stan.",
+      "replace": "Zastąp wszystko",
+      "replace_hint": "To, co jest tutaj, zostanie usunięte. Potem wszystko będzie jak w kopii, także ustawienia.",
+      "restore_confirm": "Przywróć",
+      "concerts": {
+        "one": "{n} koncert",
+        "few": "{n} koncerty",
+        "many": "{n} koncertów",
+        "other": "{n} koncertu"
+      }
+    },
     "color": "Kolor",
     "colors": {
       "orange": "Pomarańczowy",
@@ -383,6 +406,7 @@
     "status": "Chmura odpowiada statusem {code}"
   },
   "info": {
+    "backup": "Zawiera wszystkie nuty, foldery, koncerty, notatki, punkty i ustawienia.\nW ten sposób zabierzesz wszystko ze sobą, na przykład z przeglądarki do aplikacji na komputer: utwórz tu kopię, przenieś plik na drugie urządzenie i przywróć go tam w ustawieniach.\nHaseł do chmury w niej nie ma. Aplikacja zapyta o nie przy pierwszym otwarciu chmury.",
     "label": "Wyjaśnienie",
     "concerts": "Koncert to kilka utworów jeden po drugim. Nie trzeba szukać każdego osobno: podczas gry wygodnie i bez stresu przechodzisz do następnego.\nKoncert możesz udostępnić. Kto ma te same nuty, importuje plik i ma wszystkie utwory we właściwej kolejności.",
     "sheets": "Tu są wszystkie twoje utwory. Możesz je uporządkować w folderach, na przykład według orkiestry lub roku.\nPod trzema kropkami przeniesiesz, udostępnisz lub usuniesz utwór.",

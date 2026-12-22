@@ -235,6 +235,7 @@
     "clear_text": "Vil du slette alt som er tegnet i dette stykket? Tekster ved noter blir beholdt."
   },
   "cloud": {
+    "password_again": "Passordet for denne tilkoblingen mangler.",
     "title": "Noter fra skyen",
     "new": "Koble til ny sky",
     "connect_title": "Koble til sky",
@@ -348,6 +349,26 @@
     "no_network": "Fant ikke noe nettverk. Enheten må være koblet til et Wi-Fi-nett eller en hotspot."
   },
   "settings": {
+    "backup": {
+      "title": "Sikkerhetskopi",
+      "create": "Lag sikkerhetskopi",
+      "restore": "Gjenopprett kopi",
+      "hint": "Alt i én fil, for å ta vare på eller flytte til en annen enhet.",
+      "created": "Sikkerhetskopien ligger i Nedlastinger.",
+      "failed": "Sikkerhetskopieringen mislyktes.",
+      "unreadable": "Dette er ikke en sikkerhetskopi fra MusicTrack, eller så er filen skadet.",
+      "too_new": "Denne kopien kommer fra en nyere versjon. Oppdater appen først.",
+      "from": "Sikkerhetskopi fra {date}",
+      "merge": "Legg til",
+      "merge_hint": "Det som er her, blir. For like stykker gjelder den sist brukte utgaven.",
+      "replace": "Erstatt alt",
+      "replace_hint": "Det som er her, slettes. Etterpå er alt som i kopien, også innstillingene.",
+      "restore_confirm": "Gjenopprett",
+      "concerts": {
+        "one": "{n} konsert",
+        "other": "{n} konserter"
+      }
+    },
     "color": "Farge",
     "colors": {
       "orange": "Oransje",
@@ -415,6 +436,7 @@
     "status": "Skyen svarer med status {code}"
   },
   "info": {
+    "backup": "Den inneholder alle noter, mapper, konserter, notater, poeng og innstillinger.\nSlik tar du med deg alt, for eksempel fra nettleseren til appen på datamaskinen: Lag en sikkerhetskopi her, flytt filen til den andre enheten og gjenopprett den der i innstillingene.\nPassord til skyen er ikke med. Du blir spurt første gang du åpner skyen.",
     "label": "Forklaring",
     "concerts": "I en konsert ligger flere stykker etter hverandre. Du slipper å lete frem hvert stykke og går enkelt og trygt videre til det neste mens du spiller.\nDu kan dele en konsert. De som har de samme notene, importerer filen og får alle stykkene i riktig rekkefølge.",
     "sheets": "Her ligger alle stykkene dine. Bruk mapper til å sortere dem, for eksempel etter orkester eller år.\nMed de tre prikkene kan du flytte, dele eller slette et stykke.",

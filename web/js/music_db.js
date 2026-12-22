@@ -4,6 +4,8 @@ import * as Types from "./types.js";
 
 const DB_NAME = 'MusicAppDB';
 const DB_VERSION = 3;
+/** Inbox und settings gehören nur zu diesem Gerät */
+const BACKUP_STORES = ['sheetMetaData', 'sheetBuffers', 'folders', 'concerts', 'clouds'];
 
 export class MusicDB {
     constructor() {
@@ -504,6 +506,35 @@ export class MusicDB {
         await tx2.store.delete(id); await tx2.done;
         
         console.log(`Musikstück mit ID ${id} erfolgreich gelöscht.`);
+    }
+
+    /**
+     * Alles, was zu einem Backup gehört, so wie es in der Datenbank steht
+     * @returns {Promise<import("./backup.js").BackupData>}
+     */
+    async exportData() {
+        const db = await this.dbPromise;
+        const tx = db.transaction(BACKUP_STORES);
+        return Object.fromEntries(await Promise.all(BACKUP_STORES.map(async name => [name, await tx.objectStore(name).getAll()])));
+    }
+
+    /**
+     * Schreibt ein Backup in einem Rutsch. Geht etwas schief, bleibt alles, wie es war.
+     * @param {import("./backup.js").BackupData} data
+     * @param {boolean} replace vorher alles löschen
+     */
+    async importData(data, replace) {
+        const db = await this.dbPromise;
+        const tx = db.transaction([...BACKUP_STORES, 'settings'], 'readwrite');
+        const writes = BACKUP_STORES.flatMap(name => {
+            const store = tx.objectStore(name);
+            return [replace && store.clear(), ...data[name].map(entry => store.put(entry))];
+        });
+        if (replace) {
+            // Die Nummern der Stücke stimmen nicht mehr
+            for (const name of ['activeFileId', 'activeConcert']) writes.push(tx.objectStore('settings').delete(name));
+        }
+        await Promise.all([...writes, tx.done]);
     }
 
     /**
