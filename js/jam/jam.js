@@ -201,7 +201,25 @@ export class Jam{
 
     start(){
         if(!this.#room.current) return this.#choose();
-        this.#room.start(this.#engine.countIn*this.#engine.beat);
+        this.#room.start(this.#engine.position, this.#countIn);
+    }
+
+    get #countIn(){
+        return this.#engine.countIn*this.#engine.beat;
+    }
+
+    /** Unterbricht bei allen, weiter geht es für alle im selben Takt */
+    pause(){
+        this.#room.pause(this.#engine.position);
+    }
+
+    /**
+     * Bewegt den Zeiger bei allen
+     * @param {number} measure Index
+     */
+    seek(measure){
+        const running = ["running", "waiting"].includes(this.#engine.options.state);
+        this.#room.seek(measure, running ? this.#countIn : null);
     }
 
     stop(){
@@ -233,7 +251,12 @@ export class Jam{
         const engine = this.#engine;
         if(!current) return;
 
-        if(!state.play.running && ["running", "waiting", "paused"].includes(engine.options.state)) await engine.stop();
+        const isPlaying = () => ["running", "waiting"].includes(engine.options.state);
+        const isOpen = () => isPlaying() || engine.options.state == "paused";
+        if(!state.play.running && isOpen()){
+            if(state.play.paused) await engine.pause();
+            else await engine.stop();
+        }
 
         if(current.hash !== this.#openHash){
             await engine.stop({review:false});
@@ -252,17 +275,20 @@ export class Jam{
 
         const bpm = state.bpm ?? engine.sheetData.options.defaultBPM;
         const changed = bpm !== engine.sheetData.options.bpm || JSON.stringify(state.section) !== JSON.stringify(engine.section);
-        if(changed || (state.play.running && state.play.id !== this.#playId)){
+        const starts = state.play.running && state.play.id !== this.#playId;
+        // Nach einer Pause und beim Springen läuft derselbe Durchgang weiter
+        if(starts && !changed && isPlaying()) await engine.pause();
+        if(changed || (starts && !isOpen())){
             await engine.stop({review:false});
             engine.closeReview();
             if(bpm !== engine.sheetData.options.bpm) await engine.setBPM(bpm);
             if(JSON.stringify(state.section) !== JSON.stringify(engine.section)) engine.setSection(state.section);
         }
-        if(state.play.running && state.play.id !== this.#playId){
+        if(starts){
             this.#playId = state.play.id;
             this.#hideHome();
-            engine.start({startAt:this.#room.toLocal(state.play.startAt)});
-        }
+            engine.start({startAt:this.#room.toLocal(state.play.startAt), at:state.play.at});
+        }else if(!state.play.running && engine.position !== state.play.at) await engine.seek(state.play.at);
     }
 
     /** Holt die übrigen Stücke vom Konzert schon im Hintergrund */

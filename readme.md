@@ -33,6 +33,9 @@ Gezählt wird in Takten und Papierseiten, geblättert nach Bildschirm (`js/page_
 Tablet-Ansichten lang sein, liegt aber auf jedem Gerät an denselben Takten. Die Seiten kommen aus den Umbrüchen in der
 Notendatei. Fehlen sie, teilt `js/paper_pages.js` die ganze Partitur auf A4 auf.
 
+Der Zeiger steht immer auf einem ganzen Takt (`position` und `seek` in `js/music_engine.js`). Nach einer Pause geht es am
+Anfang dieses Takts weiter, Stopp springt zum Anfang der Auswahl. In einer Session hält der Raum den Zeiger für alle.
+
 ## Gemeinsame Probe
 Einer eröffnet, die anderen geben den Code ein oder scannen den QR-Code. Das geht in jedem aktuellen Browser, auch auf
 iPhone und iPad. Im selben WLAN sprechen die Geräte über WebRTC direkt miteinander, sonst über `api/jam.php`.

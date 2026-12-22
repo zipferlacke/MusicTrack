@@ -34,23 +34,13 @@
         </div>
         <div class="controll"> 
             
-            <div>
-                <div id="playstack" data-active="start">
-                    <button class="playstart button"><span class="msr">play_arrow</span><span><span class="section_label">Ganzes Stück</span> spielen</span></button>
-                    <button class="playpause button" data-shape="square"><span class="msr">pause</span></button>
-                </div>
-                <button class="button" id="sheet_section" title="Nur einen Teil spielen, von Takt bis Takt"><span class="msr">select_all</span>Takte wählen</button>
-                <!-- Beim Spielen steht Stopp unten in der Leiste, siehe page_view.js -->
-                <button class="playstop button" data-shape="square" hidden><span class="msr">stop</span></button>
-                <button class="playVolume button" data-shape="square" data-active="mute"><span class="msr"></span></button>
-            </div>
-
             <div class="mode-switch" role="radiogroup" aria-label="Art zu üben">
                 <button role="radio" data-mode="normal" title="Die Zeit läuft: einen Takt vorzählen, dann im Rhythmus mitspielen"><span class="msr">timer</span>Im Rhythmus</button>
                 <button role="radio" data-mode="learn" title="Es geht erst weiter, wenn du den Ton triffst"><span class="msr">hourglass_top</span>Wartet auf dich</button>
             </div>
 
             <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm">BPM</label>            
+            <button class="playVolume button" data-shape="square" data-active="mute"><span class="msr"></span></button>
             <button class="button" data-shape="square" id="sheet_settings"><span class="msr">settings</span></button>
             <button class="button" data-shape="square" id="sheet_edit"><span class="msr">edit</span></button>
         </div>
@@ -69,7 +59,6 @@
     <script type="module" defer>;
         import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 		import {MusicEngine} from "./js/music_engine.js";
-        import {initSection} from "./js/section.js";
         import {PageView} from "./js/page_view.js";
         import {initMode} from "./js/mode.js";
         import {initInkTools} from "./js/ink_tools.js";
@@ -99,23 +88,13 @@
 				/** @type {Jam|null} */
 				let jam = null;
 
-				document.querySelector(".playstart").addEventListener("click", async (e)=>{
-					await (jam ?? musicEngine).start();
-				})
-				document.querySelector(".playpause").addEventListener("click", async (e)=>{
-                    // Eine Pause nur für sich würde die anderen verlieren
-                    await (jam ? jam.stop() : musicEngine.pause());
-				})
-				document.querySelector(".playstop").addEventListener("click", async (e)=>{
-					await (jam ?? musicEngine).stop();
-				})
 				document.querySelector(".playVolume").addEventListener("click", (e)=>{
 					musicEngine.toogleVolume();
 					e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
 				})
 
-                const pageView = new PageView(musicEngine, db_helper, document.querySelector(".notes"), document.querySelector("#playView"));
-                initSection(musicEngine, pageView, document.querySelector("#sheet_section"), document.querySelector(".section_label"));
+                // In einer Session gelten Start, Pause, Stopp und Zeiger für alle
+                new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
 
                 initMode(musicEngine, document.querySelector(".mode-switch"));
                 const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));

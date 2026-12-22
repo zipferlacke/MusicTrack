@@ -89,7 +89,6 @@ export function initPractice(engine, elm){
             button.textContent = section ? `${spot.label} · ${(spot.score*100).toFixed(0)} %` : spot.label;
             button.addEventListener("click", () => {
                 engine.setSection(section);
-                engine.sheetData.htmlElm.sheetNotes.querySelectorAll("g.measure")[section?.from ?? 0]?.scrollIntoView({behavior:"smooth", block:"center"});
             });
             elm.querySelector(".spots").append(button);
         }

@@ -1,6 +1,7 @@
 import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
 import {PaperPages} from "./paper_pages.js";
+import {sectionLabel} from "./section.js";
 import {escapeHtml} from "./utils.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -38,6 +39,7 @@ function wantedView(){
 export class PageView{
     #engine;
     #db;
+    #player;
     #notes;
     #elm;
     /** @type {{elm:SVGGElement, from:number, to:number, top:number, bottom:number}[]} Zeilen, Takte als Index */
@@ -59,14 +61,17 @@ export class PageView{
     /**
      * @param {import("./music_engine.js").MusicEngine} engine
      * @param {import("./music_db.js").MusicDB} db_helper
+     * @param {()=>{start:Function, pause:Function, stop:Function, seek:(measure:number)=>void}} player Wer gerade steuert: Engine oder Session
      * @param {HTMLElement} notes
      * @param {HTMLElement} elm
      */
-    constructor(engine, db_helper, notes, elm){
+    constructor(engine, db_helper, player, notes, elm){
         this.#engine = engine;
+        this.#player = player;
         this.#db = db_helper;
         this.#notes = notes;
         this.#elm = elm;
+        elm.dataset.state = engine.options.state;
         elm.innerHTML = `
             <div class="play-count" aria-hidden="true"></div>
             <div class="play-top">
@@ -81,24 +86,31 @@ export class PageView{
             </div>
             <div class="play-bar">
                 <button class="button play-where" data-play="overview" title="Alle Seiten zeigen"><strong></strong><small></small></button>
-                <div class="play-strip"></div>
+                <div class="play-strip">
+                    <div class="strip-pages"></div>
+                    <div class="strip-handle" data-mark="from" role="slider" tabindex="0" aria-label="Anfang"></div>
+                    <div class="strip-handle" data-mark="to" role="slider" tabindex="0" aria-label="Ende"></div>
+                    <div class="strip-cursor" data-mark="cursor" role="slider" tabindex="0" aria-label="Zeiger"></div>
+                </div>
                 <div class="play-turn">
                     <button class="button" data-shape="square" data-play="previous" aria-label="Zurückblättern"><span class="msr">chevron_left</span></button>
                     <button class="button" data-shape="square" data-play="forward" aria-label="Weiterblättern"><span class="msr">chevron_right</span></button>
                 </div>
+                <div class="play-set">
+                    <button class="button" data-play="section" aria-expanded="false" title="Ändern, was gespielt wird"><span class="section_label"></span><span class="msr">expand_more</span></button>
+                    <button class="button" data-play="start" aria-label="Abspielen"><span class="msr">play_arrow</span></button>
+                </div>
                 <div class="play-buttons">
                     <button class="button" data-play="pause" aria-label="Pause"><span class="msr">pause</span></button>
                     <button class="button" data-play="resume" aria-label="Weiterspielen"><span class="msr">play_arrow</span></button>
-                    <button class="button" data-play="stop" aria-label="Stopp"><span class="msr">stop</span></button>
+                    <button class="button" data-play="stop" aria-label="Stopp, zurück zum Anfang"><span class="msr">stop</span></button>
                 </div>
             </div>
             <form class="play-section" hidden>
-                <label>Von Takt <input type="text" name="from" inputmode="numeric" autocomplete="off"></label>
+                <label>Takt <input type="text" name="from" inputmode="numeric" autocomplete="off"></label>
                 <label>bis <input type="text" name="to" inputmode="numeric" autocomplete="off"></label>
-                <button class="button" type="submit"><span class="msr">exercise</span><span class="section-apply"></span></button>
-                <button class="button" type="button" data-play="whole">Ganzes Stück</button>
-                <button class="button" type="button" data-play="cancel">Abbrechen</button>
-                <small>Ersten und letzten Takt antippen oder die Punkte ziehen</small>
+                <button class="button" type="button" data-play="whole">Alles</button>
+                <small>oder in den Noten antippen</small>
             </form>`;
 
         this.#applyView();
@@ -106,18 +118,23 @@ export class PageView{
         engine.addEventListener("position", ({detail}) => this.#follow(detail));
         engine.addEventListener("sheet", ({detail}) => this.#onSheet(detail));
         engine.addEventListener("state", () => this.#onState());
-        engine.addEventListener("section", ({detail}) => {if(detail) this.goTo(detail.from)});
+        engine.addEventListener("section", ({detail}) => this.#onSection(detail));
+        engine.addEventListener("cursor", ({detail}) => this.#onCursor(detail));
         engine.addEventListener("count", ({detail}) => this.#showCount(detail));
         engine.addEventListener("view", () => this.#applyView());
 
         elm.addEventListener("click", (e) => this.#click(e));
         elm.querySelector("form").addEventListener("submit", (e) => {
             e.preventDefault();
-            this.#applySection(this.#draft);
+            this.#readInputs();
+            this.#endSection();
         });
         elm.querySelector("form").addEventListener("change", () => this.#readInputs());
         this.#initNotes();
-        new ResizeObserver(() => this.#layout()).observe(notes);
+        this.#initStrip();
+        const resize = new ResizeObserver(() => this.#layout());
+        resize.observe(notes);
+        resize.observe(elm.querySelector(".play-strip"));
         window.addEventListener("resize", () => {if(!this.#isPlaying) this.#applyView()});
     }
 
@@ -379,24 +396,151 @@ export class PageView{
         where.querySelector("small").textContent = `von ${measures.at(-1).n} · Seite ${page+1}/${this.#pages.length}`;
         where.disabled = playing;
 
-        const strip = this.#elm.querySelector(".play-strip");
+        const strip = this.#elm.querySelector(".strip-pages");
         const key = this.#pages.join();
         if(strip.dataset.pages !== key){
             strip.dataset.pages = key;
             strip.toggleAttribute("data-many", this.#pages.length > MAX_LABELS);
             strip.innerHTML = this.#pages.map((start, index) => `
-                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="Seite ${index+1}, ab Takt ${escapeHtml(number(start))}"><i></i><b>${index+1}</b><small>ab Takt ${escapeHtml(number(start))}</small></button>`).join("");
+                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="Seite ${index+1}, ab Takt ${escapeHtml(number(start))}"><i></i><b>${index+1}</b><small>ab ${escapeHtml(number(start))}</small></button>`).join("");
         }
         [...strip.children].forEach((button, index) => {
-            const start = this.#pages[index];
-            const amount = (this.#pages[index+1] ?? measures.length) - start;
-            const done = Math.min(Math.max((to + 1 - start)/amount, 0), 1);
-            button.style.setProperty("--done", `${done*100}%`);
             button.toggleAttribute("data-current", index == page);
             button.disabled = playing;
         });
+        this.#showMarks();
         this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#visible[0] == 0;
         this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#visible[1] >= this.#systems.length-1;
+    }
+
+    /* ===== Balken: was gespielt wird und wo der Zeiger steht ===== */
+
+    get #range(){
+        return this.#draft ?? this.#engine.section ?? {from:0, to:this.#engine.measures.length-1};
+    }
+
+    /** Waagerechte Stelle im Balken, wo ein Takt anfängt oder aufhört */
+    #stripX(index, atEnd=false){
+        const page = this.#pageOf(index);
+        const tile = this.#elm.querySelectorAll("[data-page]")[page];
+        const amount = (this.#pages[page+1] ?? this.#engine.measures.length) - this.#pages[page];
+        return tile.offsetLeft + tile.offsetWidth*(index - this.#pages[page] + (atEnd ? 1 : 0))/amount;
+    }
+
+    /** Takt an einer Stelle vom Balken (Bildschirmkoordinate) */
+    #stripMeasure(clientX){
+        const tiles = [...this.#elm.querySelectorAll("[data-page]")];
+        const page = Math.max(0, tiles.findLastIndex(tile => tile.getBoundingClientRect().left <= clientX));
+        const {left, width} = tiles[page].getBoundingClientRect();
+        const amount = (this.#pages[page+1] ?? this.#engine.measures.length) - this.#pages[page];
+        return this.#pages[page] + Math.min(Math.max(Math.floor((clientX - left)/width*amount), 0), amount-1);
+    }
+
+    /** @param {number} [cursor] Zeiger, während er gezogen wird */
+    #showMarks(cursor=this.#engine.position){
+        const {measures} = this.#engine;
+        const tiles = [...this.#elm.querySelectorAll("[data-page]")];
+        if(tiles.length == 0) return;
+        const {from, to} = this.#range;
+        tiles.forEach((tile, page) => {
+            const start = this.#pages[page];
+            const amount = (this.#pages[page+1] ?? measures.length) - start;
+            const part = (index) => `${Math.min(Math.max((index - start)/amount, 0), 1)*100}%`;
+            tile.style.setProperty("--from", part(from));
+            tile.style.setProperty("--to", part(to + 1));
+        });
+        for(const [name, index] of Object.entries({from, to, cursor})){
+            const mark = this.#elm.querySelector(`[data-mark="${name}"]`);
+            mark.style.left = `${this.#stripX(index, name == "to")}px`;
+            mark.setAttribute("aria-valuemin", 1);
+            mark.setAttribute("aria-valuemax", measures.length);
+            mark.setAttribute("aria-valuenow", index+1);
+            mark.setAttribute("aria-valuetext", `Takt ${measures[index]?.n}`);
+        }
+        const isWhole = from == 0 && to == measures.length-1;
+        this.#elm.querySelector(".section_label").textContent = sectionLabel(measures, isWhole ? null : {from, to});
+    }
+
+    #initStrip(){
+        const strip = this.#elm.querySelector(".play-strip");
+        const canMove = (name) => name == "cursor" ? this.#engine.options.state != "edit" : this.#engine.options.state == "idle";
+        const place = (name, index) => {
+            const range = this.#range;
+            if(name == "cursor") return Math.min(Math.max(index, range.from), range.to);
+            return name == "from" ? Math.min(index, range.to) : Math.max(index, range.from);
+        };
+        strip.addEventListener("pointerdown", (e) => {
+            const name = e.target.closest("[data-mark]")?.dataset.mark;
+            if(!name || !canMove(name)) return;
+            e.preventDefault();
+            const wasChoosing = Boolean(this.#draft);
+            let target = null;
+            const move = ({clientX}) => {
+                target = place(name, this.#stripMeasure(clientX));
+                if(name == "cursor") this.#showMarks(target);
+                else{
+                    this.#draft = {...this.#range, [name]:target, open:false};
+                    this.#showMarks();
+                }
+                this.#showHint(target);
+            };
+            const end = ({type}) => {
+                window.removeEventListener("pointermove", move);
+                window.removeEventListener("pointerup", end);
+                window.removeEventListener("pointercancel", end);
+                this.#showHint(null);
+                if(name == "cursor"){
+                    if(type == "pointerup" && target !== null) this.#player().seek(target);
+                    else this.#showMarks();
+                    return;
+                }
+                const draft = this.#draft;
+                if(!wasChoosing) this.#draft = null;
+                if(type == "pointerup" && target !== null) this.#commit(draft, target);
+            };
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+        });
+        strip.addEventListener("keydown", (e) => {
+            const name = e.target.closest("[data-mark]")?.dataset.mark;
+            const step = {ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1}[e.key];
+            if(!name || !step || !canMove(name)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const current = name == "cursor" ? this.#engine.position : this.#range[name];
+            const target = place(name, Math.min(Math.max(current + step, 0), this.#engine.measures.length-1));
+            if(name == "cursor") this.#player().seek(target);
+            else this.#commit({...this.#range, [name]:target}, target);
+        });
+    }
+
+    /** Taktzahl groß anzeigen, solange etwas gezogen wird */
+    #showHint(index){
+        if(index === null) return this.#showBar();
+        this.#elm.querySelector(".play-where strong").textContent = `Takt ${this.#engine.measures[index].n}`;
+        this.#elm.querySelector(".play-where small").textContent = `Seite ${this.#pageOf(index)+1}/${this.#pages.length}`;
+    }
+
+    #onCursor(index){
+        const id = this.#engine.measures[index]?.id;
+        this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
+        // Am Anfang versteht sich der Zeiger von selbst
+        if(this.#isPlaying || index != this.#range.from) this.#notes.querySelector(`g.measure[id="${id}"]`)?.classList.add("now");
+        if(this.#isPlaying) this.#current = index;
+        else if(!this.#isVisible(index)) return this.goTo(index);
+        this.#layout();
+    }
+
+    #isVisible(index){
+        return this.#isPaged && this.#systems.length > 0 && index >= this.#systems[this.#visible[0]].from && index <= this.#systems[this.#visible[1]].to;
+    }
+
+    #onSection(section){
+        // Beim Auswählen bleibt die Ansicht stehen, sonst springt sie bei jedem Tipp
+        if(this.#draft) this.#draft = {...(section ?? {from:0, to:this.#engine.measures.length-1}), open:false};
+        this.#showDraft();
+        this.#showBar();
     }
 
     /** Alle Papierseiten nebeneinander */
@@ -442,26 +586,36 @@ export class PageView{
 
     /* ===== Abschnitt direkt in den Noten wählen ===== */
 
-    askSection(){
+    #askSection(){
+        if(this.#draft) return this.#endSection();
         if(this.#engine.options.state != "idle") return;
-        this.#draft = {...(this.#engine.section ?? {from:0, to:this.#engine.measures.length-1}), open:false};
-        this.#elm.querySelector(".section-apply").textContent = window.musicTrackSession ? "Für alle üben" : "Üben";
-        this.#elm.querySelector("form").hidden = false;
-        document.body.toggleAttribute("data-choosing", true);
+        this.#draft = {...this.#range, open:false};
+        this.#toggleForm(true);
         this.#showDraft();
     }
 
     #endSection(){
         if(!this.#draft) return;
         this.#draft = null;
-        this.#elm.querySelector("form").hidden = true;
-        document.body.toggleAttribute("data-choosing", false);
+        this.#toggleForm(false);
         this.#showDraft();
+        this.#showBar();
     }
 
-    #applySection(section){
-        this.#endSection();
-        this.#engine.setSection(section && {from:section.from, to:section.to});
+    #toggleForm(open){
+        this.#elm.querySelector("form").hidden = !open;
+        this.#elm.querySelector(`[data-play="section"]`).setAttribute("aria-expanded", open);
+        document.body.toggleAttribute("data-choosing", open);
+    }
+
+    /**
+     * Übernimmt die Auswahl, in einer Session für alle
+     * @param {{from:number, to:number}} range
+     * @param {number} [show] Takt, der danach zu sehen sein soll
+     */
+    #commit({from, to}, show=from){
+        this.#engine.setSection({from, to});
+        if(!this.#isVisible(show)) this.goTo(show);
     }
 
     /** Erster Tipp setzt den Anfang, der zweite das Ende */
@@ -475,6 +629,8 @@ export class PageView{
             draft.open = true;
         }
         this.#showDraft();
+        this.#showMarks();
+        if(!draft.open) this.#commit(draft, index);
     }
 
     #readInputs(){
@@ -487,10 +643,8 @@ export class PageView{
         };
         const {from, to} = this.#draft;
         const values = [read("from", from), read("to", to)].sort((a, b) => a - b);
-        this.#draft = {from:values[0], to:values[1], open:false};
-        if(values[0] !== from) this.goTo(values[0]);
-        else if(values[1] !== to) this.goTo(values[1]);
-        else this.#showDraft();
+        if(values[0] === from && values[1] === to) return this.#showDraft();
+        this.#commit({from:values[0], to:values[1]}, values[0] !== from ? values[0] : values[1]);
     }
 
     #showDraft(){
@@ -533,12 +687,14 @@ export class PageView{
                 this.#draft[name] = next;
                 this.#draft.open = false;
                 this.#showDraft();
+                this.#showMarks();
             };
             // Der Punkt wird beim Ziehen neu gesetzt, deshalb hängt das Ziehen am Fenster
             const end = () => {
                 window.removeEventListener("pointermove", move);
                 window.removeEventListener("pointerup", end);
                 window.removeEventListener("pointercancel", end);
+                this.#commit(this.#draft, this.#draft[name]);
             };
             window.addEventListener("pointermove", move);
             window.addEventListener("pointerup", end);
@@ -552,12 +708,15 @@ export class PageView{
     #onState(){
         const {state} = this.#engine.options;
         const wasRunning = ["running", "waiting"].includes(this.#elm.dataset.state);
+        const wasOpen = wasRunning || this.#elm.dataset.state == "paused";
         this.#elm.dataset.state = state;
         // Beim Üben mit Warten wechselt das ständig hin und her
         if(wasRunning && ["running", "waiting"].includes(state)) return;
         if(state != "idle") this.#endSection();
         if(!this.#isPlaying){
             this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
+            // Stopp springt zurück an den Anfang
+            if(wasOpen) this.#current = this.#engine.position;
         }
         if(state != "running") this.#showCount(null);
         document.body.toggleAttribute("data-playing", this.#isPlaying);
@@ -594,6 +753,7 @@ export class PageView{
         const page = e.target.closest("[data-page]")?.dataset.page;
         if(page) return this.goTo(this.#pages[page]);
         const press = (selector) => document.querySelector(selector).click();
+        const player = this.#player();
         switch(e.target.closest("[data-play]")?.dataset.play){
             case "back": return press("header a button");
             case "session": return window.musicTrackSession?.show();
@@ -602,17 +762,19 @@ export class PageView{
                 return this.#open(true, this.#engine.options.state != "paused");
             case "next": return press(`#concertBar [data-step="1"]`);
             case "restart":
-                // In einer Session fangen alle neu an, das regelt der gemeinsame Start
-                if(!window.musicTrackSession) await this.#engine.stop({review:false});
-                return press(".playstart");
-            case "pause": return press(".playpause");
-            case "resume": return press(".playstart");
-            case "stop": return press(".playstop");
+                await player.seek(this.#range.from);
+                return this.#engine.options.state == "paused" && await player.start();
+            case "section": return this.#askSection();
+            case "start":
+                this.#endSection();
+                return await player.start();
+            case "resume": return await player.start();
+            case "pause": return await player.pause();
+            case "stop": return await player.stop();
             case "previous": return this.#turn(-1);
             case "forward": return this.#turn(1);
             case "overview": return await this.#showOverview();
-            case "whole": return this.#applySection(null);
-            case "cancel": return this.#endSection();
+            case "whole": return this.#commit({from:0, to:this.#engine.measures.length-1});
         }
     }
 
@@ -625,6 +787,12 @@ export class PageView{
                 const index = this.#indexOf.get(e.target.closest("g.measure")?.id);
                 if(index !== undefined) this.#pick(index);
             }else if(state == "running" || state == "waiting") this.#open(!this.#elm.hasAttribute("data-open"));
+            else if((state == "idle" || state == "paused") && e.target.closest(".note, .rest")){
+                // Ein Tipp auf eine Note setzt den Zeiger auf ihren Takt
+                const {from, to} = this.#range;
+                const index = this.#indexOf.get(e.target.closest("g.measure")?.id);
+                if(index >= from && index <= to) this.#player().seek(index);
+            }
             else if(state == "idle" && this.#isPaged && !e.target.closest(".note")) document.body.toggleAttribute("data-focus");
         }, {capture:true});
 
@@ -650,7 +818,7 @@ export class PageView{
         }, {passive:false});
         // Auch Fußpedale zum Blättern melden sich als Tastatur
         document.addEventListener("keydown", (e) => {
-            if(e.target.closest?.("input, select, textarea, dialog, #inkTools, #playstack") || document.querySelector("dialog[open]")) return;
+            if(e.target.closest?.("input, select, textarea, dialog, #inkTools, [data-mark]") || document.querySelector("dialog[open]")) return;
             const direction = {ArrowRight:1, ArrowDown:1, PageDown:1, ArrowLeft:-1, ArrowUp:-1, PageUp:-1}[e.key];
             if(!direction || !this.#isPaged || this.#isPlaying) return;
             e.preventDefault();

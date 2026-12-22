@@ -22,7 +22,7 @@ const MAX_SHEET_CHARS = 60_000_000;
  * @property {{name:string|null, items:JamItem[], index:number}|null} programme name = Konzert, null = einzelnes Stück
  * @property {{from:number, to:number}|null} section
  * @property {number|null} bpm
- * @property {{id:number, running:boolean, startAt:number}} play startAt in Raumzeit
+ * @property {{id:number, running:boolean, paused:boolean, at:number, startAt:number}} play at = Takt vom Zeiger (Index), startAt in Raumzeit
  */
 
 /**
@@ -45,7 +45,7 @@ export class JamRoom extends EventTarget{
     #lastAction = Date.now();
 
     /** @type {JamState} */
-    state = {rev:0, title:"", members:[], programme:null, section:null, bpm:null, play:{id:0, running:false, startAt:0}};
+    state = {rev:0, title:"", members:[], programme:null, section:null, bpm:null, play:{id:0, running:false, paused:false, at:0, startAt:0}};
 
     /**
      * @param {object} transport siehe transport.js
@@ -167,9 +167,26 @@ export class JamRoom extends EventTarget{
         return this.#command({name:"bpm", bpm});
     }
 
-    /** @param {number} countIn Dauer vom Vorzählen in ms */
-    start(countIn){
-        return this.#command({name:"start", countIn});
+    /**
+     * @param {number} at Takt, ab dem gespielt wird (Index)
+     * @param {number} countIn Dauer vom Vorzählen in ms
+     */
+    start(at, countIn){
+        return this.#command({name:"start", at, countIn});
+    }
+
+    /** @param {number} at Takt, in dem unterbrochen wurde (Index) */
+    pause(at){
+        return this.#command({name:"pause", at});
+    }
+
+    /**
+     * Zeiger für alle bewegen
+     * @param {number} at Takt (Index)
+     * @param {number|null} countIn Dauer vom Vorzählen in ms, wenn es dort gleich weitergehen soll
+     */
+    seek(at, countIn=null){
+        return this.#command({name:"seek", at, countIn});
     }
 
     stop(){
@@ -184,7 +201,13 @@ export class JamRoom extends EventTarget{
     /** Nur beim Probenleiter */
     #apply(command, from){
         const isItem = (item) => typeof item?.hash == "string" && /^[0-9a-f]{64}$/.test(item.hash);
-        const stop = (state) => {state.play = {...state.play, running:false}};
+        const isMeasure = (at) => Number.isInteger(at) && at >= 0 && at < 100_000;
+        const stop = (state) => {state.play = {...state.play, running:false, paused:false, at:state.section?.from ?? 0}};
+        const start = (state, at, duration) => {
+            const countIn = Math.min(Math.max(Number(duration) || 2000, 300), 20_000);
+            const lead = Math.max(countIn + 700, this.#transport.minLead);
+            state.play = {id:state.play.id + 1, running:true, paused:false, at, startAt:this.#transport.now() + lead};
+        };
         this.#update(state => {
             switch(command.name){
                 case "select": {
@@ -219,13 +242,19 @@ export class JamRoom extends EventTarget{
                     state.bpm = command.bpm;
                     stop(state);
                     break;
-                case "start": {
-                    if(!state.programme) return;
-                    const countIn = Math.min(Math.max(Number(command.countIn) || 2000, 300), 20_000);
-                    const lead = Math.max(countIn + 700, this.#transport.minLead);
-                    state.play = {id:state.play.id + 1, running:true, startAt:this.#transport.now() + lead};
+                case "start":
+                    if(!state.programme || !isMeasure(command.at)) return;
+                    start(state, command.at, command.countIn);
                     break;
-                }
+                case "pause":
+                    if(!state.play.running || !isMeasure(command.at)) return;
+                    state.play = {...state.play, running:false, paused:true, at:command.at};
+                    break;
+                case "seek":
+                    if(!state.programme || !isMeasure(command.at)) return;
+                    if(command.countIn) start(state, command.at, command.countIn);
+                    else state.play = {...state.play, running:false, at:command.at};
+                    break;
                 case "stop":
                     stop(state);
                     break;

@@ -44,6 +44,10 @@ export class MusicEngine extends EventTarget{
     #run = {};
 
     /** @type {number|null} Zeitstempel-Index, an dem der Abschnitt endet */
+    /** Takt vom Zeiger (Index) */
+    #position = 0;
+    /** Takt zu jeder Note und Pause */
+    #measureOf = new Map();
     #endIndex = null;
 
     /** @type {{from:number, to:number}|null} Gewählter Abschnitt (Taktindex) */
@@ -57,7 +61,7 @@ export class MusicEngine extends EventTarget{
 
     /**
      * @type {{
-     *  htmlElm: {appContent:HTMLElement, sheetNotes:HTMLElement, sheetScore:HTMLElement, sheetTitle:HTMLElement, sheetComposer:HTMLElement, sheetBPM:HTMLInputElement, sheetSettings:HTMLInputElement, micGraphElm:HTMLCanvasElement, sheetEdit:HTMLElement, noteDiagrams:HTMLElement, legend:HTMLElement, sheetCloseReview:HTMLElement, sheetPlayStack:HTMLElement}, 
+     *  htmlElm: {appContent:HTMLElement, sheetNotes:HTMLElement, sheetScore:HTMLElement, sheetTitle:HTMLElement, sheetComposer:HTMLElement, sheetBPM:HTMLInputElement, sheetSettings:HTMLInputElement, micGraphElm:HTMLCanvasElement, sheetEdit:HTMLElement, noteDiagrams:HTMLElement, legend:HTMLElement, sheetCloseReview:HTMLElement}, 
      *  style: {noAnalyseCSS:HTMLElement, notesValidationCss: HTMLElement},
      *  score:{value:number, scoresSum:number, scoresAmount:number}, 
      *  finished:boolean, 
@@ -83,8 +87,7 @@ export class MusicEngine extends EventTarget{
             micGraphElm:null,
             noteDiagrams:document.querySelector("#noteDiagrams"),
             legend:document.querySelector("#legend"),
-            sheetCloseReview: document.querySelector("#sheet_close_review"),
-            sheetPlayStack: document.querySelector("#playstack")
+            sheetCloseReview: document.querySelector("#sheet_close_review")
         },
         style:{
             noAnalyseCSS:document.querySelector(".no_analyse_css"),
@@ -273,6 +276,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.measureStats = rawSheetMataData.measureStats ?? {};
             this.ink.strokes = [];
             this.section = null;
+            this.#position = 0;
 
             this.sheetData.htmlElm.sheetTitle.textContent = rawSheetMataData.title;
             this.sheetData.htmlElm.sheetComposer.textContent = rawSheetMataData.composer;
@@ -341,8 +345,10 @@ export class MusicEngine extends EventTarget{
         }
         this.section = section;
         this.options.playIndex = 0;
+        this.#position = section?.from ?? 0;
         this.#markSection();
         this.dispatchEvent(new CustomEvent("section", {detail:section}));
+        this.dispatchEvent(new CustomEvent("cursor", {detail:this.#position}));
     }
 
     #markSection(){
@@ -416,9 +422,13 @@ export class MusicEngine extends EventTarget{
 
     /**
      * Musik Stück wird gestartet
-     * @param {{startAt?:number}} [param0] Zeitpunkt (performance.now) der ersten Note, sonst direkt nach dem Vorzählen
+     * @param {{startAt?:number, at?:number}} [param0]
+     *  startAt = Zeitpunkt (performance.now) der ersten Note, sonst direkt nach dem Vorzählen,
+     *  at = Index vom ersten Takt, sonst ab dem Zeiger
      */
-    async start({startAt=null}={}){
+    async start({startAt=null, at=null}={}){
+        if(this.options.state == "review") this.closeReview();
+        if(at !== null) this.#position = this.#clampPosition(at);
         this.#showLoadingAnimation(true);
         this.musicData.activeNotes = [];
         this.musicData.activeNotesMap = {};
@@ -437,8 +447,8 @@ export class MusicEngine extends EventTarget{
             this.#run = {};
             this.#limitToSection();
         }
+        this.options.playIndex = this.#indexAt(this.#position);
         this.#setState("running");
-        this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
 
         if(this.options.analyse) {
             try{
@@ -537,26 +547,53 @@ export class MusicEngine extends EventTarget{
     }
 
     /**
-     * Setzt Start und Ende auf den gewählten Abschnitt
+     * Ordnet jedem Zeitpunkt seinen Takt zu und setzt das Ende vom gewählten Abschnitt
      */
     #limitToSection(){
+        this.#measureOf = new Map();
+        const elements = new Map([...this.sheetData.htmlElm.sheetNotes.querySelectorAll("g.measure")].map(elm => [elm.id, elm]));
+        this.measures.forEach(({id}, index) => {
+            for(const elm of elements.get(id)?.querySelectorAll("[id]") ?? []) this.#measureOf.set(elm.id, index);
+        });
         this.#endIndex = null;
         if(!this.section) return;
-
-        const measureIndex = new Map(this.measures.map((measure, index) => [measure.id, index]));
-        const indexOf = (timestamp) => {
-            const id = timestamp.on?.[0] ?? timestamp.restsOn?.[0];
-            const measure = id && this.sheetData.htmlElm.sheetNotes.querySelector(`[id="${id}"]`)?.closest("g.measure");
-            return measure ? measureIndex.get(measure.id) : undefined;
-        };
-        const indices = this.musicData.timestamps.map(indexOf);
-        const start = indices.findIndex(index => index >= this.section.from && index <= this.section.to);
-        if(start == -1) return;
-        const end = indices.findIndex((index, position) => position > start && index > this.section.to);
-
+        const start = this.#indexAt(this.section.from);
+        const end = this.musicData.timestamps.findIndex((timestamp, position) => position > start && this.#measureAt(timestamp) > this.section.to);
         this.#endIndex = end == -1 ? null : end;
-        if(this.options.playIndex < start || (end != -1 && this.options.playIndex >= end)) this.options.playIndex = start;
         this.#markSection();
+    }
+
+    /** @returns {number|undefined} Index vom Takt, in dem zu diesem Zeitpunkt etwas beginnt */
+    #measureAt(timestamp){
+        return this.#measureOf.get(timestamp.on?.[0] ?? timestamp.restsOn?.[0]);
+    }
+
+    /** Erster Zeitpunkt in einem Takt */
+    #indexAt(measure){
+        if(measure <= 0) return 0;
+        return Math.max(0, this.musicData.timestamps.findIndex(timestamp => this.#measureAt(timestamp) >= measure));
+    }
+
+    #clampPosition(measure){
+        const {from, to} = this.section ?? {from:0, to:this.measures.length-1};
+        return Math.min(Math.max(measure, from), to);
+    }
+
+    /** Takt, an dem der Zeiger steht (Index) */
+    get position(){
+        return this.#position;
+    }
+
+    /**
+     * Setzt den Zeiger auf einen Takt. Läuft das Stück, geht es von dort weiter.
+     * @param {number} measure Index
+     */
+    async seek(measure){
+        const wasRunning = ["running", "waiting"].includes(this.options.state);
+        if(wasRunning) await this.pause();
+        this.#position = this.#clampPosition(measure);
+        this.dispatchEvent(new CustomEvent("cursor", {detail:this.#position}));
+        if(wasRunning) await this.start();
     }
 
     /**
@@ -574,12 +611,11 @@ export class MusicEngine extends EventTarget{
     }
 
     /**
-     * Musicstück wird pausiert
+     * Musikstück wird unterbrochen. Weiter geht es am Anfang vom aktuellen Takt.
      */
     async pause(){
         if(["running", "waiting"].includes(this.options.state)){
             this.#setState("paused");
-            this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
             clearTimeout(this.#stepTimer);
             this.#wakeLock.disable();
             await this.micAnalyser.stopListinig();
@@ -593,10 +629,11 @@ export class MusicEngine extends EventTarget{
      */
     async stop({review=true}={}){
         const wasPlaying = ["running", "waiting", "paused"].includes(this.options.state);
-        this.options.playIndex=0;
+        this.options.playIndex = 0;
+        // Stopp springt zurück an den Anfang
+        this.#position = this.section?.from ?? 0;
         clearTimeout(this.#stepTimer);
         this.#wakeLock.disable();
-        this.sheetData.htmlElm.sheetPlayStack.dataset.active = "play";
 
         if(wasPlaying){
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
@@ -803,7 +840,6 @@ export class MusicEngine extends EventTarget{
             if(this.options.state == "idle"){
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midiValue.staff];
                 midiValue.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
-                this.options.playIndex = this.musicData.timestamps.findIndex( timestamp => timestamp.tstamp >= midiValue.time);
                 this.playSound(realStaff, midiValue.pitch, midiValue.duration);
 
                 if(this.sheetData.options.showNoteDiagramOnTab){
@@ -894,6 +930,7 @@ export class MusicEngine extends EventTarget{
 
     
     #scrollToNote(noteId) {
+        this.#position = this.#measureOf.get(noteId) ?? this.#position;
         this.dispatchEvent(new CustomEvent("position", {detail:noteId}));
         if(this.options.view == "pages") return;
         const noteElement = this.sheetData.htmlElm.sheetNotes.querySelector(`[id="${noteId}"]`);

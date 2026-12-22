@@ -71,12 +71,6 @@
                     width: min-content;
                 }
                 
-                #playstack{
-                    & > *{display:none}
-                    &[data-active="play"] .playstart{display:flex}
-                    &[data-active="pause"] .playpause{display:flex}
-                }
-
                 &:has([data-state="edit"]){
                     *:not([data-state="edit"]){
                         pointer-events: none;
@@ -108,18 +102,6 @@
                     /* In einer Session spielen alle im selben Rhythmus */
                     body[data-jam] &{display: none;}
                 }
-                [hidden]{display: none;}
-                &>div:has(>#playstack){
-                    flex-wrap: wrap;
-                    justify-content: center;
-                    width: auto;
-                }
-                .playstart, #sheet_section{white-space: nowrap;}
-                .playstart{
-                    background-color: var(--clr-primary-500);
-                    font-weight: 600;
-                }
-
                 .button {
                     height: var(--input-height);
                 }

@@ -5,24 +5,8 @@
  * @returns {string}
  */
 export function sectionLabel(measures, section){
-    if(!section) return "Ganzes Stück";
+    if(!section) return "Alles";
     const from = measures[section.from]?.n;
     const to = measures[section.to]?.n;
     return from == to ? `Takt ${from}` : `Takt ${from}–${to}`;
-}
-
-/**
- * Verbindet „Takte wählen“ mit der Engine, der Knopf zum Abspielen nennt immer, was gespielt wird
- * @param {import("./music_engine.js").MusicEngine} engine
- * @param {import("./page_view.js").PageView} pageView
- * @param {HTMLButtonElement} button
- * @param {HTMLElement} label
- */
-export function initSection(engine, pageView, button, label){
-    const show = () => {
-        label.textContent = sectionLabel(engine.measures, engine.section);
-    };
-    button.addEventListener("click", () => pageView.askSection());
-    engine.addEventListener("section", show);
-    engine.addEventListener("sheet", show);
 }
