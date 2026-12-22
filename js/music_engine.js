@@ -2,15 +2,16 @@ import { MusicSheet } from "./music_sheet.js";
 import { MicAnalyser } from "./music_mic_analyser.js";
 import { MusicDB } from "./music_db.js";
 import { showBanner } from "/wuefl-libs/banner/banner.js";
-import { userDialog } from "/wuefl-libs/userDialog/userDialog.js";
+import {userDialog} from "./dialog.js";
 import { SelectPicker } from "/wuefl-libs/selectpicker/selectpicker.min.js"
 import { midiInstumentTable } from "./music_metadata_extender.js";
 import Soundfont from "./libs/soundfont-player.min.js"
 import {getView, setView} from "./page_view.js";
+import {t} from "./i18n.js";
 import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {ScreenWakeLock} from "./wake_lock.js";
-import { escapeHtml } from "./utils.js";
+import {composerName, escapeHtml} from "./utils.js";
 import { mergeRun } from "./practice.js";
 import { InkLayer } from "./ink.js";
 import * as Types from "./types.js";
@@ -169,14 +170,14 @@ export class MusicEngine extends EventTarget{
         this.diagramHelper = new MusicDiagrams();
 
         if (navigator.maxTouchPoints > 1 && (/iPad|iPhone|iPod|MacIntel/.test(navigator.userAgent)||/iPad|iPhone|iPod|MacIntel/.test(navigator.platform))) {
-            showBanner("Na Apple Nutzer :/<br> Kein Ton? Die die rote Glocke im Kontrollzentrum deaktiviert?", "warning", 5000);
+            showBanner(t("play.apple_sound"), "warning", 5000);
         }
 
         this.sheetData.htmlElm.legend.innerHTML = `
-            Farblegende (100 cent ist der Abstand zwischen Halbtönen)
-            <li><span data-color="green"></span><span>bis ${this.options.centOptions.greenRadius} cent Abweichung</span></li>
-            <li><span data-color="yellow"></span><span>bis ${this.options.centOptions.yellowRadius} cent Abweichung</span></li>
-            <li><span data-color="red"></span><span>bis ${this.options.centOptions.analyseRadius} cent Abweichung</span></li>
+            ${t("play.legend")}
+            <li><span data-color="green"></span><span>${t("play.legend_cents", {n:this.options.centOptions.greenRadius})}</span></li>
+            <li><span data-color="yellow"></span><span>${t("play.legend_cents", {n:this.options.centOptions.yellowRadius})}</span></li>
+            <li><span data-color="red"></span><span>${t("play.legend_cents", {n:this.options.centOptions.analyseRadius})}</span></li>
         `
 
 		this.sheetData.htmlElm.sheetBPM.addEventListener("change", async(e)=>{
@@ -190,10 +191,10 @@ export class MusicEngine extends EventTarget{
 		this.sheetData.htmlElm.sheetEdit.addEventListener("click", () => {
             if(this.options.state != "edit"){
                 this.#setState("edit");
-                showBanner("Modus: Bearbeiten", "info", 3000);
+                showBanner(t("play.edit_on"), "info", 3000);
             }else{
                 this.#setState("idle");
-                showBanner("Modus: normal", "info", 3000);
+                showBanner(t("play.edit_off"), "info", 3000);
             }
         });
 
@@ -259,9 +260,9 @@ export class MusicEngine extends EventTarget{
             if(rawSheetString?.sheetBuffer == null){
                 userDialog({
                     type:"error",
-                    title:"Fehler",
-                    content:`Keine Daten zum Anzeigen in der Datei gefunden :/. <br> Datei bitte überprüfen.`,
-                    confirmText:"Ok",
+                    title:t("common.error"),
+                    content:`<p>${t("play.no_data")}</p>`,
+                    confirmText:t("common.ok"),
                     onlyConfirm:true
                 });
                 return;
@@ -279,7 +280,7 @@ export class MusicEngine extends EventTarget{
             this.#position = 0;
 
             this.sheetData.htmlElm.sheetTitle.textContent = rawSheetMataData.title;
-            this.sheetData.htmlElm.sheetComposer.textContent = rawSheetMataData.composer;
+            this.sheetData.htmlElm.sheetComposer.textContent = composerName(rawSheetMataData.composer);
             this.#showScore();
 
             this.sheetData.htmlElm.sheetBPM.value = this.sheetData.options.bpm;
@@ -314,7 +315,7 @@ export class MusicEngine extends EventTarget{
             }
         }catch(error){
             console.warn("Instrumentenklänge nicht geladen:", error);
-            showBanner("Instrumentenklänge konnten nicht geladen werden. Vorspielen und Vorzählen bleiben stumm.", "warning", 5000);
+            showBanner(t("play.no_instruments"), "warning", 5000);
         }
     }
 
@@ -455,7 +456,7 @@ export class MusicEngine extends EventTarget{
                 await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
             }catch(error){
                 console.warn("Mikrofon nicht verfügbar:", error);
-                showBanner("Kein Zugriff auf das Mikrofon. Das Stück läuft ohne Bewertung.", "warning", 5000);
+                showBanner(t("play.no_microphone"), "warning", 5000);
             }
             // Während der Mikrofon-Abfrage gestoppt
             if(this.options.state != "running"){
@@ -685,7 +686,7 @@ export class MusicEngine extends EventTarget{
                 window.applySkip = () => {
                     this.options.playIndex = i;
                 };
-                showBanner(`Pause überspringen?<button class="button" onclick="applySkip()">Ja</button>`, "info", 2000);
+                showBanner(`${t("play.skip_rest")}<button class="button" onclick="applySkip()">${t("play.yes")}</button>`, "info", 2000);
             }
         }
 
@@ -854,20 +855,20 @@ export class MusicEngine extends EventTarget{
                         ()=>{this.#processActiveNotes()},
                         this.options.listinigQualityMs
                     );
-                    dialog("Ton-Live-Diagramm", ()=>{clearInterval(this.sheetData.intervallAnalyse); this.musicData.activeNotes = []; this.musicData.activeNotesMap = {}});        
+                    dialog(t("play.live_diagram"), ()=>{clearInterval(this.sheetData.intervallAnalyse); this.musicData.activeNotes = []; this.musicData.activeNotesMap = {}});        
                 }
             }else if(this.options.state == "review"){
                 if(this.musicData.noteDiagramMap[midiValue.id])
-                    dialog("Ton-Diagramm", ()=>{});
+                    dialog(t("play.diagram"), ()=>{});
 
             }else if(this.options.state == "edit"){
                 const item = this.sheetData.noteAnnotations.find(e => e.id === note.id);
                 const html = `<input type="text" value="${escapeHtml(item?.text)}" name="text">`;
                 const dialogContent = await userDialog({
-                    title:"Notenanmerkung",
+                    title:t("play.annotation"),
                     content: html,
                     type:"normal",
-                    confirmText:"Speichern",
+                    confirmText:t("common.save"),
                 });
 
                 if(dialogContent.submit){
@@ -1102,9 +1103,9 @@ export class MusicEngine extends EventTarget{
         const instruments = this.sheetData.instruments; 
         const html = `
             <div class="settings_group">
-                <h2 class="heading-2">Instrumente</h2>
+                <h2 class="heading-2">${t("sheet.instruments")}</h2>
                 <label for="visible_instuments">
-                    <h3 class="heading-3">Sichtbar</h3>
+                    <h3 class="heading-3">${t("sheet.visible")}</h3>
                     <select id="visible_instuments" multiple name="visible_instuments" data-defaults='${JSON.stringify(instruments.map(instrument => instrument.id))}'>
                     ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${instrument.visible?"selected": ""}>
@@ -1114,7 +1115,7 @@ export class MusicEngine extends EventTarget{
                     </select>
                 </label>
                 <label for="analyse_instuments">
-                    <h3 class="heading-3">Üben</h3>
+                    <h3 class="heading-3">${t("sheet.practise")}</h3>
                     <select id="analyse_instuments" multiple name="analyse_instuments">
                     ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${instrument.analyse?"selected": ""}>
@@ -1125,32 +1126,32 @@ export class MusicEngine extends EventTarget{
                 </label>
             </div>
             <div class="settings_group">
-                <h2 class="heading-2">Ton-Diagramme</h2>
+                <h2 class="heading-2">${t("sheet.diagrams")}</h2>
                 <label>
-                    <h3>Beim Üben</h3>
+                    <h3>${t("sheet.while_practising")}</h3>
                     <input type="checkbox" name="showNoteDiagramsOnAnalyse" data-shape="toggle" ${this.sheetData.options.showNoteDiagramsOnAnalyse?"checked":""}>
                 </label>
                 <label>
-                    <h3>Bei Klick auf Note</h3>
+                    <h3>${t("sheet.on_tap")}</h3>
                     <input type="checkbox" name="showNoteDiagramOnTab" data-shape="toggle" ${this.sheetData.options.showNoteDiagramOnTab?"checked":""}>
                 </label>
             </div>
             <label>
-                <h3>Feedback anzeigen</h3>
+                <h3>${t("sheet.show_feedback")}</h3>
                 <input type="checkbox" name="showReview" data-shape="toggle" ${this.sheetData.options.showReview?"checked":""}>
             </label>
             <label for="sheet_view">
-                <h3 class="heading-3">Ansicht</h3>
-                <select id="sheet_view" name="view"><option value="auto">automatisch</option><option value="pages">Seiten zum Blättern</option><option value="line">Durchlaufende Zeile</option></select>
+                <h3 class="heading-3">${t("sheet.view")}</h3>
+                <select id="sheet_view" name="view"><option value="auto">${t("sheet.view_auto")}</option><option value="pages">${t("sheet.view_pages")}</option><option value="line">${t("sheet.view_line")}</option></select>
             </label>
             <div class="settings_group">
-                <h2 class="heading-2">Weiteres</h2>
+                <h2 class="heading-2">${t("sheet.more")}</h2>
                 <label for="sheet_skipRest_method">
-                    <h3 class="heading-3">Pausen überspringen</h3>
-                    <select id="sheet_skipRest_method" name="skipRest"><option value="auto">automatisch</option><option value="ask">bestätigen</option><option value="never">nie</option></select>
+                    <h3 class="heading-3">${t("sheet.skip_rests")}</h3>
+                    <select id="sheet_skipRest_method" name="skipRest"><option value="auto">${t("sheet.skip_auto")}</option><option value="ask">${t("sheet.skip_ask")}</option><option value="never">${t("sheet.skip_never")}</option></select>
                 </label>
                 <label for="sheet_showNoteNames_method">
-                    <h3 class="heading-3">Notennamen</h3>
+                    <h3 class="heading-3">${t("sheet.note_names")}</h3>
                     <select id="sheet_showNoteNames_method" name="showNoteNames" multiple>
                         ${instruments.map(instrument => `
                         <option value="${instrument.id}" ${this.sheetData.options.showNoteNames.includes(instrument.id)?"selected": ""}>
@@ -1160,7 +1161,7 @@ export class MusicEngine extends EventTarget{
                     </select>
                 </label>
                 <div>
-                    <h3 class="heading-3">Instrumente Transponieren</h3>
+                    <h3 class="heading-3">${t("sheet.transpose")}</h3>
                     ${instruments.map(instrument => `
                         <label>
                             <h4 class="heading-4">${instrument.name}</h4>
@@ -1171,8 +1172,8 @@ export class MusicEngine extends EventTarget{
                     `).join(" ")}
                 </div>
                 <label for="sheet_noteanalyse_method">
-                    <h3 class="heading-3">Toncharakteristik</h3>
-                    <select id="sheet_noteanalyse_method" name="noteAnalyse"><option value="holding">gleichmäßig</option><option value="declining">abfallend</option></select>
+                    <h3 class="heading-3">${t("sheet.tone")}</h3>
+                    <select id="sheet_noteanalyse_method" name="noteAnalyse"><option value="holding">${t("sheet.tone_holding")}</option><option value="declining">${t("sheet.tone_declining")}</option></select>
                 </label>
             </div>
         `;
@@ -1182,26 +1183,30 @@ export class MusicEngine extends EventTarget{
             document.querySelector('#sheet_skipRest_method').value = this.sheetData.options.skipRest;
     
 
-            const selctpicker = new SelectPicker({options:{saveButton:true, search:false}});
+            const selctpicker = new SelectPicker({
+                lang:"app",
+                translations:{app:{save:t("common.save"), cancel:t("common.cancel"), search:t("common.search"), search_nodata:t("common.no_data"), reset:t("common.reset"), empty:t("common.nothing_selected")}},
+                options:{saveButton:true, search:false}
+            });
             selctpicker.create(document.querySelector("#visible_instuments"), {
-                title:"Instrumente anzeigen",
+                title:t("sheet.pick_visible"),
             });
             selctpicker.create(document.querySelector("#analyse_instuments"), {
-                title:"Instrumente analysieren",
+                title:t("sheet.pick_practise"),
             });
             
             selctpicker.create(document.querySelector("#sheet_view"), {
-                title:"Ansicht wählen",
+                title:t("sheet.view"),
             });
             selctpicker.create(document.querySelector("#sheet_noteanalyse_method"), {
-                title:"Tonanalyse",
+                title:t("sheet.tone"),
             });
             selctpicker.create(document.querySelector("#sheet_skipRest_method"), {
-                title:"Pausen überspringen",
+                title:t("sheet.skip_rests"),
             });
 
             selctpicker.create(document.querySelector("#sheet_showNoteNames_method"), {
-                title:"Notennamen anzeigen",
+                title:t("sheet.note_names"),
             });
 
             
@@ -1224,10 +1229,10 @@ export class MusicEngine extends EventTarget{
         };
 
         const dialogContent = await userDialog({
-            title:"Einstellungen",
+            title:t("common.settings"),
             content: html,
             type:"normal",
-            confirmText:"Speichern",
+            confirmText:t("common.save"),
             onInsert: onInsertFunc.bind(this),
         });
 

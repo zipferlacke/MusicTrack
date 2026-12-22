@@ -1,9 +1,10 @@
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {userDialog} from "../dialog.js";
+import {t} from "../i18n.js";
 import {ConcertBar} from "../concert_bar.js";
 import {FileHelper} from "../music_metadata_extender.js";
 import {NAME_KEY} from "../profile.js";
-import {escapeHtml, hashText, searchable} from "../utils.js";
+import {composerName, escapeHtml, hashText, searchable} from "../utils.js";
 import {ScreenWakeLock} from "../wake_lock.js";
 import {hasWebRTC} from "./peer.js";
 import {scanQr, showQr} from "./qr.js";
@@ -108,7 +109,7 @@ export class Jam{
 
         // Der Tipp auf den Knopf erlaubt den Ton. Später, beim gemeinsamen Start, wäre es zu spät.
         await this.#engine.audioCTX.resume();
-        this.#room = new JamRoom(transport, {name:localStorage.getItem(NAME_KEY) || "Gast", title:this.#title, store:this.#store});
+        this.#room = new JamRoom(transport, {name:localStorage.getItem(NAME_KEY) || t("jam.guest"), title:this.#title, store:this.#store});
         this.#room.addEventListener("state", () => this.#apply());
         this.#room.addEventListener("status", () => this.#showPanel());
         this.#room.addEventListener("closed", ({detail}) => this.#end(detail));
@@ -146,7 +147,7 @@ export class Jam{
         this.#wakeLock.enable();
         reportActivity(() => room.touch());
         window.musicTrackSession = {
-            info:() => ({title:room.state.title || "Session", count:room.state.members.length}),
+            info:() => ({title:room.state.title || t("jam.session"), count:room.state.members.length}),
             show:() => this.#showSession(),
             close:() => this.#hideHome(),
             openSheet:(id) => this.#select({sheetId:id}),
@@ -179,7 +180,7 @@ export class Jam{
         if(this.#home) return;
         this.#home = document.createElement("iframe");
         this.#home.className = "jam-home";
-        this.#home.title = "Übersicht";
+        this.#home.title = t("jam.overview");
         this.#home.src = "index.html";
         document.body.append(this.#home);
     }
@@ -260,7 +261,7 @@ export class Jam{
 
         if(current.hash !== this.#openHash){
             await engine.stop({review:false});
-            this.#hint(`„${current.title}“ wird geholt …`);
+            this.#hint(t("jam.fetching", {name:current.title}));
             await this.#room.ensure(current.hash);
             // In der Zwischenzeit wurde etwas anderes gewählt
             if(this.#room.current?.hash !== current.hash) return;
@@ -306,7 +307,7 @@ export class Jam{
         this.#engine.stop({review:false});
         this.#wakeLock.disable();
         document.querySelectorAll("dialog[open]").forEach(dialog => dialog.remove());
-        userDialog({title:"Session beendet", content:`<p>${escapeHtml(reason)}</p>`, confirmText:"Zur Übersicht", onlyConfirm:true}).then(() => this.#exit());
+        userDialog({title:t("jam.ended_title"), content:`<p>${escapeHtml(reason)}</p>`, confirmText:t("common.to_overview"), onlyConfirm:true}).then(() => this.#exit());
     }
 
     /* ===== Anzeige ===== */
@@ -324,17 +325,22 @@ export class Jam{
                 <span class="msr">groups</span>
                 <p><strong class="jam-title"></strong><span class="jam-members"></span><span class="jam-hint" role="status"></span></p>
                 <div class="jam-actions">
-                    <button class="button" data-action="choose"><span class="msr">library_music</span>Stück oder Konzert</button>
-                    <button class="button" data-action="keep" hidden><span class="msr">playlist_add_check</span>Konzert behalten</button>
-                    <button class="button" data-action="session"><span class="msr">qr_code_2</span>Session</button>
-                    <button class="button" data-action="leave"><span class="msr">logout</span>Verlassen</button>
+                    <button class="button" data-action="choose"><span class="msr">library_music</span>${t("jam.choose")}</button>
+                    <button class="button" data-action="keep" hidden><span class="msr">playlist_add_check</span>${t("jam.keep")}</button>
+                    <button class="button" data-action="session"><span class="msr">qr_code_2</span>${t("jam.session")}</button>
+                    <button class="button" data-action="leave"><span class="msr">logout</span>${t("jam.leave")}</button>
                 </div>`;
             document.querySelector(".app_content").toggleAttribute("data-empty", !this.#room.current);
         }
         const {state, code, current} = this.#room;
         const ready = state.members.filter(member => current && member.ready === current.hash).length;
-        panel.querySelector(".jam-title").textContent = state.title || "Session";
-        panel.querySelector(".jam-members").textContent = `${code ? `Code ${code}` : "Ohne Internet"} · ${state.members.map(({name}) => name).join(", ")}${current ? ` · ${ready} von ${state.members.length} bereit` : ""}${this.#connectionText()}`;
+        panel.querySelector(".jam-title").textContent = state.title || t("jam.session");
+        panel.querySelector(".jam-members").textContent = [
+            code ? t("jam.code_is", {code}) : t("jam.offline"),
+            state.members.map(({name}) => name).join(", "),
+            current && t("jam.ready", {x:ready, total:state.members.length}),
+            this.#connectionText()
+        ].filter(Boolean).join(" · ");
         this.#dialog?.show();
         window.musicTrackSession?.onChange?.();
         panel.querySelector(`[data-action="keep"]`).hidden = !state.programme?.name;
@@ -344,9 +350,9 @@ export class Jam{
 
     #connectionText(){
         const {direct, isHost, state} = this.#room;
-        if(!isHost) return direct ? " · direkt verbunden" : " · über das Internet";
+        if(!isHost) return direct ? t("jam.direct") : t("jam.via_internet");
         const others = state.members.length - 1;
-        return others > 0 ? ` · ${Math.min(direct, others)} von ${others} direkt verbunden` : "";
+        return others > 0 ? t("jam.direct_count", {x:Math.min(direct, others), total:others}) : "";
     }
 
     async #click(action){
@@ -358,7 +364,7 @@ export class Jam{
 
     async #leave(){
         const {isHost} = this.#room;
-        const result = await userDialog({title:isHost ? "Session beenden" : "Session verlassen", content:`<p>${isHost ? "Du hast die Session eröffnet, sie endet damit für alle." : "Die anderen proben weiter."}</p>`, confirmText:isHost ? "Beenden" : "Verlassen"});
+        const result = await userDialog({title:isHost ? t("jam.end_title") : t("jam.leave_title"), content:`<p>${isHost ? t("jam.end_text") : t("jam.leave_text")}</p>`, confirmText:isHost ? t("jam.end") : t("jam.leave")});
         if(!result.submit) return;
         this.#wakeLock.disable();
         await this.#engine.stop({review:false});
@@ -376,29 +382,29 @@ export class Jam{
         }
         const old = (await this.#db.getConcerts()).find(concert => concert.name === name);
         await this.#db.saveConcert({...old, name, items:ids});
-        showBanner(`Konzert „${escapeHtml(name)}“ gespeichert.`, "success", 3000);
+        showBanner(t("jam.concert_saved", {name:escapeHtml(name)}), "success", 3000);
     }
 
     async #choose(){
         const [sheets, concerts] = await Promise.all([this.#db.getAllSheetMetadata(), this.#db.getConcerts()]);
         const entries = [
-            ...concerts.filter(({items}) => items.length > 0).map(({id, name, items}) => ({value:`c${id}`, icon:"queue_music", title:name, info:`Konzert, ${items.length} Stücke`})),
-            ...sheets.sort((a, b) => b.lastUsed - a.lastUsed).map(({id, title, composer}) => ({value:`s${id}`, icon:"music_note", title, info:composer}))
+            ...concerts.filter(({items}) => items.length > 0).map(({id, name, items}) => ({value:`c${id}`, icon:"queue_music", title:name, info:t("jam.choose_concert", {n:items.length})})),
+            ...sheets.sort((a, b) => b.lastUsed - a.lastUsed).map(({id, title, composer}) => ({value:`s${id}`, icon:"music_note", title, info:composerName(composer)}))
         ];
         if(entries.length == 0){
-            showBanner("Auf diesem Gerät liegen noch keine Noten.", "info", 4000);
+            showBanner(t("jam.no_sheets"), "info", 4000);
             return;
         }
         const result = await userDialog({
-            title:"Was wird geprobt?",
+            title:t("jam.choose_title"),
             content:`
                 <div class="jam-choose">
-                    <input type="text" inputmode="search" placeholder="Suchen" aria-label="Suchen" autocomplete="off">
-                    <p>Wer die Noten nicht hat, bekommt sie automatisch.</p>
+                    <input type="text" inputmode="search" placeholder="${t("common.search")}" aria-label="${t("common.search")}" autocomplete="off">
+                    <p>${t("jam.choose_hint")}</p>
                     ${entries.map(({value, icon, title, info}, index) => `
                         <label data-search="${escapeHtml(searchable(`${title} ${info}`))}"><input type="radio" name="choice" value="${value}" ${index == 0 ? "checked" : ""}><span class="msr">${icon}</span><span>${escapeHtml(title)}<small>${escapeHtml(info)}</small></span></label>`).join("")}
                 </div>`,
-            confirmText:"Für alle öffnen",
+            confirmText:t("jam.open_for_all"),
             onInsert:(id) => {
                 const dialog = document.getElementById(id);
                 dialog.querySelector(`input[type="text"]`).addEventListener("input", (e) => {
@@ -431,23 +437,23 @@ export class Jam{
         const {code, isHost} = this.#room;
         let next = null;
         await userDialog({
-            title:escapeHtml(this.#room.state.title || "Session"),
+            title:escapeHtml(this.#room.state.title || t("jam.session")),
             content:`
                 <div class="jam-invite">
-                    ${code ? `<div class="jam-qr"></div><strong>${code}</strong>` : `<p>Session ohne Internet. ${isHost ? "Neue Geräte koppelst du einzeln per QR-Code." : "Neue Geräte koppelt, wer die Session eröffnet hat."}</p>`}
+                    ${code ? `<div class="jam-qr"></div><strong>${code}</strong>` : `<p>${isHost ? t("jam.offline_host") : t("jam.offline_guest")}</p>`}
                     <p class="jam-count" role="status"></p>
                     <div class="jam-session-actions">
-                        ${!code && isHost ? `<button type="button" class="button" data-next="pair"><span class="msr">qr_code_2</span>Gerät koppeln</button>` : ""}
-                        <button type="button" class="button" data-next="leave"><span class="msr">logout</span>${isHost ? "Session beenden" : "Session verlassen"}</button>
+                        ${!code && isHost ? `<button type="button" class="button" data-next="pair"><span class="msr">qr_code_2</span>${t("jam.pair")}</button>` : ""}
+                        <button type="button" class="button" data-next="leave"><span class="msr">logout</span>${isHost ? t("jam.end_title") : t("jam.leave_title")}</button>
                     </div>
                 </div>`,
-            confirmText:"Fertig",
+            confirmText:t("common.done"),
             onlyConfirm:true,
             onInsert:(id) => {
                 const dialog = document.getElementById(id);
                 this.#dialog = {show:() => {
                     const {members} = this.#room.state;
-                    dialog.querySelector(".jam-count").textContent = `${members.length} dabei: ${members.map(({name}) => name).join(", ")}`;
+                    dialog.querySelector(".jam-count").textContent = t("jam.present", {n:members.length, names:members.map(({name}) => name).join(", ")});
                 }};
                 this.#dialog.show();
                 // Mit Escape geschlossen, das meldet userDialog nicht
@@ -480,14 +486,14 @@ export class Jam{
         const link = new URL("app.html?probe", location.href);
         link.hash = invite.text;
         const shown = await userDialog({
-            title:"Gerät koppeln",
-            content:`<div class="jam-invite">${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}<p>Kein Internet: Alle müssen im selben WLAN oder Hotspot sein, jedes Gerät wird einzeln gekoppelt.</p><div class="jam-qr"></div><p><b>1.</b> Das andere Gerät tippt auf „Gemeinsame Probe“, dann auf die Kamera, und scannt diesen Code.</p><p><b>2.</b> Danach zeigt es selbst einen Code. Den scannst du mit „Antwort scannen“.</p></div>`,
-            confirmText:"Antwort scannen",
+            title:t("jam.pair"),
+            content:`<div class="jam-invite">${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}<p>${t("jam.pair_text")}</p><div class="jam-qr"></div><p><b>1.</b> ${t("jam.pair_step_1")}</p><p><b>2.</b> ${t("jam.pair_step_2")}</p></div>`,
+            confirmText:t("jam.scan_answer"),
             onInsert:(id) => showQr(document.getElementById(id).querySelector(".jam-qr"), link.href)
         });
         if(!shown.submit) return invite.cancel();
 
-        const answer = await this.#askScan("Antwort scannen", (text) => /^a_/.test(text) ? text : null);
+        const answer = await this.#askScan(t("jam.scan_answer"), (text) => /^a_/.test(text) ? text : null);
         if(!answer) return invite.cancel();
         try{
             await invite.accept(answer);
@@ -495,7 +501,7 @@ export class Jam{
             invite.cancel();
             return await this.#pairNext(problem.message);
         }
-        const next = await userDialog({title:"Verbunden", content:"<p>Das Gerät ist dabei. Soll noch eins dazukommen?</p>", confirmText:"Nächstes Gerät"});
+        const next = await userDialog({title:t("jam.paired"), content:`<p>${t("jam.paired_text")}</p>`, confirmText:t("jam.next_device")});
         if(next.submit) await this.#pairNext();
     }
 
@@ -511,8 +517,8 @@ export class Jam{
         let done = false;
         await userDialog({
             title,
-            content:`<div class="jam-invite"><video class="jam-camera" muted playsinline></video><p class="jam-scan-hint" role="status">Kamera auf den QR-Code halten.</p></div>`,
-            confirmText:"Abbrechen",
+            content:`<div class="jam-invite"><video class="jam-camera" muted playsinline></video><p class="jam-scan-hint" role="status">${t("jam.scan_hint")}</p></div>`,
+            confirmText:t("common.cancel"),
             onlyConfirm:true,
             onInsert:async (id) => {
                 const dialog = document.getElementById(id);
@@ -521,7 +527,7 @@ export class Jam{
                     stop = await scanQr(dialog.querySelector("video"), (text) => {
                         found = pick(text);
                         if(found) dialog.querySelector(".dialog_submit").click();
-                        else hint.textContent = "Dieser Code passt hier nicht.";
+                        else hint.textContent = t("jam.scan_wrong");
                         return Boolean(found);
                     });
                     // Schon abgebrochen, während die Kamera noch startete
@@ -558,28 +564,28 @@ export class Jam{
     async #askTransport(code, error="", mode="join"){
         let scan = false;
         const result = await userDialog({
-            title:"Gemeinsame Probe",
+            title:t("jam.title"),
             content:`
                 <div class="jam-start">
-                    <div class="jam-switch" role="radiogroup" aria-label="Beitreten oder eröffnen">
-                        <label><input type="radio" name="mode" value="join" ${mode == "join" ? "checked" : ""}>Beitreten</label>
-                        <label><input type="radio" name="mode" value="create" ${mode == "create" ? "checked" : ""}>Eröffnen</label>
+                    <div class="jam-switch" role="radiogroup" aria-label="${t("jam.switch")}">
+                        <label><input type="radio" name="mode" value="join" ${mode == "join" ? "checked" : ""}>${t("jam.join")}</label>
+                        <label><input type="radio" name="mode" value="create" ${mode == "create" ? "checked" : ""}>${t("jam.create")}</label>
                     </div>
                     ${error ? `<p class="jam-error">${escapeHtml(error)}</p>` : ""}
                     <div class="jam-code" data-mode="join">
-                        <label>Code <input type="text" name="code" value="${escapeHtml(code.startsWith("o_") ? "" : code)}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
-                        <button type="button" class="button jam-scan" data-shape="square" aria-label="QR-Code scannen" title="QR-Code scannen"><span class="msr">photo_camera</span></button>
+                        <label>${t("jam.code")} <input type="text" name="code" value="${escapeHtml(code.startsWith("o_") ? "" : code)}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+                        <button type="button" class="button jam-scan" data-shape="square" aria-label="${t("jam.scan")}" title="${t("jam.scan")}"><span class="msr">photo_camera</span></button>
                     </div>
-                    <label data-mode="create">Name der Session <input type="text" name="title" maxlength="60" value="${escapeHtml(this.#title)}" placeholder="Probe" autocomplete="off"></label>
-                    <label>Dein Name <input type="text" name="name" maxlength="40" value="${escapeHtml(localStorage.getItem(NAME_KEY))}" placeholder="z. B. Anna, Flöte"></label>
+                    <label data-mode="create">${t("jam.session_name")} <input type="text" name="title" maxlength="60" value="${escapeHtml(this.#title)}" placeholder="${t("jam.default_name")}" autocomplete="off"></label>
+                    <label>${t("jam.your_name")} <input type="text" name="name" maxlength="40" value="${escapeHtml(localStorage.getItem(NAME_KEY))}" placeholder="${t("jam.name_example")}"></label>
                 </div>`,
-            confirmText:"Beitreten",
+            confirmText:t("jam.join"),
             onInsert:(id) => {
                 const dialog = document.getElementById(id);
                 const show = () => {
                     mode = dialog.querySelector(`[name="mode"]:checked`).value;
                     dialog.querySelectorAll("[data-mode]").forEach(elm => {elm.hidden = elm.dataset.mode != mode});
-                    dialog.querySelector(".dialog_submit").textContent = mode == "join" ? "Beitreten" : "Eröffnen";
+                    dialog.querySelector(".dialog_submit").textContent = mode == "join" ? t("jam.join") : t("jam.create");
                 };
                 dialog.querySelector(".jam-switch").addEventListener("change", show);
                 dialog.querySelector(".jam-scan").addEventListener("click", () => {
@@ -600,7 +606,7 @@ export class Jam{
         if(!result.submit) return null;
         try{
             if(mode == "create"){
-                this.#title ||= "Probe";
+                this.#title ||= t("jam.default_name");
                 try{
                     return new Transport({server:await ServerTransport.create()});
                 }catch(problem){
@@ -611,12 +617,12 @@ export class Jam{
                 }
             }
             if(scan){
-                code = await this.#askScan("QR-Code scannen", (text) => this.#readInvitation(text)) ?? "";
+                code = await this.#askScan(t("jam.scan"), (text) => this.#readInvitation(text)) ?? "";
                 if(!code) return await this.#askTransport("");
             }
-            if(!code) throw new Error("Bitte den Code eingeben oder mit der Kamera scannen.");
+            if(!code) throw new Error(t("jam.code_missing"));
             const invitation = this.#readInvitation(code);
-            if(!invitation) throw new Error("Der Code hat sechs Zeichen, zum Beispiel ABC234.");
+            if(!invitation) throw new Error(t("jam.code_wrong"));
             if(!invitation.startsWith("o_")) return new Transport({server:await ServerTransport.join(invitation)});
             return await this.#showAnswer(invitation) ?? await this.#askTransport("");
         }catch(problem){
@@ -630,13 +636,13 @@ export class Jam{
      * @returns {Promise<Transport|null>} null = abgebrochen
      */
     async #showAnswer(offer){
-        if(!hasWebRTC()) throw new Error("Ohne Internet geht es in dieser App nicht, bitte Chrome oder Safari nehmen.");
+        if(!hasWebRTC()) throw new Error(t("jam.no_webrtc"));
         const {answer, opened, cancel} = await Transport.answer(offer);
         let transport = null;
         await userDialog({
-            title:"Diesen Code zeigen",
-            content:`<div class="jam-invite"><div class="jam-qr"></div><p>Der Probenleiter tippt auf „Antwort scannen“ und hält die Kamera hierauf. Danach geht es von selbst weiter.</p></div>`,
-            confirmText:"Abbrechen",
+            title:t("jam.show_answer"),
+            content:`<div class="jam-invite"><div class="jam-qr"></div><p>${t("jam.show_answer_text")}</p></div>`,
+            confirmText:t("common.cancel"),
             onlyConfirm:true,
             onInsert:(id) => {
                 const dialog = document.getElementById(id);

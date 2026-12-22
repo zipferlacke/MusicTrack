@@ -1,3 +1,4 @@
+import {t} from "./i18n.js";
 import {callNative, isNative, toBase64} from "./native.js";
 
 /**
@@ -9,7 +10,7 @@ import {callNative, isNative, toBase64} from "./native.js";
  */
 export async function shareSheet(db_helper, sheet){
     const {sheetBuffer} = await db_helper.getSheetBuffer(sheet.id);
-    const name = `${sheet.title.replace(/[^\p{L}\p{N} ._-]+/gu, " ").trim().slice(0, 80) || "Noten"}.mei`;
+    const name = `${sheet.title.replace(/[^\p{L}\p{N} ._-]+/gu, " ").trim().slice(0, 80) || t("home.download_name")}.mei`;
 
     if(isNative){
         try{

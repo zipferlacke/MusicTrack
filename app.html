@@ -20,7 +20,7 @@
 <body class="loading">
     <header>
         <div>
-            <a href="./index.html"><button class="button" data-shape="nobackground square"><span class="msr">arrow_back_ios_new</span></button></a>
+            <a href="./index.html"><button class="button" data-shape="nobackground square" data-i18n-aria-label="common.back"><span class="msr">arrow_back_ios_new</span></button></a>
             <h1 class="heading-1 sheet_title"></h1>
         </div>
         <p class="sheet_composer"></p>
@@ -31,19 +31,19 @@
         <div id="jamPanel" hidden></div>
         <div id="concertBar" hidden></div>
         <div class="review">
-            <h1 class="heading-2"><span class="msr">leaderboard</span>Feedback</h1> <button class="button" id="sheet_close_review">Feedback schließen</button>
+            <h1 class="heading-2"><span class="msr">leaderboard</span><span data-i18n="play.feedback">Feedback</span></h1> <button class="button" id="sheet_close_review" data-i18n="play.close_feedback">Feedback schließen</button>
         </div>
         <div class="controll"> 
             
-            <div class="mode-switch" role="radiogroup" aria-label="Art zu üben">
-                <button role="radio" data-mode="normal" title="Die Zeit läuft: einen Takt vorzählen, dann im Rhythmus mitspielen"><span class="msr">timer</span>Im Rhythmus</button>
-                <button role="radio" data-mode="learn" title="Es geht erst weiter, wenn du den Ton triffst"><span class="msr">hourglass_top</span>Wartet auf dich</button>
+            <div class="mode-switch" role="radiogroup" data-i18n-aria-label="play.way">
+                <button role="radio" data-mode="normal" data-i18n-title="play.in_rhythm_hint"><span class="msr">timer</span><span data-i18n="play.in_rhythm">Im Rhythmus</span></button>
+                <button role="radio" data-mode="learn" data-i18n-title="play.waits_hint"><span class="msr">hourglass_top</span><span data-i18n="play.waits">Wartet auf dich</span></button>
             </div>
 
-            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm">BPM</label>            
-            <button class="playVolume button" data-shape="square" data-active="mute"><span class="msr"></span></button>
-            <button class="button" data-shape="square" id="sheet_settings"><span class="msr">settings</span></button>
-            <button class="button" data-shape="square" id="sheet_edit"><span class="msr">edit</span></button>
+            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm"><span data-i18n="play.bpm">BPM</span></label>            
+            <button class="playVolume button" data-shape="square" data-active="mute" data-i18n-aria-label="play.sound_toggle" data-i18n-title="play.sound_toggle"><span class="msr"></span></button>
+            <button class="button" data-shape="square" id="sheet_settings" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></button>
+            <button class="button" data-shape="square" id="sheet_edit" data-i18n-aria-label="play.edit" data-i18n-title="play.edit"><span class="msr">edit</span></button>
         </div>
         <div id="practice"></div>
         <div class="notes"></div>
@@ -58,7 +58,8 @@
     
     
     <script type="module" defer>;
-        import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
+        import {userDialog} from "./js/dialog.js";
+        import {t} from "./js/i18n.js";
 		import {MusicEngine} from "./js/music_engine.js";
         import {PageView} from "./js/page_view.js";
         import {initMode} from "./js/mode.js";
@@ -122,14 +123,14 @@
 				// Was passieren soll, wenn ein Fehler auftritt
 				console.error("Es ist ein Fehler passiert:", error);
                 userDialog({
-                    title:"Fehler :(",
+                    title:t("common.error"),
                     type:"error",
                     content:`<p>
-                    Es ist ein Fehler aufgetreten:\n
+                    ${t("common.error_text")}
                     ${error}
                     </p>
                     `,
-                    confirmText:"OK",
+                    confirmText:t("common.ok"),
                     onlyConfirm:true
                 });
 			}

@@ -25,3 +25,10 @@ export async function hashText(text){
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
+
+/**
+ * Fehlt in einer Datei der Komponist, steht in der Datenbank „Unbekannt“. Anzeigen muss man das nicht.
+ * @param {string} composer
+ * @returns {string}
+ */
+export const composerName = (composer) => composer == "Unbekannt" ? "" : composer ?? "";

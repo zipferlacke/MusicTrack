@@ -1,3 +1,4 @@
+import {t, translateError} from "../i18n.js";
 import {RoomClock} from "./clock.js";
 
 const POLL_MS = 700;
@@ -11,10 +12,10 @@ const MAX_OFFLINE_MS = 60_000;
  * @param {RequestInit} [options]
  */
 async function call(data, options={}){
-    const response = await fetch("./api/jam.php", {...options, method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)}).catch(() => {throw new Error("Kein Internet. Bitte den QR-Code der Session mit der Kamera scannen.")});
-    const answer = await response.json().catch(() => ({error:"Der Server für gemeinsame Proben antwortet nicht."}));
+    const response = await fetch("./api/jam.php", {...options, method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)}).catch(() => {throw new Error(t("jam.no_internet"))});
+    const answer = await response.json().catch(() => ({error:t("jam.server_silent")}));
     if(!response.ok || answer.error){
-        const error = new Error(answer.error ?? `Fehler ${response.status}`);
+        const error = new Error(answer.error ? translateError(answer.error) : t("common.error_code", {code:response.status}));
         error.fatal = [403, 404].includes(response.status);
         throw error;
     }
@@ -92,7 +93,7 @@ export class ServerTransport{
             }catch(error){
                 offlineSince ??= performance.now();
                 if(error.fatal || performance.now() - offlineSince > MAX_OFFLINE_MS){
-                    if(!this.#closed) this.onClose(error.fatal ? "Die Session wurde beendet." : "Die Verbindung ist abgerissen.");
+                    if(!this.#closed) this.onClose(error.fatal ? t("jam.ended") : t("jam.lost"));
                     this.#closed = true;
                 }
             }

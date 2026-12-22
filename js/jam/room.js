@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 import {fromBase64, toBase64} from "../native.js";
 import {hashText} from "../utils.js";
 
@@ -8,7 +9,7 @@ const MAX_UNANSWERED = 7;
 /** Ohne eine Aktion auf irgendeinem Gerät endet die Session */
 const IDLE_MS = 60*60*1000;
 const LEAVE_MS = 1500;
-const REASONS = {ended:"Die Session wurde beendet.", idle:"Eine Stunde lang ist nichts passiert, deshalb wurde die Session beendet.", lost:"Die Verbindung ist abgerissen."};
+const REASONS = {ended:t("jam.ended"), idle:t("jam.idle"), lost:t("jam.lost")};
 const RETRY_MS = 12000;
 const COLLECT_MS = 400;
 const MAX_SHEET_CHARS = 60_000_000;
@@ -390,7 +391,7 @@ async function unpack(data){
         text += value;
         if(text.length > MAX_SHEET_CHARS){
             await reader.cancel();
-            throw new Error("Datei ist zu groß");
+            throw new Error(t("jam.too_large"));
         }
     }
 }

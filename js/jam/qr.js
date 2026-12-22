@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 /**
  * QR-Codes anzeigen und mit der Kamera lesen
  */
@@ -16,7 +17,7 @@ export async function showQr(elm, content){
         QRCodes([elm]);
     }catch(error){
         console.warn("QR-Code nicht verfügbar:", error);
-        elm.textContent = "Der QR-Code kann nicht angezeigt werden.";
+        elm.textContent = t("jam.no_qr");
     }
 }
 
@@ -35,7 +36,7 @@ export async function scanQr(video, onCode){
         ]);
     }catch(error){
         console.warn("Kamera:", error);
-        throw new Error("Kein Zugriff auf die Kamera. Bitte in den Einstellungen vom Browser erlauben.");
+        throw new Error(t("jam.no_camera"));
     }
     video.srcObject = stream;
     video.muted = true;

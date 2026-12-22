@@ -6,7 +6,7 @@ const list = readFileSync(`${root}/sw.js`, "utf8").match(/const urlsToCache = \[
 const files = (folder, ending) => readdirSync(`${root}/${folder}`).filter(name => name.endsWith(ending)).map(name => folder == "." ? name : `${folder}/${name}`);
 const unused = ["js/midiSound.js"];
 
-const needed = [...files(".", ".html"), ...files("css", ".css"), ...files("js", ".js"), ...files("js/jam", ".js")].filter(file => !unused.includes(file));
+const needed = [...files(".", ".html"), ...files("css", ".css"), ...files("js", ".js"), ...files("js/jam", ".js"), ...files("appdata/lang", ".json")].filter(file => !unused.includes(file));
 const missing = needed.filter(file => !list.includes(file));
 const gone = list.filter(file => file != "./" && !existsSync(`${root}/${file}`));
 

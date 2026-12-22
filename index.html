@@ -18,30 +18,30 @@
         <div class="session-bar" hidden></div>
         <h1 class="heading-1">MusicTrack</h1>
         <div class="header-actions">
-            <a class="button openJam" href="app.html?probe"><span class="msr">groups</span>Gemeinsame Probe</a>
-            <button class="button openCloud"><span class="msr">cloud_download</span>Cloud</button>
-            <a class="button" data-shape="square" href="settings.html" aria-label="Einstellungen" title="Einstellungen"><span class="msr">settings</span></a>
+            <a class="button openJam" href="app.html?probe"><span class="msr">groups</span><span data-i18n="home.together">Gemeinsame Probe</span></a>
+            <button class="button openCloud"><span class="msr">cloud_download</span><span data-i18n="home.cloud">Cloud</span></button>
+            <a class="button" data-shape="square" href="settings.html" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></a>
         </div>
     </header>
     <main>
         <label class="library-search">
             <span class="msr">search</span>
-            <input type="text" inputmode="search" enterkeyhint="search" placeholder="Stücke und Konzerte suchen" aria-label="Stücke und Konzerte suchen" autocomplete="off">
-            <button class="button" data-shape="no-background" type="button" aria-label="Suche leeren" hidden><span class="msr">close</span></button>
+            <input type="text" inputmode="search" enterkeyhint="search" data-i18n-placeholder="home.search" data-i18n-aria-label="home.search" autocomplete="off">
+            <button class="button" data-shape="no-background" type="button" data-i18n-aria-label="home.clear_search" hidden><span class="msr">close</span></button>
         </label>
 
         <section class="results" hidden>
-            <h2 class="heading-2">Suchergebnisse</h2>
+            <h2 class="heading-2" data-i18n="home.results">Suchergebnisse</h2>
             <div class="concert-list"></div>
             <div class="sheets"></div>
         </section>
 
         <div class="library">
             <section class="recent" hidden>
-                <h2 class="heading-2">Zuletzt genutzt</h2>
+                <h2 class="heading-2" data-i18n="home.recent">Zuletzt genutzt</h2>
                 <div class="sheets"></div>
                 <details class="fold">
-                    <summary>Weitere zuletzt genutzte</summary>
+                    <summary data-i18n="home.more_recent">Weitere zuletzt genutzte</summary>
                     <div class="sheets"></div>
                 </details>
             </section>
@@ -49,32 +49,32 @@
             <section class="concerts">
                 <div class="section-head">
                     <details class="fold" open>
-                        <summary><h2 class="heading-2">Konzerte</h2></summary>
+                        <summary><h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2></summary>
                     </details>
-                    <button class="button addConcert"><span class="msr">playlist_add</span>Konzert</button>
+                    <button class="button addConcert"><span class="msr">playlist_add</span><span data-i18n="home.concert">Konzert</span></button>
                 </div>
                 <div class="concert-list"></div>
             </section>
 
             <section class="sidebar">
-                <h2 class="heading-2">Ordner</h2>
-                <nav class="folder-tree" aria-label="Ordner"></nav>
-                <h2 class="heading-2">Konzerte</h2>
-                <nav class="concert-tree" aria-label="Konzerte"></nav>
+                <h2 class="heading-2" data-i18n="home.folders">Ordner</h2>
+                <nav class="folder-tree" data-i18n-aria-label="home.folders"></nav>
+                <h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2>
+                <nav class="concert-tree" data-i18n-aria-label="home.concerts"></nav>
             </section>
 
             <section class="collection">
                 <div class="section-head">
-                    <nav class="breadcrumb" aria-label="Pfad"></nav>
-                    <button class="button addFolder"><span class="msr">create_new_folder</span>Ordner</button>
-                    <button class="button addFiles"><span class="msr">add</span>Noten</button>
+                    <nav class="breadcrumb" data-i18n-aria-label="home.path"></nav>
+                    <button class="button addFolder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
+                    <button class="button addFiles"><span class="msr">add</span><span data-i18n="home.sheets">Noten</span></button>
                 </div>
                 <div class="folders"></div>
                 <div class="sheets"></div>
                 <div class="empty" hidden>
                     <span class="msr">library_music</span>
-                    <p>Hier liegen noch keine Noten.</p>
-                    <button class="button addFiles"><span class="msr">add</span>Noten hinzufügen</button>
+                    <p data-i18n="home.empty">Hier liegen noch keine Noten.</p>
+                    <button class="button addFiles"><span class="msr">add</span><span data-i18n="home.add_sheets">Noten hinzufügen</span></button>
                 </div>
             </section>
         </div>

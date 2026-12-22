@@ -1,5 +1,6 @@
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {userDialog} from "./dialog.js";
+import {t} from "./i18n.js";
 import {CLOUD_TYPES, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
 import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
@@ -18,7 +19,7 @@ export async function openClouds(db_helper){
     }
     let chosen = null;
     const result = await userDialog({
-        title:"Noten aus der Cloud",
+        title:t("cloud.title"),
         content:`
             <div class="cloud-list">
                 ${clouds.map(({id, name, type}, index) => `
@@ -26,15 +27,15 @@ export async function openClouds(db_helper){
                         <input type="radio" name="cloud" value="${id}" ${index == 0 ? "checked" : ""}>
                         <span class="msr">cloud</span>
                         <span>${escapeHtml(name)}<small>${CLOUD_TYPES[type]?.label ?? ""}</small></span>
-                        <button type="button" class="button" data-shape="round" data-remove="${id}" aria-label="${escapeHtml(name)} entfernen"><span class="msr">delete</span></button>
+                        <button type="button" class="button" data-shape="round" data-remove="${id}" aria-label="${escapeHtml(t("common.remove", {name}))}"><span class="msr">delete</span></button>
                     </label>`).join("")}
                 <label class="cloud-entry">
                     <input type="radio" name="cloud" value="new">
                     <span class="msr">add</span>
-                    <span>Neue Cloud verbinden</span>
+                    <span>${t("cloud.new")}</span>
                 </label>
             </div>`,
-        confirmText:"Weiter",
+        confirmText:t("common.next"),
         onInsert:(id) => {
             document.getElementById(id).addEventListener("click", async (e) => {
                 const button = e.target.closest("[data-remove]");
@@ -58,21 +59,21 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
     let input = {};
     const field = (name, label, attributes="") => `<label data-field="${name}">${label} <input name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}></label>`;
     const result = await userDialog({
-        title:"Cloud verbinden",
+        title:t("cloud.connect_title"),
         content:`
             <div class="cloud-form">
                 ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
-                <label>Anbieter <div class="select"><select name="type">${Object.entries(CLOUD_TYPES).map(([type, {label}]) => `<option value="${type}" ${type == previous.type ? "selected" : ""}>${label}</option>`).join("")}</select></div></label>
-                ${field("server", "Adresse", `type="text" inputmode="url" placeholder="cloud.beispiel.de"`)}
-                ${field("link", "Freigabe-Link", `type="text" inputmode="url" placeholder="https://cloud.beispiel.de/s/…"`)}
-                ${field("user", "Nutzername", `type="text"`)}
-                ${field("password", "Passwort (am besten ein App-Passwort)", `type="password"`)}
-                ${field("sharePassword", "Passwort der Freigabe (falls nötig)", `type="password"`)}
-                ${field("path", "Ordner (leer = alles)", `type="text" placeholder="Noten/Orchester"`)}
-                ${field("name", "Anzeigename (freiwillig)", `type="text" maxlength="60"`)}
-                <p>Aus der Cloud wird nur gelesen. Der Zugang wird auf diesem Gerät gespeichert.${isNative ? "" : " In der Web-Version laufen Anfragen über den MusicTrack-Server, der nichts davon speichert."}</p>
+                <label>${t("cloud.provider")} <div class="select"><select name="type">${Object.entries(CLOUD_TYPES).map(([type, {label}]) => `<option value="${type}" ${type == previous.type ? "selected" : ""}>${label}</option>`).join("")}</select></div></label>
+                ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`)}
+                ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://${t("cloud.address_example")}/s/…"`)}
+                ${field("user", t("cloud.user"), `type="text"`)}
+                ${field("password", t("cloud.password"), `type="password"`)}
+                ${field("sharePassword", t("cloud.share_password"), `type="password"`)}
+                ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`)}
+                ${field("name", t("cloud.display_name"), `type="text" maxlength="60"`)}
+                <p>${t("cloud.privacy")}${isNative ? "" : ` ${t("cloud.privacy_web")}`}</p>
             </div>`,
-        confirmText:"Verbinden",
+        confirmText:t("cloud.connect"),
         onInsert:(id) => {
             const dialog = document.getElementById(id);
             const select = dialog.querySelector("select");
@@ -89,7 +90,7 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
 
     try{
         const cloud = createCloud(input);
-        await busy("Verbindung wird geprüft …", () => listCloud(cloud));
+        await busy(t("cloud.checking"), () => listCloud(cloud));
         cloud.id = await db_helper.saveCloud(cloud);
         return cloud;
     }catch(problem){
@@ -103,30 +104,30 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
 async function fetchFrom(db_helper, cloud){
     let files;
     try{
-        files = await busy("Cloud wird durchsucht …", () => listCloud(cloud));
+        files = await busy(t("cloud.searching"), () => listCloud(cloud));
     }catch(problem){
         showBanner(`${escapeHtml(cloud.name)}: ${escapeHtml(problem.message)}`, "error", 6000);
         return false;
     }
     if(files.length == 0){
-        showBanner("In diesem Ordner liegen keine Noten (.mxl, .musicxml, .xml, .mei).", "info", 5000);
+        showBanner(t("cloud.no_sheets"), "info", 5000);
         return false;
     }
     const sheets = await db_helper.getAllSheetMetadata();
     const states = files.map(file => fileState(file, cloud.id, sheets));
-    const label = {new:"neu", changed:"neue Fassung", known:"schon da"};
+    const label = {new:t("cloud.state_new"), changed:t("cloud.state_changed"), known:t("cloud.state_known")};
     const result = await userDialog({
         title:escapeHtml(cloud.name),
         content:`
             <div class="cloud-files">
-                <label class="cloud-entry"><input type="checkbox" class="all"><span>Alle auswählen</span></label>
+                <label class="cloud-entry"><input type="checkbox" class="all"><span>${t("cloud.select_all")}</span></label>
                 ${files.map((file, index) => `
                     <label class="cloud-entry">
                         <input type="checkbox" name="file[]" value="i${index}" ${states[index] == "known" ? "" : "checked"}>
                         <span>${escapeHtml(file.name)}<small>${escapeHtml([file.folders.join(" / "), label[states[index]]].filter(Boolean).join(" · "))}</small></span>
                     </label>`).join("")}
             </div>`,
-        confirmText:"Holen",
+        confirmText:t("cloud.fetch"),
         onInsert:(id) => {
             const dialog = document.getElementById(id);
             const all = dialog.querySelector(".all");
@@ -143,7 +144,7 @@ async function fetchFrom(db_helper, cloud){
 
     let done = 0;
     const failed = [];
-    await busy(() => `Noten werden geholt … ${done} von ${chosen.length}`, async (update) => {
+    await busy(() => t("cloud.fetching", {x:done, total:chosen.length}), async (update) => {
         for(const index of chosen){
             const file = files[index];
             try{
@@ -160,8 +161,8 @@ async function fetchFrom(db_helper, cloud){
         }
     });
     const amount = chosen.length - failed.length;
-    if(amount > 0) showBanner(amount == 1 ? "1 Stück geholt." : `${amount} Stücke geholt.`, "success", 4000);
-    if(failed.length > 0) showBanner(`Nicht geholt: ${failed.map(escapeHtml).join(", ")}`, "error", 8000);
+    if(amount > 0) showBanner(t("cloud.fetched", {n:amount}), "success", 4000);
+    if(failed.length > 0) showBanner(t("cloud.not_fetched", {names:failed.map(escapeHtml).join(", ")}), "error", 8000);
     return amount > 0;
 }
 

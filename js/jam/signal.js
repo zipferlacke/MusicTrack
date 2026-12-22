@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 /**
  * Verbindungsdaten für WebRTC so kurz, dass sie gut in einen QR-Code passen.
  * Aufbau: Art_Id_ufrag_pwd_Fingerabdruck_Adresse,Port_Adresse,Port …
@@ -24,7 +25,7 @@ export function encodeSignal({type, sdp}, id){
     const addresses = [...sdp.matchAll(/^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/gmi)].map(([, address, port]) => `${address},${port}`);
     // IPv4 zuerst, das klappt in Hotspots am ehesten
     const sorted = [...new Set(addresses)].sort((a, b) => a.includes(":") - b.includes(":")).slice(0, MAX_ADDRESSES);
-    if(sorted.length == 0) throw new Error("Kein Netzwerk gefunden. Das Gerät muss mit einem WLAN oder Hotspot verbunden sein.");
+    if(sorted.length == 0) throw new Error(t("jam.no_network"));
     return [type == "offer" ? "o" : "a", id, value("ice-ufrag"), value("ice-pwd"), fingerprint, ...sorted].join("_");
 }
 

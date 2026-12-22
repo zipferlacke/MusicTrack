@@ -1,3 +1,4 @@
+import {compareNames, t, translateError} from "./i18n.js";
 import {isMusicFile} from "./import_files.js";
 import {callNative, fromBase64, isNative, toBase64} from "./native.js";
 
@@ -6,10 +7,10 @@ const MAX_DEPTH = 5;
 const MAX_FOLDERS = 200;
 
 export const CLOUD_TYPES = {
-    nextcloud:{label:"Nextcloud (Anmeldung)", needs:["server", "user", "password", "path"]},
-    share:{label:"Nextcloud (Freigabe-Link)", needs:["link", "sharePassword"]},
+    nextcloud:{label:t("cloud.types.nextcloud"), needs:["server", "user", "password", "path"]},
+    share:{label:t("cloud.types.share"), needs:["link", "sharePassword"]},
     hidrive:{label:"IONOS HiDrive", needs:["user", "password", "path"]},
-    webdav:{label:"Andere Cloud (WebDAV)", needs:["server", "user", "password", "path"]},
+    webdav:{label:t("cloud.types.webdav"), needs:["server", "user", "password", "path"]},
 };
 
 /**
@@ -27,7 +28,7 @@ export function createCloud(input){
     const url = (value) => {
         const address = /^https?:\/\//i.test(value) ? value : `https://${value}`;
         const parsed = new URL(address);
-        if(parsed.protocol != "https:") throw new Error("Die Adresse muss mit https beginnen.");
+        if(parsed.protocol != "https:") throw new Error(t("cloud.needs_https"));
         return parsed;
     };
     const folder = text(input.path).split("/").filter(Boolean).map(encodeURIComponent).join("/");
@@ -36,7 +37,7 @@ export function createCloud(input){
     if(input.type == "share"){
         const link = url(text(input.link));
         const match = link.pathname.match(/^(.*?)(?:\/index\.php)?\/s\/([A-Za-z0-9]+)/);
-        if(!match) throw new Error("Das ist kein Freigabe-Link von Nextcloud (…/s/…).");
+        if(!match) throw new Error(t("cloud.no_share_link"));
         return {name:text(input.name) || link.hostname, type:input.type, base:`${link.origin}${match[1]}/public.php/webdav/`, user:match[2], password:text(input.sharePassword)};
     }
     const user = text(input.user);
@@ -59,7 +60,10 @@ export function createCloud(input){
  * @returns {Promise<Uint8Array>}
  */
 async function request(method, url, {user, password}){
-    if(isNative) return fromBase64(await callNative("webdav", {method, url, user, password}));
+    if(isNative) {
+        const data = await callNative("webdav", {method, url, user, password}).catch(error => {throw new Error(translateError(String(error?.message ?? error)))});
+        return fromBase64(data);
+    }
 
     const response = await fetch("./api/webdav.php", {
         method:"POST",
@@ -71,7 +75,7 @@ async function request(method, url, {user, password}){
     });
     if(!response.ok){
         const {error} = await response.json().catch(() => ({}));
-        throw new Error(error ?? `Fehler ${response.status}`);
+        throw new Error(error ? translateError(error) : t("common.error_code", {code:response.status}));
     }
     return new Uint8Array(await response.arrayBuffer());
 }
@@ -82,7 +86,7 @@ async function request(method, url, {user, password}){
  */
 export function parseListing(xml, base){
     const document = new DOMParser().parseFromString(xml, "application/xml");
-    if(document.querySelector("parsererror")) throw new Error("Unerwartete Antwort der Cloud.");
+    if(document.querySelector("parsererror")) throw new Error(t("cloud.bad_answer"));
     const text = (element, name) => element.getElementsByTagNameNS("DAV:", name)[0]?.textContent ?? "";
     return [...document.getElementsByTagNameNS("DAV:", "response")].map(entry => ({
         url:new URL(text(entry, "href").trim(), base).href,
@@ -118,7 +122,7 @@ export async function listCloud(cloud){
             }
         }
     }
-    return files.sort((a, b) => a.path.localeCompare(b.path, "de", {numeric:true}));
+    return files.sort((a, b) => compareNames(a.path, b.path));
 }
 
 /**

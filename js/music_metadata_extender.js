@@ -1,3 +1,4 @@
+import {t} from "./i18n.js";
 // Wird nur für .mxl gebraucht und erst dann geladen. Sonst startet die App nicht, wenn das CDN fehlt.
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm';
 
@@ -148,7 +149,7 @@ export class FileHelper{
         const metaData = {}
 
         let possibilities = [`[type="title"]`, `[role="title"]`, `[label="title"]`, `[halign="center"][valign="top"]`, `title [type="main"]`, `title`];
-        metaData.title = this.#getValue(root, possibilities)?.textContent?? "Unbekannt";
+        metaData.title = this.#getValue(root, possibilities)?.textContent?? t("common.unknown");
 
         possibilities = [`[type="subtitle"]`, `[role="subtitle"]`, `[label="subtitle"]`, `title [type="subordinate"]`];
         metaData.subtitle = this.#getValue(root, possibilities)?.textContent?? "Unbekannt";
@@ -175,7 +176,7 @@ export class FileHelper{
                     return `(${midiInstumentTable[parseInt(midiNumber)]})`;
                 }
 
-                return "Unbekannt";
+                return t("common.unknown");
             };
             const findMidiNumber = (el) => {
                 return parseInt(el.querySelector("instrDef")?.getAttribute("midi.instrnum")|| "0");

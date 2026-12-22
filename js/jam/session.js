@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 /**
  * Während einer Session bleibt die Notenansicht offen, damit die Verbindung hält. Die Übersicht liegt dann
  * als Rahmen darüber und erreicht die Session über diese Funktionen.
@@ -34,12 +35,12 @@ export function initSessionBar(elm, joinLink){
     const session = activeSession();
     if(!session) return;
     elm.innerHTML = `
-        <button class="button session-info" title="Session anzeigen"><span class="msr">groups</span><span><strong></strong><small></small></span><span class="msr">qr_code_2</span></button>
-        <button class="button session-notes"><span class="msr">music_note</span>Zu den Noten</button>`;
+        <button class="button session-info" title="${t("play.session")}"><span class="msr">groups</span><span><strong></strong><small></small></span><span class="msr">qr_code_2</span></button>
+        <button class="button session-notes"><span class="msr">music_note</span>${t("jam.show_sheets")}</button>`;
     const show = () => {
         const {title, count} = session.info();
         elm.querySelector("strong").textContent = title;
-        elm.querySelector("small").textContent = count == 1 ? "Aktive Session · nur du" : `Aktive Session · ${count} dabei`;
+        elm.querySelector("small").textContent = count == 1 ? t("jam.active_alone") : t("jam.active", {n:count});
     };
     elm.querySelector(".session-info").addEventListener("click", () => session.show());
     elm.querySelector(".session-notes").addEventListener("click", () => session.close());

@@ -1,7 +1,8 @@
 import {MusicDB} from "./music_db.js";
 import {DragSort} from "./drag_sort.js";
+import {compareNames, t} from "./i18n.js";
 import {activeSession, reportActivity} from "./jam/session.js";
-import {escapeHtml, searchable} from "./utils.js";
+import {composerName, escapeHtml, searchable} from "./utils.js";
 
 const db_helper = new MusicDB();
 const elm = {
@@ -22,7 +23,7 @@ async function init(){
         window.location.replace("index.html");
         return;
     }
-    sheets = (await db_helper.getAllSheetMetadata()).sort((a, b) => a.title.localeCompare(b.title, "de", {numeric:true}));
+    sheets = (await db_helper.getAllSheetMetadata()).sort((a, b) => compareNames(a.title, b.title));
     elm.name.value = concert.name;
 
     elm.name.addEventListener("change", async () => {
@@ -80,9 +81,9 @@ function show(){
         const sheet = sheets.find(sheet => sheet.id === id);
         return `
             <li data-id="${id}">
-                <button class="button drag-handle" data-shape="no-background" aria-label="${escapeHtml(sheet.title)} verschieben"><span class="msr">drag_indicator</span></button>
-                <div><h3>${escapeHtml(sheet.title)}</h3><p>${escapeHtml(sheet.composer)}</p></div>
-                <button class="button remove" data-shape="no-background" aria-label="${escapeHtml(sheet.title)} entfernen"><span class="msr">close</span></button>
+                <button class="button drag-handle" data-shape="no-background" aria-label="${escapeHtml(t("concert.move", {name:sheet.title}))}"><span class="msr">drag_indicator</span></button>
+                <div><h3>${escapeHtml(sheet.title)}</h3><p>${escapeHtml(composerName(sheet.composer))}</p></div>
+                <button class="button remove" data-shape="no-background" aria-label="${escapeHtml(t("common.remove", {name:sheet.title}))}"><span class="msr">close</span></button>
             </li>`;
     }).join("");
     elm.list.children[index]?.querySelector(".drag-handle").focus();
@@ -102,8 +103,8 @@ function showPool(){
         return `
             <li data-id="${sheet.id}">
                 <button class="button drag-handle" data-shape="no-background" tabindex="-1" aria-hidden="true"><span class="msr">drag_indicator</span></button>
-                <div><h3>${escapeHtml(sheet.title)}</h3><p>${escapeHtml(sheet.composer)}${amount ? " · im Programm" : ""}</p></div>
-                <button class="button add" data-shape="no-background" aria-label="${escapeHtml(sheet.title)} hinzufügen"><span class="msr">add</span></button>
+                <div><h3>${escapeHtml(sheet.title)}</h3><p>${[composerName(sheet.composer), amount && t("concert.in_programme")].filter(Boolean).map(escapeHtml).join(" · ")}</p></div>
+                <button class="button add" data-shape="no-background" aria-label="${escapeHtml(t("concert.add", {name:sheet.title}))}"><span class="msr">add</span></button>
             </li>`;
-    }).join("") || `<li>Nichts gefunden.</li>`;
+    }).join("") || `<li>${t("common.nothing_found")}</li>`;
 }

@@ -1,3 +1,4 @@
+import {t} from "./i18n.js";
 import {escapeHtml} from "./utils.js";
 
 /**
@@ -17,9 +18,9 @@ export class ConcertBar{
         this.#elm = elm;
         this.#onSelect = onSelect;
         elm.innerHTML = `
-            <button class="button" data-shape="square" data-step="-1" aria-label="Vorheriges Stück"><span class="msr">skip_previous</span></button>
-            <label><span class="concert-name"></span><div class="select"><select aria-label="Stück im Konzert"></select></div></label>
-            <button class="button" data-shape="square" data-step="1" aria-label="Nächstes Stück"><span class="msr">skip_next</span></button>`;
+            <button class="button" data-shape="square" data-step="-1" aria-label="${t("concert.previous")}"><span class="msr">skip_previous</span></button>
+            <label><span class="concert-name"></span><div class="select"><select aria-label="${t("concert.piece")}"></select></div></label>
+            <button class="button" data-shape="square" data-step="1" aria-label="${t("concert.next")}"><span class="msr">skip_next</span></button>`;
         elm.addEventListener("click", (e) => {
             const step = Number(e.target.closest("[data-step]")?.dataset.step);
             const index = this.#index + step;
@@ -36,7 +37,7 @@ export class ConcertBar{
         if(!concert) return;
         this.#index = concert.index;
         this.#titles = concert.titles;
-        this.#elm.querySelector(".concert-name").textContent = `${concert.name} · ${concert.index+1} von ${concert.titles.length}`;
+        this.#elm.querySelector(".concert-name").textContent = `${concert.name} · ${t("common.of", {x:concert.index+1, total:concert.titles.length})}`;
         this.#elm.querySelector("select").innerHTML = concert.titles.map((title, index) => `<option value="${index}" ${index == concert.index ? "selected" : ""}>${index+1}. ${escapeHtml(title)}</option>`).join("");
         this.#elm.querySelector(`[data-step="-1"]`).disabled = concert.index == 0;
         this.#elm.querySelector(`[data-step="1"]`).disabled = concert.index == concert.titles.length-1;
@@ -55,7 +56,7 @@ export async function initConcert(engine, db_helper, elm){
     if(!concert || concert.items.length == 0) return;
 
     const sheets = await db_helper.getAllSheetMetadata();
-    const titles = concert.items.map(id => sheets.find(sheet => sheet.id === id)?.title ?? "Unbekannt");
+    const titles = concert.items.map(id => sheets.find(sheet => sheet.id === id)?.title ?? t("common.unknown"));
     const bar = new ConcertBar(elm, async (index) => {
         await db_helper.setActiveConcert({id:concert.id, index});
         bar.show({name:concert.name, titles, index});

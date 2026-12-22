@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 import {RoomClock} from "./clock.js";
 import {Peer, decodeSignal, hasWebRTC, withLocalAddress} from "./peer.js";
 
@@ -144,7 +145,7 @@ export class Transport{
             if(this.#closed) return;
             if(!this.#server){
                 if(this.isHost) this.onLeft(id);
-                else this.#lost("Die Verbindung ist abgerissen.");
+                else this.#lost(t("jam.lost"));
             }else if(!this.isHost){
                 this.#server.slow = false;
                 this.#retryDirect();
@@ -204,9 +205,9 @@ export class Transport{
             text,
             accept:async (answer) => {
                 const signal = decodeSignal(answer);
-                if(signal?.description.type != "answer") throw new Error("Das ist kein Antwort-Code. Er steht auf dem Gerät, das gerade beitritt.");
+                if(signal?.description.type != "answer") throw new Error(t("jam.no_answer_code"));
                 const opened = new Promise((resolve, reject) => {
-                    const timer = setTimeout(() => reject(new Error("Keine Verbindung. Sind beide Geräte im selben WLAN oder Hotspot?")), CONNECT_MS);
+                    const timer = setTimeout(() => reject(new Error(t("jam.no_connection"))), CONNECT_MS);
                     this.#addPeer(signal.id, peer);
                     const {onOpen} = peer;
                     peer.onOpen = () => {
@@ -235,7 +236,7 @@ export class Transport{
      */
     static async answer(offer){
         const signal = decodeSignal(offer);
-        if(signal?.description.type != "offer") throw new Error("Das ist keine Einladung zu einer Probe.");
+        if(signal?.description.type != "offer") throw new Error(t("jam.no_invitation"));
         const transport = new Transport({id:randomId(), hostId:signal.id});
         const peer = transport.#addPeer(signal.id, new Peer());
         const opened = new Promise(resolve => {

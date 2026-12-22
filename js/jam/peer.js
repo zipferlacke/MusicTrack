@@ -1,3 +1,4 @@
+import {t} from "../i18n.js";
 import {FrameReader, FrameSender} from "./frames.js";
 import {decodeSignal, encodeSignal} from "./signal.js";
 
@@ -88,7 +89,7 @@ export class Peer{
                 channel.addEventListener("close", resolve, {once:true});
             });
         }
-        if(channel.readyState != "open") throw new Error("Verbindung unterbrochen");
+        if(channel.readyState != "open") throw new Error(t("jam.lost"));
         channel.send(frame);
     }
 

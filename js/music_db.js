@@ -1,3 +1,4 @@
+import {compareNames} from "./i18n.js";
 import {openDB} from './libs/idb.js'
 import * as Types from "./types.js";
 
@@ -340,7 +341,7 @@ export class MusicDB {
     async getFolders() {
         const db = await this.dbPromise;
         const folders = await db.getAll('folders');
-        return folders.sort((a, b) => a.name.localeCompare(b.name, "de", {numeric:true}));
+        return folders.sort((a, b) => compareNames(a.name, b.name));
     }
 
     /**

@@ -1,8 +1,8 @@
-import {userDialogUpload} from "/wuefl-libs/userDialog/userDialogUpload.js";
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
+import {uploadDialog, userDialog} from "./dialog.js";
+import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {openClouds} from "./cloud_dialog.js";
@@ -10,7 +10,7 @@ import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
-import {escapeHtml, searchable} from "./utils.js";
+import {composerName, escapeHtml, searchable} from "./utils.js";
 
 const RECENT_VISIBLE = 3;
 const RECENT_MORE = 10;
@@ -136,7 +136,6 @@ const folderLink = (folderId) => folderId === null ? "#" : `#folder=${folderId}`
  * Konzert-Tags anzeigen (nicht bei Zuletzt genutzt, das spart Platz)
  */
 function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
-    const composer = sheet.composer && sheet.composer != "Unbekannt" ? sheet.composer : null;
     const tags = showTags && library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
     const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
     return `
@@ -144,18 +143,18 @@ function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
             <a class="file-active" href="app.html" draggable="false">
                 <span class="msr">music_note</span>
                 <h3>${escapeHtml(sheet.title)}</h3>
-                <p>${[composer, place].filter(Boolean).map(escapeHtml).join(" · ")}</p>
+                <p>${[composerName(sheet.composer), place].filter(Boolean).map(escapeHtml).join(" · ")}</p>
                 ${tags ? `<p class="tags">${tags}</p>` : ""}
             </a>
             <div class="file-score"><progress max="1" value="${sheet.score}"></progress><span>${(sheet.score*100).toFixed(0)}/100</span></div>
-            <button class="button file-menu" data-shape="round" aria-label="Aktionen für ${escapeHtml(sheet.title)}"><span class="msr">more_vert</span></button>
+            <button class="button file-menu" data-shape="round" aria-label="${escapeHtml(t("home.actions", {name:sheet.title}))}"><span class="msr">more_vert</span></button>
         </article>`;
 }
 
 function folderHtml(folder){
     const amount = library.sheets.filter(({folderId}) => folderId === folder.id).length;
     const subfolders = library.folders.filter(({parentId}) => parentId === folder.id).length;
-    const info = [amount == 1 ? "1 Stück" : `${amount} Stücke`, subfolders && `${subfolders} Ordner`].filter(Boolean).join(", ");
+    const info = [t("common.pieces", {n:amount}), subfolders && t("home.subfolders", {n:subfolders})].filter(Boolean).join(", ");
     return `
         <article class="folder" data-folder-id="${folder.id}">
             <a href="${folderLink(folder.id)}">
@@ -163,7 +162,7 @@ function folderHtml(folder){
                 <h3>${escapeHtml(folder.name)}</h3>
                 <p>${info}</p>
             </a>
-            <button class="button folder-menu" data-shape="round" aria-label="Aktionen für Ordner ${escapeHtml(folder.name)}"><span class="msr">more_vert</span></button>
+            <button class="button folder-menu" data-shape="round" aria-label="${escapeHtml(t("home.actions", {name:folder.name}))}"><span class="msr">more_vert</span></button>
         </article>`;
 }
 
@@ -173,9 +172,9 @@ function concertHtml(concert){
             <a href="concert.html?id=${concert.id}">
                 <span class="msr">queue_music</span>
                 <h3>${escapeHtml(concert.name)}</h3>
-                <p>${concert.items.length == 1 ? "1 Stück" : `${concert.items.length} Stücke`}</p>
+                <p>${t("common.pieces", {n:concert.items.length})}</p>
             </a>
-            <button class="button concert-menu" data-shape="round" aria-label="Aktionen für Konzert ${escapeHtml(concert.name)}"><span class="msr">more_vert</span></button>
+            <button class="button concert-menu" data-shape="round" aria-label="${escapeHtml(t("home.actions", {name:concert.name}))}"><span class="msr">more_vert</span></button>
         </article>`;
 }
 
@@ -191,7 +190,7 @@ function treeHtml(parentId, activeId){
 
 function showLibrary(){
     const folderId = currentFolderId();
-    const byName = (a, b) => a.title.localeCompare(b.title, "de", {numeric:true});
+    const byName = (a, b) => compareNames(a.title, b.title);
 
     // Zuletzt genutzt: drei immer sichtbar, die nächsten zehn aufklappbar
     const recent = [...library.sheets].sort((a, b) => b.lastUsed - a.lastUsed);
@@ -202,10 +201,10 @@ function showLibrary(){
     elm.recent.querySelector("details").hidden = recent.length <= RECENT_VISIBLE;
 
     elm.concerts.innerHTML = library.concerts.map(concertHtml).join("");
-    elm.concertTree.innerHTML = library.concerts.map(({id, name}) => `<a href="concert.html?id=${id}"><span class="msr">queue_music</span>${escapeHtml(name)}</a>`).join("") || `<p>Noch keine Konzerte</p>`;
+    elm.concertTree.innerHTML = library.concerts.map(({id, name}) => `<a href="concert.html?id=${id}"><span class="msr">queue_music</span>${escapeHtml(name)}</a>`).join("") || `<p>${t("home.no_concerts")}</p>`;
 
     // Ordner und Stücke
-    const root = `<a href="#" data-folder-id="" ${folderId === null ? `aria-current="page"` : ""}><span class="msr">library_music</span>Alle Noten</a>`;
+    const root = `<a href="#" data-folder-id="" ${folderId === null ? `aria-current="page"` : ""}><span class="msr">library_music</span>${t("home.all_sheets")}</a>`;
     elm.tree.innerHTML = root + treeHtml(null, folderId);
     elm.breadcrumb.innerHTML = [root, ...folderPath(folderId).map(folder => 
         `<a href="${folderLink(folder.id)}" data-folder-id="${folder.id}" ${folder.id === folderId ? `aria-current="page"` : ""}>${escapeHtml(folder.name)}</a>`
@@ -236,7 +235,7 @@ function showResults(){
     const sheets = library.sheets.filter(sheet => matches(sheet.title, sheet.subtitle, sheet.composer, sheet.fileName, ...folderPath(sheet.folderId).map(({name}) => name)));
     const concerts = library.concerts.filter(concert => matches(concert.name));
     elm.results.querySelector(".concert-list").innerHTML = concerts.map(concertHtml).join("");
-    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || (concerts.length ? "" : `<p>Nichts gefunden.</p>`);
+    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true})).join("") || (concerts.length ? "" : `<p>${t("common.nothing_found")}</p>`);
 }
 
 /* ===== Aktionen ===== */
@@ -255,26 +254,26 @@ async function handleClick(e){
     }else if(folder && e.target.closest(".folder-menu")){
         const entry = library.folders.find(({id}) => id === Number(folder.dataset.folderId));
         openMenu(e.target.closest(".folder-menu"), [
-            {icon:"edit", label:"Umbenennen", action:() => editFolder(entry)},
-            {icon:"drive_file_move", label:"Verschieben", action:() => moveFolder(entry)},
-            {icon:"delete", label:"Löschen", danger:true, action:() => deleteFolder(entry)},
+            {icon:"edit", label:t("home.menu.rename"), action:() => editFolder(entry)},
+            {icon:"drive_file_move", label:t("common.move"), action:() => moveFolder(entry)},
+            {icon:"delete", label:t("common.delete"), danger:true, action:() => deleteFolder(entry)},
         ]);
     }else if(concert && e.target.closest(".concert-menu")){
         const entry = library.concerts.find(({id}) => id === Number(concert.dataset.concertId));
         openMenu(e.target.closest(".concert-menu"), [
-            {icon:"delete", label:"Löschen", danger:true, action:() => deleteConcert(entry)},
+            {icon:"delete", label:t("common.delete"), danger:true, action:() => deleteConcert(entry)},
         ]);
     }
 }
 
 function sheetActions(sheet){
     return [
-        {icon:"share", label:"Teilen", action:async () => {
-            if(await shareSheet(db_helper, sheet) == "downloaded") showBanner("Direkt teilen geht hier nicht. Das Stück liegt jetzt in den Downloads.", "info", 5000);
+        {icon:"share", label:t("home.menu.share"), action:async () => {
+            if(await shareSheet(db_helper, sheet) == "downloaded") showBanner(t("home.downloaded"), "info", 5000);
         }},
-        {icon:"playlist_add", label:"Zu Konzert hinzufügen", action:() => addToConcert(sheet)},
-        {icon:"drive_file_move", label:"In Ordner verschieben", action:() => moveSheet(sheet)},
-        {icon:"delete", label:"Löschen", danger:true, action:() => deleteSheet(sheet)},
+        {icon:"playlist_add", label:t("home.menu.add_to_concert"), action:() => addToConcert(sheet)},
+        {icon:"drive_file_move", label:t("home.menu.move_to_folder"), action:() => moveSheet(sheet)},
+        {icon:"delete", label:t("common.delete"), danger:true, action:() => deleteSheet(sheet)},
     ];
 }
 
@@ -295,7 +294,7 @@ async function openSheet(id){
 }
 
 async function addFiles(){
-    const formData = await userDialogUpload(validExtensions, validMimeTypes, true);
+    const formData = await uploadDialog(validExtensions, validMimeTypes);
     if(!formData.files) return;
     await saveFiles(formData.files, currentFolderId());
     await refresh();
@@ -307,12 +306,12 @@ async function addFiles(){
  */
 async function saveFiles(files, folderId){
     const {ids, failed} = await importFiles(db_helper, files, {folderId});
-    if(failed.length > 0) showBanner(`Nicht lesbar: ${failed.map(escapeHtml).join(", ")}`, "error", 6000);
+    if(failed.length > 0) showBanner(t("home.unreadable", {names:failed.map(escapeHtml).join(", ")}), "error", 6000);
     return ids;
 }
 
 async function deleteSheet(sheet){
-    const result = await userDialog({title:"Stück löschen", content:`<p>Soll „${escapeHtml(sheet.title)}“ mit allen Anmerkungen gelöscht werden?</p>`, confirmText:"Löschen"});
+    const result = await userDialog({title:t("home.delete_sheet.title"), content:`<p>${t("home.delete_sheet.text", {name:escapeHtml(sheet.title)})}</p>`, confirmText:t("common.delete")});
     if(!result.submit) return;
     await db_helper.deleteFile(sheet.id);
     await refresh();
@@ -330,28 +329,28 @@ async function askFolder(title, selected, excluded=null){
         .map(folder => folderPath(folder.id))
         .filter(path => !path.some(({id}) => id === excluded))
         .map(path => ({id:path.at(-1).id, label:path.map(({name}) => name).join(" / ")}))
-        .sort((a, b) => a.label.localeCompare(b.label, "de", {numeric:true}));
+        .sort((a, b) => compareNames(a.label, b.label));
     const result = await userDialog({
         title,
-        content:`<label>Ordner <div class="select"><select name="folder">
-            <option value="root">Alle Noten (oberste Ebene)</option>
+        content:`<label>${t("home.folder")} <div class="select"><select name="folder">
+            <option value="root">${t("home.top_level")}</option>
             ${options.map(({id, label}) => `<option value="${id}" ${id === selected ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
         </select></div></label>`,
-        confirmText:"Verschieben"
+        confirmText:t("common.move")
     });
     if(!result.submit) return undefined;
     return result.data.folder === "root" ? null : Number(result.data.folder);
 }
 
 async function moveSheet(sheet){
-    const folderId = await askFolder(`„${escapeHtml(sheet.title)}“ verschieben`, sheet.folderId);
+    const folderId = await askFolder(t("home.move_title", {name:escapeHtml(sheet.title)}), sheet.folderId);
     if(folderId === undefined) return;
     await db_helper.updateSheet(sheet.id, data => {data.folderId = folderId});
     await refresh();
 }
 
 async function moveFolder(folder){
-    const parentId = await askFolder(`Ordner „${escapeHtml(folder.name)}“ verschieben`, folder.parentId, folder.id);
+    const parentId = await askFolder(t("home.move_title", {name:escapeHtml(folder.name)}), folder.parentId, folder.id);
     if(parentId === undefined) return;
     await db_helper.saveFolder({...folder, parentId});
     await refresh();
@@ -364,9 +363,9 @@ async function moveFolder(folder){
 async function editFolder(folder){
     const parentId = currentFolderId();
     const result = await userDialog({
-        title:folder ? "Ordner umbenennen" : "Neuer Ordner",
-        content:`<label>Name <input type="text" name="name" value="${escapeHtml(folder?.name)}" maxlength="80" required></label>`,
-        confirmText:folder ? "Speichern" : "Anlegen"
+        title:folder ? t("home.rename_folder") : t("home.new_folder"),
+        content:`<label>${t("common.name")} <input type="text" name="name" value="${escapeHtml(folder?.name)}" maxlength="80" required></label>`,
+        confirmText:folder ? t("common.save") : t("common.create")
     });
     const name = String(result.data.name ?? "").trim();
     if(!result.submit || !name) return;
@@ -380,9 +379,9 @@ async function editFolder(folder){
  */
 async function createConcert(items=[]){
     const result = await userDialog({
-        title:"Neues Konzert",
-        content:`<label>Name <input type="text" name="name" maxlength="80" required></label>`,
-        confirmText:"Anlegen"
+        title:t("home.new_concert"),
+        content:`<label>${t("common.name")} <input type="text" name="name" maxlength="80" required></label>`,
+        confirmText:t("common.create")
     });
     const name = String(result.data.name ?? "").trim();
     if(!result.submit || !name) return;
@@ -407,30 +406,30 @@ function initConcertFold(){
 async function addToConcert(sheet){
     if(library.concerts.length == 0) return createConcert([sheet.id]);
     const result = await userDialog({
-        title:"Zu Konzert hinzufügen",
-        content:`<label>Konzert <div class="select"><select name="concert">
+        title:t("home.menu.add_to_concert"),
+        content:`<label>${t("home.concert")} <div class="select"><select name="concert">
             ${library.concerts.map(({id, name}) => `<option value="${id}">${escapeHtml(name)}</option>`).join("")}
-            <option value="new">Neues Konzert …</option>
+            <option value="new">${t("home.new_concert")} …</option>
         </select></div></label>`,
-        confirmText:"Hinzufügen"
+        confirmText:t("home.add")
     });
     if(!result.submit) return;
     if(result.data.concert === "new") return createConcert([sheet.id]);
     const concert = await db_helper.getConcert(Number(result.data.concert));
     await db_helper.saveConcert({...concert, items:[...concert.items, sheet.id]});
-    showBanner(`„${escapeHtml(sheet.title)}“ steht jetzt in „${escapeHtml(concert.name)}“.`, "success", 3000);
+    showBanner(t("home.added_to_concert", {sheet:escapeHtml(sheet.title), concert:escapeHtml(concert.name)}), "success", 3000);
     await refresh();
 }
 
 async function deleteConcert(concert){
-    const result = await userDialog({title:"Konzert löschen", content:`<p>Soll „${escapeHtml(concert.name)}“ gelöscht werden? Die Stücke bleiben erhalten.</p>`, confirmText:"Löschen"});
+    const result = await userDialog({title:t("home.delete_concert.title"), content:`<p>${t("home.delete_concert.text", {name:escapeHtml(concert.name)})}</p>`, confirmText:t("common.delete")});
     if(!result.submit) return;
     await db_helper.deleteConcert(concert.id);
     await refresh();
 }
 
 async function deleteFolder(folder){
-    const result = await userDialog({title:"Ordner löschen", content:`<p>Soll der Ordner „${escapeHtml(folder.name)}“ gelöscht werden? Der Inhalt bleibt erhalten und rutscht eine Ebene nach oben.</p>`, confirmText:"Löschen"});
+    const result = await userDialog({title:t("home.delete_folder.title"), content:`<p>${t("home.delete_folder.text", {name:escapeHtml(folder.name)})}</p>`, confirmText:t("common.delete")});
     if(!result.submit) return;
     await db_helper.deleteFolder(folder.id);
     await refresh();

@@ -1,3 +1,6 @@
+import {t} from "./i18n.js";
+import {measureLabel} from "./section.js";
+
 /** Ab dieser Quote gilt ein Takt als sicher (entspricht „gelb“) */
 const WEAK_BELOW = 1 - 25/75;
 /** Ab diesem Anteil unsicherer Takte lohnt sich das Üben einzelner Stellen nicht mehr */
@@ -55,7 +58,7 @@ export function recommend(stats){
         return {
             from:first.index,
             to:last.index,
-            label:first === last ? `Takt ${first.n}` : `Takt ${first.n}–${last.n}`,
+            label:measureLabel(first.n, last.n),
             score:group.reduce((sum, {score}) => sum + score, 0) / group.length
         };
     });
@@ -70,17 +73,11 @@ export function recommend(stats){
 export function initPractice(engine, elm){
     const show = () => {
         const {kind, spots} = recommend(engine.sheetData.measureStats);
-        const text = {
-            new:"Einmal ganz durchspielen, danach stehen hier die Stellen zum Üben.",
-            whole:"Viele Takte sitzen noch nicht. Am besten das ganze Stück langsam üben.",
-            spots:"Diese Stellen zuerst, danach einmal das ganze Stück:",
-            good:"Alles sitzt. Zum Festigen einmal ganz durchspielen."
-        }[kind];
         elm.innerHTML = `<p><span class="msr">exercise</span><span></span></p><div class="spots"></div>`;
-        elm.querySelector("p span:last-child").textContent = text;
+        elm.querySelector("p span:last-child").textContent = t(`practice.${kind}`);
 
         // Zurück zum ganzen Stück braucht es nur, wenn gerade ein Teil eingestellt ist
-        for(const spot of [...spots, ...(engine.section ? [{label:"Ganzes Stück"}] : [])]){
+        for(const spot of [...spots, ...(engine.section ? [{label:t("practice.whole_piece")}] : [])]){
             const button = document.createElement("button");
             button.className = "button";
             const section = spot.from === undefined ? null : {from:spot.from, to:spot.to};

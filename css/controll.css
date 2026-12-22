@@ -95,6 +95,11 @@
         --slideshow-ratio: none;
     }
 
+    /* Feste Texte erst zeigen, wenn sie übersetzt sind (js/i18n.js) */
+    html:not([data-translated]) [data-i18n] {
+        visibility: hidden;
+    }
+
     html, body{
         font-size: var(--text-size);
         line-height: var(--text-height);

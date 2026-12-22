@@ -1,19 +1,20 @@
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
+import {userDialog} from "./dialog.js";
+import {t} from "./i18n.js";
 import {DEFAULT_WIDTH} from "./ink.js";
 
 const TOOLS = [
-    {tool:"text", icon:"text_fields", label:"Text an eine Note schreiben"},
-    {tool:"pen", icon:"stylus", label:"Stift"},
-    {tool:"marker", icon:"ink_highlighter", label:"Hervorheben"},
-    {tool:"line", icon:"format_underlined", label:"Unterstreichen"},
-    {tool:"eraser", icon:"ink_eraser", label:"Radierer"},
+    {tool:"text", icon:"text_fields", label:t("ink.text")},
+    {tool:"pen", icon:"stylus", label:t("ink.pen")},
+    {tool:"marker", icon:"ink_highlighter", label:t("ink.marker")},
+    {tool:"line", icon:"format_underlined", label:t("ink.line")},
+    {tool:"eraser", icon:"ink_eraser", label:t("ink.eraser")},
 ];
 const COLORS = [
-    {color:"currentColor", label:"Schwarz"},
-    {color:"#d32f2f", label:"Rot"},
-    {color:"#1976d2", label:"Blau"},
-    {color:"#f9a825", label:"Gelb"},
-    {color:"#2e7d32", label:"Grün"},
+    {color:"currentColor", label:t("ink.black")},
+    {color:"#d32f2f", label:t("ink.red")},
+    {color:"#1976d2", label:t("ink.blue")},
+    {color:"#f9a825", label:t("ink.yellow")},
+    {color:"#2e7d32", label:t("ink.green")},
 ];
 /** Strichbreiten in Linienabständen, von „Sehr fein“ bis „Sehr dick“ */
 const WIDTHS = {
@@ -21,7 +22,7 @@ const WIDTHS = {
     marker:[1.2, 2.2, 3.2, 4.5, 6.5],
     line:[0.12, 0.24, 0.4, 0.65, 1],
 };
-const WIDTH_LABELS = ["Sehr fein", "Fein", "Mittel", "Dick", "Sehr dick"];
+const WIDTH_LABELS = [1, 2, 3, 4, 5].map(step => t(`ink.width_${step}`));
 const STORAGE = "musictrack-ink-tools";
 
 /**
@@ -44,26 +45,26 @@ export function initInkTools(ink, elm){
     };
 
     elm.innerHTML = `
-        <button class="button ink-dot" type="button" aria-label="Werkzeugleiste aufklappen"><span class="msr"></span></button>
+        <button class="button ink-dot" type="button" aria-label="${t("ink.open")}"><span class="msr"></span></button>
         <div class="ink-panel">
-            <button class="button grip" data-shape="square" type="button" aria-label="Leiste verschieben (auch mit Pfeiltasten)" title="Verschieben"><span class="msr">drag_indicator</span></button>
-            <div class="tools" role="radiogroup" aria-label="Werkzeug">
+            <button class="button grip" data-shape="square" type="button" aria-label="${t("ink.move")}" title="${t("common.move")}"><span class="msr">drag_indicator</span></button>
+            <div class="tools" role="radiogroup" aria-label="${t("ink.tool")}">
                 ${TOOLS.map(({tool, icon, label}) => `<button class="button" data-shape="square" role="radio" data-tool="${tool}" aria-label="${label}" title="${label}"><span class="msr">${icon}</span></button>`).join("")}
             </div>
             <div class="stroke">
-                <div class="colors" role="radiogroup" aria-label="Farbe">
+                <div class="colors" role="radiogroup" aria-label="${t("ink.color")}">
                     ${COLORS.map(({color, label}) => `<button role="radio" data-color="${color}" aria-label="${label}" title="${label}" style="--ink:${color}"></button>`).join("")}
-                    <label class="custom" title="Eigene Farbe"><span class="msr">colorize</span><input type="color" aria-label="Eigene Farbe"></label>
+                    <label class="custom" title="${t("ink.own_color")}"><span class="msr">colorize</span><input type="color" aria-label="${t("ink.own_color")}"></label>
                 </div>
-                <div class="widths" role="radiogroup" aria-label="Strichbreite">
+                <div class="widths" role="radiogroup" aria-label="${t("ink.width")}">
                     ${WIDTH_LABELS.map((label, index) => `<button role="radio" data-width="${index}" aria-label="${label}" title="${label}" style="--ink-size:${4 + index*4}px"></button>`).join("")}
                 </div>
             </div>
             <div class="actions">
-                <button class="button" data-shape="square" data-action="undo" aria-label="Rückgängig" title="Rückgängig"><span class="msr">undo</span></button>
-                <button class="button" data-shape="square" data-action="clear" aria-label="Alles Gezeichnete löschen" title="Alles Gezeichnete löschen"><span class="msr">delete_sweep</span></button>
-                <button class="button" data-shape="square" data-action="collapse" aria-label="Leiste zuklappen" title="Zuklappen"><span class="msr">close_fullscreen</span></button>
-                <button class="button" data-shape="square" data-action="done" aria-label="Fertig" title="Fertig"><span class="msr">check</span></button>
+                <button class="button" data-shape="square" data-action="undo" aria-label="${t("ink.undo")}" title="${t("ink.undo")}"><span class="msr">undo</span></button>
+                <button class="button" data-shape="square" data-action="clear" aria-label="${t("ink.clear")}" title="${t("ink.clear")}"><span class="msr">delete_sweep</span></button>
+                <button class="button" data-shape="square" data-action="collapse" aria-label="${t("ink.collapse")}" title="${t("ink.collapse")}"><span class="msr">close_fullscreen</span></button>
+                <button class="button" data-shape="square" data-action="done" aria-label="${t("common.done")}" title="${t("common.done")}"><span class="msr">check</span></button>
             </div>
         </div>`;
     const dot = elm.querySelector(".ink-dot");
@@ -108,7 +109,7 @@ export function initInkTools(ink, elm){
         if(width && settings.widths[ink.tool]) settings.widths[ink.tool] = WIDTHS[ink.tool][width];
         if(action == "undo") ink.undo();
         if(action == "clear"){
-            const result = await userDialog({title:"Alles löschen", content:"<p>Soll alles Gezeichnete in diesem Stück gelöscht werden? Texte an Noten bleiben erhalten.</p>", confirmText:"Löschen"});
+            const result = await userDialog({title:t("ink.clear_title"), content:`<p>${t("ink.clear_text")}</p>`, confirmText:t("common.delete")});
             if(result.submit) ink.clear();
         }
         if(action == "collapse") settings.collapsed = true;

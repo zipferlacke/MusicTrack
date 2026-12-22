@@ -1,7 +1,8 @@
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
 import {showBanner} from "/wuefl-libs/banner/banner.js";
+import {userDialog} from "./dialog.js";
+import {t} from "./i18n.js";
 import {PaperPages} from "./paper_pages.js";
-import {sectionLabel} from "./section.js";
+import {measureLabel, sectionLabel} from "./section.js";
 import {escapeHtml} from "./utils.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -75,42 +76,42 @@ export class PageView{
         elm.innerHTML = `
             <div class="play-count" aria-hidden="true"></div>
             <div class="play-top">
-                <button class="button" data-shape="square" data-play="back" aria-label="Zurück"><span class="msr">arrow_back_ios_new</span></button>
+                <button class="button" data-shape="square" data-play="back" aria-label="${t("common.back")}"><span class="msr">arrow_back_ios_new</span></button>
                 <p><strong></strong><small></small></p>
-                <button class="button" data-shape="square" data-play="session" aria-label="Session anzeigen"><span class="msr">qr_code_2</span></button>
+                <button class="button" data-shape="square" data-play="session" aria-label="${t("play.session")}"><span class="msr">qr_code_2</span></button>
             </div>
             <div class="play-more">
-                <button class="button" data-play="sound"><span class="msr"></span>Ton</button>
-                <button class="button" data-play="restart"><span class="msr">replay</span>Von vorn</button>
-                <button class="button" data-play="next"><span class="msr">skip_next</span>Nächstes Stück</button>
+                <button class="button" data-play="sound"><span class="msr"></span>${t("play.sound")}</button>
+                <button class="button" data-play="restart"><span class="msr">replay</span>${t("play.restart")}</button>
+                <button class="button" data-play="next"><span class="msr">skip_next</span>${t("concert.next")}</button>
             </div>
             <div class="play-bar">
-                <button class="button play-where" data-play="overview" title="Alle Seiten zeigen"><strong></strong><small></small></button>
+                <button class="button play-where" data-play="overview" title="${t("play.show_all_pages")}"><strong></strong><small></small></button>
                 <div class="play-strip">
                     <div class="strip-pages"></div>
-                    <div class="strip-handle" data-mark="from" role="slider" tabindex="0" aria-label="Anfang"></div>
-                    <div class="strip-handle" data-mark="to" role="slider" tabindex="0" aria-label="Ende"></div>
-                    <div class="strip-cursor" data-mark="cursor" role="slider" tabindex="0" aria-label="Zeiger"></div>
+                    <div class="strip-handle" data-mark="from" role="slider" tabindex="0" aria-label="${t("play.start_mark")}"></div>
+                    <div class="strip-handle" data-mark="to" role="slider" tabindex="0" aria-label="${t("play.end_mark")}"></div>
+                    <div class="strip-cursor" data-mark="cursor" role="slider" tabindex="0" aria-label="${t("play.cursor")}"></div>
                 </div>
                 <div class="play-turn">
-                    <button class="button" data-shape="square" data-play="previous" aria-label="Zurückblättern"><span class="msr">chevron_left</span></button>
-                    <button class="button" data-shape="square" data-play="forward" aria-label="Weiterblättern"><span class="msr">chevron_right</span></button>
+                    <button class="button" data-shape="square" data-play="previous" aria-label="${t("play.page_back")}"><span class="msr">chevron_left</span></button>
+                    <button class="button" data-shape="square" data-play="forward" aria-label="${t("play.page_forward")}"><span class="msr">chevron_right</span></button>
                 </div>
                 <div class="play-set">
-                    <button class="button" data-play="section" aria-expanded="false" title="Ändern, was gespielt wird"><span class="section_label"></span><span class="msr">expand_more</span></button>
-                    <button class="button" data-play="start" aria-label="Abspielen"><span class="msr">play_arrow</span></button>
+                    <button class="button" data-play="section" aria-expanded="false" title="${t("play.change_section")}"><span class="section_label"></span><span class="msr">expand_more</span></button>
+                    <button class="button" data-play="start" aria-label="${t("play.play")}"><span class="msr">play_arrow</span></button>
                 </div>
                 <div class="play-buttons">
-                    <button class="button" data-play="pause" aria-label="Pause"><span class="msr">pause</span></button>
-                    <button class="button" data-play="resume" aria-label="Weiterspielen"><span class="msr">play_arrow</span></button>
-                    <button class="button" data-play="stop" aria-label="Stopp, zurück zum Anfang"><span class="msr">stop</span></button>
+                    <button class="button" data-play="pause" aria-label="${t("play.pause")}"><span class="msr">pause</span></button>
+                    <button class="button" data-play="resume" aria-label="${t("play.resume")}"><span class="msr">play_arrow</span></button>
+                    <button class="button" data-play="stop" aria-label="${t("play.stop")}"><span class="msr">stop</span></button>
                 </div>
             </div>
             <form class="play-section" hidden>
-                <label>Takt <input type="text" name="from" inputmode="numeric" autocomplete="off"></label>
-                <label>bis <input type="text" name="to" inputmode="numeric" autocomplete="off"></label>
-                <button class="button" type="button" data-play="whole">Alles</button>
-                <small>oder in den Noten antippen</small>
+                <label>${t("play.from")} <input type="text" name="from" inputmode="numeric" autocomplete="off"></label>
+                <label>${t("play.to")} <input type="text" name="to" inputmode="numeric" autocomplete="off"></label>
+                <button class="button" type="button" data-play="whole">${t("play.everything")}</button>
+                <small>${t("play.tap_hint")}</small>
             </form>`;
 
         this.#applyView();
@@ -236,7 +237,7 @@ export class PageView{
             text.classList.add("page_mark");
             text.setAttribute("x", rect.dataset.mark);
             text.setAttribute("y", Number(rect.getAttribute("y")) + 60);
-            text.textContent = `Seite ${page+1}`;
+            text.textContent = t("play.page", {n:page+1});
             rect.after(text);
         });
     }
@@ -331,7 +332,7 @@ export class PageView{
             const distance = this.#systems.map(({top, bottom}) => Math.abs((top + bottom)/2 - y - size/2));
             apply(path, transforms[distance.indexOf(Math.min(...distance))]);
         }
-        this.#layer.innerHTML = ahead ? `<div class="page-ahead" style="height:${half*slot}px"><span>Weiter ab Takt ${escapeHtml(this.#engine.measures[this.#systems[first+amount].from]?.n)}</span></div>` : "";
+        this.#layer.innerHTML = ahead ? `<div class="page-ahead" style="height:${half*slot}px"><span>${escapeHtml(t("play.continues", {n:this.#engine.measures[this.#systems[first+amount].from]?.n}))}</span></div>` : "";
     }
 
     /* ===== Stelle im Stück ===== */
@@ -381,6 +382,11 @@ export class PageView{
         return Math.max(0, this.#pages.findLastIndex(start => start <= index));
     }
 
+    /** „Seite 2/5“ */
+    #pageText(page){
+        return t("play.page", {n:`${page+1}/${this.#pages.length}`});
+    }
+
     #showBar(){
         const {measures} = this.#engine;
         if(measures.length == 0) return;
@@ -392,8 +398,8 @@ export class PageView{
         const page = this.#pageOf(Math.min(Math.max(this.#current, from), to));
         const number = (index) => measures[index]?.n ?? "";
         const where = this.#elm.querySelector(".play-where");
-        where.querySelector("strong").textContent = from == to ? `Takt ${number(from)}` : `Takt ${number(from)}–${number(to)}`;
-        where.querySelector("small").textContent = `von ${measures.at(-1).n} · Seite ${page+1}/${this.#pages.length}`;
+        where.querySelector("strong").textContent = measureLabel(number(from), number(to));
+        where.querySelector("small").textContent = `${t("play.of_measures", {n:measures.at(-1).n})} · ${this.#pageText(page)}`;
         where.disabled = playing;
 
         const strip = this.#elm.querySelector(".strip-pages");
@@ -402,7 +408,7 @@ export class PageView{
             strip.dataset.pages = key;
             strip.toggleAttribute("data-many", this.#pages.length > MAX_LABELS);
             strip.innerHTML = this.#pages.map((start, index) => `
-                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="Seite ${index+1}, ab Takt ${escapeHtml(number(start))}"><i></i><b>${index+1}</b><small>ab ${escapeHtml(number(start))}</small></button>`).join("");
+                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:number(start)}))}"><i></i><b>${index+1}</b><small>${escapeHtml(t("play.from_measure", {n:number(start)}))}</small></button>`).join("");
         }
         [...strip.children].forEach((button, index) => {
             button.toggleAttribute("data-current", index == page);
@@ -518,8 +524,8 @@ export class PageView{
     /** Taktzahl groß anzeigen, solange etwas gezogen wird */
     #showHint(index){
         if(index === null) return this.#showBar();
-        this.#elm.querySelector(".play-where strong").textContent = `Takt ${this.#engine.measures[index].n}`;
-        this.#elm.querySelector(".play-where small").textContent = `Seite ${this.#pageOf(index)+1}/${this.#pages.length}`;
+        this.#elm.querySelector(".play-where strong").textContent = t("play.measure", {n:this.#engine.measures[index].n});
+        this.#elm.querySelector(".play-where small").textContent = this.#pageText(this.#pageOf(index));
     }
 
     #onCursor(index){
@@ -550,12 +556,12 @@ export class PageView{
         let closed = false;
         let target = null;
         await userDialog({
-            title:"Alle Seiten",
+            title:t("play.all_pages"),
             content:`<div class="paper-pages">${this.#pages.map((start, index) => `
                 <button type="button" class="button" data-start="${start}" ${index == this.#pageOf(this.#current) ? "data-current" : ""}>
-                    <img alt=""><span><strong>Seite ${index+1}</strong> Takt ${escapeHtml(measures[start]?.n)}–${escapeHtml(measures[(this.#pages[index+1] ?? measures.length)-1]?.n)}</span>
+                    <img alt=""><span><strong>${t("play.page", {n:index+1})}</strong> ${escapeHtml(measureLabel(measures[start]?.n, measures[(this.#pages[index+1] ?? measures.length)-1]?.n))}</span>
                 </button>`).join("")}</div>`,
-            confirmText:"Schließen",
+            confirmText:t("common.close"),
             onlyConfirm:true,
             onInsert:async (id) => {
                 const dialog = document.getElementById(id);
@@ -638,7 +644,7 @@ export class PageView{
         const read = (name, old) => {
             const text = this.#elm.querySelector(`[name="${name}"]`).value.trim();
             const index = measures.findIndex(({n}) => n === text);
-            if(index == -1) showBanner(`Takt ${escapeHtml(text) || "?"} gibt es nicht.`, "warning", 3000);
+            if(index == -1) showBanner(t("play.no_measure", {n:escapeHtml(text) || "?"}), "warning", 3000);
             return index == -1 ? old : index;
         };
         const {from, to} = this.#draft;

@@ -1,4 +1,5 @@
-import {userDialog} from "/wuefl-libs/userDialog/userDialog.js";
+import {userDialog} from "./dialog.js";
+import {t} from "./i18n.js";
 import {isNative} from './native.js';
 import updateData from '../appdata/messages.json' with { type: 'json'};
 
@@ -25,22 +26,22 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
         if(!isStandalone && !isNative){
             await userDialog({
-                title:"Installieren...",
+                title:t("start.install_title"),
                 content:`
                     <p>
-                        Sie können diese Anwendung als WebApp (PWA) installieren.<br>
-                        <b>IOS</b><br>
-                        1. Drücken sie auf das Teilen-Symbol <br>
-                        2. Drücken sie auf zum Home Bildschirm hinzufügen (meist etwas versteckt, unter 'mehr' [<span class="msr" style="align-self:center;">more_horiz</span>]) 
+                        ${t("start.install_text")}<br>
+                        <b>${t("start.install_ios")}</b><br>
+                        1. ${t("start.install_step_1")} <span class="msr" style="vertical-align:middle;">ios_share</span><br>
+                        2. ${t("start.install_step_2")}
                     </p>`,
-                confirmText:"verstanden",
+                confirmText:t("start.install_confirm"),
                 onlyConfirm:true,
             });
         }
         await userDialog({
-            title:"Willkommen",
-            content:`<p>${updateData.welcome.join("<br>")}<br>(Version: ${updateData.changelog[0].version}) </p>`,
-            confirmText:"Starten",
+            title:t("start.welcome"),
+            content:`<p>${t("start.welcome_text")}<br>${t("start.welcome_privacy")}<br>${t("start.welcome_go")}</p><p>${t("settings.version")} ${updateData.changelog[0].version}</p>`,
+            confirmText:t("start.begin"),
             onlyConfirm:true
         });
     }
@@ -56,24 +57,24 @@ export async function initialServiceWorker({firstTime, currentVersion, autoupdat
                 let html = ``;
                 for(const version of currentVersions){
                     html += `
-                        <h2 class="heading-2">Version ${version.version}</h2>
+                        <h2 class="heading-2">${t("settings.version")} ${version.version}</h2>
                         <p>${version.changes.join("<br>")}</p>
                     `;
                 }
                 let result;
                 if(autoupdate || compareVersions(parseVersion(v.version), parseVersion(updateData.minVersion)) < 0){
                     result = await userDialog({
-                        title:"Update",
+                        title:t("start.update"),
                         content:html,
-                        confirmText:"Aktualisieren",
+                        confirmText:t("start.update_confirm"),
                         onlyConfirm:true
                     });
                 }else{
                     result = await userDialog({
-                        title:"Update",
+                        title:t("start.update"),
                         content:html,
-                        confirmText:"Aktualisieren",
-                        cancelText:"Später Aktualisieren"
+                        confirmText:t("start.update_confirm"),
+                        cancelText:t("start.update_later")
                     });
                 }
                 if(result.submit){

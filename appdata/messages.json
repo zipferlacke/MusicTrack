@@ -1,9 +1,4 @@
 {
-    "welcome":[
-        "Die App <b>MusicTrack</b> versucht dich beim Erlernen von Liedern zu unterstützen, dabei werden alle Datein nur <b>lokal</b> bei dir gespeichert.",
-        "Nichts geht nach draußen, außer du startest eine gemeinsame Probe oder verbindest eine Cloud.",
-        "Starte einfach, in dem du ein File hochlädst!"
-    ],
     "minVersion":"0.9.2",
 
 
@@ -33,6 +28,7 @@
                 "Neu: Der Bildschirm bleibt beim Spielen an.",
                 "Bugfix: Stücke öffnen zuverlässig beim ersten Klick.",
                 "<b>NEU:</b> Einstellungen für die ganze App: Farbe, Hell oder Dunkel, dein Name, Kammerton und alle Versionen.",
+                "<b>NEU:</b> MusicTrack spricht Dänisch, Deutsch, Englisch, Französisch, Norwegisch, Polnisch und Schwedisch.",
                 "Bugfix: Die Punkte zählen nur noch den aktuellen Durchgang.",
                 "Bugfix: Tiefe Töne werden genauer bewertet.",
                 "Bugfix: Instrumente werden über das Mikrofon klarer erkannt.",
