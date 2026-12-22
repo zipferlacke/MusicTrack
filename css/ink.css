@@ -74,7 +74,7 @@
             touch-action: none;
         }
 
-        .tools, .colors, .actions, .stroke {
+        .tools, .colors, .widths, .actions, .stroke {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -135,31 +135,26 @@
                 }
             }
         }
-        .width {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            width: auto;
-            height: 2.75rem;
-            .preview {
-                display: grid;
-                place-items: center;
-                width: 1.375rem;
-                height: 1.375rem;
-                &::before {
-                    content: "";
-                    width: var(--ink-size, 8px);
-                    height: var(--ink-size, 8px);
-                    border-radius: 50%;
-                    background-color: var(--ink-color, currentColor);
-                }
+        .widths button {
+            display: grid;
+            place-items: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: transparent;
+            cursor: pointer;
+            &::before {
+                content: "";
+                width: var(--ink-size);
+                height: var(--ink-size);
+                border-radius: 50%;
+                background-color: var(--ink-color, currentColor);
             }
-            input {
-                width: 7rem;
-                padding: 0;
-                appearance: auto;
-                background: transparent;
-                accent-color: var(--clr-primary-600);
+            &[aria-checked="true"] {
+                outline: 3px solid var(--clr-primary-600);
+                outline-offset: -3px;
             }
         }
     }

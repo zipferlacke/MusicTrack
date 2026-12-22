@@ -15,8 +15,13 @@ const COLORS = [
     {color:"#f9a825", label:"Gelb"},
     {color:"#2e7d32", label:"Grün"},
 ];
-/** Kleinste und größte Strichbreite in Linienabständen */
-const WIDTH_RANGE = {pen:[0.1, 1.2], marker:[1, 7], line:[0.1, 1.2]};
+/** Strichbreiten in Linienabständen, von „Sehr fein“ bis „Sehr dick“ */
+const WIDTHS = {
+    pen:[0.14, 0.28, 0.45, 0.7, 1.1],
+    marker:[1.2, 2.2, 3.2, 4.5, 6.5],
+    line:[0.12, 0.24, 0.4, 0.65, 1],
+};
+const WIDTH_LABELS = ["Sehr fein", "Fein", "Mittel", "Dick", "Sehr dick"];
 const STORAGE = "musictrack-ink-tools";
 
 /**
@@ -50,7 +55,9 @@ export function initInkTools(ink, elm){
                     ${COLORS.map(({color, label}) => `<button role="radio" data-color="${color}" aria-label="${label}" title="${label}" style="--ink:${color}"></button>`).join("")}
                     <label class="custom" title="Eigene Farbe"><span class="msr">colorize</span><input type="color" aria-label="Eigene Farbe"></label>
                 </div>
-                <label class="width" title="Strichbreite"><span class="preview"></span><input type="range" min="0" max="100" aria-label="Strichbreite"></label>
+                <div class="widths" role="radiogroup" aria-label="Strichbreite">
+                    ${WIDTH_LABELS.map((label, index) => `<button role="radio" data-width="${index}" aria-label="${label}" title="${label}" style="--ink-size:${4 + index*4}px"></button>`).join("")}
+                </div>
             </div>
             <div class="actions">
                 <button class="button" data-shape="square" data-action="undo" aria-label="Rückgängig" title="Rückgängig"><span class="msr">undo</span></button>
@@ -61,7 +68,6 @@ export function initInkTools(ink, elm){
         </div>`;
     const dot = elm.querySelector(".ink-dot");
     const customColor = elm.querySelector(".custom input");
-    const width = elm.querySelector(".width input");
 
     const place = () => {
         const {width, height} = elm.getBoundingClientRect();
@@ -73,8 +79,13 @@ export function initInkTools(ink, elm){
     const show = () => {
         const color = settings.colors[ink.tool];
         if(color){
+            // Die nächstgelegene Stufe, falls noch eine frei gewählte Breite gespeichert ist
+            const distance = WIDTHS[ink.tool].map(width => Math.abs(width - settings.widths[ink.tool]));
+            const step = distance.indexOf(Math.min(...distance));
             ink.color = color;
-            ink.width = settings.widths[ink.tool];
+            ink.width = settings.widths[ink.tool] = WIDTHS[ink.tool][step];
+            elm.style.setProperty("--ink-color", color);
+            elm.querySelectorAll("[data-width]").forEach(button => button.setAttribute("aria-checked", button.dataset.width == step));
         }
         elm.toggleAttribute("data-collapsed", settings.collapsed);
         elm.querySelectorAll("[data-tool]").forEach(button => button.setAttribute("aria-checked", button.dataset.tool == ink.tool));
@@ -83,12 +94,6 @@ export function initInkTools(ink, elm){
         elm.querySelector(".custom").style.setProperty("--ink", settings.custom);
         customColor.value = settings.custom;
         elm.querySelector(".stroke").toggleAttribute("data-off", !color);
-        if(color){
-            const [min, max] = WIDTH_RANGE[ink.tool];
-            width.value = (settings.widths[ink.tool] - min)/(max - min)*100;
-            elm.style.setProperty("--ink-size", `${4 + width.value*0.16}px`);
-            elm.style.setProperty("--ink-color", color);
-        }
         dot.querySelector(".msr").textContent = TOOLS.find(({tool}) => tool == ink.tool).icon;
         dot.style.setProperty("--ink", color ?? "currentColor");
         elm.querySelector(`[data-action="undo"]`).disabled = !ink.canUndo;
@@ -97,9 +102,10 @@ export function initInkTools(ink, elm){
     };
 
     elm.addEventListener("click", async (e) => {
-        const {tool, color, action} = e.target.closest("button")?.dataset ?? {};
+        const {tool, color, width, action} = e.target.closest("button")?.dataset ?? {};
         if(tool) ink.setTool(tool);
         if(color && settings.colors[ink.tool]) settings.colors[ink.tool] = color;
+        if(width && settings.widths[ink.tool]) settings.widths[ink.tool] = WIDTHS[ink.tool][width];
         if(action == "undo") ink.undo();
         if(action == "clear"){
             const result = await userDialog({title:"Alles löschen", content:"<p>Soll alles Gezeichnete in diesem Stück gelöscht werden? Texte an Noten bleiben erhalten.</p>", confirmText:"Löschen"});
@@ -119,12 +125,6 @@ export function initInkTools(ink, elm){
     // Ein Tipp auf die eigene Farbe wählt sie auch dann, wenn sie gleich bleibt
     customColor.addEventListener("click", () => {
         if(settings.colors[ink.tool]) settings.colors[ink.tool] = settings.custom;
-        show();
-    });
-    width.addEventListener("input", () => {
-        const [min, max] = WIDTH_RANGE[ink.tool];
-        settings.widths[ink.tool] = min + width.value/100*(max - min);
-        save(settings);
         show();
     });
 
