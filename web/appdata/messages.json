@@ -8,10 +8,10 @@
             "changes":[
                 "MusicTrack wurde mit Hilfe von KI weiterentwickelt. An deinen Daten ändert das nichts: Noten, Töne und Punkte werden nach wie vor offline auf deinem Gerät gespeichert und ausgewertet. Übers Netz geht nur etwas, wenn du es selbst nutzt, also bei deiner Cloud oder einer gemeinsamen Probe.",
                 "",
-                "Außerdem gibt es MusicTrack jetzt auch als App für den Rechner (Windows und Linux). Deinen Stand nimmst du mit einem Backup mit, siehe Einstellungen.",
+                "Außerdem gibt es MusicTrack jetzt auch als App für den Rechner (Windows, macOS und Linux). Auf iPhone und iPad läuft es weiter im Browser. Deinen Stand nimmst du mit einem Backup mit, siehe Einstellungen.",
                 "",
                 "<b>Neuigkeiten:</b>",
-                "- Rechner-App für Windows und Linux.",
+                "- Rechner-App für Windows, macOS und Linux.",
                 "- App-Backup in den Einstellungen: Noten, Ordner, Konzerte, Notizen, Punkte und Einstellungen in einer Datei sichern und auf einem anderen Gerät einspielen.",
                 "- Gemeinsame Probe: Stücke austeilen und gleichzeitig starten. Beitreten mit Code oder QR-Code, im selben WLAN auch ohne Internet.",
                 "- Konzerte: Stücke zusammenstellen und nacheinander spielen, mit Dauer. Als Datei (.mtrack) teilen und importieren.",

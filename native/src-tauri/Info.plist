@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Ohne diese Texte beendet macOS die App beim Zugriff. Tauri fügt sie in seine eigene Info.plist ein. -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>MusicTrack hört beim Üben mit und zeigt, welche Töne sitzen. Die Aufnahme bleibt auf deinem Gerät.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Mit der Kamera scannst du den QR-Code einer gemeinsamen Probe.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>In einer gemeinsamen Probe verbinden sich die Geräte direkt im WLAN.</string>
+</dict>
+</plist>

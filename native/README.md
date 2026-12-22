@@ -7,7 +7,7 @@ Eine dünne Hülle mit [Tauri](https://tauri.app). Sie zeigt immer `https://app.
 - Neu gebaut wird nur, wenn sich hier unter `native/` etwas ändert.
 
 ## Was die App mehr kann als der Browser
-| Funktion | Windows / Linux | Android |
+| Funktion | Windows / macOS / Linux | Android |
 |---|---|---|
 | Cloud direkt lesen, ohne `api/webdav.php` | ja | ja |
 | Stück teilen | speichert in Downloads | Teilen-Menü mit Quick Share |
@@ -15,6 +15,11 @@ Eine dünne Hülle mit [Tauri](https://tauri.app). Sie zeigt immer `https://app.
 
 Die gemeinsame Probe läuft in der App wie im Browser. Ausnahme ist Linux: WebKitGTK ist dort meist ohne WebRTC gebaut,
 dann geht die Probe nur über das Internet. Für die direkte Verbindung im WLAN dort Chrome oder Firefox nehmen.
+
+## macOS
+Die `.dmg` läuft auf Apple-Chips und Intel, ab macOS 12 mit aktuellem Safari. Sie ist ohne Apple-Entwicklerkonto nur einfach
+signiert. Beim ersten Öffnen blockiert macOS sie deshalb. Freigeben unter *Systemeinstellungen → Datenschutz & Sicherheit →
+Dennoch öffnen*. Wer das nicht möchte, nimmt Safari: *Ablage → Zum Dock hinzufügen* (ab macOS 14).
 
 ## Aufbau
 - `start/` Startseite, leitet auf die Webseite weiter

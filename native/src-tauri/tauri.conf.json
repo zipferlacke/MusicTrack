@@ -19,6 +19,11 @@
     "category": "Music",
     "shortDescription": "Noten spielen, live sehen, was sitzt",
     "publisher": "wuefl",
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "signingIdentity": "-",
+      "entitlements": "./Entitlements.plist"
+    },
     "linux": {
       "rpm": { "release": "1" },
       "deb": { "section": "sound" }
