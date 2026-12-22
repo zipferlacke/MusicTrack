@@ -1,7 +1,7 @@
 // Prüft die Sprachdateien: node tools/check-lang.mjs
 import {readdirSync, readFileSync} from "node:fs";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../web", import.meta.url).pathname;
 const SOURCE = "de_DE";
 const PLURALS = ["zero", "one", "two", "few", "many", "other"];
 const read = (file) => readFileSync(`${root}/${file}`, "utf8");

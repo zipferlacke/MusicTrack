@@ -21,7 +21,7 @@
   "brand": {
     "name": "MusicTrack",
     "claim": "Noten lesen, spielen, besser werden.\n\nMusicTrack hört mit und zeigt dir live, welcher Ton sitzt – lokal auf deinem Gerät, ohne Konto.",
-    "logo": "../appdata/mTrack-512.png",
+    "logo": "../web/appdata/mTrack-512.png",
     "colors": {
       "from": "#4a9ee0",
       "via": "#fb9a00",
@@ -31,7 +31,7 @@
   },
   "compose": [
     {
-      "out": "../appdata/werbung/handy-1-titel.png",
+      "out": "../web/appdata/werbung/handy-1-titel.png",
       "formats": [
         "promo-narrow"
       ],
@@ -67,7 +67,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/handy-2-live.png",
+      "out": "../web/appdata/werbung/handy-2-live.png",
       "formats": [
         "promo-narrow"
       ],
@@ -104,7 +104,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-3.png",
+          "screen": "../web/appdata/screenshot-narrow-3.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -114,7 +114,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/handy-3-noten.png",
+      "out": "../web/appdata/werbung/handy-3-noten.png",
       "formats": [
         "promo-narrow"
       ],
@@ -161,7 +161,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/handy-4-fortschritt.png",
+      "out": "../web/appdata/werbung/handy-4-fortschritt.png",
       "formats": [
         "promo-narrow"
       ],
@@ -198,7 +198,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-2.png",
+          "screen": "../web/appdata/screenshot-narrow-2.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -208,7 +208,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/handy-5-laden.png",
+      "out": "../web/appdata/werbung/handy-5-laden.png",
       "formats": [
         "promo-narrow"
       ],
@@ -245,7 +245,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-1.png",
+          "screen": "../web/appdata/screenshot-narrow-1.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -255,7 +255,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/breit-1-titel.png",
+      "out": "../web/appdata/werbung/breit-1-titel.png",
       "formats": [
         "promo-wide"
       ],
@@ -288,7 +288,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-3.png",
           "left": 52,
           "right": 3,
           "top": 14,
@@ -296,7 +296,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-3.png",
+          "screen": "../web/appdata/screenshot-narrow-3.png",
           "left": 46,
           "top": 22,
           "height": 72
@@ -305,7 +305,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/breit-2-live.png",
+      "out": "../web/appdata/werbung/breit-2-live.png",
       "formats": [
         "promo-wide"
       ],
@@ -337,7 +337,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-3.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -347,7 +347,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/breit-3-noten.png",
+      "out": "../web/appdata/werbung/breit-3-noten.png",
       "formats": [
         "promo-wide"
       ],
@@ -379,7 +379,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-4.png",
+          "screen": "../web/appdata/screenshot-wide-4.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -389,7 +389,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/breit-4-fortschritt.png",
+      "out": "../web/appdata/werbung/breit-4-fortschritt.png",
       "formats": [
         "promo-wide"
       ],
@@ -421,7 +421,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-1.png",
+          "screen": "../web/appdata/screenshot-wide-1.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -429,7 +429,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-2.png",
+          "screen": "../web/appdata/screenshot-narrow-2.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -438,7 +438,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../appdata/werbung/breit-5-laden.png",
+      "out": "../web/appdata/werbung/breit-5-laden.png",
       "formats": [
         "promo-wide"
       ],
@@ -471,7 +471,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-1.png",
+          "screen": "../web/appdata/screenshot-wide-1.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -479,7 +479,7 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-1.png",
+          "screen": "../web/appdata/screenshot-narrow-1.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "out": "../appdata/werbung/social.png",
+      "out": "../web/appdata/werbung/social.png",
       "formats": [
         "social"
       ],
@@ -520,7 +520,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-3.png",
           "left": 52,
           "right": -8,
           "top": 12,

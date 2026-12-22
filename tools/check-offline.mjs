@@ -1,7 +1,7 @@
 // Prüft, ob alle Dateien der App im Service Worker stehen: node tools/check-offline.mjs
 import {existsSync, readdirSync, readFileSync} from "node:fs";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = new URL("../web", import.meta.url).pathname;
 const list = readFileSync(`${root}/sw.js`, "utf8").match(/const urlsToCache = \[([^\]]*)\]/)[1].match(/"[^"]+"/g).map(text => text.slice(1, -1));
 const files = (folder, ending) => readdirSync(`${root}/${folder}`).filter(name => name.endsWith(ending)).map(name => folder == "." ? name : `${folder}/${name}`);
 const unused = ["js/midiSound.js"];
