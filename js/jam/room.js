@@ -167,9 +167,9 @@ export class JamRoom extends EventTarget{
         return this.#command({name:"bpm", bpm});
     }
 
-    /** @param {number} beat Dauer von einem Schlag in ms, für das Vorzählen */
-    start(beat){
-        return this.#command({name:"start", beat});
+    /** @param {number} countIn Dauer vom Vorzählen in ms */
+    start(countIn){
+        return this.#command({name:"start", countIn});
     }
 
     stop(){
@@ -221,8 +221,8 @@ export class JamRoom extends EventTarget{
                     break;
                 case "start": {
                     if(!state.programme) return;
-                    const beat = Math.min(Math.max(Number(command.beat) || 500, 100), 4000);
-                    const lead = Math.max(3*beat + 700, this.#transport.minLead);
+                    const countIn = Math.min(Math.max(Number(command.countIn) || 2000, 300), 20_000);
+                    const lead = Math.max(countIn + 700, this.#transport.minLead);
                     state.play = {id:state.play.id + 1, running:true, startAt:this.#transport.now() + lead};
                     break;
                 }

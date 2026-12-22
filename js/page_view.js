@@ -68,6 +68,7 @@ export class PageView{
         this.#notes = notes;
         this.#elm = elm;
         elm.innerHTML = `
+            <div class="play-count" aria-hidden="true"></div>
             <div class="play-top">
                 <button class="button" data-shape="square" data-play="back" aria-label="Zurück"><span class="msr">arrow_back_ios_new</span></button>
                 <p><strong></strong><small></small></p>
@@ -106,6 +107,7 @@ export class PageView{
         engine.addEventListener("sheet", ({detail}) => this.#onSheet(detail));
         engine.addEventListener("state", () => this.#onState());
         engine.addEventListener("section", ({detail}) => {if(detail) this.goTo(detail.from)});
+        engine.addEventListener("count", ({detail}) => this.#showCount(detail));
         engine.addEventListener("view", () => this.#applyView());
 
         elm.addEventListener("click", (e) => this.#click(e));
@@ -557,11 +559,21 @@ export class PageView{
         if(!this.#isPlaying){
             this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
         }
+        if(state != "running") this.#showCount(null);
         document.body.toggleAttribute("data-playing", this.#isPlaying);
         if(this.#isPlaying) document.body.removeAttribute("data-focus");
         // Bei Pause bleiben die Leisten stehen
         this.#open(state == "paused", false);
         this.#showBar();
+    }
+
+    /** @param {number|null} number Schlag beim Vorzählen, null = es geht los */
+    #showCount(number){
+        const count = this.#elm.querySelector(".play-count");
+        count.textContent = number ?? "";
+        // Bei jedem Schlag neu aufblitzen
+        count.getAnimations().forEach(animation => animation.cancel());
+        if(number) count.animate([{scale:1.15, opacity:0.8}, {scale:1, opacity:0.4}], {duration:250, easing:"ease-out"});
     }
 
     #open(open, close=true){

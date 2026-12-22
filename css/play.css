@@ -121,6 +121,23 @@
             }
         }
 
+        /* Vorzählen, groß genug für alle, die weiter weg sitzen */
+        .play-count {
+            position: fixed;
+            inset: 0 0 var(--play-bar);
+            z-index: 21;
+            display: grid;
+            place-content: center;
+            pointer-events: none;
+            font-size: min(24rem, 55vh);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--clr-primary-600);
+            opacity: 0.4;
+            &:empty {
+                display: none;
+            }
+        }
         .play-top, .play-more {
             display: none;
             position: fixed;

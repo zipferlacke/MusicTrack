@@ -75,9 +75,6 @@
                     & > *{display:none}
                     &[data-active="play"] .playstart{display:flex}
                     &[data-active="pause"] .playpause{display:flex}
-                    &[data-active="3"] .play3 {display:flex; background-color:var(--clr-danger-400)}
-                    &[data-active="2"] .play2 {display:flex; background-color:var(--clr-danger-400)}
-                    &[data-active="1"] .play1 {display:flex; background-color:var(--clr-danger-400)}
                 }
 
                 &:has([data-state="edit"]){
@@ -88,6 +85,29 @@
                 }
                 div{gap:0.5rem}
 
+                .mode-switch{
+                    gap: 0.25rem;
+                    padding: 0.25rem;
+                    border-radius: 1.5rem;
+                    background-color: var(--clr-neutral-200);
+                    button{
+                        display: flex;
+                        align-items: center;
+                        gap: 0.375rem;
+                        height: 2.25rem;
+                        padding-inline: 0.875rem;
+                        border: none;
+                        border-radius: 1.25rem;
+                        background-color: transparent;
+                        color: var(--text-color);
+                        font: inherit;
+                        white-space: nowrap;
+                        cursor: pointer;
+                        &[aria-checked="true"]{background-color: var(--clr-primary-500); font-weight: 600;}
+                    }
+                    /* In einer Session spielen alle im selben Rhythmus */
+                    body[data-jam] &{display: none;}
+                }
                 #sheet_section{
                     white-space: nowrap;
                     &[data-limited]{background-color: var(--clr-primary-500);}

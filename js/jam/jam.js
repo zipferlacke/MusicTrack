@@ -201,7 +201,7 @@ export class Jam{
 
     start(){
         if(!this.#room.current) return this.#choose();
-        this.#room.start(this.#engine.beat);
+        this.#room.start(this.#engine.countIn*this.#engine.beat);
     }
 
     stop(){

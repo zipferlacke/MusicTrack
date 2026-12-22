@@ -38,12 +38,14 @@
                 <div id="playstack" data-active="start">
                     <button class="playstart button" data-shape="square"><span class="msr">play_arrow</span></button>
                     <button class="playpause button" data-shape="square"><span class="msr">pause</span></button>
-                    <button class="play3 button" data-shape="square"><span class="msr">counter_3</span></button>
-                    <button class="play2 button" data-shape="square"><span class="msr">counter_2</span></button>
-                    <button class="play1 button" data-shape="square"><span class="msr">counter_1</span></button>
                 </div>
                 <button class="playstop button" data-shape="square"><span class="msr">stop</span></button>
                 <button class="playVolume button" data-shape="square" data-active="mute"><span class="msr"></span></button>
+            </div>
+
+            <div class="mode-switch" role="radiogroup" aria-label="Art zu üben">
+                <button role="radio" data-mode="normal" title="Die Zeit läuft: einen Takt vorzählen, dann im Rhythmus mitspielen"><span class="msr">timer</span>Im Rhythmus</button>
+                <button role="radio" data-mode="learn" title="Es geht erst weiter, wenn du den Ton triffst"><span class="msr">hourglass_top</span>Wartet auf dich</button>
             </div>
 
             <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm">BPM</label>            
@@ -68,6 +70,7 @@
 		import {MusicEngine} from "./js/music_engine.js";
         import {initSection} from "./js/section.js";
         import {PageView} from "./js/page_view.js";
+        import {initMode} from "./js/mode.js";
         import {initInkTools} from "./js/ink_tools.js";
         import {initPractice} from "./js/practice.js";
         import {Jam} from "./js/jam/jam.js";
@@ -113,6 +116,7 @@
                 const pageView = new PageView(musicEngine, db_helper, document.querySelector(".notes"), document.querySelector("#playView"));
                 initSection(musicEngine, pageView, document.querySelector("#sheet_section"));
 
+                initMode(musicEngine, document.querySelector(".mode-switch"));
                 const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
                 for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
                 initPractice(musicEngine, document.querySelector("#practice"));

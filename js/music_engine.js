@@ -391,6 +391,17 @@ export class MusicEngine extends EventTarget{
      * Im Lernmodus wartet jeder auf seinen Ton. Das geht nicht, wenn alle zusammen spielen.
      * @returns {boolean}
      */
+    /**
+     * Wechselt zwischen „im Rhythmus“ und „wartet auf dich“
+     * @param {"normal"|"learn"} mode learn = es geht erst weiter, wenn der Ton stimmt
+     */
+    async setMode(mode){
+        if(this.#isPlaying) return;
+        this.sheetData.options.mode = mode;
+        this.dispatchEvent(new CustomEvent("mode", {detail:mode}));
+        await this.db_helper.setSheetOptions(this.sheetData.sheetId, this.sheetData.options);
+    }
+
     #isLearning(){
         return this.sheetData.options.mode == "learn" && !this.options.together;
     }
@@ -427,7 +438,7 @@ export class MusicEngine extends EventTarget{
             this.#limitToSection();
         }
         this.#setState("running");
-        this.sheetData.htmlElm.sheetPlayStack.dataset.active = "3";
+        this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
 
         if(this.options.analyse) {
             try{
@@ -461,24 +472,22 @@ export class MusicEngine extends EventTarget{
 
         // Alle Zeitpunkte hängen am Start. So summieren sich kleine Verzögerungen nicht auf
         // und bei der gemeinsamen Probe bleiben alle Geräte zusammen.
-        this.#nextStepAt = startAt ?? performance.now() + 3*beat;
+        const total = this.countIn;
+        this.#nextStepAt = startAt ?? performance.now() + total*beat;
         const late = performance.now() - this.#nextStepAt;
         if(late > 0) this.#skipTime(late);
 
         const countdown = (number) => {
             if(this.options.state != "running") return;
-            if(number < 1) {
-                this.sheetData.htmlElm.sheetPlayStack.dataset.active = "pause";
-                this.step();
-                return;
-            };
-            this.sheetData.htmlElm.sheetPlayStack.dataset.active = number;
+            // Wie beim Dirigieren aufwärts: 1, 2, 3, 4
+            this.dispatchEvent(new CustomEvent("count", {detail:number < 1 || total < 2 ? null : total - number + 1}));
+            if(number < 1) return this.step();
             if(countTone) this.playSound(countTone.staff, countTone.pitch, beat);
             this.#schedule(()=>countdown(number-1), this.#nextStepAt - (number-1)*beat);
         }
 
         // Bei wenig Zeit bis zum Start nur noch die restlichen Schläge zählen
-        const beatsLeft = Math.min(3, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
+        const beatsLeft = Math.min(total, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
         this.#schedule(()=>countdown(beatsLeft), this.#nextStepAt - beatsLeft*beat);
     }
 
@@ -490,6 +499,16 @@ export class MusicEngine extends EventTarget{
         // Beim gemeinsamen Spielen zählen alle gleich, egal welche Stimme sie üben
         const instruments = this.options.together ? this.sheetData.instruments : this.sheetData.instruments.filter(({analyse}) => analyse);
         return 60000/(this.sheetData.options.bpm * (instruments.at(-1)?.rhythm[1] ?? 4)/4);
+    }
+
+    /**
+     * Schläge zum Vorzählen: ein ganzer Takt. Wartet das Stück auf den Ton, reicht einer.
+     * @returns {number}
+     */
+    get countIn(){
+        if(this.#isLearning()) return 1;
+        const instruments = this.options.together ? this.sheetData.instruments : this.sheetData.instruments.filter(({analyse}) => analyse);
+        return Math.min(Math.max(Number(instruments.at(-1)?.rhythm[0]) || 4, 2), 12);
     }
 
     /**
@@ -1087,10 +1106,6 @@ export class MusicEngine extends EventTarget{
                 <h3 class="heading-3">Ansicht</h3>
                 <select id="sheet_view" name="view"><option value="auto">automatisch</option><option value="pages">Seiten zum Blättern</option><option value="line">Durchlaufende Zeile</option></select>
             </label>
-            <label for="sheet_mode">
-                <h3 class="heading-3">Spielmodus</h3>
-                <select id="sheet_mode" name="mode"><option value="normal">Normal</option><option value="learn">Lernen</option></select>
-            </label>
             <div class="settings_group">
                 <h2 class="heading-2">Weiteres</h2>
                 <label for="sheet_skipRest_method">
@@ -1130,7 +1145,6 @@ export class MusicEngine extends EventTarget{
             </div>
         `;
         const onInsertFunc = () =>{
-            document.querySelector('#sheet_mode').value = this.sheetData.options.mode;
             document.querySelector('#sheet_view').value = getView();
             document.querySelector('#sheet_noteanalyse_method').value = this.sheetData.options.noteAnalyse;
             document.querySelector('#sheet_skipRest_method').value = this.sheetData.options.skipRest;
@@ -1146,9 +1160,6 @@ export class MusicEngine extends EventTarget{
             
             selctpicker.create(document.querySelector("#sheet_view"), {
                 title:"Ansicht wählen",
-            });
-            selctpicker.create(document.querySelector("#sheet_mode"), {
-                title:"Abspiel Modus wählen ",
             });
             selctpicker.create(document.querySelector("#sheet_noteanalyse_method"), {
                 title:"Tonanalyse",
@@ -1196,7 +1207,6 @@ export class MusicEngine extends EventTarget{
             setTuning(data.tuning);
             setView(data.view);
             this.dispatchEvent(new CustomEvent("view"));
-            this.sheetData.options.mode = data.mode;
             this.sheetData.options.skipRest = data.skipRest;
             this.sheetData.options.noteAnalyse = data.noteAnalyse;
             this.sheetData.options.showNoteNames = data.showNoteNames? data.showNoteNames.map(Number):[];
