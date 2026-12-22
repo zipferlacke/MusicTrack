@@ -1,4 +1,7 @@
 import {t} from "../i18n.js";
+
+const LOGO = new URL("../../appdata/mTrack-192.png", import.meta.url).href;
+
 /**
  * QR-Codes anzeigen und mit der Kamera lesen
  */
@@ -6,15 +9,16 @@ import {t} from "../i18n.js";
 /**
  * @param {HTMLElement} elm
  * @param {string} content
+ * @param {{logo?:boolean}} [param2] Logo in der Mitte. Bei langen Inhalten weglassen, die sind so schon schwer zu lesen.
  */
-export async function showQr(elm, content){
+export async function showQr(elm, content, {logo=false}={}){
     elm.replaceChildren();
     elm.dataset.content = content;
     try{
         const {default:QRCodes} = await import("../../libs/wuefl-libs/qrcode/qrcode-min.js");
         // qrcode-min.js liest „obj“ statt „qrcodeObj“. Kann weg, sobald das in den wuefl-libs behoben ist.
         globalThis.obj = elm;
-        QRCodes([elm]);
+        QRCodes([elm], logo ? LOGO : undefined);
     }catch(error){
         console.warn("QR-Code nicht verfügbar:", error);
         elm.textContent = t("jam.no_qr");

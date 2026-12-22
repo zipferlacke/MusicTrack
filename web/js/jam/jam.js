@@ -300,6 +300,8 @@ export class Jam{
         if(starts){
             this.#playId = state.play.id;
             this.#hideHome();
+            // Das Session-Fenster stünde sonst vor den Noten
+            this.#dialog?.close();
             engine.start({startAt:this.#room.toLocal(state.play.startAt), at:state.play.at});
         }else if(!state.play.running && engine.position !== state.play.at) await engine.seek(state.play.at);
     }
@@ -451,12 +453,15 @@ export class Jam{
         await userDialog({
             title:escapeHtml(this.#room.state.title || t("jam.session")),
             content:`
-                <div class="jam-invite">
-                    ${code ? `<div class="jam-qr"></div><strong>${code}</strong>` : `<p>${isHost ? t("jam.offline_host") : t("jam.offline_guest")}</p>`}
+                <div class="jam-invite jam-session">
+                    ${code ? `<div class="jam-qr"></div>` : ""}
+                    <div class="jam-info">
+                    ${code ? `<strong>${code}</strong>` : `<p>${isHost ? t("jam.offline_host") : t("jam.offline_guest")}</p>`}
                     <p class="jam-count" role="status"></p>
                     <div class="jam-session-actions">
                         ${!code && isHost ? `<button type="button" class="button" data-next="pair"><span class="msr">qr_code_2</span>${t("jam.pair")}</button>` : ""}
                         <button type="button" class="button" data-next="leave"><span class="msr">logout</span>${isHost ? t("jam.end_title") : t("jam.leave_title")}</button>
+                    </div>
                     </div>
                 </div>`,
             confirmText:t("common.done"),
@@ -466,7 +471,7 @@ export class Jam{
                 this.#dialog = {show:() => {
                     const {members} = this.#room.state;
                     dialog.querySelector(".jam-count").textContent = t("jam.present", {n:members.length, names:members.map(({name}) => name).join(", ")});
-                }};
+                }, close:() => dialog.querySelector(".dialog_submit").click()};
                 this.#dialog.show();
                 // Mit Escape geschlossen, das meldet userDialog nicht
                 dialog.addEventListener("close", () => {this.#dialog = null});
@@ -476,7 +481,7 @@ export class Jam{
                     next = button.dataset.next;
                     dialog.querySelector(".dialog_submit").click();
                 });
-                if(code) showQr(dialog.querySelector(".jam-qr"), new URL(`app.html?probe=${code}`, location.href).href);
+                if(code) showQr(dialog.querySelector(".jam-qr"), new URL(`app.html?probe=${code}`, location.href).href, {logo:true});
             }
         });
         this.#dialog = null;

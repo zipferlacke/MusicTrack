@@ -484,7 +484,7 @@
       "play": {
         "title": "Spill av og spill med",
         "short": "Velg instrument, la appen lytte, samle poeng",
-        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg."
+        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene."
       },
       "modes": {
         "title": "De tre øvemåtene",

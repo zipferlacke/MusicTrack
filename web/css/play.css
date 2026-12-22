@@ -432,7 +432,11 @@
         #playView .play-turn {
             visibility: hidden;
         }
-        /* Ein Tipp auf die Noten holt die Leiste nach vorn, dieselbe wie vor dem Start */
+        /* Beim Spielen ist nur der aktuelle Takt hinterlegt */
+        .notes g.measure.chosen:not(.now)>.bg_measure {
+            fill: transparent;
+        }
+        /* Ein Doppeltipp holt die Leiste nach vorn, dieselbe wie vor dem Start */
         .controll {
             display: none !important;
         }
@@ -603,7 +607,7 @@
                 gap: 0.5rem;
             }
         }
-        /* Ein Tipp neben die Noten schafft Platz */
+        /* Ein Doppeltipp schafft Platz */
         &[data-focus] {
             &>header, #jamPanel, #concertBar, .controll, #practice, .app_content #practice {
                 display: none !important;
@@ -612,6 +616,8 @@
     }
     .notes {
         position: relative;
+        user-select: none;
+        -webkit-user-select: none;
         .bg_measure {
             fill: transparent;
             stroke: none !important;

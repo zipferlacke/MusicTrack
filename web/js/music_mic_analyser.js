@@ -4,6 +4,8 @@
  * @version 1.0
  */
 export class MicAnalyser {
+    /** Zählt mit, welches Einschalten gerade gilt */
+    run = 0;
  
     /**
      * @typedef {object} Options
@@ -62,25 +64,37 @@ export class MicAnalyser {
      * Microphone Spur wird eingehangen
      * @param {{echoCancellation?:boolean}} [param0] Echo-Filter nur einschalten, wenn die App selbst vorspielt
      */
+    /**
+     * @returns {Promise<boolean>} false = in der Zwischenzeit wieder ausgeschaltet
+     */
     async startListinig({echoCancellation=false}={}){
+        const run = ++this.run;
         // Mikrophone Stream erstellt und fertig gemacht
         if (this.audioCTX.state === 'suspended' || this.audioCTX.state === 'interrupted') {
             await this.audioCTX.resume();
         }
-        this.rawStream = await navigator.mediaDevices.getUserMedia({
+        const stream = await navigator.mediaDevices.getUserMedia({
             // Die Sprachfilter vom Browser verfälschen Instrumententöne
             audio: { echoCancellation, noiseSuppression: false, autoGainControl: false }
         });
+        // Bis jemand die Freigabe bestätigt, kann das Stück schon wieder gestoppt sein
+        if(run !== this.run){
+            stream.getTracks().forEach(track => track.stop());
+            return false;
+        }
+        this.rawStream = stream;
         this.micSource = this.audioCTX.createMediaStreamSource(this.rawStream);
         
         // 2. Verbinde die Nodes (Processor ist bereits für onaudioprocess konfiguriert)
         this.micSource.connect(this.micAnalyser);
+        return true;
     }
 
     /**
      * Microphone Spur wird ausgekoppelt
      */
     async stopListinig(){
+        this.run++;
         if(this.intervallID){
             clearInterval(this.intervallID); this.intervallID = null;
         }

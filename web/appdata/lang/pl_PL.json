@@ -494,7 +494,7 @@
       "play": {
         "title": "Odtwarzanie i granie",
         "short": "Wybierz instrument, graj i zbieraj punkty",
-        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki."
+        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut."
       },
       "modes": {
         "title": "Trzy sposoby ćwiczenia",

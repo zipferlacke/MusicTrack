@@ -484,7 +484,7 @@
       "play": {
         "title": "Abspielen und mitspielen",
         "short": "Instrument wählen, zuhören lassen, Punkte sammeln",
-        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt."
+        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße."
       },
       "modes": {
         "title": "Die drei Arten zu üben",

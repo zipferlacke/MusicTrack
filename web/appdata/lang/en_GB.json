@@ -484,7 +484,7 @@
       "play": {
         "title": "Press play and play along",
         "short": "Choose your instrument, let the app listen, score points",
-        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you."
+        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music."
       },
       "modes": {
         "title": "The three ways to practise",

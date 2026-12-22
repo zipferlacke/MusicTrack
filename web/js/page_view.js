@@ -7,7 +7,10 @@ import {escapeHtml} from "./utils.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const VIEW_KEY = "musictrack-view";
-/** So lange bleiben die Leisten nach einem Tipp beim Spielen stehen */
+/** Zwei Tipps in dieser Zeit und Nähe zählen als Doppeltipp */
+const DOUBLE_MS = 350;
+const DOUBLE_PX = 30;
+/** So lange bleiben die Leisten beim Spielen stehen */
 const OPEN_MS = 4000;
 const SWIPE_PX = 50;
 /** Rand über und unter einer Notenzeile in px */
@@ -143,6 +146,7 @@ export class PageView{
         controls.querySelector("#sheet_restart").addEventListener("click", () => this.#restart());
         // Solange jemand die Leiste benutzt, bleibt sie beim Spielen stehen
         controls.addEventListener("click", () => {if(this.#isPlaying) this.#open(true, this.#engine.options.state != "paused")});
+        this.#initDoubleTap();
         this.#initNotes();
         this.#initStrip();
         const resize = new ResizeObserver(() => this.#layout());
@@ -890,17 +894,33 @@ export class PageView{
         }
     }
 
+    /** Doppeltipp irgendwo auf den Bildschirm: Leisten ein- und ausblenden. Vor allen anderen, damit der zweite Tipp sonst nichts auslöst. */
+    #initDoubleTap(){
+        let last = null;
+        document.addEventListener("click", (e) => {
+            const {state} = this.#engine.options;
+            if(state == "edit" || e.target.closest("button, a, input, select, label, dialog, .section-handle, #inkTools, #playView, [popover]")){
+                last = null;
+                return;
+            }
+            const isDouble = last && e.timeStamp - last.time < DOUBLE_MS && Math.hypot(e.clientX - last.x, e.clientY - last.y) < DOUBLE_PX;
+            last = isDouble ? null : {time:e.timeStamp, x:e.clientX, y:e.clientY};
+            if(!isDouble) return;
+            e.stopPropagation();
+            if(this.#isPlaying) this.#open(!this.#elm.hasAttribute("data-open"), state != "paused");
+            else if(this.#isPaged) document.body.toggleAttribute("data-focus");
+        }, {capture:true});
+    }
+
     #initNotes(){
         this.#notes.addEventListener("click", (e) => {
             const {state} = this.#engine.options;
-            if(state == "running" || state == "waiting") this.#open(!this.#elm.hasAttribute("data-open"));
-            else if((state == "idle" || state == "paused") && e.target.closest(".note, .rest")){
+            if((state == "idle" || state == "paused") && e.target.closest(".note, .rest")){
                 // Ein Tipp auf eine Note setzt den Zeiger auf ihren Takt, die Engine spielt sie kurz an
                 const {from, to} = this.#range;
                 const index = this.#indexOf.get(e.target.closest("g.measure")?.id);
                 if(index >= from && index <= to) this.#player().seek(index);
             }
-            else if(state == "idle" && this.#isPaged && !this.#draft && !e.target.closest(".note")) document.body.toggleAttribute("data-focus");
         }, {capture:true});
 
         let isWaiting = false;

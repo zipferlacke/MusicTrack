@@ -462,23 +462,15 @@ export class MusicEngine extends EventTarget{
         this.#setState("running");
 
         if(this.options.analyse && !this.#isListening) {
-            try{
-                await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
-            }catch(error){
-                console.warn("Mikrofon nicht verfügbar:", error);
-                showBanner(t("play.no_microphone"), "warning", 5000);
-            }
+            const listening = this.#listen();
+            // In der gemeinsamen Probe geht es für alle zur selben Zeit los. Wer das Mikrofon noch nicht erlaubt hat,
+            // spielt trotzdem mit und wird bewertet, sobald es an ist.
+            if(!this.options.together) await listening;
             // Während der Mikrofon-Abfrage gestoppt
             if(this.options.state != "running"){
-                await this.micAnalyser.stopListinig();
                 this.#showLoadingAnimation(false);
                 return;
             }
-            clearInterval(this.sheetData.intervallAnalyse);
-            this.sheetData.intervallAnalyse = setInterval(
-                ()=>{this.#processActiveNotes()},
-                this.options.listinigQualityMs
-            ); 
         }
         const notesAtTime = this.musicData.timestamps[this.options.playIndex];
 
@@ -510,6 +502,19 @@ export class MusicEngine extends EventTarget{
         // Bei wenig Zeit bis zum Start nur noch die restlichen Schläge zählen
         const beatsLeft = Math.min(total, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
         this.#schedule(()=>countdown(beatsLeft), this.#nextStepAt - beatsLeft*beat);
+    }
+
+    /** Schaltet das Mikrofon ein und wertet ab dann die laufenden Noten aus */
+    async #listen(){
+        try{
+            if(!await this.micAnalyser.startListinig({echoCancellation:this.options.sound})) return;
+        }catch(error){
+            console.warn("Mikrofon nicht verfügbar:", error);
+            showBanner(t("play.no_microphone"), "warning", 5000);
+        }
+        if(!["running", "waiting"].includes(this.options.state)) return await this.micAnalyser.stopListinig();
+        clearInterval(this.sheetData.intervallAnalyse);
+        this.sheetData.intervallAnalyse = setInterval(() => {this.#processActiveNotes()}, this.options.listinigQualityMs);
     }
 
     /**

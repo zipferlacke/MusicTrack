@@ -195,7 +195,7 @@
         .jam-qr {
             /* Heller Rand gehört zum QR-Code, sonst finden ihn manche Kameras nicht */
             box-sizing: border-box;
-            width: min(22rem, 100%, 50dvh);
+            width: min(20rem, 100%, 50dvh);
             padding: 0.75rem;
             border-radius: 1rem;
             background-color: white;
@@ -205,6 +205,26 @@
                 height: 100%;
             }
         }
+        /* Quer steht alles neben dem QR-Code, dann passt es ohne Scrollen */
+        &.jam-session {
+            gap: 1rem 2rem;
+            @media screen and (min-width: 700px) {
+                grid-template-columns: auto minmax(0, 1fr);
+                align-items: center;
+                .jam-qr {
+                    width: min(20rem, 40vw, 100dvh - 17rem);
+                }
+                .jam-info:only-child {
+                    grid-column: 1/-1;
+                }
+            }
+        }
+        .jam-info {
+            display: grid;
+            justify-items: center;
+            gap: 0.75rem;
+            overflow-wrap: anywhere;
+        }
         .jam-session-actions {
             display: flex;
             flex-wrap: wrap;
@@ -212,7 +232,7 @@
             gap: 0.5rem;
             margin-top: 0.5rem;
             .button {
-                height: 2.75rem;
+                height: var(--input-height);
             }
         }
         strong {
