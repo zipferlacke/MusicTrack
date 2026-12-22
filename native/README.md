@@ -9,19 +9,17 @@ Eine dünne Hülle mit [Tauri](https://tauri.app). Sie zeigt immer `https://app.
 ## Was die App mehr kann als der Browser
 | Funktion | Windows / Linux | Android |
 |---|---|---|
-| Probe über Bluetooth eröffnen | ja | ja |
-| Probe über Bluetooth beitreten | ja | ja |
 | Cloud direkt lesen, ohne `api/webdav.php` | ja | ja |
 | Stück teilen | speichert in Downloads | Teilen-Menü mit Quick Share |
 | Geteilte Noten annehmen | – | ja |
 
-Der Browser kann einer Bluetooth-Probe nur beitreten, und das nur mit Chrome oder Edge. Auf iPhone und iPad geht
-Bluetooth im Browser nicht, dort hilft die Probe über das Internet.
+Die gemeinsame Probe läuft in der App wie im Browser. Ausnahme ist Linux: WebKitGTK ist dort meist ohne WebRTC gebaut,
+dann geht die Probe nur über das Internet. Für die direkte Verbindung im WLAN dort Chrome oder Firefox nehmen.
 
 ## Aufbau
 - `start/` Startseite, leitet auf die Webseite weiter
-- `src-tauri/` Fenster und Mikrofon-Freigabe
-- `plugin/` Bluetooth, Cloud und Teilen: Rust für den PC, Kotlin unter `plugin/android` für Android
+- `src-tauri/` Fenster und Freigabe von Mikrofon und Kamera
+- `plugin/` Cloud und Teilen: Rust für den PC, Kotlin unter `plugin/android` für Android
 
 Nur die eigene Webseite darf das Plugin benutzen, siehe `src-tauri/capabilities/website.json`.
 

@@ -6,11 +6,4 @@ permissions = [
     "allow-webdav",
     "allow-share-file",
     "allow-take-shared",
-    "allow-host-start",
-    "allow-host-send",
-    "allow-scan-start",
-    "allow-scan-stop",
-    "allow-client-connect",
-    "allow-client-send",
-    "allow-bluetooth-stop",
 ]

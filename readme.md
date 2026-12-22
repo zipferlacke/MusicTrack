@@ -26,7 +26,7 @@ Oder die Android App [MusicTrack](https://play.google.com/store/apps/details?id=
 
 ## Native App (PC und Android)
 Unter `native/` liegt eine Hülle mit Tauri. Sie lädt immer die Webseite, ein Update der Webseite ist also auch ein
-Update der App. Dazu kommen Bluetooth-Proben, direkter Cloud-Zugriff und das Teilen-Menü. Mehr in [native/README.md](native/README.md).
+Update der App. Dazu kommen direkter Cloud-Zugriff und das Teilen-Menü. Mehr in [native/README.md](native/README.md).
 
 ## Gemeinsame Probe
 Einer eröffnet, die anderen geben den Code ein oder scannen den QR-Code. Das geht in jedem aktuellen Browser, auch auf

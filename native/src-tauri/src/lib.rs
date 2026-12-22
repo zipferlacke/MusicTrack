@@ -1,5 +1,5 @@
 //! Hülle um die Webseite. Alles Sichtbare kommt von dort, hier stehen nur
-//! Fenster, Mikrofon-Freigabe und das Plugin für Bluetooth, Cloud und Teilen.
+//! Fenster, Freigabe von Mikrofon und Kamera und das Plugin für Cloud und Teilen.
 
 use tauri::{Url, WebviewUrl, WebviewWindowBuilder};
 
@@ -42,7 +42,7 @@ pub fn run() {
             let window = window.build()?;
 
             #[cfg(target_os = "linux")]
-            allow_microphone(&window)?;
+            allow_media(&window)?;
             let _ = window;
             Ok(())
         })
@@ -50,12 +50,11 @@ pub fn run() {
         .expect("MusicTrack konnte nicht gestartet werden");
 }
 
-/// WebKitGTK fragt nicht selbst nach, sondern lehnt das Mikrofon ohne diese Antwort ab.
+/// WebKitGTK fragt nicht selbst nach, sondern lehnt Mikrofon und Kamera ohne diese Antwort ab.
 #[cfg(target_os = "linux")]
-fn allow_microphone(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+fn allow_media(window: &tauri::WebviewWindow) -> tauri::Result<()> {
     use webkit2gtk::{
-        glib::prelude::Cast, PermissionRequestExt, SettingsExt, UserMediaPermissionRequest,
-        UserMediaPermissionRequestExt, WebViewExt,
+        glib::prelude::ObjectExt, PermissionRequestExt, SettingsExt, UserMediaPermissionRequest, WebViewExt,
     };
     window.with_webview(|webview| {
         let view = webview.inner();
@@ -67,13 +66,11 @@ fn allow_microphone(window: &tauri::WebviewWindow) -> tauri::Result<()> {
                 .uri()
                 .and_then(|uri| Url::parse(&uri).ok())
                 .is_some_and(|url| is_own_page(&url));
-            match request.downcast_ref::<UserMediaPermissionRequest>() {
-                Some(media) if own && media.is_for_audio_device() && !media.is_for_video_device() => {
-                    media.allow();
-                    true
-                }
-                _ => false,
+            let allowed = own && request.is::<UserMediaPermissionRequest>();
+            if allowed {
+                request.allow();
             }
+            allowed
         });
     })
 }

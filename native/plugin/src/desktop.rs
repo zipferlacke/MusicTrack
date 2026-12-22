@@ -5,8 +5,6 @@ use tauri::{AppHandle, Manager, Runtime};
 
 use crate::{Error, Result};
 
-pub mod bluetooth;
-
 /// Freier Dateiname im Ordner, nur der reine Name zählt
 fn free_path(folder: &Path, name: &str) -> Result<PathBuf> {
     let name = Path::new(name)

@@ -20,8 +20,8 @@
     "shortDescription": "Noten spielen, live sehen, was sitzt",
     "publisher": "wuefl",
     "linux": {
-      "rpm": { "release": "1", "depends": ["bluez"] },
-      "deb": { "section": "sound", "depends": ["bluez"] }
+      "rpm": { "release": "1" },
+      "deb": { "section": "sound" }
     },
     "android": { "minSdkVersion": 26 },
     "icon": [
