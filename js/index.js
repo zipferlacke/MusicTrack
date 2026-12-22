@@ -127,11 +127,12 @@ const folderLink = (folderId) => folderId === null ? "#" : `#folder=${folderId}`
 
 /**
  * @param {object} sheet
- * @param {{showFolder?:boolean}} [param1] Ordner statt Dateiname anzeigen (Suche, Zuletzt genutzt)
+ * @param {{showFolder?:boolean, showTags?:boolean}} [param1] Ordner statt Dateiname anzeigen (Suche, Zuletzt genutzt),
+ * Konzert-Tags anzeigen (nicht bei Zuletzt genutzt, das spart Platz)
  */
-function sheetHtml(sheet, {showFolder=false}={}){
+function sheetHtml(sheet, {showFolder=false, showTags=true}={}){
     const composer = sheet.composer && sheet.composer != "Unbekannt" ? sheet.composer : null;
-    const tags = library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
+    const tags = showTags && library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
     const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
     return `
         <article class="file" data-id="${sheet.id}" draggable="true">
@@ -190,8 +191,8 @@ function showLibrary(){
     // Zuletzt genutzt: drei immer sichtbar, die nächsten zehn aufklappbar
     const recent = [...library.sheets].sort((a, b) => b.lastUsed - a.lastUsed);
     const [visible, more] = elm.recent.querySelectorAll(".sheets");
-    visible.innerHTML = recent.slice(0, RECENT_VISIBLE).map(sheet => sheetHtml(sheet, {showFolder:true})).join("");
-    more.innerHTML = recent.slice(RECENT_VISIBLE, RECENT_VISIBLE + RECENT_MORE).map(sheet => sheetHtml(sheet, {showFolder:true})).join("");
+    visible.innerHTML = recent.slice(0, RECENT_VISIBLE).map(sheet => sheetHtml(sheet, {showFolder:true, showTags:false})).join("");
+    more.innerHTML = recent.slice(RECENT_VISIBLE, RECENT_VISIBLE + RECENT_MORE).map(sheet => sheetHtml(sheet, {showFolder:true, showTags:false})).join("");
     elm.recent.hidden = recent.length == 0;
     elm.recent.querySelector("details").hidden = recent.length <= RECENT_VISIBLE;
 
