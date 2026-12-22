@@ -1,4 +1,6 @@
 const APP_VERSION = 'v1.1.0';
+/** Beim Entwickeln immer die neuen Dateien, der Cache dient nur noch ohne Netz */
+const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json"];
 
 // Alles, was die App ohne Netz braucht (Probe ohne Internet, native App).
@@ -179,7 +181,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    const tryNetwork = networkFirst.some(path => event.request.url.includes(path));
+    const tryNetwork = IS_LOCAL || networkFirst.some(path => event.request.url.includes(path));
     
 	event.respondWith((async () => {
         let cachedResponse;

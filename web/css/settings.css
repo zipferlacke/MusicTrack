@@ -76,7 +76,7 @@
         }
         label {
             position: relative;
-            flex: 0 1 2.25rem;
+            flex: 0 1 1.75rem;
             aspect-ratio: 1;
             border-radius: 50%;
             background-color: var(--swatch);
@@ -113,7 +113,7 @@
             position: relative;
             display: grid;
             place-items: center;
-            min-height: 2rem;
+            min-height: 1.75rem;
             border-radius: 1.5rem;
             cursor: pointer;
             &:has(:checked) {
