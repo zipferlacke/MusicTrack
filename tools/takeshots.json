@@ -14,13 +14,35 @@
       1200,
       630,
       1
+    ],
+    "feature": [
+      1024,
+      500,
+      1
     ]
+  },
+  "languages": {
+    "de-DE": "de_DE",
+    "en-GB": "en_GB",
+    "da-DK": "da_DK",
+    "fr-FR": "fr_FR",
+    "no-NO": "nb_NO",
+    "pl-PL": "pl_PL",
+    "sv-SE": "sv_SE"
   },
   "offline": true,
   "shots": [],
   "brand": {
     "name": "MusicTrack",
-    "claim": "Noten lesen, spielen, besser werden.\n\nMusicTrack hört mit und zeigt dir live, welcher Ton sitzt – lokal auf deinem Gerät, ohne Konto.",
+    "claim": {
+      "de-DE": "Noten lesen, spielen, besser werden.\n\nMusicTrack hört mit und zeigt dir live, welcher Ton sitzt – lokal auf deinem Gerät, ohne Konto.",
+      "en-GB": "Read music, play, get better.\n\nMusicTrack listens and shows you live which notes are right – locally on your device, no account.",
+      "da-DK": "Læs noder, spil, bliv bedre.\n\nMusicTrack lytter med og viser dig live, hvilke toner der sidder – lokalt på din enhed, uden konto.",
+      "fr-FR": "Lire, jouer, progresser.\n\nMusicTrack t'écoute et te montre en direct les notes justes – en local sur ton appareil, sans compte.",
+      "no-NO": "Les noter, spill, bli bedre.\n\nMusicTrack lytter og viser deg live hvilke toner som sitter – lokalt på enheten din, uten konto.",
+      "pl-PL": "Czytaj nuty, graj, rób postępy.\n\nMusicTrack słucha i na bieżąco pokazuje, które dźwięki są czyste – lokalnie na Twoim urządzeniu, bez konta.",
+      "sv-SE": "Läs noter, spela, bli bättre.\n\nMusicTrack lyssnar och visar dig live vilka toner som sitter – lokalt på din enhet, utan konto."
+    },
     "logo": "../web/appdata/mTrack-512.png",
     "colors": {
       "from": "#4a9ee0",
@@ -31,7 +53,7 @@
   },
   "compose": [
     {
-      "out": "../web/appdata/werbung/handy-1-titel.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/1-titel.png",
       "formats": [
         "promo-narrow"
       ],
@@ -67,7 +89,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/handy-2-live.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/2-live.png",
       "formats": [
         "promo-narrow"
       ],
@@ -85,19 +107,43 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Live-Bewertung",
+              "text": {
+                "de-DE": "Live-Bewertung",
+                "en-GB": "Live feedback",
+                "da-DK": "Live-vurdering",
+                "fr-FR": "Évaluation en direct",
+                "no-NO": "Live-vurdering",
+                "pl-PL": "Ocena na żywo",
+                "sv-SE": "Livebedömning"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Spiel – und sieh,\nwas sitzt",
+              "text": {
+                "de-DE": "Spiel – und sieh,\nwas sitzt",
+                "en-GB": "Play – and see\nwhat's right",
+                "da-DK": "Spil – og se,\nhvad der sidder",
+                "fr-FR": "Joue – et vois\nce qui est juste",
+                "no-NO": "Spill – og se\nhva som sitter",
+                "pl-PL": "Graj – i zobacz,\nco wychodzi",
+                "sv-SE": "Spela – och se\nvad som sitter"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
+              "text": {
+                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
+                "en-GB": "MusicTrack listens through the microphone and colours every note: green for a hit, yellow for close.",
+                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node: grøn for ramt, gul for lige ved siden af.",
+                "fr-FR": "MusicTrack écoute par le micro et colore chaque note : vert si elle est juste, jaune si c'est presque.",
+                "no-NO": "MusicTrack lytter via mikrofonen og farger hver note: grønn for treff, gul for nesten.",
+                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę: zielony – trafione, żółty – blisko.",
+                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not: grönt för träff, gult för nästan."
+              },
               "size": 3.8
             }
           ]
@@ -114,7 +160,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/handy-3-noten.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/3-noten.png",
       "formats": [
         "promo-narrow"
       ],
@@ -132,19 +178,43 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Deine Noten",
+              "text": {
+                "de-DE": "Deine Noten",
+                "en-GB": "Your music",
+                "da-DK": "Dine noder",
+                "fr-FR": "Tes partitions",
+                "no-NO": "Dine noter",
+                "pl-PL": "Twoje nuty",
+                "sv-SE": "Dina noter"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Vom Etüdchen\nbis Mozart",
+              "text": {
+                "de-DE": "Vom Etüdchen\nbis Mozart",
+                "en-GB": "From études\nto Mozart",
+                "da-DK": "Fra etuder\ntil Mozart",
+                "fr-FR": "Des études\nà Mozart",
+                "no-NO": "Fra etyder\ntil Mozart",
+                "pl-PL": "Od etiudy\npo Mozarta",
+                "sv-SE": "Från etyder\ntill Mozart"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
+              "text": {
+                "de-DE": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
+                "en-GB": "Clear notation for every piece, even in several parts: show and hide instruments, transpose, write notes above the music.",
+                "da-DK": "Tydelig nodeskrift til hvert stykke, også flerstemmigt: vis og skjul instrumenter, transponér, skriv bemærkninger over noderne.",
+                "fr-FR": "Une notation claire pour chaque morceau, même à plusieurs voix : afficher ou masquer des instruments, transposer, annoter la partition.",
+                "no-NO": "Tydelig notasjon for hvert stykke, også flerstemmig: vis og skjul instrumenter, transponer, skriv merknader over notene.",
+                "pl-PL": "Czytelny zapis każdego utworu, także wielogłosowego: pokazuj i ukrywaj instrumenty, transponuj, dopisuj uwagi nad nutami.",
+                "sv-SE": "Tydlig notskrift för varje stycke, även flerstämmigt: visa och dölj instrument, transponera, skriv anteckningar ovanför noterna."
+              },
               "size": 3.8
             }
           ]
@@ -161,7 +231,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/handy-4-fortschritt.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/4-fortschritt.png",
       "formats": [
         "promo-narrow"
       ],
@@ -179,19 +249,43 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Fortschritt",
+              "text": {
+                "de-DE": "Fortschritt",
+                "en-GB": "Progress",
+                "da-DK": "Fremskridt",
+                "fr-FR": "Progrès",
+                "no-NO": "Fremgang",
+                "pl-PL": "Postępy",
+                "sv-SE": "Framsteg"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Jedes Stück\nmit Punkten",
+              "text": {
+                "de-DE": "Jedes Stück\nmit Punkten",
+                "en-GB": "Every piece\nwith a score",
+                "da-DK": "Hvert stykke\nmed point",
+                "fr-FR": "Chaque morceau\nnoté",
+                "no-NO": "Hvert stykke\nmed poeng",
+                "pl-PL": "Każdy utwór\nz punktami",
+                "sv-SE": "Varje stycke\nmed poäng"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Nach jedem Durchgang siehst du, wie gut es lief – und wo du noch üben willst. Schwierige Stellen übst du Note für Note.",
+              "text": {
+                "de-DE": "Nach jedem Durchgang siehst du, wie gut es lief – und wo du noch üben willst. Schwierige Stellen übst du Note für Note.",
+                "en-GB": "After every run you see how well it went – and where to keep practising. Practise tricky passages note by note.",
+                "da-DK": "Efter hver gennemspilning ser du, hvor godt det gik – og hvor du vil øve mere. Svære steder øver du node for node.",
+                "fr-FR": "Après chaque passage, tu vois comment ça s'est passé – et ce qu'il reste à travailler. Les passages difficiles se travaillent note par note.",
+                "no-NO": "Etter hver gjennomspilling ser du hvor bra det gikk – og hvor du vil øve mer. Vanskelige steder øver du note for note.",
+                "pl-PL": "Po każdym podejściu widzisz, jak poszło – i co jeszcze warto poćwiczyć. Trudne miejsca ćwiczysz nuta po nucie.",
+                "sv-SE": "Efter varje genomspelning ser du hur bra det gick – och var du vill öva mer. Svåra ställen övar du not för not."
+              },
               "size": 3.8
             }
           ]
@@ -208,7 +302,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/handy-5-laden.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/5-laden.png",
       "formats": [
         "promo-narrow"
       ],
@@ -232,13 +326,29 @@
             {
               "type": "text",
               "style": "heading",
-              "text": "Eigene Noten\nmitbringen",
+              "text": {
+                "de-DE": "Eigene Noten\nmitbringen",
+                "en-GB": "Bring your\nown music",
+                "da-DK": "Tag dine egne\nnoder med",
+                "fr-FR": "Apporte tes\npropres partitions",
+                "no-NO": "Ta med\ndine egne noter",
+                "pl-PL": "Wczytaj\nwłasne nuty",
+                "sv-SE": "Ta med\ndina egna noter"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
+              "text": {
+                "de-DE": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
+                "en-GB": "Load pieces as MusicXML (.mxl, .musicxml, .xml) – for example from MuseScore. Everything stays on your device.",
+                "da-DK": "Indlæs stykker som MusicXML (.mxl, .musicxml, .xml) – f.eks. fra MuseScore. Alt bliver på din enhed.",
+                "fr-FR": "Charge des morceaux en MusicXML (.mxl, .musicxml, .xml) – par exemple depuis MuseScore. Tout reste sur ton appareil.",
+                "no-NO": "Last inn stykker som MusicXML (.mxl, .musicxml, .xml) – for eksempel fra MuseScore. Alt blir på enheten din.",
+                "pl-PL": "Wczytuj utwory w formacie MusicXML (.mxl, .musicxml, .xml) – np. z MuseScore. Wszystko zostaje na Twoim urządzeniu.",
+                "sv-SE": "Läs in stycken som MusicXML (.mxl, .musicxml, .xml) – till exempel från MuseScore. Allt stannar på din enhet."
+              },
               "size": 3.8
             }
           ]
@@ -255,7 +365,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/breit-1-titel.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/1-titel.png",
       "formats": [
         "promo-wide"
       ],
@@ -305,7 +415,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/breit-2-live.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/2-live.png",
       "formats": [
         "promo-wide"
       ],
@@ -320,17 +430,41 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Live-Bewertung"
+              "text": {
+                "de-DE": "Live-Bewertung",
+                "en-GB": "Live feedback",
+                "da-DK": "Live-vurdering",
+                "fr-FR": "Évaluation en direct",
+                "no-NO": "Live-vurdering",
+                "pl-PL": "Ocena na żywo",
+                "sv-SE": "Livebedömning"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Spiel – und sieh,\nwas sitzt"
+              "text": {
+                "de-DE": "Spiel – und sieh,\nwas sitzt",
+                "en-GB": "Play – and see\nwhat's right",
+                "da-DK": "Spil – og se,\nhvad der sidder",
+                "fr-FR": "Joue – et vois\nce qui est juste",
+                "no-NO": "Spill – og se\nhva som sitter",
+                "pl-PL": "Graj – i zobacz,\nco wychodzi",
+                "sv-SE": "Spela – och se\nvad som sitter"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
+              "text": {
+                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
+                "en-GB": "MusicTrack listens through the microphone and colours every note: green for a hit, yellow for close.",
+                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node: grøn for ramt, gul for lige ved siden af.",
+                "fr-FR": "MusicTrack écoute par le micro et colore chaque note : vert si elle est juste, jaune si c'est presque.",
+                "no-NO": "MusicTrack lytter via mikrofonen og farger hver note: grønn for treff, gul for nesten.",
+                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę: zielony – trafione, żółty – blisko.",
+                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not: grönt för träff, gult för nästan."
+              },
               "size": 2.8
             }
           ]
@@ -347,7 +481,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/breit-3-noten.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/3-noten.png",
       "formats": [
         "promo-wide"
       ],
@@ -362,17 +496,41 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Deine Noten"
+              "text": {
+                "de-DE": "Deine Noten",
+                "en-GB": "Your music",
+                "da-DK": "Dine noder",
+                "fr-FR": "Tes partitions",
+                "no-NO": "Dine noter",
+                "pl-PL": "Twoje nuty",
+                "sv-SE": "Dina noter"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Vom Etüdchen\nbis Mozart"
+              "text": {
+                "de-DE": "Vom Etüdchen\nbis Mozart",
+                "en-GB": "From études\nto Mozart",
+                "da-DK": "Fra etuder\ntil Mozart",
+                "fr-FR": "Des études\nà Mozart",
+                "no-NO": "Fra etyder\ntil Mozart",
+                "pl-PL": "Od etiudy\npo Mozarta",
+                "sv-SE": "Från etyder\ntill Mozart"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
+              "text": {
+                "de-DE": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
+                "en-GB": "Clear notation for every piece, even in several parts: show and hide instruments, transpose, write notes above the music.",
+                "da-DK": "Tydelig nodeskrift til hvert stykke, også flerstemmigt: vis og skjul instrumenter, transponér, skriv bemærkninger over noderne.",
+                "fr-FR": "Une notation claire pour chaque morceau, même à plusieurs voix : afficher ou masquer des instruments, transposer, annoter la partition.",
+                "no-NO": "Tydelig notasjon for hvert stykke, også flerstemmig: vis og skjul instrumenter, transponer, skriv merknader over notene.",
+                "pl-PL": "Czytelny zapis każdego utworu, także wielogłosowego: pokazuj i ukrywaj instrumenty, transponuj, dopisuj uwagi nad nutami.",
+                "sv-SE": "Tydlig notskrift för varje stycke, även flerstämmigt: visa och dölj instrument, transponera, skriv anteckningar ovanför noterna."
+              },
               "size": 2.8
             }
           ]
@@ -389,7 +547,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/breit-4-fortschritt.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/4-fortschritt.png",
       "formats": [
         "promo-wide"
       ],
@@ -404,17 +562,41 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Fortschritt"
+              "text": {
+                "de-DE": "Fortschritt",
+                "en-GB": "Progress",
+                "da-DK": "Fremskridt",
+                "fr-FR": "Progrès",
+                "no-NO": "Fremgang",
+                "pl-PL": "Postępy",
+                "sv-SE": "Framsteg"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Jedes Stück\nmit Punkten"
+              "text": {
+                "de-DE": "Jedes Stück\nmit Punkten",
+                "en-GB": "Every piece\nwith a score",
+                "da-DK": "Hvert stykke\nmed point",
+                "fr-FR": "Chaque morceau\nnoté",
+                "no-NO": "Hvert stykke\nmed poeng",
+                "pl-PL": "Każdy utwór\nz punktami",
+                "sv-SE": "Varje stycke\nmed poäng"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Nach jedem Durchgang siehst du, wie gut es lief – auf dem Tablet am Notenständer oder unterwegs auf dem Handy.",
+              "text": {
+                "de-DE": "Nach jedem Durchgang siehst du, wie gut es lief – auf dem Tablet am Notenständer oder unterwegs auf dem Handy.",
+                "en-GB": "After every run you see how well it went – on the tablet at the music stand or on your phone on the go.",
+                "da-DK": "Efter hver gennemspilning ser du, hvor godt det gik – på tabletten ved nodestativet eller på farten på mobilen.",
+                "fr-FR": "Après chaque passage, tu vois comment ça s'est passé – sur la tablette au pupitre ou sur ton téléphone en déplacement.",
+                "no-NO": "Etter hver gjennomspilling ser du hvor bra det gikk – på nettbrettet ved notestativet eller på mobilen når du er ute.",
+                "pl-PL": "Po każdym podejściu widzisz, jak poszło – na tablecie przy pulpicie albo w drodze na telefonie.",
+                "sv-SE": "Efter varje genomspelning ser du hur bra det gick – på surfplattan vid notstället eller i mobilen när du är på språng."
+              },
               "size": 2.8
             }
           ]
@@ -438,7 +620,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../web/appdata/werbung/breit-5-laden.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/5-laden.png",
       "formats": [
         "promo-wide"
       ],
@@ -459,12 +641,28 @@
             {
               "type": "text",
               "style": "heading",
-              "text": "Eigene Noten\nmitbringen"
+              "text": {
+                "de-DE": "Eigene Noten\nmitbringen",
+                "en-GB": "Bring your\nown music",
+                "da-DK": "Tag dine egne\nnoder med",
+                "fr-FR": "Apporte tes\npropres partitions",
+                "no-NO": "Ta med\ndine egne noter",
+                "pl-PL": "Wczytaj\nwłasne nuty",
+                "sv-SE": "Ta med\ndina egna noter"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
+              "text": {
+                "de-DE": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
+                "en-GB": "Load pieces as MusicXML (.mxl, .musicxml, .xml) – for example from MuseScore. Everything stays on your device.",
+                "da-DK": "Indlæs stykker som MusicXML (.mxl, .musicxml, .xml) – f.eks. fra MuseScore. Alt bliver på din enhed.",
+                "fr-FR": "Charge des morceaux en MusicXML (.mxl, .musicxml, .xml) – par exemple depuis MuseScore. Tout reste sur ton appareil.",
+                "no-NO": "Last inn stykker som MusicXML (.mxl, .musicxml, .xml) – for eksempel fra MuseScore. Alt blir på enheten din.",
+                "pl-PL": "Wczytuj utwory w formacie MusicXML (.mxl, .musicxml, .xml) – np. z MuseScore. Wszystko zostaje na Twoim urządzeniu.",
+                "sv-SE": "Läs in stycken som MusicXML (.mxl, .musicxml, .xml) – till exempel från MuseScore. Allt stannar på din enhet."
+              },
               "size": 2.8
             }
           ]
@@ -513,7 +711,15 @@
             {
               "type": "text",
               "style": "body",
-              "text": "Noten lesen, spielen, besser werden – mit Live-Bewertung.",
+              "text": {
+                "de-DE": "Noten lesen, spielen, besser werden – mit Live-Bewertung.",
+                "en-GB": "Read music, play, get better – with live feedback.",
+                "da-DK": "Læs noder, spil, bliv bedre – med live-vurdering.",
+                "fr-FR": "Lire, jouer, progresser – avec évaluation en direct.",
+                "no-NO": "Les noter, spill, bli bedre – med live-vurdering.",
+                "pl-PL": "Czytaj nuty, graj, rób postępy – z oceną na żywo.",
+                "sv-SE": "Läs noter, spela, bli bättre – med livebedömning."
+              },
               "size": 4.2
             }
           ]
@@ -528,6 +734,56 @@
         }
       ],
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/featureGraphic.png",
+      "formats": [
+        "feature"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 6,
+          "right": 6,
+          "top": 0,
+          "bottom": 0,
+          "align": "left",
+          "valign": "center",
+          "gap": 2.5,
+          "items": [
+            {
+              "type": "logo",
+              "size": 34
+            },
+            {
+              "type": "text",
+              "style": "title",
+              "text": "{name}",
+              "size": 14
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Noten lesen, spielen, besser werden – mit Live-Bewertung.",
+                "en-GB": "Read music, play, get better – with live feedback.",
+                "da-DK": "Læs noder, spil, bliv bedre – med live-vurdering.",
+                "fr-FR": "Lire, jouer, progresser – avec évaluation en direct.",
+                "no-NO": "Les noter, spill, bli bedre – med live-vurdering.",
+                "pl-PL": "Czytaj nuty, graj, rób postępy – z oceną na żywo.",
+                "sv-SE": "Läs noter, spela, bli bättre – med livebedömning."
+              },
+              "size": 6.4,
+              "width": 70
+            }
+          ]
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "copy": "../web/appdata/mTrack-maskable-512.png",
+      "out": "../fastlane/metadata/android/{lang}/images/icon.png"
     }
   ]
 }
