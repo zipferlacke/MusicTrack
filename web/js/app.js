@@ -3,6 +3,7 @@ import {t} from "./i18n.js";
 import {MusicEngine} from "./music_engine.js";
 import {PageView} from "./page_view.js";
 import {initMode} from "./mode.js";
+import {initZoom} from "./zoom.js";
 import {initInkTools} from "./ink_tools.js";
 import {initPractice} from "./practice.js";
 import {Jam} from "./jam/jam.js";
@@ -41,8 +42,10 @@ async function start(){
         new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
 
         initMode(musicEngine, document.querySelector(".mode-switch"));
-        const showInkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
-        for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, showInkTools);
+        initZoom(musicEngine, document.querySelector(".zoom"));
+        const inkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
+        for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, inkTools.show);
+        musicEngine.addEventListener("state", ({detail}) => {if(detail == "edit") inkTools.open()});
         initPractice(musicEngine, document.querySelector("#practice"));
 
         if(jamStart){

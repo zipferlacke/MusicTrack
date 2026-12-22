@@ -1,5 +1,8 @@
 import createVerovioModule from './libs/node_modules/verovio/dist/verovio-module.mjs';
 import { VerovioToolkit } from './libs/node_modules/verovio/dist/verovio.mjs';
+import {getZoom} from "./zoom.js";
+
+const BASE_SCALE = 45;
 
 export class MusicSheet{
     /**
@@ -43,8 +46,12 @@ export class MusicSheet{
                 svgAdditionalAttribute:"staff@n",
                 midiTempoAdjustment: BPMfactor,
                 
-                scale:45,
-                
+                // Zeilen in einem System enger als üblich (12), das lässt mehr Platz für die Noten.
+                // Wo Töne oder Text im Weg sind, rückt Verovio sie von selbst auseinander.
+                spacingStaff:7,
+                spacingBraceGroup:7,
+                spacingBracketGroup:7,
+
                 // 3. Andere Einstellungen
                 pageMarginTop: 0,
                 pageMarginLeft: 0,
@@ -72,6 +79,9 @@ export class MusicSheet{
      * Rendert das Musikfile
      */
     render(){
+        // Verovio merkt sich keine Kommazahlen
+        const scale = Math.round(BASE_SCALE*getZoom()/100);
+        if(this.verovioToolkit.getOptions().scale != scale) this.verovioToolkit.setOptions({scale});
         this.verovioToolkit.redoLayout();
         const data = this.verovioToolkit.renderToSVG();
         const timestampData = this.verovioToolkit.renderToTimemap({includeRests:true});
@@ -110,7 +120,7 @@ export class MusicSheet{
         this.verovioToolkit.setOptions({
             breaks:"auto",
             pageHeight: 60000,
-            pageWidth:Math.max(width, 100) * 100/this.verovioToolkit.getOptions().scale,
+            pageWidth:Math.max(width, 100) * 100/Math.round(BASE_SCALE*getZoom()/100),
             adjustPageWidth: false,
             adjustPageHeight: true,
         });

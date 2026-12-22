@@ -12,9 +12,13 @@ const OPEN_MS = 4000;
 const SWIPE_PX = 50;
 /** Rand über und unter einer Notenzeile in px */
 const MARGIN = 6;
+/** Beim Schreiben bleibt über der obersten Zeile Platz für Notizen */
+const WRITE_MARGIN = 24;
 /** Platz über einer Zeile für „Seite 4“, in Noteneinheiten */
 const MARK_HEIGHT = 320;
-const MAX_LABELS = 10;
+/** Ab hier fallen die Linien für die Bildschirme weg, dann auch die meisten Seitenzahlen */
+const MANY_PAGES = 12;
+const CROWDED_PAGES = 30;
 
 /** @returns {"auto"|"pages"|"line"} */
 export function getView(){
@@ -50,12 +54,15 @@ export class PageView{
     #pages = [0];
     #paper = null;
     #current = 0;
+    /** Zuletzt angesteuerter Takt beim Durchscrollen */
+    #target = 0;
     /** Erste und letzte Zeile auf dem Bildschirm */
     #visible = [0, 0];
     #backwards = false;
     #layer = null;
     #openTimer = null;
-    #shown = "";
+    /** Erster Takt von jedem Bildschirm */
+    #screens = [];
     /** Abschnitt, der gerade ausgewählt wird */
     #draft = null;
 
@@ -81,8 +88,6 @@ export class PageView{
                 <button class="button" data-shape="square" data-play="session" aria-label="${t("play.session")}"><span class="msr">qr_code_2</span></button>
             </div>
             <div class="play-more">
-                <button class="button" data-play="sound"><span class="msr"></span>${t("play.sound")}</button>
-                <button class="button" data-play="restart"><span class="msr">replay</span>${t("play.restart")}</button>
                 <button class="button" data-play="next"><span class="msr">skip_next</span>${t("concert.next")}</button>
             </div>
             <div class="play-bar">
@@ -125,12 +130,19 @@ export class PageView{
         engine.addEventListener("view", () => this.#applyView());
 
         elm.addEventListener("click", (e) => this.#click(e));
-        elm.querySelector("form").addEventListener("submit", (e) => {
+        elm.querySelector("form").addEventListener("submit", (e) => e.preventDefault());
+        // Bei zwei Feldern ohne Absenden-Knopf schickt der Browser das Formular nicht von selbst ab
+        elm.querySelector("form").addEventListener("keydown", (e) => {
+            if(e.key != "Enter" || !e.target.matches("input")) return;
             e.preventDefault();
             this.#readInputs();
             this.#endSection();
         });
         elm.querySelector("form").addEventListener("change", () => this.#readInputs());
+        const controls = document.querySelector(".controll");
+        controls.querySelector("#sheet_restart").addEventListener("click", () => this.#restart());
+        // Solange jemand die Leiste benutzt, bleibt sie beim Spielen stehen
+        controls.addEventListener("click", () => {if(this.#isPlaying) this.#open(true, this.#engine.options.state != "paused")});
         this.#initNotes();
         this.#initStrip();
         const resize = new ResizeObserver(() => this.#layout());
@@ -141,6 +153,11 @@ export class PageView{
 
     get #isPlaying(){
         return ["running", "waiting", "paused"].includes(this.#engine.options.state);
+    }
+
+    /** Nach dem Spielen: das ganze Stück am Stück, zum Durchscrollen */
+    get #isScrolling(){
+        return this.#isPaged && this.#engine.options.state == "review";
     }
 
     get #isPaged(){
@@ -203,7 +220,6 @@ export class PageView{
         this.#layer = document.createElement("div");
         this.#layer.className = "page-layer";
         this.#notes.append(this.#layer);
-        this.#shown = "";
         this.#markPages();
         this.#layout();
         this.#showDraft();
@@ -252,8 +268,11 @@ export class PageView{
 
     #layout(){
         if(this.#systems.length == 0) return;
+        this.#screens = [];
         if(this.#isPaged && this.#notes.clientHeight > 0){
+            this.#screens = this.#split(0, this.#systems.length-1).map(([first]) => this.#systems[first].from);
             if(this.#isPlaying) this.#layoutPlaying();
+            else if(this.#isScrolling) this.#layoutScrolling();
             else this.#layoutReading();
         }
         this.#showBar();
@@ -264,12 +283,38 @@ export class PageView{
         return position == -1 ? this.#systems.length-1 : position;
     }
 
+    /** Durchscrollen: alle Zeilen untereinander, der Balken folgt der Stelle */
+    #layoutScrolling(){
+        for(const {elm} of this.#systems){
+            elm.removeAttribute("transform");
+            elm.style.visibility = "";
+        }
+        this.#notes.style.clipPath = "";
+        this.#notes.toggleAttribute("data-tall", true);
+        const {unit, origin} = this.#scale();
+        const top = this.#notes.scrollTop;
+        const bottom = top + this.#notes.clientHeight;
+        const middle = (system) => origin + (system.top + system.bottom)/2*unit;
+        const first = Math.max(0, this.#systems.findIndex(system => middle(system) >= top));
+        const last = Math.max(first, this.#systems.findLastIndex(system => middle(system) <= bottom));
+        this.#visible = [first, last];
+        // Nach einem Sprung zählt der angesteuerte Takt, auch wenn darüber noch die vorige Seite endet
+        this.#current = this.#systemOf(this.#target) == first ? this.#target : this.#systems[first].from;
+    }
+
+    /** Beim Durchscrollen an eine Zeile springen */
+    #scrollTo(system, behavior="smooth"){
+        const {unit, origin} = this.#scale();
+        this.#notes.scrollTo({top:origin + this.#systems[system].top*unit - MARGIN, behavior});
+    }
+
     /** Lesen: ganze Zeilen von oben nach unten, angeschnittene Zeilen bleiben verdeckt */
     #layoutReading(){
         const {unit, origin} = this.#scale();
         const height = this.#notes.clientHeight;
+        const above = this.#engine.options.state == "edit" ? WRITE_MARGIN : MARGIN;
         for(const {elm} of this.#systems) elm.removeAttribute("transform");
-        const px = (system) => ({top:origin + system.top*unit - MARGIN, bottom:origin + system.bottom*unit + MARGIN});
+        const px = (system) => ({top:origin + system.top*unit - above, bottom:origin + system.bottom*unit + MARGIN});
 
         const fits = (first, last) => px(this.#systems[last]).bottom - px(this.#systems[first]).top <= height;
         let first = this.#systemOf(this.#current);
@@ -280,6 +325,8 @@ export class PageView{
         // Am Ende auffüllen statt eine halbleere Ansicht zu zeigen
         while(first > 0 && last == this.#systems.length-1 && fits(first-1, last)) first--;
         this.#visible = [first, last];
+        // Hohe Töne der nächsten Zeile ragen sonst unten herein
+        this.#systems.forEach(({elm}, system) => {elm.style.visibility = system < first || system > last ? "hidden" : ""});
         const {top} = px(this.#systems[first]);
         const {bottom} = px(this.#systems[last]);
         // Eine große Partitur kann höher sein als der Bildschirm, dann lässt sie sich schieben
@@ -290,49 +337,77 @@ export class PageView{
     }
 
     /**
-     * Spielen: Sobald die untere Hälfte dran ist, stehen oben schon die nächsten Zeilen.
+     * Verteilt Zeilen auf Bildschirme, auf jeden so viele wie möglich
+     * @returns {[number, number][]} erste und letzte Zeile je Bildschirm
+     */
+    #split(begin, end){
+        const {unit} = this.#scale();
+        const height = this.#notes.clientHeight;
+        const screens = [];
+        for(let first = begin; first <= end;){
+            let last = first;
+            while(last < end && (this.#systems[last+1].bottom - this.#systems[first].top)*unit + 2*MARGIN <= height) last++;
+            screens.push([first, last]);
+            first = last+1;
+        }
+        return screens;
+    }
+
+    /**
+     * Spielen: Die Noten sind genauso groß wie beim Lesen. Sobald die untere Hälfte dran ist, stehen oben schon
+     * die nächsten Zeilen.
      */
     #layoutPlaying(){
         const height = this.#notes.clientHeight;
-        this.#notes.scrollTop = 0;
         this.#notes.style.clipPath = "";
-        const {unit, origin} = this.#scale();
-        const tallest = Math.max(...this.#systems.map(({top, bottom}) => bottom - top))*unit + 2*MARGIN;
-        const amount = Math.min(Math.max(1, Math.floor(height/tallest)), this.#systems.length);
-        const slot = height/amount;
-        const shrink = Math.min(1, slot/tallest);
-
+        const {unit} = this.#scale();
         const active = this.#systemOf(this.#current);
         const {section} = this.#engine;
         const begin = section ? this.#systemOf(section.from) : 0;
         const end = section ? this.#systemOf(section.to) : this.#systems.length-1;
-        const first = begin + Math.floor(Math.max(0, active - begin)/amount)*amount;
-        const half = Math.floor(amount/2);
-        const ahead = half > 0 && active - first >= half && first + amount <= end;
-        const slots = Array.from({length:amount}, (_, index) => ahead && index < half ? first + amount + index : first + index);
+        const screens = this.#split(begin, end);
+        const index = Math.max(0, screens.findLastIndex(([first]) => first <= active));
+        const [first, last] = screens[index];
+        const next = screens[index+1];
+        // Abstand einer Zeile zum oberen Rand ihres Bildschirms in px
+        const offset = (system, start) => MARGIN + (this.#systems[system].top - this.#systems[start].top)*unit;
 
-        const key = [slots, height, unit].join();
-        if(key === this.#shown) return;
-        this.#shown = key;
-        const width = this.#notes.clientWidth;
-        const place = new Map(slots.map((system, index) => [system, index]));
-        const transforms = this.#systems.map(({top, bottom}, index) => {
-            if(!place.has(index)) return null;
-            const y = place.get(index)*slot + (slot - (bottom - top)*unit*shrink)/2 - origin;
-            return `translate(${width*(1 - shrink)/2/unit} ${y/unit - top*shrink}) scale(${shrink})`;
-        });
+        const place = new Map();
+        for(let system = first; system <= last; system++) place.set(system, offset(system, first));
+        let ahead = 0;
+        const half = first + Math.floor((last - first + 1)/2);
+        if(next && half > first && active >= half){
+            // Oben hin passt vom nächsten Bildschirm nur so viel, wie dort frei wird
+            const free = offset(half, first);
+            for(let system = next[0]; system <= next[1]; system++){
+                if(offset(system, next[0]) + (this.#systems[system].bottom - this.#systems[system].top)*unit > free) break;
+                place.set(system, offset(system, next[0]));
+                ahead = free;
+            }
+            if(ahead > 0) for(let system = first; system < half; system++) place.delete(system);
+        }
+
+        // Eine große Partitur kann höher sein als der Bildschirm, dann lässt sie sich schieben
+        const tooTall = (this.#systems[last].bottom - this.#systems[first].top)*unit + 2*MARGIN > height + 1;
+        this.#notes.toggleAttribute("data-tall", tooTall);
+        const key = [...place, height, unit].join();
+        if(key === this.#layer.dataset.shown) return;
+        this.#layer.dataset.shown = key;
+        this.#notes.scrollTop = 0;
+        const start = this.#scale().origin;
+        const transforms = this.#systems.map(({top}, system) => place.has(system) ? `translate(0 ${(place.get(system) - start)/unit - top})` : null);
         const apply = (elm, transform) => {
             elm.style.visibility = transform ? "" : "hidden";
             if(transform) elm.setAttribute("transform", transform);
         };
-        this.#systems.forEach(({elm}, index) => apply(elm, transforms[index]));
+        this.#systems.forEach(({elm}, system) => apply(elm, transforms[system]));
         // Handschrift wandert mit ihrer Zeile mit
         for(const path of this.#notes.querySelectorAll("g.ink path")){
             const {y, height:size} = path.getBBox();
             const distance = this.#systems.map(({top, bottom}) => Math.abs((top + bottom)/2 - y - size/2));
             apply(path, transforms[distance.indexOf(Math.min(...distance))]);
         }
-        this.#layer.innerHTML = ahead ? `<div class="page-ahead" style="height:${half*slot}px"><span>${escapeHtml(t("play.continues", {n:this.#engine.measures[this.#systems[first+amount].from]?.n}))}</span></div>` : "";
+        this.#layer.innerHTML = ahead > 0 ? `<div class="page-ahead" style="height:${ahead}px"><span>${escapeHtml(t("play.continues", {n:this.#engine.measures[this.#systems[next[0]].from]?.n}))}</span></div>` : "";
     }
 
     /* ===== Stelle im Stück ===== */
@@ -356,6 +431,10 @@ export class PageView{
      */
     goTo(index, backwards=false){
         if(this.#isPlaying) return;
+        if(this.#isScrolling){
+            this.#target = index;
+            return this.#scrollTo(this.#systemOf(index));
+        }
         this.#backwards = backwards;
         this.#current = Math.min(Math.max(index, 0), this.#engine.measures.length-1);
         this.#layout();
@@ -367,6 +446,11 @@ export class PageView{
         if(!this.#isPaged || this.#isPlaying) return;
         const target = this.#systems[direction > 0 ? this.#visible[1]+1 : this.#visible[0]-1];
         if(!target) return;
+        if(this.#isScrolling && direction < 0){
+            // Eine Bildschirmhöhe nach oben, die bisher oberste Zeile steht dann unten
+            const {unit, origin} = this.#scale();
+            return this.#notes.scrollTo({top:origin + target.bottom*unit + MARGIN - this.#notes.clientHeight, behavior:"smooth"});
+        }
         this.goTo(target.from, direction < 0);
         if(direction < 0) this.#anchorTop();
     }
@@ -406,10 +490,12 @@ export class PageView{
         const key = this.#pages.join();
         if(strip.dataset.pages !== key){
             strip.dataset.pages = key;
-            strip.toggleAttribute("data-many", this.#pages.length > MAX_LABELS);
+            strip.toggleAttribute("data-many", this.#pages.length > MANY_PAGES);
+            strip.toggleAttribute("data-crowded", this.#pages.length > CROWDED_PAGES);
             strip.innerHTML = this.#pages.map((start, index) => `
-                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:number(start)}))}"><i></i><b>${index+1}</b><small>${escapeHtml(t("play.from_measure", {n:number(start)}))}</small></button>`).join("");
+                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:number(start)}))}"><i></i><b>${index+1}</b></button>`).join("");
         }
+        this.#showScreens(strip);
         [...strip.children].forEach((button, index) => {
             button.toggleAttribute("data-current", index == page);
             button.disabled = playing;
@@ -417,6 +503,24 @@ export class PageView{
         this.#showMarks();
         this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#visible[0] == 0;
         this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#visible[1] >= this.#systems.length-1;
+    }
+
+    /** Gestrichelte Linien im Balken: hier fängt ein neuer Bildschirm an */
+    #showScreens(strip){
+        const {measures} = this.#engine;
+        const key = `${strip.dataset.pages}|${this.#screens.join()}`;
+        if(strip.dataset.screens === key) return;
+        strip.dataset.screens = key;
+        strip.querySelectorAll("u").forEach(line => line.remove());
+        for(const start of this.#screens){
+            const page = this.#pageOf(start);
+            const first = this.#pages[page];
+            // Am Anfang einer Seite ist ohnehin eine Lücke
+            if(start == first) continue;
+            const line = document.createElement("u");
+            line.style.left = `${(start - first)/((this.#pages[page+1] ?? measures.length) - first)*100}%`;
+            strip.children[page].querySelector("i").append(line);
+        }
     }
 
     /* ===== Balken: was gespielt wird und wo der Zeiger steht ===== */
@@ -485,7 +589,8 @@ export class PageView{
                 target = place(name, this.#stripMeasure(clientX));
                 if(name == "cursor") this.#showMarks(target);
                 else{
-                    this.#draft = {...this.#range, [name]:target, open:false};
+                    this.#draft = {...this.#range, [name]:target};
+                    this.#showDraft();
                     this.#showMarks();
                 }
                 this.#showHint(target);
@@ -544,7 +649,7 @@ export class PageView{
 
     #onSection(section){
         // Beim Auswählen bleibt die Ansicht stehen, sonst springt sie bei jedem Tipp
-        if(this.#draft) this.#draft = {...(section ?? {from:0, to:this.#engine.measures.length-1}), open:false};
+        if(this.#draft) this.#draft = section ?? {from:0, to:this.#engine.measures.length-1};
         this.#showDraft();
         this.#showBar();
     }
@@ -595,7 +700,7 @@ export class PageView{
     #askSection(){
         if(this.#draft) return this.#endSection();
         if(this.#engine.options.state != "idle") return;
-        this.#draft = {...this.#range, open:false};
+        this.#draft = {...this.#range};
         this.#toggleForm(true);
         this.#showDraft();
     }
@@ -624,22 +729,9 @@ export class PageView{
         if(!this.#isVisible(show)) this.goTo(show);
     }
 
-    /** Erster Tipp setzt den Anfang, der zweite das Ende */
-    #pick(index){
-        const draft = this.#draft;
-        if(draft.open){
-            [draft.from, draft.to] = [draft.from, index].sort((a, b) => a - b);
-            draft.open = false;
-        }else{
-            draft.from = draft.to = index;
-            draft.open = true;
-        }
-        this.#showDraft();
-        this.#showMarks();
-        if(!draft.open) this.#commit(draft, index);
-    }
-
     #readInputs(){
+        // Beim Schließen verliert das Feld den Fokus und meldet sich noch einmal
+        if(!this.#draft) return;
         const {measures} = this.#engine;
         const read = (name, old) => {
             const text = this.#elm.querySelector(`[name="${name}"]`).value.trim();
@@ -654,18 +746,20 @@ export class PageView{
     }
 
     #showDraft(){
+        const {measures, section} = this.#engine;
         const range = this.#draft;
+        // Was gespielt wird, ist immer hinterlegt. Beim ganzen Stück wäre das alles, also nur beim Auswählen.
+        const shown = range ?? section;
         this.#layer?.querySelectorAll(".section-handle").forEach(handle => handle.remove());
         this.#notes.querySelectorAll("g.measure").forEach(measure => {
             const index = this.#indexOf.get(measure.id);
-            const inside = Boolean(range) && index >= range.from && index <= range.to;
+            const inside = Boolean(shown) && index >= shown.from && index <= shown.to;
             measure.classList.toggle("chosen", inside);
-            const {section} = this.#engine;
-            measure.classList.toggle("outside", range ? !inside : Boolean(section) && (index < section.from || index > section.to));
+            measure.classList.toggle("outside", Boolean(shown) && !inside);
         });
         if(!range) return;
         for(const name of ["from", "to"]){
-            this.#elm.querySelector(`[name="${name}"]`).value = this.#engine.measures[range[name]]?.n;
+            this.#elm.querySelector(`[name="${name}"]`).value = measures[range[name]]?.n;
             this.#addHandle(name);
         }
     }
@@ -691,7 +785,6 @@ export class PageView{
                 const next = name == "from" ? Math.min(index, fixed) : Math.max(index, fixed);
                 if(next === own) return;
                 this.#draft[name] = next;
-                this.#draft.open = false;
                 this.#showDraft();
                 this.#showMarks();
             };
@@ -729,7 +822,7 @@ export class PageView{
         if(this.#isPlaying) document.body.removeAttribute("data-focus");
         // Bei Pause bleiben die Leisten stehen
         this.#open(state == "paused", false);
-        this.#showBar();
+        this.#layout();
     }
 
     /** @param {number|null} number Schlag beim Vorzählen, null = es geht los */
@@ -744,6 +837,7 @@ export class PageView{
     #open(open, close=true){
         clearTimeout(this.#openTimer);
         this.#elm.toggleAttribute("data-open", open);
+        document.body.toggleAttribute("data-open", open);
         if(!open) return;
         if(close) this.#openTimer = setTimeout(() => this.#open(false), OPEN_MS);
         const session = window.musicTrackSession?.info();
@@ -752,7 +846,14 @@ export class PageView{
         this.#elm.querySelector(".play-top small").textContent = session ? `${session.title} · ${session.count} dabei` : document.querySelector(".sheet_composer").textContent;
         this.#elm.querySelector(`[data-play="session"]`).hidden = !session;
         this.#elm.querySelector(`[data-play="next"]`).hidden = !next || next.disabled;
-        this.#elm.querySelector(`[data-play="sound"] .msr`).textContent = this.#engine.options.sound ? "volume_up" : "volume_off";
+    }
+
+    /** Zurück an den Anfang der Auswahl. Lief das Stück gerade, geht es dort gleich weiter. */
+    async #restart(){
+        if(this.#engine.options.state == "review") this.#engine.closeReview();
+        const wasPaused = this.#engine.options.state == "paused";
+        await this.#player().seek(this.#range.from);
+        if(wasPaused) await this.#player().start();
     }
 
     async #click(e){
@@ -763,13 +864,7 @@ export class PageView{
         switch(e.target.closest("[data-play]")?.dataset.play){
             case "back": return press("header a button");
             case "session": return window.musicTrackSession?.show();
-            case "sound":
-                press(".playVolume");
-                return this.#open(true, this.#engine.options.state != "paused");
             case "next": return press(`#concertBar [data-step="1"]`);
-            case "restart":
-                await player.seek(this.#range.from);
-                return this.#engine.options.state == "paused" && await player.start();
             case "section": return this.#askSection();
             case "start":
                 this.#endSection();
@@ -785,22 +880,27 @@ export class PageView{
     }
 
     #initNotes(){
-        // Vor der Engine: In der Abschnittswahl soll kein Ton erklingen
         this.#notes.addEventListener("click", (e) => {
             const {state} = this.#engine.options;
-            if(this.#draft){
-                e.stopImmediatePropagation();
-                const index = this.#indexOf.get(e.target.closest("g.measure")?.id);
-                if(index !== undefined) this.#pick(index);
-            }else if(state == "running" || state == "waiting") this.#open(!this.#elm.hasAttribute("data-open"));
+            if(state == "running" || state == "waiting") this.#open(!this.#elm.hasAttribute("data-open"));
             else if((state == "idle" || state == "paused") && e.target.closest(".note, .rest")){
-                // Ein Tipp auf eine Note setzt den Zeiger auf ihren Takt
+                // Ein Tipp auf eine Note setzt den Zeiger auf ihren Takt, die Engine spielt sie kurz an
                 const {from, to} = this.#range;
                 const index = this.#indexOf.get(e.target.closest("g.measure")?.id);
                 if(index >= from && index <= to) this.#player().seek(index);
             }
-            else if(state == "idle" && this.#isPaged && !e.target.closest(".note")) document.body.toggleAttribute("data-focus");
+            else if(state == "idle" && this.#isPaged && !this.#draft && !e.target.closest(".note")) document.body.toggleAttribute("data-focus");
         }, {capture:true});
+
+        let isWaiting = false;
+        this.#notes.addEventListener("scroll", () => {
+            if(!this.#isScrolling || isWaiting) return;
+            isWaiting = true;
+            requestAnimationFrame(() => {
+                isWaiting = false;
+                if(this.#isScrolling) this.#layout();
+            });
+        });
 
         let start = null;
         this.#notes.addEventListener("pointerdown", (e) => {

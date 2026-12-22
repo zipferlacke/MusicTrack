@@ -7,7 +7,7 @@
  *
  * @typedef {object} Stroke
  * @property {string} id
- * @property {"pen"|"marker"|"line"} tool
+ * @property {"pen"|"marker"|"line"} tool line = Unterstreichung aus älteren Fassungen, wird nur noch angezeigt
  * @property {string} color
  * @property {number} width Breite in Linienabständen
  * @property {number} staff Notenzeile in der Originaldatei
@@ -19,7 +19,7 @@
 
 const SVG = "http://www.w3.org/2000/svg";
 /** Voreingestellte Strichbreite in Linienabständen */
-export const DEFAULT_WIDTH = {pen:0.28, marker:3.2, line:0.24};
+export const DEFAULT_WIDTH = {pen:0.28, marker:3.2, eraser:1};
 
 export class InkLayer{
     #container;
@@ -35,11 +35,16 @@ export class InkLayer{
 
     /** @type {Stroke[]} */
     strokes = [];
-    /** @type {"text"|"pen"|"marker"|"line"|"eraser"} */
+    /** @type {"text"|"pen"|"marker"|"eraser"} */
     tool = "text";
     color = "currentColor";
     /** Strichbreite in Linienabständen */
     width = DEFAULT_WIDTH.pen;
+    /** Durchmesser vom Radierer in Linienabständen */
+    eraserSize = DEFAULT_WIDTH.eraser;
+    /** @type {"stroke"|"exact"} ganze Striche oder nur das, was unter dem Radierer liegt */
+    eraserMode = "stroke";
+    #ring = null;
     active = false;
 
     /**
@@ -57,6 +62,7 @@ export class InkLayer{
         container.addEventListener("pointermove", (e) => this.#move(e));
         container.addEventListener("pointerup", (e) => this.#up(e));
         container.addEventListener("pointercancel", (e) => this.#cancel(e));
+        container.addEventListener("pointerleave", () => {if(!this.#current) this.#showRing(null)});
         // Der Stift würde sonst die Seite verschieben, sobald Scrollen mit dem Finger erlaubt ist
         const block = (e) => {if(this.#penDown || this.#current) e.preventDefault()};
         container.addEventListener("touchstart", block, {passive:false});
@@ -105,6 +111,8 @@ export class InkLayer{
 
     #updateMode(){
         const drawing = this.active && this.tool != "text";
+        this.#showRing(null);
+        this.#container.toggleAttribute("data-erasing", this.active && this.tool == "eraser");
         this.#container.toggleAttribute("data-drawing", drawing);
         // Wer einen Stift benutzt, scrollt weiter mit dem Finger
         this.#container.style.touchAction = drawing && !this.#penSeen ? "none" : "";
@@ -173,14 +181,24 @@ export class InkLayer{
         this.#layer = document.createElementNS(SVG, "g");
         this.#layer.classList.add("ink");
         page.append(this.#layer);
+        this.#ring?.remove();
+        this.#ring = null;
         this.#measureFrames();
         for(const stroke of this.strokes) this.#drawStroke(stroke);
+    }
+
+    /** Nur die Striche neu zeichnen, die Noten liegen noch an derselben Stelle */
+    #redraw(strokes){
+        this.#drawn.clear();
+        this.#layer.replaceChildren();
+        for(const stroke of strokes) this.#drawStroke(stroke);
     }
 
     #drawStroke(stroke){
         const lines = this.#resolve(stroke);
         if(lines.length == 0) return;
         const unit = lines[0].unit;
+        const paths = [];
         // Je Notenzeile ein Pfad, weil sich die Zeilen beim Blättern einzeln verschieben
         for(const {points} of lines){
             const path = document.createElementNS(SVG, "path");
@@ -188,8 +206,9 @@ export class InkLayer{
             this.#style(path, stroke.tool, stroke.color, stroke.width*unit);
             path.setAttribute("d", stroke.tool == "pen" ? penOutline(points, stroke.width*unit) : polyline(points));
             this.#layer.append(path);
+            paths.push(path);
         }
-        this.#drawn.set(stroke.id, {points:lines.flatMap(({points}) => points), radius:Math.max(unit, stroke.width*unit/2)});
+        this.#drawn.set(stroke.id, {paths, points:lines.flatMap(({points}) => points), radius:stroke.width*unit/2});
     }
 
     #style(path, tool, color, width){
@@ -228,7 +247,6 @@ export class InkLayer{
     #anchor(tool, points){
         const middle = points[Math.floor(points.length/2)];
         const home = this.#nearest(middle[0], middle[1]);
-        const round = (value) => Math.round(value*1000)/1000;
         const stroke = {id:crypto.randomUUID(), tool, color:this.color, width:this.width, staff:home.staff};
 
         if(tool == "pen"){
@@ -239,19 +257,75 @@ export class InkLayer{
             return stroke;
         }
 
-        stroke.parts = [];
+        stroke.parts = this.#parts(points, home);
+        return stroke;
+    }
+
+    /** Verteilt Punkte auf die Takte einer Zeile */
+    #parts(points, home){
+        const parts = [];
         for(const [px, py] of points){
             // Innerhalb der gleichen Zeile bleiben, auch wenn der Strich darüber oder darunter liegt
             const row = this.#frames.filter(frame => frame.staff === home.staff && Math.abs(frame.top - home.top) < home.unit);
             const frame = row.find(({x, width}) => px >= x && px <= x + width) ?? (px < row[0].x ? row[0] : row.at(-1));
-            let part = stroke.parts.at(-1);
+            let part = parts.at(-1);
             if(part?.measure !== frame.measure){
                 part = {measure:frame.measure, points:[]};
-                stroke.parts.push(part);
+                parts.push(part);
             }
             part.points.push([round((px - frame.x)/frame.width), round((py - frame.top)/frame.unit)]);
         }
-        return stroke;
+        return parts;
+    }
+
+    /**
+     * Schneidet aus einem Strich heraus, was unter dem Radierer liegt
+     * @param {Stroke} stroke
+     * @param {number[]} spot [x, y]
+     * @param {number} radius
+     * @returns {Stroke[]|null} was übrig bleibt, null = nicht getroffen
+     */
+    #cut(stroke, [ex, ey], radius){
+        const lines = this.#resolve(stroke);
+        const rest = [];
+        let isHit = false;
+        for(const line of lines){
+            const half = stroke.width*line.unit/2;
+            const near = line.points.some((point, index) => distanceToSegment(ex, ey, line.points[index-1] ?? point, point) < radius + half);
+            if(!near){
+                rest.push(line);
+                continue;
+            }
+            let piece = [];
+            const finish = () => {
+                // Krümel, die kürzer als breit sind, bleiben nicht stehen
+                const length = piece.reduce((sum, [x, y], index) => index ? sum + Math.hypot(x - piece[index-1][0], y - piece[index-1][1]) : 0, 0);
+                if(piece.length > 1 && length > Math.min(half, radius/2)) rest.push({...line, points:simplify(piece, half*0.1)});
+                piece = [];
+            };
+            for(const point of densify(line.points, Math.min(radius/3, line.unit/4))){
+                const [x, y, , nx, ny] = point;
+                // Quer zum Strich zählt die ganze Breite: der Radierer trifft auch den Rand vom Marker
+                const across = Math.min(Math.max((ex - x)*nx + (ey - y)*ny, -half), half);
+                if(Math.hypot(ex - x - nx*across, ey - y - ny*across) < radius){
+                    isHit = true;
+                    finish();
+                }else piece.push(point.slice(0, 3));
+            }
+            finish();
+        }
+        if(!isHit) return null;
+        const {tool, color, width, staff, measure} = stroke;
+        return rest.map(({points}) => {
+            const copy = {id:crypto.randomUUID(), tool, color, width, staff};
+            if(tool == "pen"){
+                const home = this.#frame(measure, staff);
+                const x = points[0][0];
+                return {...copy, measure, x:round((x - home.x)/home.width), points:points.map(([px, py, pressure]) => [round((px - x)/home.unit), round((py - home.top)/home.unit), round(pressure)])};
+            }
+            const middle = points[Math.floor(points.length/2)];
+            return {...copy, parts:this.#parts(points, this.#nearest(middle[0], middle[1], staff))};
+        });
     }
 
     /* ===== Eingabe ===== */
@@ -274,9 +348,10 @@ export class InkLayer{
 
         // Radierer-Ende bzw. Seitentaste vom Stift
         const tool = e.button === 5 || (e.buttons & 32) || (e.pointerType == "pen" && e.button === 2) ? "eraser" : this.tool;
-        this.#current = {pointerId:e.pointerId, tool, points:[this.#toSheet(e)], removed:new Set()};
+        this.#current = {pointerId:e.pointerId, tool, points:[this.#toSheet(e)], strokes:this.strokes};
         if(tool == "eraser"){
-            this.#erase();
+            this.#showRing(e);
+            this.#erase(this.#current.points);
             return;
         }
         const [x, y] = this.#current.points[0];
@@ -290,68 +365,117 @@ export class InkLayer{
     }
 
     #move(e){
+        if(!this.#current && this.active && this.tool == "eraser" && e.pointerType != "touch") this.#showRing(e);
         if(e.pointerId !== this.#current?.pointerId) return;
         e.preventDefault();
         const events = e.getCoalescedEvents?.() ?? [];
         const points = (events.length ? events : [e]).map(event => this.#toSheet(event));
+        const from = this.#current.points.at(-1);
         this.#current.points.push(...points);
-        if(this.#current.tool == "eraser") this.#erase();
-        else this.#preview();
+        if(this.#current.tool == "eraser"){
+            this.#showRing(e);
+            this.#erase([from, ...points]);
+        }else this.#preview();
     }
 
     #up(e){
         if(e.pointerType == "pen") this.#penDown = false;
         if(e.pointerId !== this.#current?.pointerId) return;
-        const {tool, points, removed, width} = this.#current;
+        const {tool, points, strokes, width} = this.#current;
         this.#current = null;
 
         if(tool == "eraser"){
-            if(removed.size > 0) this.#change(this.strokes.filter(({id}) => !removed.has(id)));
+            if(e.pointerType == "touch" || this.tool != "eraser") this.#showRing(null);
+            if(strokes !== this.strokes) this.#change(strokes);
             return;
         }
-        const final = tool == "line" ? straight(points, width) : simplify(points, width*0.15);
-        this.#change([...this.strokes, this.#anchor(tool, final)]);
+        this.#change([...this.strokes, this.#anchor(tool, simplify(points, width*0.15))]);
     }
 
     #cancel(e){
         if(e.pointerType == "pen") this.#penDown = false;
         if(e.pointerId !== this.#current?.pointerId) return;
         this.#current = null;
+        this.#showRing(null);
         this.draw();
     }
 
     #preview(){
         const {tool, points, path, width} = this.#current;
-        path.setAttribute("d", tool == "pen" ? penOutline(points, width) : polyline(tool == "line" ? straight(points, width) : points));
+        path.setAttribute("d", tool == "pen" ? penOutline(points, width) : polyline(points));
     }
 
-    #erase(){
-        const [x, y] = this.#current.points.at(-1);
-        for(const [id, {points, radius}] of this.#drawn){
-            if(this.#current.removed.has(id)) continue;
-            const hit = points.some((point, index) => distanceToSegment(x, y, points[index-1] ?? point, point) < radius);
-            if(!hit) continue;
-            this.#current.removed.add(id);
-            this.#layer.children[[...this.#drawn.keys()].indexOf(id)].style.opacity = 0.15;
+    /** Kreis an der Stelle, an der gerade radiert wird */
+    #showRing(e){
+        if(!e || !this.#layer || this.#frames.length == 0){
+            this.#ring?.remove();
+            this.#ring = null;
+            return;
         }
+        if(!this.#ring){
+            this.#ring = document.createElementNS(SVG, "circle");
+            this.#ring.classList.add("ink-eraser");
+            this.#layer.after(this.#ring);
+        }
+        const [x, y] = this.#toSheet(e);
+        this.#ring.setAttribute("cx", x);
+        this.#ring.setAttribute("cy", y);
+        this.#ring.setAttribute("r", this.#eraserRadius(x, y));
+    }
+
+    #eraserRadius(x, y){
+        return this.eraserSize*this.#nearest(x, y).unit/2;
+    }
+
+    /** @param {number[][]} path Weg vom Radierer seit dem letzten Mal */
+    #erase(path){
+        const radius = this.#eraserRadius(...path.at(-1));
+        // Bei schnellen Bewegungen liegen die Punkte weit auseinander
+        for(const spot of densify(path, radius/2)) this.#eraseAt(spot, radius);
+    }
+
+    #eraseAt([x, y], radius){
+        const hits = [...this.#drawn].filter(([, stroke]) =>
+            stroke.points.some((point, index) => distanceToSegment(x, y, stroke.points[index-1] ?? point, point) < radius + stroke.radius)).map(([id]) => id);
+        if(hits.length == 0) return;
+        const {strokes} = this.#current;
+        const next = this.eraserMode == "exact"
+            ? strokes.flatMap(stroke => hits.includes(stroke.id) ? this.#cut(stroke, [x, y], radius) ?? stroke : stroke)
+            : strokes.filter(({id}) => !hits.includes(id));
+        if(next.length == strokes.length && next.every((stroke, index) => stroke === strokes[index])) return;
+        this.#current.strokes = next;
+        this.#redraw(next);
     }
 }
 
 /* ===== Geometrie ===== */
 
+const round = (value) => Math.round(value*1000)/1000;
+
+/** Setzt Zwischenpunkte und hängt an jeden Punkt die Richtung quer zum Strich an: [x, y, Druck, nx, ny] */
+function densify(points, step){
+    const result = [];
+    points.forEach(([x, y, pressure=0.5], index) => {
+        const [x2, y2, pressure2=0.5] = points[index+1] ?? [];
+        if(x2 === undefined){
+            const [, , , nx=0, ny=1] = result.at(-1) ?? [];
+            result.push([x, y, pressure, nx, ny]);
+            return;
+        }
+        const length = Math.hypot(x2 - x, y2 - y);
+        if(length == 0) return;
+        const amount = Math.max(1, Math.ceil(length/step));
+        for(let i = 0; i < amount; i++){
+            const part = i/amount;
+            result.push([x + (x2 - x)*part, y + (y2 - y)*part, pressure + (pressure2 - pressure)*part, -(y2 - y)/length, (x2 - x)/length]);
+        }
+    });
+    return result;
+}
+
 function polyline(points){
     if(points.length == 1) points = [points[0], [points[0][0] + 1, points[0][1]]];
     return points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(0)} ${y.toFixed(0)}`).join("");
-}
-
-/** Unterstreichung: gerade Linie, auf mehrere Punkte verteilt, damit sie an jedem Takt hängt */
-function straight(points, width){
-    const [x1, y1] = points[0];
-    let [x2, y2] = points.at(-1);
-    // Fast waagerecht gezogene Linien werden waagerecht
-    if(Math.abs(y2 - y1) < Math.abs(x2 - x1)*0.12) y2 = y1;
-    const steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1)/(width*4)));
-    return Array.from({length:steps+1}, (_, index) => [x1 + (x2 - x1)*index/steps, y1 + (y2 - y1)*index/steps]);
 }
 
 /** Lässt Punkte weg, die kaum etwas zur Form beitragen (Ramer-Douglas-Peucker) */

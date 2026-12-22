@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Français", "locale": "fr-FR"},
+  "_meta": {
+    "name": "Français",
+    "locale": "fr-FR"
+  },
   "common": {
     "back": "Retour",
     "cancel": "Annuler",
@@ -18,7 +21,10 @@
     "nothing_selected": "Rien de choisi …",
     "of": "{x} sur {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} morceau", "other": "{n} morceaux"},
+    "pieces": {
+      "one": "{n} morceau",
+      "other": "{n} morceaux"
+    },
     "remove": "Retirer {name}",
     "reset": "Réinitialiser",
     "save": "Enregistrer",
@@ -46,7 +52,10 @@
     "all_sheets": "Toutes les partitions",
     "empty": "Pas encore de partitions ici.",
     "add_sheets": "Ajouter des partitions",
-    "subfolders": {"one": "{n} dossier", "other": "{n} dossiers"},
+    "subfolders": {
+      "one": "{n} dossier",
+      "other": "{n} dossiers"
+    },
     "actions": "Actions pour {name}",
     "unreadable": "Illisible : {names}",
     "download_name": "Partitions",
@@ -57,9 +66,18 @@
       "rename": "Renommer"
     },
     "downloaded": "Le partage direct n’est pas possible ici. Le morceau se trouve maintenant dans les téléchargements.",
-    "delete_sheet": {"title": "Supprimer le morceau", "text": "Supprimer « {name} » avec toutes ses annotations ?"},
-    "delete_concert": {"title": "Supprimer le concert", "text": "Supprimer « {name} » ? Les morceaux sont conservés."},
-    "delete_folder": {"title": "Supprimer le dossier", "text": "Supprimer le dossier « {name} » ? Son contenu est conservé et remonte d’un niveau."},
+    "delete_sheet": {
+      "title": "Supprimer le morceau",
+      "text": "Supprimer « {name} » avec toutes ses annotations ?"
+    },
+    "delete_concert": {
+      "title": "Supprimer le concert",
+      "text": "Supprimer « {name} » ? Les morceaux sont conservés."
+    },
+    "delete_folder": {
+      "title": "Supprimer le dossier",
+      "text": "Supprimer le dossier « {name} » ? Son contenu est conservé et remonte d’un niveau."
+    },
     "move_title": "Déplacer « {name} »",
     "top_level": "Toutes les partitions (premier niveau)",
     "rename_folder": "Renommer le dossier",
@@ -67,7 +85,11 @@
     "new_concert": "Nouveau concert",
     "add": "Ajouter",
     "added_to_concert": "« {sheet} » est maintenant dans « {concert} ».",
-    "upload": {"title": "Ajouter des partitions", "text": "Choisir des fichiers sur l’appareil", "confirm": "Ajouter"},
+    "upload": {
+      "title": "Ajouter des partitions",
+      "text": "Choisir des fichiers sur l’appareil",
+      "confirm": "Ajouter"
+    },
     "help": "Aide"
   },
   "concert": {
@@ -103,7 +125,6 @@
   "play": {
     "measure": "Mesure {n}",
     "measures": "Mes. {from}–{to}",
-    "from_measure": "dès {n}",
     "of_measures": "sur {n}",
     "continues": "Suite à la mesure {n}",
     "everything": "Tout",
@@ -112,7 +133,6 @@
     "all_pages": "Toutes les pages",
     "show_all_pages": "Afficher toutes les pages",
     "session": "Afficher la session",
-    "sound": "Son",
     "restart": "Du début",
     "start_mark": "Début",
     "end_mark": "Fin",
@@ -126,13 +146,19 @@
     "stop": "Arrêter et revenir au début",
     "from": "Mesure",
     "to": "à",
-    "tap_hint": "ou toucher la partition",
+    "tap_hint": "ou faire glisser les points dans la partition",
     "no_measure": "La mesure {n} n’existe pas.",
     "way": "Façon de travailler",
     "in_rhythm": "En rythme",
     "in_rhythm_hint": "Le temps défile : une mesure de décompte, puis joue en rythme",
-    "waits": "Attend ta note",
+    "waits": "Travailler (à ton tempo)",
     "waits_hint": "La suite ne vient que lorsque tu joues la bonne note",
+    "listen": "Écouter seulement",
+    "listen_hint": "Le morceau est joué pour toi, sans micro ni points",
+    "zoom": "Taille de la partition",
+    "zoom_out": "Plus petit",
+    "zoom_in": "Plus grand",
+    "zoom_reset": "Taille normale",
     "bpm": "BPM",
     "sound_toggle": "Activer ou couper le son du morceau",
     "edit": "Annotations",
@@ -191,8 +217,11 @@
     "text": "Écrire un texte sur une note",
     "pen": "Stylo",
     "marker": "Surligner",
-    "line": "Souligner",
     "eraser": "Gomme",
+    "erase_way": "Façon de gommer",
+    "erase_stroke": "Trait entier",
+    "erase_exact": "Précis",
+    "turn": "Barre horizontale ou verticale",
     "color": "Couleur",
     "black": "Noir",
     "red": "Rouge",
@@ -208,7 +237,6 @@
     "width_5": "Très épais",
     "undo": "Annuler",
     "clear": "Effacer tous les tracés",
-    "collapse": "Replier la barre",
     "clear_title": "Tout effacer",
     "clear_text": "Effacer tous les tracés de ce morceau ? Les textes sur les notes sont conservés."
   },
@@ -244,7 +272,10 @@
     "select_all": "Tout sélectionner",
     "fetch": "Récupérer",
     "fetching": "Récupération des partitions … {x} sur {total}",
-    "fetched": {"one": "{n} morceau récupéré.", "other": "{n} morceaux récupérés."},
+    "fetched": {
+      "one": "{n} morceau récupéré.",
+      "other": "{n} morceaux récupérés."
+    },
     "not_fetched": "Non récupéré : {names}",
     "needs_https": "L’adresse doit commencer par https.",
     "no_share_link": "Ce n’est pas un lien de partage Nextcloud (…/s/…).",
@@ -292,7 +323,10 @@
     "concert_saved": "Concert « {name} » enregistré.",
     "choose_title": "Que répète-t-on ?",
     "choose_hint": "Celles et ceux qui n’ont pas les partitions les reçoivent automatiquement.",
-    "choose_concert": {"one": "Concert, {n} morceau", "other": "Concert, {n} morceaux"},
+    "choose_concert": {
+      "one": "Concert, {n} morceau",
+      "other": "Concert, {n} morceaux"
+    },
     "open_for_all": "Ouvrir pour tous",
     "no_sheets": "Pas encore de partitions sur cet appareil.",
     "offline_host": "Session sans Internet. Associe les nouveaux appareils un par un avec un QR code.",
@@ -351,7 +385,11 @@
       "gray": "Gris"
     },
     "scheme": "Clair ou sombre",
-    "schemes": {"auto": "Auto", "light": "Clair", "dark": "Sombre"},
+    "schemes": {
+      "auto": "Auto",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
     "language": "Langue",
     "language_auto": "Automatique ({name})",
     "name": "Ton nom",
@@ -410,7 +448,7 @@
     "sheets": "Tous tes morceaux se trouvent ici. Classe-les dans des dossiers, par exemple par orchestre ou par année.\nLes trois points permettent de déplacer, partager ou supprimer un morceau.",
     "programme": "Fais glisser les morceaux dans le bon ordre. Au démarrage, ils s’enchaînent l’un après l’autre.\nLa durée correspond au tempo réglé pour chaque morceau, sans les pauses entre les morceaux.",
     "jam": "Tout le monde voit les mêmes partitions et démarre en même temps.\n**Rejoindre :** saisis le code ou scanne-le avec l’appareil photo.\n**Créer :** tu reçois un code à donner aux autres. S’il manque un morceau à quelqu’un, il est envoyé automatiquement.",
-    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Attend ta note :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.",
+    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.",
     "tuning": "C’est la hauteur du la3 (A4). L’évaluation et le son du morceau s’y adaptent.\n440 Hz est la valeur courante, beaucoup d’orchestres s’accordent à 442 ou 443 Hz.",
     "visible": "Ces parties sont affichées dans la partition.",
     "practise": "Ces parties sont évaluées. Choisis ici ton propre instrument.",
@@ -449,19 +487,19 @@
         "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau."
       },
       "modes": {
-        "title": "Les deux façons de travailler",
-        "short": "En rythme ou à ton propre tempo",
-        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Attend ta note :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**."
+        "title": "Les trois façons de travailler",
+        "short": "En rythme, à ton propre tempo ou simplement écouter",
+        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**."
       },
       "section": {
         "title": "Travailler un seul passage",
         "short": "Choisir des mesures et les répéter",
-        "steps": "Sur la barre du bas, fais glisser les deux points sur la première et la dernière mesure.\nOu touche **Tout** et saisis les numéros des mesures.\nQuand tu as joué un morceau une fois en entier, l’application te propose les passages les plus fragiles. Touches-en un pour le sélectionner."
+        "steps": "Sur la barre du bas, fais glisser les deux points sur la première et la dernière mesure.\nOu touche **Tout** et saisis les numéros des mesures.\nQuand tu as joué un morceau une fois en entier, l’application te propose les passages les plus fragiles. Touches-en un pour le sélectionner.\nLes lignes pointillées dans la barre indiquent où ton écran tourne la page."
       },
       "folders": {
         "title": "Dossiers",
         "short": "Classer et retrouver ses partitions",
-        "steps": "Sur la page d’accueil, touche **Dossier** et saisis un nom. Cela marche aussi dans un dossier : tu crées alors un sous-dossier.\nPour déplacer un morceau, touche les trois points, puis **Déplacer vers un dossier**.\nLa flèche devant un dossier permet de l’ouvrir et de le refermer.\nLa recherche en haut trouve les morceaux de tous les dossiers, aussi par compositeur, instrument ou concert."
+        "steps": "Sur la page d’accueil, touche **Dossier** et saisis un nom. Cela marche aussi dans un dossier : tu crées alors un sous-dossier.\nPour déplacer un morceau, touche les trois points, puis **Déplacer vers un dossier**. Ou fais-le glisser dans le dossier et hors du dossier ; sur tablette, garde d’abord le doigt appuyé. Cela marche aussi avec les dossiers.\nLa flèche devant un dossier permet de l’ouvrir et de le refermer.\nLa recherche en haut trouve les morceaux de tous les dossiers, aussi par compositeur, instrument ou concert."
       },
       "concerts": {
         "title": "Concerts",
@@ -470,8 +508,8 @@
       },
       "pen": {
         "title": "Annoter au stylo",
-        "short": "Écrire, surligner, souligner",
-        "steps": "Au-dessus de la partition, touche le **stylo**. Une barre d’outils apparaît, tu peux la déplacer.\nChoisis le stylo, le surligneur ou la ligne, puis écris directement sur la partition, au stylet ou au doigt. La couleur et l’épaisseur sont au choix.\nTouche **Terminé** pour revenir. Les annotations restent enregistrées sur ton appareil."
+        "short": "Écrire, surligner, gommer",
+        "steps": "Au-dessus de la partition, touche le **stylo**. Une barre d’outils apparaît, tu peux la déplacer et la mettre à la verticale.\nChoisis le stylo ou le surligneur, puis écris directement sur la partition, au stylet ou au doigt. Pendant que tu écris, la barre se réduit à un point ; touche-le pour la rouvrir.\nLa gomme efface des traits entiers ou, en mode **Précis**, seulement ce qui se trouve sous le cercle.\nTouche encore une fois le **stylo** en haut pour terminer. Les annotations restent enregistrées sur ton appareil."
       },
       "jam": {
         "title": "Répéter ensemble",

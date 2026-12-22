@@ -62,7 +62,7 @@
             .controll {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 1rem;
+                gap: 0.5rem;
                 align-items: center;
                 justify-content: center;
                 margin-bottom: 1rem;
@@ -72,24 +72,27 @@
                 }
                 
                 &:has([data-state="edit"]){
-                    *:not([data-state="edit"]){
+                    /* Die Größe der Noten lässt sich auch beim Schreiben ändern */
+                    &>*:not([data-state="edit"], .zoom){
                         pointer-events: none;
-                        --bg-input:gray;
+                        opacity: 0.4;
                     }
+                    #sheet_edit{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
                 }
                 div{gap:0.5rem}
 
                 .mode-switch{
                     gap: 0.25rem;
-                    padding: 0.25rem;
-                    border-radius: 1.5rem;
+                    padding: 0.1875rem;
+                    border-radius: 1.25rem;
+                    font-size: var(--fs-200);
                     background-color: var(--clr-neutral-200);
                     button{
                         display: flex;
                         align-items: center;
                         gap: 0.375rem;
-                        height: 2.25rem;
-                        padding-inline: 0.875rem;
+                        height: calc(var(--input-height) - 0.375rem);
+                        padding-inline: 0.75rem;
                         border: none;
                         border-radius: 1.25rem;
                         background-color: transparent;
@@ -105,7 +108,20 @@
                 .button {
                     height: var(--input-height);
                 }
-
+                .zoom{
+                    gap: 2px;
+                    .button{
+                        padding-inline: 0.5rem;
+                        border-radius: 0;
+                        &:first-child{border-start-start-radius: 1rem; border-end-start-radius: 1rem;}
+                        &:last-child{border-start-end-radius: 1rem; border-end-end-radius: 1rem;}
+                        &:disabled{opacity: 0.35; pointer-events: none;}
+                    }
+                    output{min-width: 3.25rem; text-align: center; font-size: var(--fs-200); font-variant-numeric: tabular-nums;}
+                }
+                @media screen and (max-width: 700px){
+                    .mode-switch button:not([aria-checked="true"]) span:not(.msr){display: none;}
+                }
 
                 .playVolume {
                     &[data-active="mute"] {
@@ -139,7 +155,9 @@
                     gap: 0.5rem;
                 }
                 .button{
-                    min-height: 2.75rem;
+                    height: 2rem;
+                    padding-inline: 0.75rem;
+                    font-size: inherit;
                     white-space: nowrap;
                     &[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 700;}
                 }

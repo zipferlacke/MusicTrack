@@ -125,7 +125,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "from_measure": "fra {n}",
     "of_measures": "av {n}",
     "continues": "Fortsetter fra takt {n}",
     "everything": "Alt",
@@ -134,7 +133,6 @@
     "all_pages": "Alle sider",
     "show_all_pages": "Vis alle sider",
     "session": "Vis økten",
-    "sound": "Lyd",
     "restart": "Fra start",
     "start_mark": "Start",
     "end_mark": "Slutt",
@@ -148,13 +146,19 @@
     "stop": "Stopp, tilbake til start",
     "from": "Takt",
     "to": "til",
-    "tap_hint": "eller trykk i notene",
+    "tap_hint": "eller dra punktene i notene",
     "no_measure": "Takt {n} finnes ikke.",
     "way": "Øvemåte",
     "in_rhythm": "I rytmen",
     "in_rhythm_hint": "Tiden går: én takt opptelling, så spiller du med i rytmen",
-    "waits": "Venter på deg",
+    "waits": "Øv (eget tempo)",
     "waits_hint": "Det går ikke videre før du treffer tonen",
+    "listen": "Bare lytte",
+    "listen_hint": "Stykket spilles av for deg, uten mikrofon og poeng",
+    "zoom": "Størrelse på notene",
+    "zoom_out": "Mindre noter",
+    "zoom_in": "Større noter",
+    "zoom_reset": "Normal størrelse",
     "bpm": "BPM",
     "sound_toggle": "Slå avspilling av eller på",
     "edit": "Notater",
@@ -213,8 +217,11 @@
     "text": "Skriv tekst ved en note",
     "pen": "Penn",
     "marker": "Uthev",
-    "line": "Understrek",
     "eraser": "Viskelær",
+    "erase_way": "Slik viskes det ut",
+    "erase_stroke": "Hele streken",
+    "erase_exact": "Nøyaktig",
+    "turn": "Linjen vannrett eller loddrett",
     "color": "Farge",
     "black": "Svart",
     "red": "Rød",
@@ -230,7 +237,6 @@
     "width_5": "Veldig tykk",
     "undo": "Angre",
     "clear": "Slett alt som er tegnet",
-    "collapse": "Skjul verktøylinjen",
     "clear_title": "Slett alt",
     "clear_text": "Vil du slette alt som er tegnet i dette stykket? Tekster ved noter blir beholdt."
   },
@@ -442,7 +448,7 @@
     "sheets": "Her ligger alle stykkene dine. Bruk mapper til å sortere dem, for eksempel etter orkester eller år.\nMed de tre prikkene kan du flytte, dele eller slette et stykke.",
     "programme": "Dra stykkene i riktig rekkefølge. Når du starter, kommer de etter hverandre.\nSpilletiden gjelder for tempoet som er valgt for hvert stykke, uten pauser mellom stykkene.",
     "jam": "Alle ser de samme notene og starter samtidig.\n**Bli med:** Skriv inn koden eller skann den med kameraet.\n**Start:** Du får en kode til de andre. Hvis noen mangler et stykke, får de det automatisk.",
-    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Venter på deg:** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.",
+    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Øv (eget tempo):** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.",
     "tuning": "Dette er tonehøyden A4 (a′) er stemt til. Vurderingen og avspillingen retter seg etter den.\n440 Hz er vanlig, men mange orkestre stemmer til 442 eller 443 Hz.",
     "visible": "Disse stemmene vises i notene.",
     "practise": "Disse stemmene blir vurdert. Velg ditt eget instrument her.",
@@ -481,19 +487,19 @@
         "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg."
       },
       "modes": {
-        "title": "De to øvemåtene",
-        "short": "I rytmen eller i ditt eget tempo",
-        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Venter på deg:** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**."
+        "title": "De tre øvemåtene",
+        "short": "I rytmen, i ditt eget tempo eller bare lytte",
+        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Øv (eget tempo):** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**."
       },
       "section": {
         "title": "Øv på bare ett sted",
         "short": "Velg takter og gjenta dem målrettet",
-        "steps": "Dra de to punktene på linjen nederst til den første og den siste takten.\nEller trykk på **Alt** og skriv inn taktnumrene.\nNår du har spilt gjennom hele stykket én gang, foreslår appen de svakeste stedene. Trykk på et forslag for å velge det."
+        "steps": "Dra de to punktene på linjen nederst til den første og den siste takten.\nEller trykk på **Alt** og skriv inn taktnumrene.\nNår du har spilt gjennom hele stykket én gang, foreslår appen de svakeste stedene. Trykk på et forslag for å velge det.\nDe stiplede linjene i feltet nederst viser hvor skjermen blar om."
       },
       "folders": {
         "title": "Mapper",
         "short": "Sorter notene og finn dem igjen",
-        "steps": "Trykk på **Mappe** på hovedsiden og skriv inn et navn. Gjør du det inne i en mappe, får du en undermappe.\nDu flytter et stykke med de tre prikkene og **Flytt til mappe**.\nPilen foran en mappe åpner og lukker den.\nSøket øverst finner stykker i alle mapper, også etter komponist, instrument eller konsert."
+        "steps": "Trykk på **Mappe** på hovedsiden og skriv inn et navn. Gjør du det inne i en mappe, får du en undermappe.\nDu flytter et stykke med de tre prikkene og **Flytt til mappe**. Eller dra det inn i mappen og ut igjen. På nettbrett holder du først inne et øyeblikk. Det fungerer også med mapper.\nPilen foran en mappe åpner og lukker den.\nSøket øverst finner stykker i alle mapper, også etter komponist, instrument eller konsert."
       },
       "concerts": {
         "title": "Konserter",
@@ -502,8 +508,8 @@
       },
       "pen": {
         "title": "Notater med pennen",
-        "short": "Skriv, uthev og understrek",
-        "steps": "Trykk på **pennen** over notene. Da kommer det frem en verktøylinje som du kan flytte.\nVelg penn, utheving eller understreking, og skriv rett i notene med penn eller finger. Farge og tykkelse velger du selv.\nTrykk på **Ferdig** for å gå tilbake. Notatene blir lagret på enheten din."
+        "short": "Skriv, uthev og visk ut",
+        "steps": "Trykk på **pennen** over notene. Da kommer det frem en verktøylinje som du kan flytte og stille på høykant.\nVelg penn eller utheving, og skriv rett i notene med penn eller finger. Mens du skriver, krymper linjen til en prikk. Trykk på den for å åpne linjen igjen.\nViskelæret fjerner hele streker eller **nøyaktig** det som er under sirkelen.\nTrykk på **pennen** øverst igjen når du er ferdig. Notatene blir lagret på enheten din."
       },
       "jam": {
         "title": "Felles øvelse",

@@ -125,7 +125,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "from_measure": "från {n}",
     "of_measures": "av {n}",
     "continues": "Fortsätter från takt {n}",
     "everything": "Allt",
@@ -134,7 +133,6 @@
     "all_pages": "Alla sidor",
     "show_all_pages": "Visa alla sidor",
     "session": "Visa sessionen",
-    "sound": "Ljud",
     "restart": "Från början",
     "start_mark": "Början",
     "end_mark": "Slut",
@@ -148,13 +146,19 @@
     "stop": "Stopp, tillbaka till början",
     "from": "Takt",
     "to": "till",
-    "tap_hint": "eller tryck i noterna",
+    "tap_hint": "eller dra punkterna i noterna",
     "no_measure": "Takt {n} finns inte.",
     "way": "Sätt att öva",
     "in_rhythm": "I rytmen",
     "in_rhythm_hint": "Tiden går: en takts inräkning, sedan spelar du med i rytmen",
-    "waits": "Väntar på dig",
+    "waits": "Öva (eget tempo)",
     "waits_hint": "Det går inte vidare förrän du träffar tonen",
+    "listen": "Bara lyssna",
+    "listen_hint": "Stycket spelas upp för dig, utan mikrofon och poäng",
+    "zoom": "Noternas storlek",
+    "zoom_out": "Mindre noter",
+    "zoom_in": "Större noter",
+    "zoom_reset": "Normal storlek",
     "bpm": "BPM",
     "sound_toggle": "Slå på eller av uppspelning",
     "edit": "Anteckna",
@@ -213,8 +217,11 @@
     "text": "Skriv text vid en not",
     "pen": "Penna",
     "marker": "Markera",
-    "line": "Stryk under",
     "eraser": "Suddgummi",
+    "erase_way": "Så suddas det",
+    "erase_stroke": "Hela strecket",
+    "erase_exact": "Exakt",
+    "turn": "Fältet vågrätt eller lodrätt",
     "color": "Färg",
     "black": "Svart",
     "red": "Röd",
@@ -230,7 +237,6 @@
     "width_5": "Mycket tjock",
     "undo": "Ångra",
     "clear": "Radera allt du ritat",
-    "collapse": "Fäll ihop fältet",
     "clear_title": "Radera allt",
     "clear_text": "Vill du radera allt som är ritat i det här stycket? Texter vid noter finns kvar."
   },
@@ -442,7 +448,7 @@
     "sheets": "Här ligger alla dina stycken. Använd mappar för att sortera dem, till exempel efter orkester eller år.\nMed de tre prickarna kan du flytta, dela eller radera ett stycke.",
     "programme": "Dra styckena i rätt ordning. När du startar kommer de efter varandra.\nSpeltiden gäller för det tempo som är inställt för varje stycke, utan pauser mellan styckena.",
     "jam": "Alla ser samma noter och startar samtidigt.\n**Gå med:** Ange koden eller skanna den med kameran.\n**Starta:** Du får en kod till de andra. Om någon saknar ett stycke får de det automatiskt.",
-    "mode": "**I rytmen:** Du får en takts inräkning, sedan går tiden och du spelar med.\n**Väntar på dig:** Det går inte vidare förrän du träffar tonen. Bra när du vill lära dig nya noter i lugn och ro.",
+    "mode": "**I rytmen:** Du får en takts inräkning, sedan går tiden och du spelar med.\n**Öva (eget tempo):** Det går inte vidare förrän du träffar tonen. Bra när du vill lära dig nya noter i lugn och ro.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.",
     "tuning": "Det här är tonhöjden som A4 (a′) är stämt till. Bedömningen och uppspelningen rättar sig efter den.\n440 Hz är vanligt, men många orkestrar stämmer till 442 eller 443 Hz.",
     "visible": "De här stämmorna visas i noterna.",
     "practise": "De här stämmorna bedöms. Välj ditt eget instrument här.",
@@ -481,19 +487,19 @@
         "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig."
       },
       "modes": {
-        "title": "De två sätten att öva",
-        "short": "I rytmen eller i ditt eget tempo",
-        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Väntar på dig:** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\nDu byter högst upp, ovanför noterna. Bredvid ställer du in tempot med **BPM**."
+        "title": "De tre sätten att öva",
+        "short": "I rytmen, i ditt eget tempo eller bara lyssna",
+        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Öva (eget tempo):** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.\nDu byter högst upp, ovanför noterna. Bredvid ställer du in tempot med **BPM**."
       },
       "section": {
         "title": "Öva bara ett ställe",
         "short": "Välj takter och upprepa dem målinriktat",
-        "steps": "Dra de två punkterna på linjen längst ner till den första och den sista takten.\nEller tryck på **Allt** och ange taktnumren.\nNär du har spelat igenom hela stycket en gång föreslår appen de svagaste ställena. Tryck på ett förslag för att välja det."
+        "steps": "Dra de två punkterna på linjen längst ner till den första och den sista takten.\nEller tryck på **Allt** och ange taktnumren.\nNär du har spelat igenom hela stycket en gång föreslår appen de svagaste ställena. Tryck på ett förslag för att välja det.\nDe streckade linjerna i fältet längst ner visar var skärmen vänder blad."
       },
       "folders": {
         "title": "Mappar",
         "short": "Sortera noterna och hitta dem igen",
-        "steps": "Tryck på **Mapp** på huvudsidan och ange ett namn. Gör du det inne i en mapp får du en undermapp.\nDu flyttar ett stycke med de tre prickarna och **Flytta till mapp**.\nPilen framför en mapp fäller ut och ihop den.\nSökningen högst upp hittar stycken i alla mappar, även efter kompositör, instrument eller konsert."
+        "steps": "Tryck på **Mapp** på huvudsidan och ange ett namn. Gör du det inne i en mapp får du en undermapp.\nDu flyttar ett stycke med de tre prickarna och **Flytta till mapp**. Eller dra det till mappen och ut igen. På surfplatta håller du först kvar fingret en stund. Det fungerar även med mappar.\nPilen framför en mapp fäller ut och ihop den.\nSökningen högst upp hittar stycken i alla mappar, även efter kompositör, instrument eller konsert."
       },
       "concerts": {
         "title": "Konserter",
@@ -502,8 +508,8 @@
       },
       "pen": {
         "title": "Anteckningar med pennan",
-        "short": "Skriv, markera och stryk under",
-        "steps": "Tryck på **pennan** ovanför noterna. Då visas ett verktygsfält som du kan flytta.\nVälj penna, markering eller understrykning och skriv direkt i noterna med penna eller finger. Färg och tjocklek väljer du själv.\nTryck på **Klar** för att gå tillbaka. Anteckningarna sparas på din enhet."
+        "short": "Skriv, markera och sudda",
+        "steps": "Tryck på **pennan** ovanför noterna. Då visas ett verktygsfält som du kan flytta och ställa på högkant.\nVälj penna eller markering och skriv direkt i noterna med penna eller finger. Medan du skriver krymper fältet till en prick. Tryck på den för att öppna fältet igen.\nSuddgummit tar bort hela streck eller **exakt** det som är under cirkeln.\nTryck på **pennan** högst upp igen när du är klar. Anteckningarna sparas på din enhet."
       },
       "jam": {
         "title": "Gemensamt rep",

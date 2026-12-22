@@ -218,7 +218,6 @@
         }
         .switch {
             display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 0.25rem;
             padding: 0.25rem;
             border-radius: 1.5rem;

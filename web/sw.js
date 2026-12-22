@@ -92,6 +92,8 @@ const urlsToCache = [
     "appdata/help-notes.svg",
     "appdata/manifest.json",
     "appdata/messages.json",
+    "js/zoom.js",
+    "js/folder_drag.js",
     "js/backup.js",
     "js/changelog.js",
     "appdata/mTrack-192.png",

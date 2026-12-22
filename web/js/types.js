@@ -40,7 +40,7 @@
 
 /**
  * @typedef UserOptions
- * @property {"normal"|"learn"} mode Spiel Modus des Stückes
+ * @property {"normal"|"learn"|"listen"} mode Spiel Modus des Stückes
  * @property {number} bpm Aktuelle BPM
  * @property {number} defaultBPM Standard BPM-Wert
  * @property {"auto"|"ask"|"never"} skipRest Einstellung fürs Pausen überspringen

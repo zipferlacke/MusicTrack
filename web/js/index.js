@@ -9,6 +9,7 @@ import {openClouds} from "./cloud_dialog.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import "./info.js";
 import {openJam} from "./jam/join.js";
+import {initFolderDrag} from "./folder_drag.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
@@ -30,6 +31,7 @@ const elm = {
     recent:document.querySelector(".recent"),
     tree:document.querySelector(".folder-tree"),
     breadcrumb:document.querySelector(".breadcrumb"),
+    collection:document.querySelector(".collection"),
     sheets:document.querySelector(".collection > .sheets"),
     empty:document.querySelector(".collection .empty"),
 };
@@ -159,7 +161,7 @@ function sheetHtml(sheet, {showFolder=false, showTags=true, extra=[]}={}){
     const tags = showTags && library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => `<span>${escapeHtml(name)}</span>`).join("");
     const place = showFolder ? folderPath(sheet.folderId).map(({name}) => name).join(" / ") : sheet.fileName;
     return `
-        <article class="file" data-id="${sheet.id}" draggable="true">
+        <article class="file" data-id="${sheet.id}" data-drag>
             <a class="file-active" href="app.html" draggable="false">
                 <span class="msr">music_note</span>
                 <h3>${escapeHtml(sheet.title)}</h3>
@@ -183,7 +185,7 @@ function folderHtml(folder){
     const subfolders = library.folders.filter(({parentId}) => parentId === folder.id).length;
     const info = [t("common.pieces", {n:amount}), subfolders && t("home.subfolders", {n:subfolders})].filter(Boolean).join(", ");
     return `
-        <article class="folder" data-folder-id="${folder.id}">
+        <article class="folder" data-folder-id="${folder.id}" data-drag>
             ${content ? `<button class="button folder-toggle" data-shape="round" aria-expanded="${open}" aria-label="${escapeHtml(t("home.folder_content", {name:folder.name}))}"><span class="msr">chevron_right</span></button>` : "<span></span>"}
             <a href="${folderLink(folder.id)}">
                 <span class="msr">folder</span>
@@ -192,7 +194,7 @@ function folderHtml(folder){
             </a>
             <button class="button folder-menu" data-shape="round" aria-label="${escapeHtml(t("home.actions", {name:folder.name}))}"><span class="msr">more_vert</span></button>
         </article>
-        ${content ? `<div class="folder-content" ${open ? "" : "hidden"}>${content}</div>` : ""}`;
+        ${content ? `<div class="folder-content" data-folder-id="${folder.id}" ${open ? "" : "hidden"}>${content}</div>` : ""}`;
 }
 
 /**
@@ -248,6 +250,8 @@ function showLibrary(){
         `<a href="${folderLink(folder.id)}" data-folder-id="${folder.id}" ${folder.id === folderId ? `aria-current="page"` : ""}>${escapeHtml(folder.name)}</a>`
     )].join(`<span class="msr" aria-hidden="true">chevron_right</span>`);
 
+    // Auch die Liste selbst ist ein Ziel: So lässt sich etwas aus einem Ordner herausziehen
+    elm.collection.dataset.folderId = folderId ?? "";
     elm.sheets.innerHTML = contentHtml(folderId);
     elm.empty.hidden = elm.sheets.childElementCount > 0;
 }
@@ -508,35 +512,22 @@ async function deleteFolder(folder){
 }
 
 /**
- * Stücke lassen sich auf Ordner, Pfad und Ordnerbaum ziehen
+ * Stücke und Ordner lassen sich auf Ordner, Pfad und Ordnerbaum ziehen
  */
 function initFolderDrop(){
-    const type = "application/x-musictrack-sheet";
-    const main = document.querySelector("main");
-    const targetOf = (e) => e.dataTransfer?.types.includes(type) ? e.target.closest("[data-folder-id]") : null;
-    const clear = () => main.querySelectorAll("[data-drop]").forEach(target => target.removeAttribute("data-drop"));
-
-    main.addEventListener("dragstart", (e) => {
-        const file = e.target.closest?.(".file");
-        if(!file) return;
-        e.dataTransfer.setData(type, file.dataset.id);
-        e.dataTransfer.effectAllowed = "move";
-    });
-    main.addEventListener("dragover", (e) => {
-        clear();
-        const target = targetOf(e);
-        if(!target) return;
-        e.preventDefault();
-        target.setAttribute("data-drop", "");
-    });
-    main.addEventListener("dragend", clear);
-    main.addEventListener("drop", async (e) => {
-        const target = targetOf(e);
-        clear();
-        if(!target) return;
-        e.preventDefault();
-        const folderId = target.dataset.folderId === "" ? null : Number(target.dataset.folderId);
-        await db_helper.updateSheet(Number(e.dataTransfer.getData(type)), data => {data.folderId = folderId});
-        await refresh();
+    const folderOf = (source) => library.folders.find(({id}) => id === Number(source.dataset.folderId));
+    const sheetOf = (source) => library.sheets.find(({id}) => id === Number(source.dataset.id));
+    initFolderDrag(document.querySelector("main"), {
+        canDrop:(source, folderId) => {
+            if(source.matches(".file")) return sheetOf(source)?.folderId !== folderId;
+            const folder = folderOf(source);
+            // Ein Ordner passt nicht in sich selbst oder seine Unterordner
+            return folder.parentId !== folderId && !folderPath(folderId).includes(folder);
+        },
+        onDrop:async (source, folderId) => {
+            if(source.matches(".file")) await db_helper.updateSheet(Number(source.dataset.id), data => {data.folderId = folderId});
+            else await db_helper.saveFolder({...folderOf(source), parentId:folderId});
+            await refresh();
+        }
     });
 }

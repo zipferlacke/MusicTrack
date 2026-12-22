@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Dansk", "locale": "da-DK"},
+  "_meta": {
+    "name": "Dansk",
+    "locale": "da-DK"
+  },
   "common": {
     "back": "Tilbage",
     "cancel": "Annullér",
@@ -18,7 +21,10 @@
     "nothing_selected": "Intet valgt …",
     "of": "{x} af {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} stykke", "other": "{n} stykker"},
+    "pieces": {
+      "one": "{n} stykke",
+      "other": "{n} stykker"
+    },
     "remove": "Fjern {name}",
     "reset": "Nulstil",
     "save": "Gem",
@@ -46,7 +52,10 @@
     "all_sheets": "Alle noder",
     "empty": "Her er ingen noder endnu.",
     "add_sheets": "Tilføj noder",
-    "subfolders": {"one": "{n} mappe", "other": "{n} mapper"},
+    "subfolders": {
+      "one": "{n} mappe",
+      "other": "{n} mapper"
+    },
     "actions": "Handlinger for {name}",
     "unreadable": "Kan ikke læses: {names}",
     "download_name": "Noder",
@@ -57,9 +66,18 @@
       "rename": "Omdøb"
     },
     "downloaded": "Det er ikke muligt at dele direkte her. Stykket ligger nu i Overførsler.",
-    "delete_sheet": {"title": "Slet stykke", "text": "Vil du slette „{name}“ med alle notater?"},
-    "delete_concert": {"title": "Slet koncert", "text": "Vil du slette „{name}“? Stykkerne bliver bevaret."},
-    "delete_folder": {"title": "Slet mappe", "text": "Vil du slette mappen „{name}“? Indholdet bliver bevaret og rykker et niveau op."},
+    "delete_sheet": {
+      "title": "Slet stykke",
+      "text": "Vil du slette „{name}“ med alle notater?"
+    },
+    "delete_concert": {
+      "title": "Slet koncert",
+      "text": "Vil du slette „{name}“? Stykkerne bliver bevaret."
+    },
+    "delete_folder": {
+      "title": "Slet mappe",
+      "text": "Vil du slette mappen „{name}“? Indholdet bliver bevaret og rykker et niveau op."
+    },
     "move_title": "Flyt „{name}“",
     "top_level": "Alle noder (øverste niveau)",
     "rename_folder": "Omdøb mappe",
@@ -67,7 +85,11 @@
     "new_concert": "Ny koncert",
     "add": "Tilføj",
     "added_to_concert": "„{sheet}“ er nu med i „{concert}“.",
-    "upload": {"title": "Tilføj noder", "text": "Vælg filer fra enheden", "confirm": "Tilføj"},
+    "upload": {
+      "title": "Tilføj noder",
+      "text": "Vælg filer fra enheden",
+      "confirm": "Tilføj"
+    },
     "help": "Hjælp"
   },
   "concert": {
@@ -103,7 +125,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "from_measure": "fra {n}",
     "of_measures": "af {n}",
     "continues": "Videre fra takt {n}",
     "everything": "Alt",
@@ -112,7 +133,6 @@
     "all_pages": "Alle sider",
     "show_all_pages": "Vis alle sider",
     "session": "Vis session",
-    "sound": "Lyd",
     "restart": "Forfra",
     "start_mark": "Start",
     "end_mark": "Slut",
@@ -126,13 +146,19 @@
     "stop": "Stop, tilbage til start",
     "from": "Takt",
     "to": "til",
-    "tap_hint": "eller tryk i noderne",
+    "tap_hint": "eller træk prikkerne i noderne",
     "no_measure": "Takt {n} findes ikke.",
     "way": "Øvemåde",
     "in_rhythm": "I tempo",
     "in_rhythm_hint": "Tiden løber: Der tælles en takt for, og så spiller du med i tempo",
-    "waits": "Venter på dig",
+    "waits": "Øv (eget tempo)",
     "waits_hint": "Det går først videre, når du rammer tonen",
+    "listen": "Kun lytte",
+    "listen_hint": "Stykket afspilles for dig, uden mikrofon og point",
+    "zoom": "Nodernes størrelse",
+    "zoom_out": "Mindre noder",
+    "zoom_in": "Større noder",
+    "zoom_reset": "Normal størrelse",
     "bpm": "BPM",
     "sound_toggle": "Afspilning til eller fra",
     "edit": "Notater",
@@ -191,8 +217,11 @@
     "text": "Skriv tekst ved en node",
     "pen": "Pen",
     "marker": "Fremhæv",
-    "line": "Understreg",
     "eraser": "Viskelæder",
+    "erase_way": "Sådan viskes der ud",
+    "erase_stroke": "Hele stregen",
+    "erase_exact": "Præcist",
+    "turn": "Linjen vandret eller lodret",
     "color": "Farve",
     "black": "Sort",
     "red": "Rød",
@@ -208,7 +237,6 @@
     "width_5": "Meget tyk",
     "undo": "Fortryd",
     "clear": "Slet alt det tegnede",
-    "collapse": "Fold linjen sammen",
     "clear_title": "Slet alt",
     "clear_text": "Vil du slette alt, hvad der er tegnet i dette stykke? Tekster ved noder bliver bevaret."
   },
@@ -244,7 +272,10 @@
     "select_all": "Vælg alle",
     "fetch": "Hent",
     "fetching": "Henter noder … {x} af {total}",
-    "fetched": {"one": "{n} stykke hentet.", "other": "{n} stykker hentet."},
+    "fetched": {
+      "one": "{n} stykke hentet.",
+      "other": "{n} stykker hentet."
+    },
     "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen skal begynde med https.",
     "no_share_link": "Det er ikke et delingslink fra Nextcloud (…/s/…).",
@@ -292,7 +323,10 @@
     "concert_saved": "Koncerten „{name}“ er gemt.",
     "choose_title": "Hvad skal I øve?",
     "choose_hint": "De, der ikke har noderne, får dem automatisk.",
-    "choose_concert": {"one": "Koncert, {n} stykke", "other": "Koncert, {n} stykker"},
+    "choose_concert": {
+      "one": "Koncert, {n} stykke",
+      "other": "Koncert, {n} stykker"
+    },
     "open_for_all": "Åbn for alle",
     "no_sheets": "Der er ingen noder på denne enhed endnu.",
     "offline_host": "Session uden internet. Nye enheder parrer du én ad gangen med QR-kode.",
@@ -351,7 +385,11 @@
       "gray": "Grå"
     },
     "scheme": "Lyst eller mørkt",
-    "schemes": {"auto": "Automatisk", "light": "Lyst", "dark": "Mørkt"},
+    "schemes": {
+      "auto": "Automatisk",
+      "light": "Lyst",
+      "dark": "Mørkt"
+    },
     "language": "Sprog",
     "language_auto": "Automatisk ({name})",
     "name": "Dit navn",
@@ -410,7 +448,7 @@
     "sheets": "Her ligger alle dine stykker. Du kan sortere dem i mapper, for eksempel efter orkester eller år.\nMed de tre prikker kan du flytte, dele eller slette et stykke.",
     "programme": "Træk stykkerne på plads i den rigtige rækkefølge. Når du starter, kommer de efter hinanden.\nVarigheden gælder for det tempo, der er indstillet for hvert stykke, uden pauser mellem stykkerne.",
     "jam": "Alle ser de samme noder og starter samtidig.\n**Deltag:** Indtast koden, eller scan den med kameraet.\n**Start:** Du får en kode til de andre. Hvis nogen mangler et stykke, får de det automatisk.",
-    "mode": "**I tempo:** Der tælles en takt for, og så løber tiden, og du spiller med.\n**Venter på dig:** Det går først videre, når du rammer tonen. Godt til at lære nye noder i ro og mag.",
+    "mode": "**I tempo:** Der tælles en takt for, og så løber tiden, og du spiller med.\n**Øv (eget tempo):** Det går først videre, når du rammer tonen. Godt til at lære nye noder i ro og mag.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.",
     "tuning": "Det er den tonehøjde, A4 (a′) er stemt til. Både bedømmelsen og afspilningen retter sig efter den.\n440 Hz er normalt, mange orkestre stemmer til 442 eller 443 Hz.",
     "visible": "Disse stemmer kan ses i noderne.",
     "practise": "Disse stemmer bliver bedømt. Vælg dit eget instrument her.",
@@ -449,19 +487,19 @@
         "steps": "Åbn et stykke. Tryk på **tandhjulet**, og vælg dit instrument under **Øv**.\nTryk på **Afspil**, og giv adgang til mikrofonen den første gang.\nSpil med. Hver node får farve: **grøn** er ramt, **gul** er næsten, **rød** er ved siden af.\nTil sidst ser du dine point fra 0 til 100. Hovedtelefoner hjælper, når appen spiller for dig."
       },
       "modes": {
-        "title": "De to øvemåder",
-        "short": "I tempo eller i dit eget tempo",
-        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Venter på dig:** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\nDu kan skifte øverst over noderne. Ved siden af indstiller du tempoet med **BPM**."
+        "title": "De tre øvemåder",
+        "short": "I tempo, i dit eget tempo eller bare lytte",
+        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Øv (eget tempo):** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.\nDu kan skifte øverst over noderne. Ved siden af indstiller du tempoet med **BPM**."
       },
       "section": {
         "title": "Øv kun ét sted",
         "short": "Vælg takter, og gentag dem målrettet",
-        "steps": "Træk de to prikker på bjælken nederst til den første og den sidste takt.\nEller tryk på **Alt**, og indtast taktnumrene.\nNår du har spillet et stykke helt igennem én gang, foreslår appen de svageste steder. Tryk på et af dem for at vælge det."
+        "steps": "Træk de to prikker på bjælken nederst til den første og den sidste takt.\nEller tryk på **Alt**, og indtast taktnumrene.\nNår du har spillet et stykke helt igennem én gang, foreslår appen de svageste steder. Tryk på et af dem for at vælge det.\nDe stiplede linjer i bjælken viser, hvor skærmen bladrer."
       },
       "folders": {
         "title": "Mapper",
         "short": "Sortér noderne, og find dem igen",
-        "steps": "Tryk på **Mappe** på hovedsiden, og indtast et navn. Det kan du også gøre inde i en mappe, så opstår der en undermappe.\nDu flytter et stykke med de tre prikker og **Flyt til mappe**.\nPilen foran en mappe folder den ud og ind.\nSøgningen øverst finder stykker i alle mapper, også efter komponist, instrument eller koncert."
+        "steps": "Tryk på **Mappe** på hovedsiden, og indtast et navn. Det kan du også gøre inde i en mappe, så opstår der en undermappe.\nDu flytter et stykke med de tre prikker og **Flyt til mappe**. Eller træk det ind i mappen og ud igen. På en tablet holder du først fingeren nede et øjeblik. Det virker også med mapper.\nPilen foran en mappe folder den ud og ind.\nSøgningen øverst finder stykker i alle mapper, også efter komponist, instrument eller koncert."
       },
       "concerts": {
         "title": "Koncerter",
@@ -470,8 +508,8 @@
       },
       "pen": {
         "title": "Notater med pennen",
-        "short": "Skriv, fremhæv, understreg",
-        "steps": "Tryk på **pennen** over noderne. Så kommer der en værktøjslinje frem, som du kan flytte.\nVælg pen, overstregningstusch eller streg, og skriv direkte i noderne med pen eller finger. Du vælger selv farve og tykkelse.\nTryk på **Færdig** for at komme tilbage. Notaterne bliver gemt på din enhed."
+        "short": "Skriv, fremhæv, visk ud",
+        "steps": "Tryk på **pennen** over noderne. Så kommer der en værktøjslinje frem, som du kan flytte og stille på højkant.\nVælg pen eller overstregningstusch, og skriv direkte i noderne med pen eller finger. Mens du skriver, bliver linjen til en prik. Tryk på den for at åbne linjen igen.\nViskelæderet fjerner hele streger eller **præcist** det, der er under cirklen.\nTryk på **pennen** foroven igen, når du er færdig. Notaterne bliver gemt på din enhed."
       },
       "jam": {
         "title": "Fælles prøve",

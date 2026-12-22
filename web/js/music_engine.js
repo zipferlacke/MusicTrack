@@ -232,7 +232,9 @@ export class MusicEngine extends EventTarget{
 
     /** Bricht die Noten neu um, auch mitten im Spielen */
     refresh(){
-        this.musicData.timestamps = this.musicSheet.renderOverview();
+        if(!this.musicSheet.verovioToolkit) return;
+        const inLine = this.#isPlaying && this.options.view != "pages";
+        this.musicData.timestamps = inLine ? this.musicSheet.renderPlay() : this.musicSheet.renderOverview();
         this.#markSection();
     }
 
@@ -355,7 +357,9 @@ export class MusicEngine extends EventTarget{
 
     #markSection(){
         this.sheetData.htmlElm.sheetNotes.querySelectorAll("g.measure").forEach((measure, index) => {
-            measure.classList.toggle("outside", Boolean(this.section) && (index < this.section.from || index > this.section.to));
+            const inside = Boolean(this.section) && index >= this.section.from && index <= this.section.to;
+            measure.classList.toggle("chosen", inside);
+            measure.classList.toggle("outside", Boolean(this.section) && !inside);
         });
     }
 
@@ -396,12 +400,8 @@ export class MusicEngine extends EventTarget{
     }
 
     /**
-     * Im Lernmodus wartet jeder auf seinen Ton. Das geht nicht, wenn alle zusammen spielen.
-     * @returns {boolean}
-     */
-    /**
-     * Wechselt zwischen „im Rhythmus“ und „wartet auf dich“
-     * @param {"normal"|"learn"} mode learn = es geht erst weiter, wenn der Ton stimmt
+     * @param {"normal"|"learn"|"listen"} mode normal = im Rhythmus, learn = es geht erst weiter, wenn der Ton stimmt,
+     * listen = nur anhören, ohne Mikrofon und Punkte
      */
     async setMode(mode){
         if(this.#isPlaying) return;
@@ -410,6 +410,15 @@ export class MusicEngine extends EventTarget{
         await this.db_helper.setSheetOptions(this.sheetData.sheetId, this.sheetData.options);
     }
 
+    /** In der gemeinsamen Probe spielen alle im Rhythmus */
+    get #isListening(){
+        return this.sheetData.options.mode == "listen" && !this.options.together;
+    }
+
+    /**
+     * Im Lernmodus wartet jeder auf seinen Ton. Das geht nicht, wenn alle zusammen spielen.
+     * @returns {boolean}
+     */
     #isLearning(){
         return this.sheetData.options.mode == "learn" && !this.options.together;
     }
@@ -419,7 +428,7 @@ export class MusicEngine extends EventTarget{
      * @returns {boolean}
      */
     #isPractising(){
-        return this.sheetData.instruments.some(instrument => instrument.visible && instrument.analyse);
+        return !this.#isListening && this.sheetData.instruments.some(instrument => instrument.visible && instrument.analyse);
     }
 
     /**
@@ -452,7 +461,7 @@ export class MusicEngine extends EventTarget{
         this.options.playIndex = this.#indexAt(this.#position);
         this.#setState("running");
 
-        if(this.options.analyse) {
+        if(this.options.analyse && !this.#isListening) {
             try{
                 await this.micAnalyser.startListinig({echoCancellation:this.options.sound});
             }catch(error){
@@ -639,7 +648,7 @@ export class MusicEngine extends EventTarget{
 
         if(wasPlaying){
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
-            if(review && this.sheetData.options.showReview) this.#setState("review");
+            if(review && this.sheetData.options.showReview && !this.#isListening) this.#setState("review");
             else this.closeReview();
         }
         
@@ -744,7 +753,7 @@ export class MusicEngine extends EventTarget{
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midi.staff];
                 midi.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
                 
-                if(this.sheetData.staffInstrumentMap[realStaff].analyse){
+                if(this.sheetData.staffInstrumentMap[realStaff].analyse && !this.#isListening){
                     /** 
                      * @type {Types.Note}
                      */

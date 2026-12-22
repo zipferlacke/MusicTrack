@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "English", "locale": "en-GB"},
+  "_meta": {
+    "name": "English",
+    "locale": "en-GB"
+  },
   "common": {
     "back": "Back",
     "cancel": "Cancel",
@@ -18,7 +21,10 @@
     "nothing_selected": "Nothing selected …",
     "of": "{x} of {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} piece", "other": "{n} pieces"},
+    "pieces": {
+      "one": "{n} piece",
+      "other": "{n} pieces"
+    },
     "remove": "Remove {name}",
     "reset": "Reset",
     "save": "Save",
@@ -46,7 +52,10 @@
     "all_sheets": "All sheet music",
     "empty": "No sheet music here yet.",
     "add_sheets": "Add sheet music",
-    "subfolders": {"one": "{n} folder", "other": "{n} folders"},
+    "subfolders": {
+      "one": "{n} folder",
+      "other": "{n} folders"
+    },
     "actions": "Actions for {name}",
     "unreadable": "Can’t be read: {names}",
     "download_name": "Sheet music",
@@ -57,9 +66,18 @@
       "rename": "Rename"
     },
     "downloaded": "Sharing directly doesn’t work here. The piece is now in your downloads.",
-    "delete_sheet": {"title": "Delete piece", "text": "Delete “{name}” and all its annotations?"},
-    "delete_concert": {"title": "Delete concert", "text": "Delete “{name}”? The pieces will be kept."},
-    "delete_folder": {"title": "Delete folder", "text": "Delete the folder “{name}”? Its contents will be kept and move up one level."},
+    "delete_sheet": {
+      "title": "Delete piece",
+      "text": "Delete “{name}” and all its annotations?"
+    },
+    "delete_concert": {
+      "title": "Delete concert",
+      "text": "Delete “{name}”? The pieces will be kept."
+    },
+    "delete_folder": {
+      "title": "Delete folder",
+      "text": "Delete the folder “{name}”? Its contents will be kept and move up one level."
+    },
     "move_title": "Move “{name}”",
     "top_level": "All sheet music (top level)",
     "rename_folder": "Rename folder",
@@ -67,7 +85,11 @@
     "new_concert": "New concert",
     "add": "Add",
     "added_to_concert": "“{sheet}” is now in “{concert}”.",
-    "upload": {"title": "Add sheet music", "text": "Choose files from your device", "confirm": "Add"},
+    "upload": {
+      "title": "Add sheet music",
+      "text": "Choose files from your device",
+      "confirm": "Add"
+    },
     "help": "Help"
   },
   "concert": {
@@ -103,7 +125,6 @@
   "play": {
     "measure": "Bar {n}",
     "measures": "Bars {from}–{to}",
-    "from_measure": "from {n}",
     "of_measures": "of {n}",
     "continues": "On from bar {n}",
     "everything": "All",
@@ -112,7 +133,6 @@
     "all_pages": "All pages",
     "show_all_pages": "Show all pages",
     "session": "Show session",
-    "sound": "Sound",
     "restart": "From the top",
     "start_mark": "Start",
     "end_mark": "End",
@@ -126,13 +146,19 @@
     "stop": "Stop, back to the start",
     "from": "Bar",
     "to": "to",
-    "tap_hint": "or tap in the music",
+    "tap_hint": "or drag the dots in the music",
     "no_measure": "There is no bar {n}.",
     "way": "Practice mode",
     "in_rhythm": "In time",
     "in_rhythm_hint": "The clock is running: one bar count-in, then play along in time",
-    "waits": "Waits for you",
+    "waits": "Practise (own tempo)",
     "waits_hint": "It only moves on when you hit the right note",
+    "listen": "Just listen",
+    "listen_hint": "The piece plays for you, without microphone or score",
+    "zoom": "Size of the music",
+    "zoom_out": "Smaller",
+    "zoom_in": "Larger",
+    "zoom_reset": "Normal size",
     "bpm": "BPM",
     "sound_toggle": "Playback on or off",
     "edit": "Annotate",
@@ -191,8 +217,11 @@
     "text": "Add text to a note",
     "pen": "Pen",
     "marker": "Highlight",
-    "line": "Underline",
     "eraser": "Eraser",
+    "erase_way": "How to erase",
+    "erase_stroke": "Whole stroke",
+    "erase_exact": "Exact",
+    "turn": "Toolbar horizontal or vertical",
     "color": "Colour",
     "black": "Black",
     "red": "Red",
@@ -208,7 +237,6 @@
     "width_5": "Very thick",
     "undo": "Undo",
     "clear": "Delete all drawings",
-    "collapse": "Collapse toolbar",
     "clear_title": "Delete all",
     "clear_text": "Delete everything drawn in this piece? Text on notes will be kept."
   },
@@ -244,7 +272,10 @@
     "select_all": "Select all",
     "fetch": "Download",
     "fetching": "Downloading sheet music … {x} of {total}",
-    "fetched": {"one": "{n} piece downloaded.", "other": "{n} pieces downloaded."},
+    "fetched": {
+      "one": "{n} piece downloaded.",
+      "other": "{n} pieces downloaded."
+    },
     "not_fetched": "Not downloaded: {names}",
     "needs_https": "The address must start with https.",
     "no_share_link": "This is not a Nextcloud share link (…/s/…).",
@@ -292,7 +323,10 @@
     "concert_saved": "Concert “{name}” saved.",
     "choose_title": "What are you rehearsing?",
     "choose_hint": "Anyone who doesn’t have the sheet music gets it automatically.",
-    "choose_concert": {"one": "Concert, {n} piece", "other": "Concert, {n} pieces"},
+    "choose_concert": {
+      "one": "Concert, {n} piece",
+      "other": "Concert, {n} pieces"
+    },
     "open_for_all": "Open for everyone",
     "no_sheets": "There is no sheet music on this device yet.",
     "offline_host": "Session without internet. Pair new devices one at a time by QR code.",
@@ -351,7 +385,11 @@
       "gray": "Grey"
     },
     "scheme": "Light or dark",
-    "schemes": {"auto": "Automatic", "light": "Light", "dark": "Dark"},
+    "schemes": {
+      "auto": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "language": "Language",
     "language_auto": "Automatic ({name})",
     "name": "Your name",
@@ -410,7 +448,7 @@
     "sheets": "All your pieces are kept here. Use folders to sort them, for example by orchestra or year.\nTap the three dots to move, share or delete a piece.",
     "programme": "Drag the pieces into the right order. Once you start, they come up one after another.\nThe duration is based on the tempo set for each piece, without breaks between pieces.",
     "jam": "Everyone sees the same music and starts at the same time.\n**Join:** Enter the code or scan it with the camera.\n**Start:** You get a code for the others. Anyone missing a piece is sent it automatically.",
-    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Waits for you:** It only moves on when you hit the right note. Good for learning new music at your own pace.",
+    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Practise (own tempo):** It only moves on when you hit the right note. Good for learning new music at your own pace.\n**Just listen:** The piece plays for you, without microphone or score.",
     "tuning": "This is the pitch A4 (a′) is tuned to. Feedback and playback both follow it.\n440 Hz is usual, many orchestras tune to 442 or 443 Hz.",
     "visible": "These parts are shown in the music.",
     "practise": "You get feedback on these parts. Choose your own instrument here.",
@@ -449,19 +487,19 @@
         "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you."
       },
       "modes": {
-        "title": "The two practice modes",
-        "short": "In time or at your own pace",
-        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Waits for you:** It only moves on when the note is right. This is how you learn new music.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**."
+        "title": "The three ways to practise",
+        "short": "In time, at your own pace or just listening",
+        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Practise (own tempo):** It only moves on when the note is right. This is how you learn new music.\n**Just listen:** The piece plays for you, without microphone or score.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**."
       },
       "section": {
         "title": "Practise just one spot",
         "short": "Choose bars and repeat them",
-        "steps": "On the slider at the bottom, drag the two dots to the first and last bar.\nOr tap **All** and enter the bar numbers.\nOnce you have played a piece all the way through, the app suggests your weakest spots. Tap one to select it."
+        "steps": "On the slider at the bottom, drag the two dots to the first and last bar.\nOr tap **All** and enter the bar numbers.\nOnce you have played a piece all the way through, the app suggests your weakest spots. Tap one to select it.\nThe dashed lines in the bar show where your screen turns the page."
       },
       "folders": {
         "title": "Folders",
         "short": "Sort your sheet music and find it again",
-        "steps": "On the main page, tap **Folder** and enter a name. This also works inside a folder and creates a subfolder.\nTo move a piece, tap the three dots and then **Move to folder**.\nThe arrow in front of a folder expands and collapses it.\nThe search at the top finds pieces in all folders, also by composer, instrument or concert."
+        "steps": "On the main page, tap **Folder** and enter a name. This also works inside a folder and creates a subfolder.\nTo move a piece, tap the three dots and then **Move to folder**. Or drag it into the folder and back out; on a tablet, press and hold first. This also works with folders.\nThe arrow in front of a folder expands and collapses it.\nThe search at the top finds pieces in all folders, also by composer, instrument or concert."
       },
       "concerts": {
         "title": "Concerts",
@@ -470,8 +508,8 @@
       },
       "pen": {
         "title": "Annotating with the pen",
-        "short": "Write, highlight, underline",
-        "steps": "Tap the **pen** above the music. A toolbar appears, which you can move around.\nChoose pen, highlighter or line and write straight into the music with a stylus or your finger. You can pick any colour and line width.\nTap **Done** to go back. Your annotations stay saved on your device."
+        "short": "Write, highlight, erase",
+        "steps": "Tap the **pen** above the music. A toolbar appears, which you can move and turn upright.\nChoose pen or highlighter and write straight into the music with a stylus or your finger. While you write, the toolbar shrinks to a dot; tap the dot to open it again.\nThe eraser removes whole strokes or **exactly** what is under the circle.\nTap the **pen** at the top again to finish. Your annotations stay saved on your device."
       },
       "jam": {
         "title": "Group rehearsal",

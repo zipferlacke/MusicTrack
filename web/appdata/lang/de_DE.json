@@ -125,7 +125,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "from_measure": "ab {n}",
     "of_measures": "von {n}",
     "continues": "Weiter ab Takt {n}",
     "everything": "Alles",
@@ -134,7 +133,6 @@
     "all_pages": "Alle Seiten",
     "show_all_pages": "Alle Seiten zeigen",
     "session": "Session anzeigen",
-    "sound": "Ton",
     "restart": "Von vorn",
     "start_mark": "Anfang",
     "end_mark": "Ende",
@@ -148,13 +146,19 @@
     "stop": "Stopp, zurück zum Anfang",
     "from": "Takt",
     "to": "bis",
-    "tap_hint": "oder in den Noten antippen",
+    "tap_hint": "oder die Punkte in den Noten ziehen",
     "no_measure": "Takt {n} gibt es nicht.",
     "way": "Art zu üben",
     "in_rhythm": "Im Rhythmus",
     "in_rhythm_hint": "Die Zeit läuft: einen Takt vorzählen, dann im Rhythmus mitspielen",
-    "waits": "Wartet auf dich",
+    "waits": "Üben (eigenes Tempo)",
     "waits_hint": "Es geht erst weiter, wenn du den Ton triffst",
+    "listen": "Nur hören",
+    "listen_hint": "Das Stück spielt vor, ohne Mikrofon und ohne Punkte",
+    "zoom": "Größe der Noten",
+    "zoom_out": "Noten kleiner",
+    "zoom_in": "Noten größer",
+    "zoom_reset": "Normale Größe",
     "bpm": "BPM",
     "sound_toggle": "Vorspielen an oder aus",
     "edit": "Notizen",
@@ -213,8 +217,11 @@
     "text": "Text an eine Note schreiben",
     "pen": "Stift",
     "marker": "Hervorheben",
-    "line": "Unterstreichen",
     "eraser": "Radierer",
+    "erase_way": "Wie radiert wird",
+    "erase_stroke": "Ganzer Strich",
+    "erase_exact": "Genau",
+    "turn": "Leiste quer oder hochkant",
     "color": "Farbe",
     "black": "Schwarz",
     "red": "Rot",
@@ -230,7 +237,6 @@
     "width_5": "Sehr dick",
     "undo": "Rückgängig",
     "clear": "Alles Gezeichnete löschen",
-    "collapse": "Leiste zuklappen",
     "clear_title": "Alles löschen",
     "clear_text": "Soll alles Gezeichnete in diesem Stück gelöscht werden? Texte an Noten bleiben erhalten."
   },
@@ -442,7 +448,7 @@
     "sheets": "Hier liegen alle deine Stücke. Mit Ordnern sortierst du sie, zum Beispiel nach Orchester oder Jahr.\nÜber die drei Punkte verschiebst, teilst oder löschst du ein Stück.",
     "programme": "Zieh die Stücke in die richtige Reihenfolge. Beim Starten kommen sie nacheinander.\nDie Dauer gilt für das Tempo, das beim Stück eingestellt ist, ohne Pausen zwischen den Stücken.",
     "jam": "Alle sehen dieselben Noten und starten gleichzeitig.\n**Beitreten:** Code eingeben oder mit der Kamera scannen.\n**Eröffnen:** Du bekommst einen Code für die anderen. Fehlt jemandem ein Stück, wird es automatisch ausgeteilt.",
-    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Wartet auf dich:** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.",
+    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.",
     "tuning": "Auf diese Tonhöhe ist das A4 (a′) gestimmt. Danach richten sich die Bewertung und das Vorspielen.\n440 Hz ist üblich, viele Orchester stimmen auf 442 oder 443 Hz.",
     "visible": "Diese Stimmen sind in den Noten zu sehen.",
     "practise": "Diese Stimmen werden bewertet. Wähle hier dein eigenes Instrument.",
@@ -481,19 +487,19 @@
         "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt."
       },
       "modes": {
-        "title": "Die zwei Arten zu üben",
-        "short": "Im Rhythmus oder in deinem Tempo",
-        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Wartet auf dich:** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein."
+        "title": "Die drei Arten zu üben",
+        "short": "Im Rhythmus, im eigenen Tempo oder nur zuhören",
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein."
       },
       "section": {
         "title": "Nur eine Stelle üben",
         "short": "Takte auswählen und gezielt wiederholen",
-        "steps": "Zieh die beiden Punkte am Balken unten auf den ersten und den letzten Takt.\nOder tippe auf **Alles** und gib die Takte als Zahl ein.\nHast du ein Stück einmal ganz gespielt, schlägt dir die App die schwächsten Stellen vor. Ein Tipp darauf wählt sie aus."
+        "steps": "Zieh die beiden Punkte am Balken unten auf den ersten und den letzten Takt.\nOder tippe auf **Alles** und gib die Takte als Zahl ein.\nHast du ein Stück einmal ganz gespielt, schlägt dir die App die schwächsten Stellen vor. Ein Tipp darauf wählt sie aus.\nDie gestrichelten Linien im Balken zeigen, wo dein Bildschirm umblättert."
       },
       "folders": {
         "title": "Ordner",
         "short": "Noten sortieren und wiederfinden",
-        "steps": "Tippe auf der Hauptseite auf **Ordner** und gib einen Namen ein. In einem Ordner geht das auch, dann entsteht ein Unterordner.\nEin Stück verschiebst du über die drei Punkte und **In Ordner verschieben**.\nDer Pfeil vor einem Ordner klappt ihn auf und zu.\nDie Suche oben findet Stücke in allen Ordnern, auch nach Komponist, Instrument oder Konzert."
+        "steps": "Tippe auf der Hauptseite auf **Ordner** und gib einen Namen ein. In einem Ordner geht das auch, dann entsteht ein Unterordner.\nEin Stück verschiebst du über die drei Punkte und **In Ordner verschieben**. Oder zieh es in den Ordner und wieder heraus, auf dem Tablet erst kurz halten. Mit Ordnern geht das genauso.\nDer Pfeil vor einem Ordner klappt ihn auf und zu.\nDie Suche oben findet Stücke in allen Ordnern, auch nach Komponist, Instrument oder Konzert."
       },
       "concerts": {
         "title": "Konzerte",
@@ -502,8 +508,8 @@
       },
       "pen": {
         "title": "Notizen mit dem Stift",
-        "short": "Schreiben, markieren, unterstreichen",
-        "steps": "Tippe über den Noten auf den **Stift**. Es erscheint eine Leiste, die du verschieben kannst.\nWähle Stift, Marker oder Linie und schreib mit Stift oder Finger direkt in die Noten. Farbe und Dicke sind frei wählbar.\nMit **Fertig** bist du zurück. Die Notizen bleiben auf deinem Gerät gespeichert."
+        "short": "Schreiben, markieren, radieren",
+        "steps": "Tippe über den Noten auf den **Stift**. Es erscheint eine Leiste, die du verschieben und hochkant stellen kannst.\nWähle Stift oder Marker und schreib mit Stift oder Finger direkt in die Noten. Beim Schreiben klappt die Leiste zu einem Punkt zusammen, ein Tipp darauf öffnet sie wieder.\nDer Radierer löscht ganze Striche oder **genau** das, was unter dem Kreis liegt.\nNoch ein Tipp auf den **Stift** oben, und du bist fertig. Die Notizen bleiben auf deinem Gerät gespeichert."
       },
       "jam": {
         "title": "Gemeinsame Probe",

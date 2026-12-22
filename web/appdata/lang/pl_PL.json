@@ -1,5 +1,8 @@
 {
-  "_meta": {"name": "Polski", "locale": "pl-PL"},
+  "_meta": {
+    "name": "Polski",
+    "locale": "pl-PL"
+  },
   "common": {
     "back": "Wstecz",
     "cancel": "Anuluj",
@@ -18,7 +21,12 @@
     "nothing_selected": "Nic nie wybrano …",
     "of": "{x} z {total}",
     "ok": "OK",
-    "pieces": {"one": "{n} utwór", "few": "{n} utwory", "many": "{n} utworów", "other": "{n} utworu"},
+    "pieces": {
+      "one": "{n} utwór",
+      "few": "{n} utwory",
+      "many": "{n} utworów",
+      "other": "{n} utworu"
+    },
     "remove": "Usuń: {name}",
     "reset": "Resetuj",
     "save": "Zapisz",
@@ -46,7 +54,12 @@
     "all_sheets": "Wszystkie nuty",
     "empty": "Nie ma tu jeszcze nut.",
     "add_sheets": "Dodaj nuty",
-    "subfolders": {"one": "{n} folder", "few": "{n} foldery", "many": "{n} folderów", "other": "{n} folderu"},
+    "subfolders": {
+      "one": "{n} folder",
+      "few": "{n} foldery",
+      "many": "{n} folderów",
+      "other": "{n} folderu"
+    },
     "actions": "Czynności: {name}",
     "unreadable": "Nie da się odczytać: {names}",
     "download_name": "Nuty",
@@ -57,9 +70,18 @@
       "rename": "Zmień nazwę"
     },
     "downloaded": "Nie da się tu udostępniać bezpośrednio. Utwór jest teraz w pobranych plikach.",
-    "delete_sheet": {"title": "Usuń utwór", "text": "Usunąć „{name}” wraz ze wszystkimi notatkami?"},
-    "delete_concert": {"title": "Usuń koncert", "text": "Usunąć „{name}”? Utwory zostaną zachowane."},
-    "delete_folder": {"title": "Usuń folder", "text": "Usunąć folder „{name}”? Zawartość zostanie zachowana i trafi poziom wyżej."},
+    "delete_sheet": {
+      "title": "Usuń utwór",
+      "text": "Usunąć „{name}” wraz ze wszystkimi notatkami?"
+    },
+    "delete_concert": {
+      "title": "Usuń koncert",
+      "text": "Usunąć „{name}”? Utwory zostaną zachowane."
+    },
+    "delete_folder": {
+      "title": "Usuń folder",
+      "text": "Usunąć folder „{name}”? Zawartość zostanie zachowana i trafi poziom wyżej."
+    },
     "move_title": "Przenieś „{name}”",
     "top_level": "Wszystkie nuty (najwyższy poziom)",
     "rename_folder": "Zmień nazwę folderu",
@@ -67,7 +89,11 @@
     "new_concert": "Nowy koncert",
     "add": "Dodaj",
     "added_to_concert": "„{sheet}” jest teraz w „{concert}”.",
-    "upload": {"title": "Dodaj nuty", "text": "Wybierz pliki z urządzenia", "confirm": "Dodaj"},
+    "upload": {
+      "title": "Dodaj nuty",
+      "text": "Wybierz pliki z urządzenia",
+      "confirm": "Dodaj"
+    },
     "help": "Pomoc"
   },
   "concert": {
@@ -103,7 +129,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takty {from}–{to}",
-    "from_measure": "od {n}",
     "of_measures": "z {n}",
     "continues": "Dalej od taktu {n}",
     "everything": "Całość",
@@ -112,7 +137,6 @@
     "all_pages": "Wszystkie strony",
     "show_all_pages": "Pokaż wszystkie strony",
     "session": "Pokaż sesję",
-    "sound": "Dźwięk",
     "restart": "Od nowa",
     "start_mark": "Początek",
     "end_mark": "Koniec",
@@ -126,13 +150,19 @@
     "stop": "Stop, wróć na początek",
     "from": "Takt",
     "to": "do",
-    "tap_hint": "lub dotknij miejsca w nutach",
+    "tap_hint": "lub przeciągnij punkty w nutach",
     "no_measure": "Nie ma taktu {n}.",
     "way": "Sposób ćwiczenia",
     "in_rhythm": "W rytmie",
     "in_rhythm_hint": "Czas biegnie: jeden takt odliczania, potem graj w rytmie",
-    "waits": "Czeka na ciebie",
+    "waits": "Ćwicz (własne tempo)",
     "waits_hint": "Dalej dopiero wtedy, gdy trafisz w dźwięk",
+    "listen": "Tylko słuchaj",
+    "listen_hint": "Utwór jest odtwarzany, bez mikrofonu i bez punktów",
+    "zoom": "Wielkość nut",
+    "zoom_out": "Mniejsze nuty",
+    "zoom_in": "Większe nuty",
+    "zoom_reset": "Normalna wielkość",
     "bpm": "BPM",
     "sound_toggle": "Włącz lub wyłącz dźwięk utworu",
     "edit": "Notatki",
@@ -191,8 +221,11 @@
     "text": "Dodaj tekst przy nucie",
     "pen": "Pióro",
     "marker": "Zakreślanie",
-    "line": "Podkreślanie",
     "eraser": "Gumka",
+    "erase_way": "Sposób wymazywania",
+    "erase_stroke": "Cała kreska",
+    "erase_exact": "Dokładnie",
+    "turn": "Pasek poziomo lub pionowo",
     "color": "Kolor",
     "black": "Czarny",
     "red": "Czerwony",
@@ -208,7 +241,6 @@
     "width_5": "Bardzo gruba",
     "undo": "Cofnij",
     "clear": "Usuń wszystkie rysunki",
-    "collapse": "Zwiń pasek",
     "clear_title": "Usuń wszystko",
     "clear_text": "Usunąć wszystkie rysunki w tym utworze? Teksty przy nutach zostaną zachowane."
   },
@@ -244,7 +276,12 @@
     "select_all": "Zaznacz wszystko",
     "fetch": "Pobierz",
     "fetching": "Pobieranie nut … {x} z {total}",
-    "fetched": {"one": "Pobrano {n} utwór.", "few": "Pobrano {n} utwory.", "many": "Pobrano {n} utworów.", "other": "Pobrano {n} utworu."},
+    "fetched": {
+      "one": "Pobrano {n} utwór.",
+      "few": "Pobrano {n} utwory.",
+      "many": "Pobrano {n} utworów.",
+      "other": "Pobrano {n} utworu."
+    },
     "not_fetched": "Nie pobrano: {names}",
     "needs_https": "Adres musi zaczynać się od https.",
     "no_share_link": "To nie jest link udostępniania Nextcloud (…/s/…).",
@@ -292,7 +329,12 @@
     "concert_saved": "Zapisano koncert „{name}”.",
     "choose_title": "Co gramy na próbie?",
     "choose_hint": "Kto nie ma nut, dostanie je automatycznie.",
-    "choose_concert": {"one": "Koncert, {n} utwór", "few": "Koncert, {n} utwory", "many": "Koncert, {n} utworów", "other": "Koncert, {n} utworu"},
+    "choose_concert": {
+      "one": "Koncert, {n} utwór",
+      "few": "Koncert, {n} utwory",
+      "many": "Koncert, {n} utworów",
+      "other": "Koncert, {n} utworu"
+    },
     "open_for_all": "Otwórz dla wszystkich",
     "no_sheets": "Na tym urządzeniu nie ma jeszcze nut.",
     "offline_host": "Sesja bez internetu. Nowe urządzenia parujesz pojedynczo kodem QR.",
@@ -353,7 +395,11 @@
       "gray": "Szary"
     },
     "scheme": "Jasny czy ciemny",
-    "schemes": {"auto": "Auto", "light": "Jasny", "dark": "Ciemny"},
+    "schemes": {
+      "auto": "Auto",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
     "language": "Język",
     "language_auto": "Automatycznie ({name})",
     "name": "Twoje imię",
@@ -412,7 +458,7 @@
     "sheets": "Tu są wszystkie twoje utwory. Możesz je uporządkować w folderach, na przykład według orkiestry lub roku.\nPod trzema kropkami przeniesiesz, udostępnisz lub usuniesz utwór.",
     "programme": "Przeciągnij utwory tak, aby były we właściwej kolejności. Po rozpoczęciu pojawiają się jeden po drugim.\nCzas trwania dotyczy tempa ustawionego w każdym utworze, bez przerw między utworami.",
     "jam": "Wszyscy widzą te same nuty i zaczynają jednocześnie.\n**Dołącz:** wpisz kod albo zeskanuj go aparatem.\n**Utwórz:** dostaniesz kod dla pozostałych. Jeśli komuś brakuje utworu, dostanie go automatycznie.",
-    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Czeka na ciebie:** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.",
+    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.",
     "tuning": "Do tej wysokości nastrojony jest dźwięk A4 (a¹). Według niej działają ocena i odtwarzanie utworu.\nZwykle jest to 440 Hz, wiele orkiestr stroi do 442 lub 443 Hz.",
     "visible": "Te partie widać w nutach.",
     "practise": "Te partie są oceniane. Wybierz tu swój instrument.",
@@ -451,19 +497,19 @@
         "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki."
       },
       "modes": {
-        "title": "Dwa sposoby ćwiczenia",
-        "short": "W rytmie lub we własnym tempie",
-        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Czeka na ciebie:** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo."
+        "title": "Trzy sposoby ćwiczenia",
+        "short": "W rytmie, we własnym tempie albo tylko słuchanie",
+        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo."
       },
       "section": {
         "title": "Ćwiczenie jednego fragmentu",
         "short": "Wybierz takty i powtarzaj tylko je",
-        "steps": "Na pasku u dołu przeciągnij oba punkty na pierwszy i ostatni takt.\nMożesz też dotknąć **Całość** i wpisać numery taktów.\nGdy zagrasz raz cały utwór, aplikacja zaproponuje najsłabsze miejsca. Dotknij jednego z nich, aby je wybrać."
+        "steps": "Na pasku u dołu przeciągnij oba punkty na pierwszy i ostatni takt.\nMożesz też dotknąć **Całość** i wpisać numery taktów.\nGdy zagrasz raz cały utwór, aplikacja zaproponuje najsłabsze miejsca. Dotknij jednego z nich, aby je wybrać.\nPrzerywane linie na pasku pokazują, gdzie ekran przewraca stronę."
       },
       "folders": {
         "title": "Foldery",
         "short": "Porządkuj nuty i łatwo je znajduj",
-        "steps": "Na stronie głównej dotknij **Folder** i wpisz nazwę. Wewnątrz folderu też to działa, powstaje wtedy podfolder.\nAby przenieść utwór, dotknij trzech kropek i wybierz **Przenieś do folderu**.\nStrzałka przed folderem rozwija go i zwija.\nWyszukiwarka u góry znajduje utwory we wszystkich folderach, także po kompozytorze, instrumencie lub koncercie."
+        "steps": "Na stronie głównej dotknij **Folder** i wpisz nazwę. Wewnątrz folderu też to działa, powstaje wtedy podfolder.\nAby przenieść utwór, dotknij trzech kropek i wybierz **Przenieś do folderu**. Możesz też przeciągnąć go do folderu i z powrotem, na tablecie najpierw krótko przytrzymaj. Z folderami działa to tak samo.\nStrzałka przed folderem rozwija go i zwija.\nWyszukiwarka u góry znajduje utwory we wszystkich folderach, także po kompozytorze, instrumencie lub koncercie."
       },
       "concerts": {
         "title": "Koncerty",
@@ -472,8 +518,8 @@
       },
       "pen": {
         "title": "Notatki piórem",
-        "short": "Pisanie, zakreślanie, podkreślanie",
-        "steps": "Nad nutami dotknij ikony **pióra**. Pojawi się pasek, który możesz przesuwać.\nWybierz pióro, zakreślacz lub linię i pisz rysikiem albo palcem prosto w nutach. Kolor i grubość możesz dowolnie zmieniać.\nDotknij **Gotowe**, aby wrócić. Notatki zostają zapisane na twoim urządzeniu."
+        "short": "Pisanie, zakreślanie, wymazywanie",
+        "steps": "Nad nutami dotknij ikony **pióra**. Pojawi się pasek, który możesz przesuwać i ustawić pionowo.\nWybierz pióro lub zakreślacz i pisz rysikiem albo palcem prosto w nutach. Podczas pisania pasek zmniejsza się do kropki, dotknij jej, aby znów go otworzyć.\nGumka usuwa całe kreski albo **dokładnie** to, co jest pod kółkiem.\nPo zakończeniu dotknij jeszcze raz **pióra** u góry. Notatki zostają zapisane na twoim urządzeniu."
       },
       "jam": {
         "title": "Wspólna próba",
