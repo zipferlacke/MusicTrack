@@ -7,6 +7,8 @@ const MAX_DEPTH = 5;
 const MAX_FOLDERS = 200;
 /** So viele Ordner hintereinander dürfen ausfallen, danach gilt die ganze Cloud als nicht erreichbar */
 const MAX_FAILED = 3;
+/** So viele Ordner werden gleichzeitig gelesen */
+const PARALLEL = 4;
 
 export const CLOUD_TYPES = {
     nextcloud:{label:t("cloud.types.nextcloud"), needs:["server", "user", "password", "path"]},
@@ -98,44 +100,72 @@ export function parseListing(xml, base){
     }));
 }
 
+const listFolder = async (cloud, url) => parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), url);
+
 /**
- * Sucht alle Noten in der Cloud, auch in Unterordnern
+ * Prüft nur, ob der Zugang stimmt. Fragt dafür einmal den gewählten Ordner ab, ohne zu suchen
  * @param {Cloud} cloud
- * @returns {Promise<{files:CloudFile[], skipped:string[]}>} skipped: Unterordner, die nicht geantwortet haben
  */
-export async function listCloud(cloud){
+export async function checkCloud(cloud){
+    await listFolder(cloud, cloud.base);
+}
+
+/**
+ * Sucht alle Noten in der Cloud, auch in Unterordnern. Mehrere Ordner werden gleichzeitig gelesen
+ * @param {Cloud} cloud
+ * @param {{signal?:AbortSignal, onProgress?:(folders:number, files:number)=>void}} [options]
+ * @returns {Promise<{files:CloudFile[], skipped:string[], limited:boolean}>}
+ *      skipped: Unterordner, die nicht geantwortet haben; limited: es gab mehr Ordner als MAX_FOLDERS
+ */
+export async function listCloud(cloud, {signal, onProgress}={}){
     const root = new URL(cloud.base);
     const files = [];
     const queue = [{url:root.href, depth:0}];
     const seen = new Set();
     const skipped = [];
+    const parts = (url) => url.slice(root.href.length).split("/").filter(Boolean).map(decodeURIComponent);
     let failed = 0;
-    while(queue.length > 0 && seen.size < MAX_FOLDERS){
-        const {url, depth} = queue.shift();
-        if(seen.has(url)) continue;
-        seen.add(url);
+    let read = 0;
+
+    const visit = async ({url, depth}) => {
         let entries;
         try{
-            entries = parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), url);
+            entries = await listFolder(cloud, url);
             failed = 0;
         }catch(error){
             // Ein einzelner Unterordner (z.B. ein externer Speicher) soll nicht alles verhindern
             if(depth == 0 || ++failed >= MAX_FAILED) throw error;
-            skipped.push(url.slice(root.href.length).split("/").filter(Boolean).map(decodeURIComponent).join("/"));
-            continue;
+            skipped.push(parts(url).join("/"));
+            return;
         }
         for(const entry of entries){
             // Nur, was wirklich unter dem gewählten Ordner liegt
             if(!entry.url.startsWith(root.href) || entry.url.replace(/\/$/, "") === url.replace(/\/$/, "")) continue;
-            const parts = entry.url.slice(root.href.length).split("/").filter(Boolean).map(decodeURIComponent);
+            const names = parts(entry.url);
             if(entry.isFolder){
-                if(depth + 1 < MAX_DEPTH) queue.push({url:entry.url.replace(/\/?$/, "/"), depth:depth+1});
-            }else if(isMusicFile(parts.at(-1))){
-                files.push({path:parts.join("/"), url:entry.url, name:parts.at(-1), folders:parts.slice(0, -1), etag:entry.etag, size:entry.size});
+                const next = entry.url.replace(/\/?$/, "/");
+                if(depth + 1 < MAX_DEPTH && !seen.has(next)) queue.push({url:next, depth:depth+1});
+            }else if(isMusicFile(names.at(-1))){
+                files.push({path:names.join("/"), url:entry.url, name:names.at(-1), folders:names.slice(0, -1), etag:entry.etag, size:entry.size});
             }
         }
+        onProgress?.(++read, files.length);
+    };
+
+    const running = new Set();
+    while(running.size > 0 || (queue.length > 0 && seen.size < MAX_FOLDERS)){
+        signal?.throwIfAborted();
+        while(queue.length > 0 && running.size < PARALLEL && seen.size < MAX_FOLDERS){
+            const folder = queue.shift();
+            if(seen.has(folder.url)) continue;
+            seen.add(folder.url);
+            const task = visit(folder).finally(() => running.delete(task));
+            task.catch(() => {});
+            running.add(task);
+        }
+        if(running.size > 0) await Promise.race(running);
     }
-    return {files:files.sort((a, b) => compareNames(a.path, b.path)), skipped};
+    return {files:files.sort((a, b) => compareNames(a.path, b.path)), skipped, limited:queue.length > 0};
 }
 
 /**

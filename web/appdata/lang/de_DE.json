@@ -283,7 +283,9 @@
     "no_share_link": "Das ist kein Freigabe-Link von Nextcloud (…/s/…).",
     "bad_answer": "Unerwartete Antwort der Cloud.",
     "show_password": "Passwort anzeigen",
-    "skipped": "Diese Ordner antworten gerade nicht und fehlen in der Liste: {folders}"
+    "skipped": "Diese Ordner antworten gerade nicht und fehlen in der Liste: {folders}",
+    "searching_count": "Cloud wird durchsucht … Ordner: {folders}, Noten: {files}",
+    "limited": "Deine Cloud hat sehr viele Ordner, es wurden nicht alle durchsucht. Gib beim Verbinden am besten den Ordner mit deinen Noten an."
   },
   "jam": {
     "title": "Gemeinsame Probe",

@@ -289,7 +289,9 @@
     "no_share_link": "To nie jest link udostępniania Nextcloud (…/s/…).",
     "bad_answer": "Nieoczekiwana odpowiedź chmury.",
     "show_password": "Pokaż hasło",
-    "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}"
+    "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}",
+    "searching_count": "Przeszukiwanie chmury … foldery: {folders}, nuty: {files}",
+    "limited": "Twoja chmura ma bardzo dużo folderów i nie wszystkie zostały przeszukane. Najlepiej podaj przy łączeniu folder ze swoimi nutami."
   },
   "jam": {
     "title": "Wspólna próba",

@@ -3,7 +3,7 @@ import {busy} from "./busy.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
-import {CLOUD_TYPES, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
+import {CLOUD_TYPES, checkCloud, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
 import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
 import {escapeHtml} from "./utils.js";
@@ -92,7 +92,7 @@ async function askPassword(db_helper, cloud, error=""){
     if(!result.submit) return null;
     const complete = {...cloud, password};
     try{
-        await busy(t("cloud.checking"), () => listCloud(complete));
+        await busy(t("cloud.checking"), () => checkCloud(complete));
         await db_helper.saveCloud(complete);
         return complete;
     }catch(problem){
@@ -142,7 +142,7 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
 
     try{
         const cloud = createCloud(input);
-        await busy(t("cloud.checking"), () => listCloud(cloud));
+        await busy(t("cloud.checking"), () => checkCloud(cloud));
         cloud.id = await db_helper.saveCloud(cloud);
         return cloud;
     }catch(problem){
@@ -154,14 +154,24 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
  * Zeigt, was in der Cloud liegt, und legt die Auswahl als eigene lokale Dateien ab
  */
 async function fetchFrom(db_helper, cloud){
-    let files, skipped;
+    let files, skipped, limited;
+    let found = {folders:0, files:0};
+    const cancel = new AbortController();
     try{
-        ({files, skipped} = await busy(t("cloud.searching"), () => listCloud(cloud)));
+        ({files, skipped, limited} = await busy(() => found.folders ? t("cloud.searching_count", found) : t("cloud.searching"), (update) => listCloud(cloud, {
+            signal:cancel.signal,
+            onProgress:(folders, files) => {
+                found = {folders, files};
+                update();
+            }
+        }), cancel));
     }catch(problem){
+        if(cancel.signal.aborted) return false;
         showBanner(`${escapeHtml(cloud.name)}: ${escapeHtml(problem.message)}`, "error", 6000);
         return false;
     }
     if(skipped.length > 0) showBanner(escapeHtml(t("cloud.skipped", {folders:skipped.join(", ")})), "info", 8000);
+    if(limited) showBanner(t("cloud.limited"), "info", 8000);
     if(files.length == 0){
         showBanner(t("cloud.no_sheets"), "info", 5000);
         return false;

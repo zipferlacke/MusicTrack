@@ -283,7 +283,9 @@
     "no_share_link": "This is not a Nextcloud share link (…/s/…).",
     "bad_answer": "Unexpected response from the cloud.",
     "show_password": "Show password",
-    "skipped": "These folders are not responding right now and are missing from the list: {folders}"
+    "skipped": "These folders are not responding right now and are missing from the list: {folders}",
+    "searching_count": "Searching cloud … folders: {folders}, sheets: {files}",
+    "limited": "Your cloud has a lot of folders, so not all of them were searched. It is best to enter the folder with your sheet music when connecting."
   },
   "jam": {
     "title": "Group rehearsal",
