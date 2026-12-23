@@ -1,0 +1,8 @@
+• Répétition commune : distribuer les morceaux et démarrer ensemble, par code ou QR code
+• Concerts : assembler des morceaux et les jouer à la suite
+• Dossiers, recherche et morceaux récents en haut
+• Annoter la partition au stylet ou au doigt
+• Travailler des passages, avec les mesures à revoir
+• Sauvegarde de l'app et partitions depuis Nextcloud et d'autres clouds
+• Sept langues, diapason réglable
+• Correctif : notes graves et instruments mieux reconnus

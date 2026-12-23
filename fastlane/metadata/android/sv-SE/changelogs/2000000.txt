@@ -1,0 +1,8 @@
+• Gemensam repetition: dela ut stycken och starta tillsammans med kod eller QR-kod
+• Konserter: sätt ihop stycken och spela dem efter varandra
+• Mappar, sökning och de senast använda styckena överst
+• Skriv i noterna med penna eller finger
+• Öva avsnitt, med förslag på vilka takter som behöver övas
+• Säkerhetskopia av appen och noter från Nextcloud och andra moln
+• Sju språk, inställbar kammarton
+• Åtgärdat: djupa toner och instrument känns igen mer exakt

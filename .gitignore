@@ -1,6 +1,7 @@
 .vscode/
 .secrets/
-android/
+/android/
+native/src-tauri/icons/android/
 web/libs/wuefl-libs
 !/native/plugin/android/
 native/node_modules/

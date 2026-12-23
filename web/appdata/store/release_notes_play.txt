@@ -1,0 +1,76 @@
+<de-DE>
+• Gemeinsame Probe: Stücke austeilen und zusammen starten, per Code oder QR-Code
+• Konzerte: Stücke zusammenstellen und nacheinander spielen
+• Ordner, Suche und die zuletzt genutzten Stücke oben
+• Mit Stift oder Finger in die Noten schreiben
+• Abschnitte üben, mit Empfehlung für schwierige Takte
+• App-Backup und Noten aus Nextcloud und anderen Clouds
+• Sieben Sprachen, Kammerton einstellbar
+• Fix: Tiefe Töne und Instrumente werden genauer erkannt
+</de-DE>
+
+<en-GB>
+• Group rehearsal: hand out pieces and start together, with a code or QR code
+• Concerts: put pieces together and play them one after another
+• Folders, search and your recently used pieces at the top
+• Write in the score with a pen or your finger
+• Practise sections, with tips on which bars need work
+• App backup and scores from Nextcloud and other clouds
+• Seven languages, adjustable concert pitch
+• Fix: low notes and instruments are recognised more accurately
+</en-GB>
+
+<da-DK>
+• Fælles prøve: del stykker ud og start sammen med en kode eller QR-kode
+• Koncerter: sæt stykker sammen og spil dem efter hinanden
+• Mapper, søgning og de senest brugte stykker øverst
+• Skriv i noderne med pen eller finger
+• Øv afsnit med forslag til, hvilke takter der kræver arbejde
+• App-backup og noder fra Nextcloud og andre skyer
+• Syv sprog, kammertone kan indstilles
+• Rettet: dybe toner og instrumenter genkendes mere præcist
+</da-DK>
+
+<fr-FR>
+• Répétition commune : distribuer les morceaux et démarrer ensemble, par code ou QR code
+• Concerts : assembler des morceaux et les jouer à la suite
+• Dossiers, recherche et morceaux récents en haut
+• Annoter la partition au stylet ou au doigt
+• Travailler des passages, avec les mesures à revoir
+• Sauvegarde de l'app et partitions depuis Nextcloud et d'autres clouds
+• Sept langues, diapason réglable
+• Correctif : notes graves et instruments mieux reconnus
+</fr-FR>
+
+<no-NO>
+• Felles øving: del ut stykker og start sammen med kode eller QR-kode
+• Konserter: sett sammen stykker og spill dem etter hverandre
+• Mapper, søk og de sist brukte stykkene øverst
+• Skriv i notene med penn eller finger
+• Øv på deler, med forslag til hvilke takter som trenger arbeid
+• Sikkerhetskopi av appen og noter fra Nextcloud og andre skyer
+• Sju språk, kammertone kan stilles inn
+• Rettet: dype toner og instrumenter gjenkjennes mer nøyaktig
+</no-NO>
+
+<pl-PL>
+• Wspólna próba: rozdaj utwory i zacznij razem, kodem lub kodem QR
+• Koncerty: zestawiaj utwory i graj je po kolei
+• Foldery, wyszukiwanie i ostatnio używane utwory na górze
+• Pisz w nutach rysikiem lub palcem
+• Ćwicz fragmenty z podpowiedzią, które takty wymagają pracy
+• Kopia zapasowa aplikacji i nuty z Nextcloud oraz innych chmur
+• Siedem języków, regulowany strój
+• Poprawka: niskie dźwięki i instrumenty są rozpoznawane dokładniej
+</pl-PL>
+
+<sv-SE>
+• Gemensam repetition: dela ut stycken och starta tillsammans med kod eller QR-kod
+• Konserter: sätt ihop stycken och spela dem efter varandra
+• Mappar, sökning och de senast använda styckena överst
+• Skriv i noterna med penna eller finger
+• Öva avsnitt, med förslag på vilka takter som behöver övas
+• Säkerhetskopia av appen och noter från Nextcloud och andra moln
+• Sju språk, inställbar kammarton
+• Åtgärdat: djupa toner och instrument känns igen mer exakt
+</sv-SE>
