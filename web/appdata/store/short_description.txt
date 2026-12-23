@@ -1,5 +1,5 @@
 <de-DE>
-Noten spielen und live sehen, welcher Ton sitzt – lokal, ohne Konto
+Moderne Notenansicht zum Üben: Live-Bewertung, Vorspielen, gemeinsame Probe
 </de-DE>
 
 <en-GB>

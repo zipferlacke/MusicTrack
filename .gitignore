@@ -14,3 +14,6 @@ native/plugin/permissions/schemas/
 native/plugin/android/.tauri/
 patches/
 
+# Beispielnoten für die Screenshots – nur lokal (Urheberrecht), siehe tools/demo/seed.js
+tools/demo/*.musicxml
+tools/demo/*.mxl

@@ -1,5 +1,7 @@
 <de-DE>
-MusicTrack ist dein Übungspartner für Instrument und Gesang. Du öffnest deine Noten, spielst los – und MusicTrack hört über das Mikrofon mit. Jede Note färbt sich, sobald du sie spielst: grün für getroffen, gelb für knapp daneben. So siehst du sofort, was sitzt und wo du noch üben willst.
+MusicTrack ist eine moderne App für deine Noten – gemacht für das Tablet am Notenständer, genauso auf Handy und Rechner. Sie zeigt deine Stücke klar an, hilft dir beim Lernen und spielt dir vor, wie es klingen soll. Und mit anderen probst du zusammen: Alle sehen dasselbe Stück und starten gleichzeitig.
+
+Beim Üben hört MusicTrack über das Mikrofon mit. Jede Note färbt sich, sobald du sie spielst: grün für getroffen, gelb für knapp daneben. So siehst du sofort, was sitzt und wo du noch üben willst.
 
 Live-Bewertung
 • Erkennt die Tonhöhe genau auf den Cent und vergleicht sie mit den Noten

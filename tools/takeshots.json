@@ -19,6 +19,16 @@
       1024,
       500,
       1
+    ],
+    "app-narrow": [
+      412,
+      915,
+      2.625
+    ],
+    "app-wide": [
+      1366,
+      1024,
+      2
     ]
   },
   "languages": {
@@ -31,17 +41,474 @@
     "sv-SE": "sv_SE"
   },
   "offline": true,
-  "shots": [],
+  "shots": [
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "../web/appdata/screenshot-narrow-1.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "until",
+          "(document.querySelectorAll('g.measure')[11]?.scrollIntoView({block: 'center'}), true)"
+        ],
+        [
+          "wait",
+          600
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "../web/appdata/screenshot-narrow-2.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "until",
+          "(() => { let i = 0; for (const m of [...document.querySelectorAll('g.measure')].slice(0, 15)) { const st = m.querySelector('g.staff'); if (!st) continue; for (const n of st.querySelectorAll('g.note')) { i++; n.style.setProperty('--note-color', i % 13 == 7 ? 'red' : i % 5 == 3 ? 'yellow' : 'green'); } } return i > 0; })()"
+        ],
+        [
+          "until",
+          "(document.querySelectorAll('g.measure')[12]?.scrollIntoView({block: 'center'}), true)"
+        ],
+        [
+          "wait",
+          500
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "../web/appdata/screenshot-narrow-3.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "../web/appdata/screenshot-narrow-4.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "click",
+          ".openJam"
+        ],
+        [
+          "wait",
+          2000
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "bilder/narrow-hoeren.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "click",
+          "[data-mode=\"listen\"]"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "bilder/narrow-laden.png",
+      "formats": [
+        "app-narrow"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "click",
+          ".addFiles"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "until",
+          "(window.__dateien ??= (async () => { const inp = document.querySelector('input[type=file]'); const dt = new DataTransfer(); for (const [n, d] of [['Stubs, der kleine Osterhase.musicxml', 'osterhase.musicxml'], ['Bruder Jakob.musicxml', 'bruder-jakob.musicxml'], ['SchwerstArbeit (Bass).musicxml', 'schwerstarbeit-bass.musicxml']]) { dt.items.add(new File([await (await fetch('/tools/demo/' + d)).blob()], n)); } inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles: true})); return true; })()) && true"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "../web/appdata/screenshot-wide-1.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "../web/appdata/screenshot-wide-2.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "until",
+          "(() => { let i = 0; for (const m of [...document.querySelectorAll('g.measure')].slice(0, 13)) { const st = m.querySelector('g.staff'); if (!st) continue; for (const n of st.querySelectorAll('g.note')) { i++; n.style.setProperty('--note-color', i % 13 == 7 ? 'red' : i % 5 == 3 ? 'yellow' : 'green'); } } return i > 0; })()"
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "../web/appdata/screenshot-wide-3.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "../web/appdata/screenshot-wide-4.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "click",
+          ".openJam"
+        ],
+        [
+          "wait",
+          2000
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/app.html",
+      "out": "bilder/wide-hoeren.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+        ],
+        [
+          "until",
+          "document.querySelector('g.note')"
+        ],
+        [
+          "wait",
+          6000
+        ],
+        [
+          "click",
+          "[data-mode=\"listen\"]"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "click",
+          "[data-play=\"start\"]"
+        ],
+        [
+          "wait",
+          6500
+        ],
+        [
+          "shot"
+        ]
+      ]
+    },
+    {
+      "url": "http://localhost:8765/web/index.html",
+      "out": "bilder/wide-laden.png",
+      "formats": [
+        "app-wide"
+      ],
+      "steps": [
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "until",
+          "(window.__demo ??= import('/tools/demo/seed.js').then(m => m.seed()).catch(e => (window.__demoFehler = String(e), false))) && (window.__demoFertig || window.__demoFehler)"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "click",
+          ".addFiles"
+        ],
+        [
+          "wait",
+          800
+        ],
+        [
+          "until",
+          "(window.__dateien ??= (async () => { const inp = document.querySelector('input[type=file]'); const dt = new DataTransfer(); for (const [n, d] of [['Stubs, der kleine Osterhase.musicxml', 'osterhase.musicxml'], ['Bruder Jakob.musicxml', 'bruder-jakob.musicxml'], ['SchwerstArbeit (Bass).musicxml', 'schwerstarbeit-bass.musicxml']]) { dt.items.add(new File([await (await fetch('/tools/demo/' + d)).blob()], n)); } inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles: true})); return true; })()) && true"
+        ],
+        [
+          "wait",
+          1500
+        ],
+        [
+          "shot"
+        ]
+      ]
+    }
+  ],
   "brand": {
     "name": "MusicTrack",
     "claim": {
-      "de-DE": "Noten lesen, spielen, besser werden.\n\nMusicTrack hört mit und zeigt dir live, welcher Ton sitzt – lokal auf deinem Gerät, ohne Konto.",
-      "en-GB": "Read music, play, get better.\n\nMusicTrack listens and shows you live which notes are right – locally on your device, no account.",
-      "da-DK": "Læs noder, spil, bliv bedre.\n\nMusicTrack lytter med og viser dig live, hvilke toner der sidder – lokalt på din enhed, uden konto.",
-      "fr-FR": "Lire, jouer, progresser.\n\nMusicTrack t'écoute et te montre en direct les notes justes – en local sur ton appareil, sans compte.",
-      "no-NO": "Les noter, spill, bli bedre.\n\nMusicTrack lytter og viser deg live hvilke toner som sitter – lokalt på enheten din, uten konto.",
-      "pl-PL": "Czytaj nuty, graj, rób postępy.\n\nMusicTrack słucha i na bieżąco pokazuje, które dźwięki są czyste – lokalnie na Twoim urządzeniu, bez konta.",
-      "sv-SE": "Läs noter, spela, bli bättre.\n\nMusicTrack lyssnar och visar dig live vilka toner som sitter – lokalt på din enhet, utan konto."
+      "de-DE": "Deine Noten – modern angezeigt.\n\nÜben mit Live-Bewertung, Stücke vorspielen lassen und gemeinsam proben – lokal auf deinem Gerät, ohne Konto.",
+      "en-GB": "Your sheet music – displayed the modern way.\n\nPractise with live feedback, play pieces back and rehearse together – locally on your device, no account.",
+      "da-DK": "Dine noder – vist på den moderne måde.\n\nØv med live-vurdering, få stykker spillet for dig og øv sammen – lokalt på din enhed, uden konto.",
+      "fr-FR": "Tes partitions – affichées de façon moderne.\n\nT'exercer avec l'évaluation en direct, écouter les morceaux et répéter ensemble – en local sur ton appareil, sans compte.",
+      "no-NO": "Notene dine – vist på en moderne måte.\n\nØv med live-vurdering, få stykker spilt av og øv sammen – lokalt på enheten din, uten konto.",
+      "pl-PL": "Twoje nuty – wyświetlane nowocześnie.\n\nĆwicz z oceną na żywo, odtwarzaj utwory i ćwicz razem – lokalnie na urządzeniu, bez konta.",
+      "sv-SE": "Dina noter – visade på ett modernt sätt.\n\nÖva med livebedömning, lyssna på stycken och repetera tillsammans – lokalt på din enhet, utan konto."
     },
     "logo": "../web/appdata/mTrack-512.png",
     "colors": {
@@ -89,7 +556,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/2-live.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/2-noten.png",
       "formats": [
         "promo-narrow"
       ],
@@ -108,13 +575,84 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Live-Bewertung",
-                "en-GB": "Live feedback",
-                "da-DK": "Live-vurdering",
-                "fr-FR": "Évaluation en direct",
-                "no-NO": "Live-vurdering",
-                "pl-PL": "Ocena na żywo",
-                "sv-SE": "Livebedömning"
+                "de-DE": "Notenansicht",
+                "en-GB": "Sheet music",
+                "da-DK": "Nodevisning",
+                "fr-FR": "Partitions",
+                "no-NO": "Notevisning",
+                "pl-PL": "Nuty",
+                "sv-SE": "Notvisning"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Noten, klar\nwie gedruckt",
+                "en-GB": "Music as clear\nas print",
+                "da-DK": "Noder, klare\nsom trykt",
+                "fr-FR": "Des partitions\nnettes et claires",
+                "no-NO": "Noter, klare\nsom trykt",
+                "pl-PL": "Nuty wyraźne\njak drukowane",
+                "sv-SE": "Noter, tydliga\nsom tryck"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Zoomen, blättern oder scrollen, Stimmen ein- und ausblenden – und mit Stift oder Finger direkt in die Noten schreiben.",
+                "en-GB": "Zoom, turn pages or scroll, show and hide parts – and write straight into the score with a pen or your finger.",
+                "da-DK": "Zoom, bladr eller rul, vis og skjul stemmer – og skriv direkte i noderne med pen eller finger.",
+                "fr-FR": "Zoomer, tourner les pages, masquer des voix – et annoter au stylet ou au doigt.",
+                "no-NO": "Zoom, bla eller rull, vis og skjul stemmer – og skriv rett i notene med penn eller finger.",
+                "pl-PL": "Powiększaj, przewracaj strony lub przewijaj, pokazuj i ukrywaj głosy – i pisz w nutach rysikiem lub palcem.",
+                "sv-SE": "Zooma, bläddra eller skrolla, visa och dölj stämmor – och skriv direkt i noterna med penna eller finger."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "../web/appdata/screenshot-narrow-1.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/3-lernen.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Lernen",
+                "en-GB": "Learning",
+                "da-DK": "Læring",
+                "fr-FR": "Apprendre",
+                "no-NO": "Læring",
+                "pl-PL": "Nauka",
+                "sv-SE": "Lärande"
               },
               "size": 2.6
             },
@@ -136,155 +674,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
-                "en-GB": "MusicTrack listens through the microphone and colours every note: green for a hit, yellow for close.",
-                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node: grøn for ramt, gul for lige ved siden af.",
-                "fr-FR": "MusicTrack écoute par le micro et colore chaque note : vert si elle est juste, jaune si c'est presque.",
-                "no-NO": "MusicTrack lytter via mikrofonen og farger hver note: grønn for treff, gul for nesten.",
-                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę: zielony – trafione, żółty – blisko.",
-                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not: grönt för träff, gult för nästan."
-              },
-              "size": 3.8
-            }
-          ]
-        },
-        {
-          "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-3.png",
-          "width": 78,
-          "bleed": {
-            "bottom": 30
-          }
-        }
-      ],
-      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
-    },
-    {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/3-noten.png",
-      "formats": [
-        "promo-narrow"
-      ],
-      "elements": [
-        {
-          "type": "stack",
-          "top": 7,
-          "left": 8,
-          "right": 8,
-          "bottom": 66,
-          "valign": "top",
-          "align": "left",
-          "gap": 2,
-          "items": [
-            {
-              "type": "text",
-              "style": "caption",
-              "text": {
-                "de-DE": "Deine Noten",
-                "en-GB": "Your music",
-                "da-DK": "Dine noder",
-                "fr-FR": "Tes partitions",
-                "no-NO": "Dine noter",
-                "pl-PL": "Twoje nuty",
-                "sv-SE": "Dina noter"
-              },
-              "size": 2.6
-            },
-            {
-              "type": "text",
-              "style": "heading",
-              "text": {
-                "de-DE": "Vom Etüdchen\nbis Mozart",
-                "en-GB": "From études\nto Mozart",
-                "da-DK": "Fra etuder\ntil Mozart",
-                "fr-FR": "Des études\nà Mozart",
-                "no-NO": "Fra etyder\ntil Mozart",
-                "pl-PL": "Od etiudy\npo Mozarta",
-                "sv-SE": "Från etyder\ntill Mozart"
-              },
-              "size": 7.8
-            },
-            {
-              "type": "text",
-              "style": "body",
-              "text": {
-                "de-DE": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
-                "en-GB": "Clear notation for every piece, even in several parts: show and hide instruments, transpose, write notes above the music.",
-                "da-DK": "Tydelig nodeskrift til hvert stykke, også flerstemmigt: vis og skjul instrumenter, transponér, skriv bemærkninger over noderne.",
-                "fr-FR": "Une notation claire pour chaque morceau, même à plusieurs voix : afficher ou masquer des instruments, transposer, annoter la partition.",
-                "no-NO": "Tydelig notasjon for hvert stykke, også flerstemmig: vis og skjul instrumenter, transponer, skriv merknader over notene.",
-                "pl-PL": "Czytelny zapis każdego utworu, także wielogłosowego: pokazuj i ukrywaj instrumenty, transponuj, dopisuj uwagi nad nutami.",
-                "sv-SE": "Tydlig notskrift för varje stycke, även flerstämmigt: visa och dölj instrument, transponera, skriv anteckningar ovanför noterna."
-              },
-              "size": 3.8
-            }
-          ]
-        },
-        {
-          "type": "phone",
-          "screen": "screenshot-narrow-4-oben.png",
-          "width": 78,
-          "bleed": {
-            "bottom": 30
-          }
-        }
-      ],
-      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
-    },
-    {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/4-fortschritt.png",
-      "formats": [
-        "promo-narrow"
-      ],
-      "elements": [
-        {
-          "type": "stack",
-          "top": 7,
-          "left": 8,
-          "right": 8,
-          "bottom": 66,
-          "valign": "top",
-          "align": "left",
-          "gap": 2,
-          "items": [
-            {
-              "type": "text",
-              "style": "caption",
-              "text": {
-                "de-DE": "Fortschritt",
-                "en-GB": "Progress",
-                "da-DK": "Fremskridt",
-                "fr-FR": "Progrès",
-                "no-NO": "Fremgang",
-                "pl-PL": "Postępy",
-                "sv-SE": "Framsteg"
-              },
-              "size": 2.6
-            },
-            {
-              "type": "text",
-              "style": "heading",
-              "text": {
-                "de-DE": "Jedes Stück\nmit Punkten",
-                "en-GB": "Every piece\nwith a score",
-                "da-DK": "Hvert stykke\nmed point",
-                "fr-FR": "Chaque morceau\nnoté",
-                "no-NO": "Hvert stykke\nmed poeng",
-                "pl-PL": "Każdy utwór\nz punktami",
-                "sv-SE": "Varje stycke\nmed poäng"
-              },
-              "size": 7.8
-            },
-            {
-              "type": "text",
-              "style": "body",
-              "text": {
-                "de-DE": "Nach jedem Durchgang siehst du, wie gut es lief – und wo du noch üben willst. Schwierige Stellen übst du Note für Note.",
-                "en-GB": "After every run you see how well it went – and where to keep practising. Practise tricky passages note by note.",
-                "da-DK": "Efter hver gennemspilning ser du, hvor godt det gik – og hvor du vil øve mere. Svære steder øver du node for node.",
-                "fr-FR": "Après chaque passage, tu vois comment ça s'est passé – et ce qu'il reste à travailler. Les passages difficiles se travaillent note par note.",
-                "no-NO": "Etter hver gjennomspilling ser du hvor bra det gikk – og hvor du vil øve mer. Vanskelige steder øver du note for note.",
-                "pl-PL": "Po każdym podejściu widzisz, jak poszło – i co jeszcze warto poćwiczyć. Trudne miejsca ćwiczysz nuta po nucie.",
-                "sv-SE": "Efter varje genomspelning ser du hur bra det gick – och var du vill öva mer. Svåra ställen övar du not för not."
+                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note. Schwierige Takte übst du einzeln – im Rhythmus oder im eigenen Tempo.",
+                "en-GB": "MusicTrack listens through the microphone and colours every note. Practise tricky bars on their own – in time or at your own pace.",
+                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node. Svære takter øver du for sig – i rytme eller i dit eget tempo.",
+                "fr-FR": "MusicTrack t'écoute par le micro et colore chaque note. Travaille les mesures difficiles à part – en rythme ou à ton rythme.",
+                "no-NO": "MusicTrack lytter med via mikrofonen og farger hver note. Vanskelige takter øver du på for seg – i rytme eller i ditt eget tempo.",
+                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę. Trudne takty ćwiczysz osobno – w rytmie lub we własnym tempie.",
+                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not. Svåra takter övar du för sig – i takt eller i egen takt."
               },
               "size": 3.8
             }
@@ -302,7 +698,218 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/5-laden.png",
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/4-vorspielen.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Vorspielen",
+                "en-GB": "Playback",
+                "da-DK": "Afspilning",
+                "fr-FR": "Écouter",
+                "no-NO": "Avspilling",
+                "pl-PL": "Odtwarzanie",
+                "sv-SE": "Uppspelning"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Hören, wie es\nklingen soll",
+                "en-GB": "Hear how it\nshould sound",
+                "da-DK": "Hør, hvordan\ndet skal lyde",
+                "fr-FR": "Entendre comment\nça doit sonner",
+                "no-NO": "Hør hvordan\ndet skal låte",
+                "pl-PL": "Usłysz, jak\npowinno brzmieć",
+                "sv-SE": "Hör hur det\nska låta"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Lass dir das Stück mit Instrumentenklang vorspielen – alle Stimmen oder nur die, die du brauchst.",
+                "en-GB": "Have the piece played to you with real instrument sounds – all parts or just the ones you need.",
+                "da-DK": "Få stykket spillet med instrumentlyd – alle stemmer eller kun dem, du har brug for.",
+                "fr-FR": "Fais-toi jouer le morceau avec le son des instruments – toutes les voix ou seulement celles dont tu as besoin.",
+                "no-NO": "Få stykket spilt av med instrumentlyd – alle stemmer eller bare dem du trenger.",
+                "pl-PL": "Odtwórz utwór z brzmieniem instrumentów – wszystkie głosy albo tylko te, których potrzebujesz.",
+                "sv-SE": "Låt stycket spelas upp med instrumentljud – alla stämmor eller bara dem du behöver."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "bilder/narrow-hoeren.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/5-probe.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Gemeinsam proben",
+                "en-GB": "Rehearse together",
+                "da-DK": "Øv sammen",
+                "fr-FR": "Répéter ensemble",
+                "no-NO": "Øv sammen",
+                "pl-PL": "Wspólna próba",
+                "sv-SE": "Repetera tillsammans"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Zusammen\nstarten",
+                "en-GB": "Start\ntogether",
+                "da-DK": "Start\nsammen",
+                "fr-FR": "Commencer\nensemble",
+                "no-NO": "Start\nsammen",
+                "pl-PL": "Zacznijcie\nrazem",
+                "sv-SE": "Börja\ntillsammans"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Stücke austeilen, und alle beginnen gleichzeitig. Beitreten mit Code oder QR-Code – im selben WLAN auch ohne Internet.",
+                "en-GB": "Hand out pieces and everyone starts at the same time. Join with a code or QR code – on the same Wi-Fi even without internet.",
+                "da-DK": "Del stykker ud, og alle begynder samtidig. Deltag med kode eller QR-kode – på samme wi-fi også uden internet.",
+                "fr-FR": "Distribue les morceaux et tout le monde commence en même temps. Rejoindre par code ou QR code – sur le même Wi-Fi, même sans Internet.",
+                "no-NO": "Del ut stykker, og alle begynner samtidig. Bli med med kode eller QR-kode – på samme wifi også uten internett.",
+                "pl-PL": "Rozdaj utwory, a wszyscy zaczną jednocześnie. Dołącz kodem lub kodem QR – w tej samej sieci Wi-Fi także bez internetu.",
+                "sv-SE": "Dela ut stycken och alla börjar samtidigt. Gå med med kod eller QR-kod – på samma wifi även utan internet."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "../web/appdata/screenshot-narrow-4.png",
+          "top": 33,
+          "bottom": 3
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/6-bibliothek.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Bibliothek",
+                "en-GB": "Library",
+                "da-DK": "Bibliotek",
+                "fr-FR": "Bibliothèque",
+                "no-NO": "Bibliotek",
+                "pl-PL": "Biblioteka",
+                "sv-SE": "Bibliotek"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Alles an\nseinem Platz",
+                "en-GB": "Everything\nin its place",
+                "da-DK": "Alt på\nsin plads",
+                "fr-FR": "Tout est\nà sa place",
+                "no-NO": "Alt på\nsin plass",
+                "pl-PL": "Wszystko\nna swoim miejscu",
+                "sv-SE": "Allt på\nsin plats"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Ordner, Konzerte und Suche – und für jedes Stück deine Punkte, damit du siehst, wie du besser wirst.",
+                "en-GB": "Folders, concerts and search – plus your score for every piece, so you can see yourself improve.",
+                "da-DK": "Mapper, koncerter og søgning – og dine point for hvert stykke, så du kan se, at du bliver bedre.",
+                "fr-FR": "Dossiers, concerts et recherche – et tes points pour chaque morceau, pour voir tes progrès.",
+                "no-NO": "Mapper, konserter og søk – og poengene dine for hvert stykke, så du ser at du blir bedre.",
+                "pl-PL": "Foldery, koncerty i wyszukiwanie – a do tego punkty za każdy utwór, żebyś widział swoje postępy.",
+                "sv-SE": "Mappar, konserter och sökning – och dina poäng för varje stycke, så att du ser hur du blir bättre."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "../web/appdata/screenshot-narrow-3.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/7-laden.png",
       "formats": [
         "promo-narrow"
       ],
@@ -355,11 +962,9 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-1.png",
-          "width": 78,
-          "bleed": {
-            "bottom": 30
-          }
+          "screen": "bilder/narrow-laden.png",
+          "top": 33,
+          "bottom": 3
         }
       ],
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
@@ -398,7 +1003,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-1.png",
           "left": 52,
           "right": 3,
           "top": 14,
@@ -406,7 +1011,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-3.png",
+          "screen": "../web/appdata/screenshot-narrow-2.png",
           "left": 46,
           "top": 22,
           "height": 72
@@ -415,7 +1020,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/2-live.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/2-noten.png",
       "formats": [
         "promo-wide"
       ],
@@ -431,13 +1036,79 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Live-Bewertung",
-                "en-GB": "Live feedback",
-                "da-DK": "Live-vurdering",
-                "fr-FR": "Évaluation en direct",
-                "no-NO": "Live-vurdering",
-                "pl-PL": "Ocena na żywo",
-                "sv-SE": "Livebedömning"
+                "de-DE": "Notenansicht",
+                "en-GB": "Sheet music",
+                "da-DK": "Nodevisning",
+                "fr-FR": "Partitions",
+                "no-NO": "Notevisning",
+                "pl-PL": "Nuty",
+                "sv-SE": "Notvisning"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Noten, klar\nwie gedruckt",
+                "en-GB": "Music as clear\nas print",
+                "da-DK": "Noder, klare\nsom trykt",
+                "fr-FR": "Des partitions\nnettes et claires",
+                "no-NO": "Noter, klare\nsom trykt",
+                "pl-PL": "Nuty wyraźne\njak drukowane",
+                "sv-SE": "Noter, tydliga\nsom tryck"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Zoomen, blättern oder scrollen, Stimmen ein- und ausblenden – und mit Stift oder Finger direkt in die Noten schreiben.",
+                "en-GB": "Zoom, turn pages or scroll, show and hide parts – and write straight into the score with a pen or your finger.",
+                "da-DK": "Zoom, bladr eller rul, vis og skjul stemmer – og skriv direkte i noderne med pen eller finger.",
+                "fr-FR": "Zoomer, tourner les pages, masquer des voix – et annoter au stylet ou au doigt.",
+                "no-NO": "Zoom, bla eller rull, vis og skjul stemmer – og skriv rett i notene med penn eller finger.",
+                "pl-PL": "Powiększaj, przewracaj strony lub przewijaj, pokazuj i ukrywaj głosy – i pisz w nutach rysikiem lub palcem.",
+                "sv-SE": "Zooma, bläddra eller skrolla, visa och dölj stämmor – och skriv direkt i noterna med penna eller finger."
+              },
+              "size": 2.8
+            }
+          ]
+        },
+        {
+          "type": "tablet",
+          "screen": "../web/appdata/screenshot-wide-1.png",
+          "left": 42,
+          "right": 3,
+          "top": 10,
+          "bottom": 10
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/3-lernen.png",
+      "formats": [
+        "promo-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 5,
+          "right": 62,
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Lernen",
+                "en-GB": "Learning",
+                "da-DK": "Læring",
+                "fr-FR": "Apprendre",
+                "no-NO": "Læring",
+                "pl-PL": "Nauka",
+                "sv-SE": "Lärande"
               }
             },
             {
@@ -457,13 +1128,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note: grün für getroffen, gelb für knapp daneben.",
-                "en-GB": "MusicTrack listens through the microphone and colours every note: green for a hit, yellow for close.",
-                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node: grøn for ramt, gul for lige ved siden af.",
-                "fr-FR": "MusicTrack écoute par le micro et colore chaque note : vert si elle est juste, jaune si c'est presque.",
-                "no-NO": "MusicTrack lytter via mikrofonen og farger hver note: grønn for treff, gul for nesten.",
-                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę: zielony – trafione, żółty – blisko.",
-                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not: grönt för träff, gult för nästan."
+                "de-DE": "MusicTrack hört über das Mikrofon mit und färbt jede Note. Schwierige Takte übst du einzeln – im Rhythmus oder im eigenen Tempo.",
+                "en-GB": "MusicTrack listens through the microphone and colours every note. Practise tricky bars on their own – in time or at your own pace.",
+                "da-DK": "MusicTrack lytter med via mikrofonen og farver hver node. Svære takter øver du for sig – i rytme eller i dit eget tempo.",
+                "fr-FR": "MusicTrack t'écoute par le micro et colore chaque note. Travaille les mesures difficiles à part – en rythme ou à ton rythme.",
+                "no-NO": "MusicTrack lytter med via mikrofonen og farger hver note. Vanskelige takter øver du på for seg – i rytme eller i ditt eget tempo.",
+                "pl-PL": "MusicTrack słucha przez mikrofon i koloruje każdą nutę. Trudne takty ćwiczysz osobno – w rytmie lub we własnym tempie.",
+                "sv-SE": "MusicTrack lyssnar via mikrofonen och färgar varje not. Svåra takter övar du för sig – i takt eller i egen takt."
               },
               "size": 2.8
             }
@@ -471,7 +1142,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-2.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -481,7 +1152,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/3-noten.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/4-vorspielen.png",
       "formats": [
         "promo-wide"
       ],
@@ -497,39 +1168,105 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Deine Noten",
-                "en-GB": "Your music",
-                "da-DK": "Dine noder",
-                "fr-FR": "Tes partitions",
-                "no-NO": "Dine noter",
-                "pl-PL": "Twoje nuty",
-                "sv-SE": "Dina noter"
+                "de-DE": "Vorspielen",
+                "en-GB": "Playback",
+                "da-DK": "Afspilning",
+                "fr-FR": "Écouter",
+                "no-NO": "Avspilling",
+                "pl-PL": "Odtwarzanie",
+                "sv-SE": "Uppspelning"
               }
             },
             {
               "type": "text",
               "style": "heading",
               "text": {
-                "de-DE": "Vom Etüdchen\nbis Mozart",
-                "en-GB": "From études\nto Mozart",
-                "da-DK": "Fra etuder\ntil Mozart",
-                "fr-FR": "Des études\nà Mozart",
-                "no-NO": "Fra etyder\ntil Mozart",
-                "pl-PL": "Od etiudy\npo Mozarta",
-                "sv-SE": "Från etyder\ntill Mozart"
+                "de-DE": "Hören, wie es\nklingen soll",
+                "en-GB": "Hear how it\nshould sound",
+                "da-DK": "Hør, hvordan\ndet skal lyde",
+                "fr-FR": "Entendre comment\nça doit sonner",
+                "no-NO": "Hør hvordan\ndet skal låte",
+                "pl-PL": "Usłysz, jak\npowinno brzmieć",
+                "sv-SE": "Hör hur det\nska låta"
               }
             },
             {
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Klare Notenschrift für jedes Stück, auch mehrstimmig: Instrumente ein- und ausblenden, transponieren, Anmerkungen über die Noten schreiben.",
-                "en-GB": "Clear notation for every piece, even in several parts: show and hide instruments, transpose, write notes above the music.",
-                "da-DK": "Tydelig nodeskrift til hvert stykke, også flerstemmigt: vis og skjul instrumenter, transponér, skriv bemærkninger over noderne.",
-                "fr-FR": "Une notation claire pour chaque morceau, même à plusieurs voix : afficher ou masquer des instruments, transposer, annoter la partition.",
-                "no-NO": "Tydelig notasjon for hvert stykke, også flerstemmig: vis og skjul instrumenter, transponer, skriv merknader over notene.",
-                "pl-PL": "Czytelny zapis każdego utworu, także wielogłosowego: pokazuj i ukrywaj instrumenty, transponuj, dopisuj uwagi nad nutami.",
-                "sv-SE": "Tydlig notskrift för varje stycke, även flerstämmigt: visa och dölj instrument, transponera, skriv anteckningar ovanför noterna."
+                "de-DE": "Lass dir das Stück mit Instrumentenklang vorspielen – alle Stimmen oder nur die, die du brauchst.",
+                "en-GB": "Have the piece played to you with real instrument sounds – all parts or just the ones you need.",
+                "da-DK": "Få stykket spillet med instrumentlyd – alle stemmer eller kun dem, du har brug for.",
+                "fr-FR": "Fais-toi jouer le morceau avec le son des instruments – toutes les voix ou seulement celles dont tu as besoin.",
+                "no-NO": "Få stykket spilt av med instrumentlyd – alle stemmer eller bare dem du trenger.",
+                "pl-PL": "Odtwórz utwór z brzmieniem instrumentów – wszystkie głosy albo tylko te, których potrzebujesz.",
+                "sv-SE": "Låt stycket spelas upp med instrumentljud – alla stämmor eller bara dem du behöver."
+              },
+              "size": 2.8
+            }
+          ]
+        },
+        {
+          "type": "tablet",
+          "screen": "bilder/wide-hoeren.png",
+          "left": 42,
+          "right": 3,
+          "top": 10,
+          "bottom": 10
+        }
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
+    },
+    {
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/5-probe.png",
+      "formats": [
+        "promo-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 5,
+          "right": 62,
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Gemeinsam proben",
+                "en-GB": "Rehearse together",
+                "da-DK": "Øv sammen",
+                "fr-FR": "Répéter ensemble",
+                "no-NO": "Øv sammen",
+                "pl-PL": "Wspólna próba",
+                "sv-SE": "Repetera tillsammans"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Zusammen\nstarten",
+                "en-GB": "Start\ntogether",
+                "da-DK": "Start\nsammen",
+                "fr-FR": "Commencer\nensemble",
+                "no-NO": "Start\nsammen",
+                "pl-PL": "Zacznijcie\nrazem",
+                "sv-SE": "Börja\ntillsammans"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Stücke austeilen, und alle beginnen gleichzeitig. Beitreten mit Code oder QR-Code – im selben WLAN auch ohne Internet.",
+                "en-GB": "Hand out pieces and everyone starts at the same time. Join with a code or QR code – on the same Wi-Fi even without internet.",
+                "da-DK": "Del stykker ud, og alle begynder samtidig. Deltag med kode eller QR-kode – på samme wi-fi også uden internet.",
+                "fr-FR": "Distribue les morceaux et tout le monde commence en même temps. Rejoindre par code ou QR code – sur le même Wi-Fi, même sans Internet.",
+                "no-NO": "Del ut stykker, og alle begynner samtidig. Bli med med kode eller QR-kode – på samme wifi også uten internett.",
+                "pl-PL": "Rozdaj utwory, a wszyscy zaczną jednocześnie. Dołącz kodem lub kodem QR – w tej samej sieci Wi-Fi także bez internetu.",
+                "sv-SE": "Dela ut stycken och alla börjar samtidigt. Gå med med kod eller QR-kod – på samma wifi även utan internet."
               },
               "size": 2.8
             }
@@ -547,7 +1284,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/4-fortschritt.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/6-bibliothek.png",
       "formats": [
         "promo-wide"
       ],
@@ -563,39 +1300,39 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Fortschritt",
-                "en-GB": "Progress",
-                "da-DK": "Fremskridt",
-                "fr-FR": "Progrès",
-                "no-NO": "Fremgang",
-                "pl-PL": "Postępy",
-                "sv-SE": "Framsteg"
+                "de-DE": "Bibliothek",
+                "en-GB": "Library",
+                "da-DK": "Bibliotek",
+                "fr-FR": "Bibliothèque",
+                "no-NO": "Bibliotek",
+                "pl-PL": "Biblioteka",
+                "sv-SE": "Bibliotek"
               }
             },
             {
               "type": "text",
               "style": "heading",
               "text": {
-                "de-DE": "Jedes Stück\nmit Punkten",
-                "en-GB": "Every piece\nwith a score",
-                "da-DK": "Hvert stykke\nmed point",
-                "fr-FR": "Chaque morceau\nnoté",
-                "no-NO": "Hvert stykke\nmed poeng",
-                "pl-PL": "Każdy utwór\nz punktami",
-                "sv-SE": "Varje stycke\nmed poäng"
+                "de-DE": "Alles an\nseinem Platz",
+                "en-GB": "Everything\nin its place",
+                "da-DK": "Alt på\nsin plads",
+                "fr-FR": "Tout est\nà sa place",
+                "no-NO": "Alt på\nsin plass",
+                "pl-PL": "Wszystko\nna swoim miejscu",
+                "sv-SE": "Allt på\nsin plats"
               }
             },
             {
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Nach jedem Durchgang siehst du, wie gut es lief – auf dem Tablet am Notenständer oder unterwegs auf dem Handy.",
-                "en-GB": "After every run you see how well it went – on the tablet at the music stand or on your phone on the go.",
-                "da-DK": "Efter hver gennemspilning ser du, hvor godt det gik – på tabletten ved nodestativet eller på farten på mobilen.",
-                "fr-FR": "Après chaque passage, tu vois comment ça s'est passé – sur la tablette au pupitre ou sur ton téléphone en déplacement.",
-                "no-NO": "Etter hver gjennomspilling ser du hvor bra det gikk – på nettbrettet ved notestativet eller på mobilen når du er ute.",
-                "pl-PL": "Po każdym podejściu widzisz, jak poszło – na tablecie przy pulpicie albo w drodze na telefonie.",
-                "sv-SE": "Efter varje genomspelning ser du hur bra det gick – på surfplattan vid notstället eller i mobilen när du är på språng."
+                "de-DE": "Ordner, Konzerte und Suche – und für jedes Stück deine Punkte, damit du siehst, wie du besser wirst.",
+                "en-GB": "Folders, concerts and search – plus your score for every piece, so you can see yourself improve.",
+                "da-DK": "Mapper, koncerter og søgning – og dine point for hvert stykke, så du kan se, at du bliver bedre.",
+                "fr-FR": "Dossiers, concerts et recherche – et tes points pour chaque morceau, pour voir tes progrès.",
+                "no-NO": "Mapper, konserter og søk – og poengene dine for hvert stykke, så du ser at du blir bedre.",
+                "pl-PL": "Foldery, koncerty i wyszukiwanie – a do tego punkty za każdy utwór, żebyś widział swoje postępy.",
+                "sv-SE": "Mappar, konserter och sökning – och dina poäng för varje stycke, så att du ser hur du blir bättre."
               },
               "size": 2.8
             }
@@ -603,7 +1340,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-1.png",
+          "screen": "../web/appdata/screenshot-wide-3.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -611,7 +1348,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-2.png",
+          "screen": "../web/appdata/screenshot-narrow-3.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -620,11 +1357,10 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/5-laden.png",
+      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/7-laden.png",
       "formats": [
         "promo-wide"
       ],
-      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)",
       "elements": [
         {
           "type": "stack",
@@ -669,7 +1405,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-1.png",
+          "screen": "bilder/wide-laden.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -677,12 +1413,13 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-1.png",
+          "screen": "bilder/narrow-laden.png",
           "left": 39,
           "top": 20,
           "height": 74
         }
-      ]
+      ],
+      "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
       "out": "../web/appdata/werbung/social.png",
@@ -712,13 +1449,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Noten lesen, spielen, besser werden – mit Live-Bewertung.",
-                "en-GB": "Read music, play, get better – with live feedback.",
-                "da-DK": "Læs noder, spil, bliv bedre – med live-vurdering.",
-                "fr-FR": "Lire, jouer, progresser – avec évaluation en direct.",
-                "no-NO": "Les noter, spill, bli bedre – med live-vurdering.",
-                "pl-PL": "Czytaj nuty, graj, rób postępy – z oceną na żywo.",
-                "sv-SE": "Läs noter, spela, bli bättre – med livebedömning."
+                "de-DE": "Moderne Notenansicht – mit Live-Bewertung, Vorspielen und gemeinsamer Probe.",
+                "en-GB": "Modern sheet music viewer – with live feedback, playback and group rehearsal.",
+                "da-DK": "Moderne nodevisning – med live-vurdering, afspilning og fælles prøve.",
+                "fr-FR": "Partitions modernes – avec évaluation en direct, lecture et répétition commune.",
+                "no-NO": "Moderne notevisning – med live-vurdering, avspilling og felles øving.",
+                "pl-PL": "Nowoczesny podgląd nut – z oceną na żywo, odtwarzaniem i wspólną próbą.",
+                "sv-SE": "Modern notvisning – med livebedömning, uppspelning och gemensam repetition."
               },
               "size": 4.2
             }
@@ -726,7 +1463,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-3.png",
+          "screen": "../web/appdata/screenshot-wide-1.png",
           "left": 52,
           "right": -8,
           "top": 12,
@@ -765,13 +1502,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Noten lesen, spielen, besser werden – mit Live-Bewertung.",
-                "en-GB": "Read music, play, get better – with live feedback.",
-                "da-DK": "Læs noder, spil, bliv bedre – med live-vurdering.",
-                "fr-FR": "Lire, jouer, progresser – avec évaluation en direct.",
-                "no-NO": "Les noter, spill, bli bedre – med live-vurdering.",
-                "pl-PL": "Czytaj nuty, graj, rób postępy – z oceną na żywo.",
-                "sv-SE": "Läs noter, spela, bli bättre – med livebedömning."
+                "de-DE": "Moderne Notenansicht – mit Live-Bewertung, Vorspielen und gemeinsamer Probe.",
+                "en-GB": "Modern sheet music viewer – with live feedback, playback and group rehearsal.",
+                "da-DK": "Moderne nodevisning – med live-vurdering, afspilning og fælles prøve.",
+                "fr-FR": "Partitions modernes – avec évaluation en direct, lecture et répétition commune.",
+                "no-NO": "Moderne notevisning – med live-vurdering, avspilling og felles øving.",
+                "pl-PL": "Nowoczesny podgląd nut – z oceną na żywo, odtwarzaniem i wspólną próbą.",
+                "sv-SE": "Modern notvisning – med livebedömning, uppspelning och gemensam repetition."
               },
               "size": 6.4,
               "width": 70
@@ -785,5 +1522,8 @@
       "copy": "../web/appdata/mTrack-maskable-512.png",
       "out": "../fastlane/metadata/android/{lang}/images/icon.png"
     }
-  ]
+  ],
+  "themes": {
+    "light": ""
+  }
 }
