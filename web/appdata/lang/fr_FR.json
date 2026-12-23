@@ -281,7 +281,8 @@
     "not_fetched": "Non récupéré : {names}",
     "needs_https": "L’adresse doit commencer par https.",
     "no_share_link": "Ce n’est pas un lien de partage Nextcloud (…/s/…).",
-    "bad_answer": "Réponse inattendue du cloud."
+    "bad_answer": "Réponse inattendue du cloud.",
+    "show_password": "Afficher le mot de passe"
   },
   "jam": {
     "title": "Répéter ensemble",
@@ -441,7 +442,10 @@
     "unreachable": "Cloud injoignable",
     "denied": "Accès refusé",
     "no_file": "Dossier ou fichier introuvable",
-    "status": "Le cloud répond avec le statut {code}"
+    "status": "Le cloud répond avec le statut {code}",
+    "maintenance": "Le cloud est actuellement en mode maintenance",
+    "not_ready": "Le cloud n’est pas prêt pour le moment (503) : {code}",
+    "not_ready_plain": "Le cloud ou le serveur placé devant n’est pas prêt pour le moment (503)"
   },
   "info": {
     "backup": "Elle contient toutes les partitions, les dossiers, les concerts, les notes, les points et les réglages.\nTu peux ainsi tout emporter, par exemple du navigateur vers l’application pour ordinateur : crée une sauvegarde ici, copie le fichier sur l’autre appareil et restaure-le là-bas dans les réglages.\nLes mots de passe de ton cloud n’y sont pas. Ils te seront demandés à la première ouverture du cloud.",

@@ -8,6 +8,22 @@ import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
 import {escapeHtml} from "./utils.js";
 
+/** Eingabefeld für ein Passwort, das sich mit dem Auge anzeigen lässt */
+const passwordInput = (attributes) => `<span class="password"><input type="password" ${attributes}><button type="button" aria-pressed="false" aria-label="${t("cloud.show_password")}" title="${t("cloud.show_password")}"><span class="msr">visibility</span></button></span>`;
+
+/** Schaltet die Augen in einem Dialog scharf */
+function watchPasswords(dialog){
+    for(const button of dialog.querySelectorAll(".password button")){
+        button.addEventListener("click", () => {
+            const input = button.parentElement.querySelector("input");
+            const visible = input.type == "password";
+            input.type = visible ? "text" : "password";
+            button.setAttribute("aria-pressed", visible);
+            button.querySelector(".msr").textContent = visible ? "visibility_off" : "visibility";
+        });
+    }
+}
+
 /**
  * Noten aus einer Cloud holen. Es wird nur gelesen, nie etwas in der Cloud geändert.
  * @param {import("./music_db.js").MusicDB} db_helper
@@ -66,9 +82,10 @@ async function askPassword(db_helper, cloud, error=""){
             <div class="cloud-form">
                 ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
                 <p>${t("cloud.password_again")}</p>
-                <label for="cloud_password"><span>${t("cloud.password")} ${infoButton("cloud_password")}</span> <input id="cloud_password" name="password" type="password" autocomplete="off"></label>
+                <label for="cloud_password"><span>${t("cloud.password")} ${infoButton("cloud_password")}</span> ${passwordInput(`id="cloud_password" name="password" autocomplete="off" autocapitalize="off" spellcheck="false"`)}</label>
             </div>`,
         confirmText:t("cloud.connect"),
+        onInsert:(id) => watchPasswords(document.getElementById(id)),
         // Direkt aus dem Formular lesen: userDialog macht aus dem Passwort „0123“ sonst die Zahl 123
         onSubmit:(id) => {password = String(new FormData(document.getElementById(id).querySelector("form")).get("password"))}
     });
@@ -88,7 +105,10 @@ async function askPassword(db_helper, cloud, error=""){
  */
 async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
     let input = {};
-    const field = (name, label, attributes="", info="") => `<label data-field="${name}" for="cloud_${name}"><span>${label} ${info && infoButton(info)}</span> <input id="cloud_${name}" name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}></label>`;
+    const field = (name, label, attributes="", info="") => {
+        const all = `id="cloud_${name}" name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}`;
+        return `<label data-field="${name}" for="cloud_${name}"><span>${label} ${info && infoButton(info)}</span> ${/password/i.test(name) ? passwordInput(all) : `<input ${all}>`}</label>`;
+    };
     const result = await userDialog({
         title:t("cloud.connect_title"),
         content:`
@@ -98,8 +118,8 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
                 ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`, "cloud_server")}
                 ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://${t("cloud.address_example")}/s/…"`)}
                 ${field("user", t("cloud.user"), `type="text"`)}
-                ${field("password", t("cloud.password"), `type="password"`, "cloud_password")}
-                ${field("sharePassword", t("cloud.share_password"), `type="password"`)}
+                ${field("password", t("cloud.password"), "", "cloud_password")}
+                ${field("sharePassword", t("cloud.share_password"))}
                 ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`, "cloud_path")}
                 ${field("name", t("cloud.display_name"), `type="text" maxlength="60"`)}
                 <p>${t("cloud.privacy")}${isNative ? "" : ` ${t("cloud.privacy_web")}`}</p>
@@ -113,6 +133,7 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
             });
             select.addEventListener("change", show);
             show();
+            watchPasswords(dialog);
         },
         // Direkt aus dem Formular lesen: userDialog macht aus dem Passwort „0123“ sonst die Zahl 123
         onSubmit:(id) => {input = Object.fromEntries(new FormData(document.getElementById(id).querySelector("form")))}

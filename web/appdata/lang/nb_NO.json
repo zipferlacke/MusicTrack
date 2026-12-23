@@ -281,7 +281,8 @@
     "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen må begynne med https.",
     "no_share_link": "Dette er ikke en delingslenke fra Nextcloud (…/s/…).",
-    "bad_answer": "Uventet svar fra skyen."
+    "bad_answer": "Uventet svar fra skyen.",
+    "show_password": "Vis passord"
   },
   "jam": {
     "title": "Felles øvelse",
@@ -441,7 +442,10 @@
     "unreachable": "Får ikke kontakt med skyen",
     "denied": "Ingen tilgang",
     "no_file": "Fant ikke mappen eller filen",
-    "status": "Skyen svarer med status {code}"
+    "status": "Skyen svarer med status {code}",
+    "maintenance": "Skyen er i vedlikeholdsmodus akkurat nå",
+    "not_ready": "Skyen er ikke klar akkurat nå (503): {code}",
+    "not_ready_plain": "Skyen eller serveren foran den er ikke klar akkurat nå (503)"
   },
   "info": {
     "backup": "Den inneholder alle noter, mapper, konserter, notater, poeng og innstillinger.\nSlik tar du med deg alt, for eksempel fra nettleseren til appen på datamaskinen: Lag en sikkerhetskopi her, flytt filen til den andre enheten og gjenopprett den der i innstillingene.\nPassord til skyen er ikke med. Du blir spurt første gang du åpner skyen.",

@@ -395,6 +395,30 @@
             height: var(--input-height);
             text-align: left;
         }
+        .password {
+            display: grid;
+            position: relative;
+            input {
+                padding-right: 2.5rem;
+            }
+            button {
+                position: absolute;
+                inset: 0 0 0 auto;
+                display: grid;
+                place-items: center;
+                width: 2.25rem;
+                min-width: 0;
+                height: 100%;
+                padding: 0;
+                border: none;
+                background: none;
+                color: var(--clr-neutral-700);
+                cursor: pointer;
+                .msr {
+                    font-size: 1.25rem;
+                }
+            }
+        }
         .cloud-error {
             color: var(--clr-danger-600);
             font-weight: 600;

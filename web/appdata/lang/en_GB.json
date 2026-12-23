@@ -281,7 +281,8 @@
     "not_fetched": "Not downloaded: {names}",
     "needs_https": "The address must start with https.",
     "no_share_link": "This is not a Nextcloud share link (…/s/…).",
-    "bad_answer": "Unexpected response from the cloud."
+    "bad_answer": "Unexpected response from the cloud.",
+    "show_password": "Show password"
   },
   "jam": {
     "title": "Group rehearsal",
@@ -441,7 +442,10 @@
     "unreachable": "Can’t reach the cloud",
     "denied": "Access denied",
     "no_file": "Folder or file not found",
-    "status": "The cloud responded with status {code}"
+    "status": "The cloud responded with status {code}",
+    "maintenance": "The cloud is currently in maintenance mode",
+    "not_ready": "The cloud is currently not ready (503): {code}",
+    "not_ready_plain": "The cloud or the server in front of it is currently not ready (503)"
   },
   "info": {
     "backup": "It contains all sheet music, folders, concerts, notes, scores and settings.\nThis is how you take everything with you, for example from the browser to the desktop app: create a backup here, copy the file to the other device and restore it there in the settings.\nPasswords for your cloud are not included. You will be asked the first time you open the cloud.",

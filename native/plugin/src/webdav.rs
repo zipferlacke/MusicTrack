@@ -23,6 +23,29 @@ fn check(method: &str, url: &str) -> Result<(Method, Url)> {
     Ok((method, url))
 }
 
+/// Meldung zu Status 503. Nextcloud begründet ihn in <s:message>
+fn unavailable(maintenance: bool, body: &str) -> String {
+    let reason: String = body
+        .split_once("<s:message>")
+        .and_then(|(_, rest)| rest.split_once('<'))
+        .map(|(reason, _)| reason.trim().chars().take(200).collect())
+        .unwrap_or_default();
+    let reason = reason
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&#039;", "'")
+        .replace("&apos;", "'")
+        .replace("&amp;", "&");
+    if maintenance || reason.to_lowercase().contains("maintenance mode") {
+        "Die Cloud ist gerade im Wartungsmodus".into()
+    } else if reason.is_empty() {
+        "Die Cloud oder der Server davor ist gerade nicht bereit (503)".into()
+    } else {
+        format!("Die Cloud ist gerade nicht bereit (503): {reason}")
+    }
+}
+
 #[tauri::command]
 pub async fn webdav(method: String, url: String, user: String, password: String) -> Result<String> {
     let (method, url) = check(&method, &url)?;
@@ -52,6 +75,20 @@ pub async fn webdav(method: String, url: String, user: String, password: String)
     match response.status() {
         StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN => return Err(Error::message("Zugang abgelehnt")),
         StatusCode::NOT_FOUND => return Err(Error::message("Ordner oder Datei nicht gefunden")),
+        StatusCode::SERVICE_UNAVAILABLE => {
+            let maintenance = response
+                .headers()
+                .get("X-Nextcloud-Maintenance-Mode")
+                .is_some_and(|value| value.as_bytes() == b"1");
+            let mut body = Vec::new();
+            while let Ok(Some(chunk)) = response.chunk().await {
+                body.extend_from_slice(&chunk);
+                if body.len() > 64 * 1024 {
+                    break;
+                }
+            }
+            return Err(Error::message(unavailable(maintenance, &String::from_utf8_lossy(&body))));
+        }
         status if !status.is_success() => {
             return Err(Error::message(format!("Die Cloud antwortet mit Status {}", status.as_u16())))
         }
@@ -69,7 +106,15 @@ pub async fn webdav(method: String, url: String, user: String, password: String)
 
 #[cfg(test)]
 mod tests {
-    use super::check;
+    use super::{check, unavailable};
+
+    #[test]
+    fn explains_503() {
+        assert!(unavailable(true, "").contains("Wartungsmodus"));
+        assert!(unavailable(false, "<s:message>System in maintenance mode.</s:message>").contains("Wartungsmodus"));
+        assert!(unavailable(false, "<s:message>LDAP &amp; DB</s:message>").ends_with("(503): LDAP & DB"));
+        assert!(unavailable(false, "<html>nginx</html>").contains("Server davor"));
+    }
 
     #[test]
     fn only_reading_over_https() {

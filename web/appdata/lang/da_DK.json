@@ -281,7 +281,8 @@
     "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen skal begynde med https.",
     "no_share_link": "Det er ikke et delingslink fra Nextcloud (…/s/…).",
-    "bad_answer": "Uventet svar fra clouden."
+    "bad_answer": "Uventet svar fra clouden.",
+    "show_password": "Vis adgangskode"
   },
   "jam": {
     "title": "Fælles prøve",
@@ -441,7 +442,10 @@
     "unreachable": "Clouden kan ikke nås",
     "denied": "Adgang afvist",
     "no_file": "Mappen eller filen blev ikke fundet",
-    "status": "Clouden svarer med status {code}"
+    "status": "Clouden svarer med status {code}",
+    "maintenance": "Clouden er i vedligeholdelsestilstand lige nu",
+    "not_ready": "Clouden er ikke klar lige nu (503): {code}",
+    "not_ready_plain": "Clouden eller serveren foran den er ikke klar lige nu (503)"
   },
   "info": {
     "backup": "Den indeholder alle noder, mapper, koncerter, notater, point og indstillinger.\nSådan tager du det hele med, for eksempel fra browseren til appen på computeren: Opret en backup her, flyt filen til den anden enhed, og gendan den dér i indstillingerne.\nAdgangskoder til din cloud er ikke med. Du bliver spurgt, første gang du åbner clouden.",

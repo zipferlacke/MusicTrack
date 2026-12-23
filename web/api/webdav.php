@@ -21,7 +21,7 @@ header('X-Content-Type-Options: nosniff');
 function fail(int $status, string $message): never {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['error' => $message], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['error' => $message], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 
@@ -92,12 +92,24 @@ curl_setopt($curl, CURLOPT_WRITEFUNCTION, function ($curl, string $chunk) use (&
     return strlen($chunk);
 });
 
+$maintenance = false;
+curl_setopt($curl, CURLOPT_HEADERFUNCTION, function ($curl, string $line) use (&$maintenance): int {
+    if (preg_match('/^X-Nextcloud-Maintenance-Mode:\s*1/i', $line)) $maintenance = true;
+    return strlen($line);
+});
+
 $ok = curl_exec($curl);
 $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
 if ($tooLarge) fail(413, 'Datei ist zu groß');
 if (!$ok) fail(502, 'Cloud nicht erreichbar');
 if ($status === 401 || $status === 403) fail(401, 'Zugang abgelehnt');
 if ($status === 404) fail(404, 'Ordner oder Datei nicht gefunden');
+if ($status === 503) {
+    // Nextcloud begründet den Fehler in <s:message>
+    $reason = preg_match('~<s:message>([^<]{1,200})~', $body, $match) ? trim(html_entity_decode($match[1], ENT_QUOTES | ENT_XML1, 'UTF-8')) : '';
+    if ($maintenance || stripos($reason, 'maintenance mode') !== false) fail(502, 'Die Cloud ist gerade im Wartungsmodus');
+    fail(502, $reason !== '' ? "Die Cloud ist gerade nicht bereit (503): $reason" : 'Die Cloud oder der Server davor ist gerade nicht bereit (503)');
+}
 if ($status < 200 || $status >= 300) fail(502, "Die Cloud antwortet mit Status $status");
 
 // Nie als Webseite ausliefern

@@ -281,7 +281,8 @@
     "not_fetched": "Inte hämtade: {names}",
     "needs_https": "Adressen måste börja med https.",
     "no_share_link": "Det här är ingen delningslänk från Nextcloud (…/s/…).",
-    "bad_answer": "Oväntat svar från molnet."
+    "bad_answer": "Oväntat svar från molnet.",
+    "show_password": "Visa lösenord"
   },
   "jam": {
     "title": "Gemensamt rep",
@@ -441,7 +442,10 @@
     "unreachable": "Får ingen kontakt med molnet",
     "denied": "Åtkomst nekad",
     "no_file": "Hittade inte mappen eller filen",
-    "status": "Molnet svarar med status {code}"
+    "status": "Molnet svarar med status {code}",
+    "maintenance": "Molnet är i underhållsläge just nu",
+    "not_ready": "Molnet är inte redo just nu (503): {code}",
+    "not_ready_plain": "Molnet eller servern framför det är inte redo just nu (503)"
   },
   "info": {
     "backup": "Den innehåller alla noter, mappar, konserter, anteckningar, poäng och inställningar.\nSå tar du med dig allt, till exempel från webbläsaren till datorappen: Skapa en säkerhetskopia här, flytta filen till den andra enheten och återställ den där i inställningarna.\nLösenord till ditt moln ingår inte. Du får frågan första gången du öppnar molnet.",

@@ -281,7 +281,8 @@
     "not_fetched": "Nicht geholt: {names}",
     "needs_https": "Die Adresse muss mit https beginnen.",
     "no_share_link": "Das ist kein Freigabe-Link von Nextcloud (…/s/…).",
-    "bad_answer": "Unerwartete Antwort der Cloud."
+    "bad_answer": "Unerwartete Antwort der Cloud.",
+    "show_password": "Passwort anzeigen"
   },
   "jam": {
     "title": "Gemeinsame Probe",
@@ -441,7 +442,10 @@
     "unreachable": "Cloud nicht erreichbar",
     "denied": "Zugang abgelehnt",
     "no_file": "Ordner oder Datei nicht gefunden",
-    "status": "Die Cloud antwortet mit Status {code}"
+    "status": "Die Cloud antwortet mit Status {code}",
+    "maintenance": "Die Cloud ist gerade im Wartungsmodus",
+    "not_ready": "Die Cloud ist gerade nicht bereit (503): {code}",
+    "not_ready_plain": "Die Cloud oder der Server davor ist gerade nicht bereit (503)"
   },
   "info": {
     "backup": "Darin sind alle Noten, Ordner, Konzerte, Notizen, Punkte und Einstellungen.\nSo nimmst du deinen Stand mit, zum Beispiel vom Browser in die App für den Rechner: hier ein Backup erstellen, die Datei auf das andere Gerät bringen und dort in den Einstellungen einspielen.\nPasswörter für deine Cloud sind nicht dabei. Danach wirst du beim ersten Öffnen der Cloud gefragt.",

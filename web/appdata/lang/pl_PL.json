@@ -287,7 +287,8 @@
     "not_fetched": "Nie pobrano: {names}",
     "needs_https": "Adres musi zaczynać się od https.",
     "no_share_link": "To nie jest link udostępniania Nextcloud (…/s/…).",
-    "bad_answer": "Nieoczekiwana odpowiedź chmury."
+    "bad_answer": "Nieoczekiwana odpowiedź chmury.",
+    "show_password": "Pokaż hasło"
   },
   "jam": {
     "title": "Wspólna próba",
@@ -451,7 +452,10 @@
     "unreachable": "Chmura jest nieosiągalna",
     "denied": "Odmowa dostępu",
     "no_file": "Nie znaleziono folderu lub pliku",
-    "status": "Chmura odpowiada statusem {code}"
+    "status": "Chmura odpowiada statusem {code}",
+    "maintenance": "Chmura jest obecnie w trybie konserwacji",
+    "not_ready": "Chmura nie jest teraz gotowa (503): {code}",
+    "not_ready_plain": "Chmura lub serwer przed nią nie jest teraz gotowy (503)"
   },
   "info": {
     "backup": "Zawiera wszystkie nuty, foldery, koncerty, notatki, punkty i ustawienia.\nW ten sposób zabierzesz wszystko ze sobą, na przykład z przeglądarki do aplikacji na komputer: utwórz tu kopię, przenieś plik na drugie urządzenie i przywróć go tam w ustawieniach.\nHaseł do chmury w niej nie ma. Aplikacja zapyta o nie przy pierwszym otwarciu chmury.",
