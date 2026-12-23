@@ -512,7 +512,8 @@
     "cloud_type": "**Nextcloud (innlogging):** Din egen konto.\n**Nextcloud (delingslenke):** Noen har delt en mappe med deg. Du trenger ingen konto.\n**Annen sky (WebDAV):** Alle andre som tilbyr WebDAV.",
     "cloud_server": "Adressen du også bruker til skyen din i nettleseren.\nFor andre skyer er det WebDAV-adressen. Den står som regel på hjelpesidene til leverandøren.",
     "cloud_password": "Helst et app-passord som bare gjelder for MusicTrack. I Nextcloud finner du det i innstillingene under «Sikkerhet».\nDer kan du når som helst slette det igjen uten å endre det vanlige passordet ditt.",
-    "cloud_path": "**Synkroniser:** Denne mappen og appen holdes like. Trykk på mappen til høyre for å velge den.\n**Bare lese:** Her begynner du når du velger noter."
+    "cloud_path": "**Synkroniser:** Denne mappen og appen holdes like. Trykk på mappen til høyre for å velge den.\n**Bare lese:** Her begynner du når du velger noter.",
+    "pair": "Slik får en enhet skyene dine med passord, uten at du skriver noe. Det spiller ingen rolle hvilken enhet som viser koden, og hvilken som skanner den.\nKoden inneholder ikke noe passord. Tilgangene går kryptert fra enhet til enhet.\nKobler du til en sky til senere, kobler du bare enhetene på nytt. Bare det som mangler, overføres."
   },
   "help": {
     "title": "Hjelp",
@@ -568,7 +569,7 @@
       "cloud": {
         "title": "Noter fra skyen",
         "short": "Hent fra Nextcloud og andre skyer, eller synkroniser",
-        "steps": "Trykk på **Sky** på hovedsiden og skriv inn adresse og tilgang.\n**Bare lese:** Klikk deg gjennom mappene, velg stykker og trykk på **Hent**. Ingenting endres i skyen.\n**Synkroniser:** Velg mappen med samlingen din. Noter, mapper, konserter, notater og poeng er da like på alle enheter. På datamaskinen kan du bare legge filer i mappen eller flytte dem.\nDet du sletter, ligger 30 dager i skyen i den skjulte mappen **.mtrack** under **Papierkorb** (papirkurv) og slettes deretter for godt.\nSpråk og skytilkoblinger følger også med, men ikke passordene. Hver enhet spør om dem én gang."
+        "steps": "Trykk på **Sky** på hovedsiden og skriv inn adresse og tilgang.\n**Bare lese:** Klikk deg gjennom mappene, velg stykker og trykk på **Hent**. Ingenting endres i skyen.\n**Synkroniser:** Velg mappen med samlingen din. Noter, mapper, konserter, notater og poeng er da like på alle enheter. På datamaskinen kan du bare legge filer i mappen eller flytte dem.\nDet du sletter, ligger 30 dager i skyen i den skjulte mappen **.mtrack** under **Papierkorb** (papirkurv) og slettes deretter for godt.\nSpråk og skytilkoblinger følger også med, men ikke passordene. Dem henter du på den andre enheten med **Koble til enhet** og en QR-kode."
       }
     }
   },
@@ -586,5 +587,24 @@
     "keep": "Behold og last opp igjen",
     "delete": "Slett her også",
     "later": "Senere"
+  },
+  "pair": {
+    "title": "Koble til enhet",
+    "short": "Hent eller gi videre tilganger med QR-kode",
+    "from_other": "Hent fra en annen enhet",
+    "show_text": "Skann koden med MusicTrack på den andre enheten. Den gjelder i 2 minutter.",
+    "scan_instead": "Skann i stedet",
+    "scan_title": "Skann koden fra den andre enheten",
+    "compare": "Viser den andre enheten det samme tallet?",
+    "give_title": "Gi videre tilganger?",
+    "give_text": "Gi dem bare videre hvis tallet er likt og den andre enheten er din. Den får også passordene.",
+    "give": "Gi videre",
+    "wait": "Bekreft på den andre enheten. Der står det samme tallet:",
+    "done": "Koblet til",
+    "received": "Mottatt:",
+    "given": "Gitt videre:",
+    "nothing": "Begge enhetene har allerede alle tilganger.",
+    "expired": "Koden gjelder ikke lenger. Vis en ny på den andre enheten.",
+    "cancelled": "Tilkoblingen ble avbrutt."
   }
 }

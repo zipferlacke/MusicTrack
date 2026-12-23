@@ -526,7 +526,8 @@
     "cloud_type": "**Nextcloud (logowanie):** twoje własne konto.\n**Nextcloud (link udostępniania):** ktoś udostępnił ci folder. Nie potrzebujesz konta.\n**Inna chmura (WebDAV):** wszystkie inne, które obsługują WebDAV.",
     "cloud_server": "Adres, pod którym otwierasz swoją chmurę także w przeglądarce.\nW przypadku innych chmur adres WebDAV. Zwykle można go znaleźć w pomocy dostawcy.",
     "cloud_password": "Najlepiej hasło aplikacji, które działa tylko dla MusicTrack. W Nextcloud znajdziesz je w ustawieniach w sekcji „Bezpieczeństwo”.\nMożesz je tam w każdej chwili usunąć bez zmiany swojego właściwego hasła.",
-    "cloud_path": "**Synchronizuj:** Ten folder i aplikacja pozostają takie same. Dotknij folderu po prawej, aby go wybrać.\n**Tylko odczyt:** Tutaj zaczynasz przy wybieraniu nut."
+    "cloud_path": "**Synchronizuj:** Ten folder i aplikacja pozostają takie same. Dotknij folderu po prawej, aby go wybrać.\n**Tylko odczyt:** Tutaj zaczynasz przy wybieraniu nut.",
+    "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje."
   },
   "help": {
     "title": "Pomoc",
@@ -582,7 +583,7 @@
       "cloud": {
         "title": "Nuty z chmury",
         "short": "Pobieranie z Nextcloud i innych chmur lub synchronizacja",
-        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Przejdź przez foldery, zaznacz utwory i dotknij **Pobierz**. W chmurze nic się nie zmienia.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Każde urządzenie zapyta o nie raz."
+        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Przejdź przez foldery, zaznacz utwory i dotknij **Pobierz**. W chmurze nic się nie zmienia.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Pobierzesz je na drugim urządzeniu przez **Połącz urządzenie** i kod QR."
       }
     }
   },
@@ -600,5 +601,24 @@
     "keep": "Zachowaj i wyślij ponownie",
     "delete": "Usuń też tutaj",
     "later": "Później"
+  },
+  "pair": {
+    "title": "Połącz urządzenie",
+    "short": "Pobierz lub przekaż dane dostępu kodem QR",
+    "from_other": "Pobierz z innego urządzenia",
+    "show_text": "Zeskanuj kod w MusicTrack na drugim urządzeniu. Jest ważny 2 minuty.",
+    "scan_instead": "Zeskanuj zamiast tego",
+    "scan_title": "Zeskanuj kod z drugiego urządzenia",
+    "compare": "Czy na drugim urządzeniu jest ta sama liczba?",
+    "give_title": "Przekazać dane dostępu?",
+    "give_text": "Przekaż je tylko wtedy, gdy liczba jest taka sama, a drugie urządzenie należy do ciebie. Otrzyma ono także hasła.",
+    "give": "Przekaż",
+    "wait": "Potwierdź na drugim urządzeniu. Widnieje tam ta sama liczba:",
+    "done": "Połączono",
+    "received": "Otrzymano:",
+    "given": "Przekazano:",
+    "nothing": "Oba urządzenia mają już wszystkie dane dostępu.",
+    "expired": "Kod stracił ważność. Wyświetl nowy na drugim urządzeniu.",
+    "cancelled": "Łączenie zostało przerwane."
   }
 }

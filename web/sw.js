@@ -63,6 +63,7 @@ const urlsToCache = [
     "js/music_sheet.js",
     "js/native.js",
     "js/page_view.js",
+    "js/pair.js",
     "js/paper_pages.js",
     "js/piece.js",
     "js/search.js",

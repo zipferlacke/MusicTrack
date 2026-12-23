@@ -566,6 +566,56 @@
             color: var(--clr-danger-600);
         }
     }
+    .pair {
+        display: grid;
+        justify-items: center;
+        gap: 0.75rem;
+        p {
+            margin: 0;
+            text-align: center;
+        }
+        .cloud-entry {
+            justify-self: stretch;
+        }
+        .pair-qr {
+            /* Heller Rand gehört zum QR-Code, sonst finden ihn manche Kameras nicht */
+            box-sizing: border-box;
+            display: grid;
+            place-items: center;
+            width: min(18rem, 100%, 45dvh);
+            aspect-ratio: 1;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            background-color: white;
+            color: black;
+            text-align: center;
+            :is(div, canvas) {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .pair-number {
+            font-size: var(--fs-600);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            font-variant-numeric: tabular-nums;
+        }
+        .cloud-error {
+            color: var(--clr-danger-600);
+        }
+    }
+    .cloud-pair {
+        justify-self: start;
+    }
+    button.cloud-entry {
+        width: 100%;
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+    }
     .sync-choice {
         display: flex;
         flex-wrap: wrap;

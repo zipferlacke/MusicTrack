@@ -512,7 +512,8 @@
     "cloud_type": "**Nextcloud (connexion) :** ton propre compte.\n**Nextcloud (lien de partage) :** quelqu’un a partagé un dossier avec toi. Tu n’as pas besoin de compte.\n**Autre cloud (WebDAV) :** tous les autres services qui proposent WebDAV.",
     "cloud_server": "L’adresse que tu utilises aussi dans le navigateur pour ton cloud.\nPour les autres clouds, l’adresse WebDAV. Elle figure en général dans l’aide du fournisseur.",
     "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
-    "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions."
+    "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions.",
+    "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis."
   },
   "help": {
     "title": "Aide",
@@ -568,7 +569,7 @@
       "cloud": {
         "title": "Partitions du cloud",
         "short": "Récupérer depuis Nextcloud et d’autres clouds, ou synchroniser",
-        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Parcours les dossiers, choisis des morceaux et touche **Récupérer**. Rien n’est modifié dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Chaque appareil les demande une fois."
+        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Parcours les dossiers, choisis des morceaux et touche **Récupérer**. Rien n’est modifié dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Récupère-les sur l’autre appareil avec **Associer un appareil** et un QR code."
       }
     }
   },
@@ -586,5 +587,24 @@
     "keep": "Garder et envoyer à nouveau",
     "delete": "Supprimer ici aussi",
     "later": "Plus tard"
+  },
+  "pair": {
+    "title": "Associer un appareil",
+    "short": "Recevoir ou transmettre les accès par QR code",
+    "from_other": "Reprendre d’un autre appareil",
+    "show_text": "Scanne le code avec MusicTrack sur l’autre appareil. Il est valable 2 minutes.",
+    "scan_instead": "Scanner plutôt",
+    "scan_title": "Scanner le code de l’autre appareil",
+    "compare": "L’autre appareil affiche-t-il le même nombre ?",
+    "give_title": "Transmettre les accès ?",
+    "give_text": "Transmets-les seulement si le nombre est identique et que l’autre appareil est à toi. Il reçoit aussi les mots de passe.",
+    "give": "Transmettre",
+    "wait": "Confirme sur l’autre appareil. Le même nombre y est affiché :",
+    "done": "Associé",
+    "received": "Reçu :",
+    "given": "Transmis :",
+    "nothing": "Les deux appareils ont déjà tous les accès.",
+    "expired": "Le code n’est plus valable. Affiche-en un nouveau sur l’autre appareil.",
+    "cancelled": "L’association a été annulée."
   }
 }

@@ -512,7 +512,8 @@
     "cloud_type": "**Nextcloud (login):** Din egen konto.\n**Nextcloud (delingslink):** Nogen har delt en mappe med dig. Du behøver ikke en konto.\n**Anden cloud (WebDAV):** Alle andre, der tilbyder WebDAV.",
     "cloud_server": "Den adresse, du også bruger til din cloud i browseren.\nVed andre clouds er det WebDAV-adressen. Den står som regel i udbyderens hjælp.",
     "cloud_password": "Helst en app-adgangskode, der kun gælder for MusicTrack. I Nextcloud finder du den i indstillingerne under „Sikkerhed“.\nDer kan du altid slette den igen uden at ændre din rigtige adgangskode.",
-    "cloud_path": "**Synkroniser:** Denne mappe og appen holdes ens. Tryk på mappen til højre for at vælge den.\n**Kun læse:** Her begynder du, når du vælger noder."
+    "cloud_path": "**Synkroniser:** Denne mappe og appen holdes ens. Tryk på mappen til højre for at vælge den.\n**Kun læse:** Her begynder du, når du vælger noder.",
+    "pair": "Så får en enhed dine clouds med adgangskode, uden at du skal skrive noget. Det er lige meget, hvilken enhed der viser koden, og hvilken der scanner den.\nKoden indeholder ingen adgangskode. Adgangene sendes krypteret fra enhed til enhed.\nTilslutter du senere endnu en cloud, så tilknyt bare igen. Kun det, der mangler, overføres."
   },
   "help": {
     "title": "Hjælp",
@@ -568,7 +569,7 @@
       "cloud": {
         "title": "Noder fra clouden",
         "short": "Hent fra Nextcloud og andre clouds, eller synkroniser",
-        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Klik dig gennem mapperne, vælg stykker, og tryk på **Hent**. Der ændres ikke noget i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem spørges du om én gang på hver enhed."
+        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Klik dig gennem mapperne, vælg stykker, og tryk på **Hent**. Der ændres ikke noget i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem henter du på den anden enhed med **Tilknyt enhed** og en QR-kode."
       }
     }
   },
@@ -586,5 +587,24 @@
     "keep": "Behold og upload igen",
     "delete": "Slet også her",
     "later": "Senere"
+  },
+  "pair": {
+    "title": "Tilknyt enhed",
+    "short": "Hent eller giv adgange videre med QR-kode",
+    "from_other": "Hent fra en anden enhed",
+    "show_text": "Scan koden med MusicTrack på den anden enhed. Den gælder i 2 minutter.",
+    "scan_instead": "Scan i stedet",
+    "scan_title": "Scan koden fra den anden enhed",
+    "compare": "Står der det samme tal på den anden enhed?",
+    "give_title": "Giv adgange videre?",
+    "give_text": "Giv dem kun videre, hvis tallet er det samme, og den anden enhed er din. Den får også adgangskoderne.",
+    "give": "Giv videre",
+    "wait": "Bekræft på den anden enhed. Der står det samme tal:",
+    "done": "Tilknyttet",
+    "received": "Modtaget:",
+    "given": "Givet videre:",
+    "nothing": "Begge enheder har allerede alle adgange.",
+    "expired": "Koden gælder ikke længere. Vis en ny på den anden enhed.",
+    "cancelled": "Tilknytningen blev afbrudt."
   }
 }

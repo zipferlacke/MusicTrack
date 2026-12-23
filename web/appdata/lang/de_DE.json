@@ -512,7 +512,8 @@
     "cloud_type": "**Nextcloud (Anmeldung):** Dein eigenes Konto.\n**Nextcloud (Freigabe-Link):** Jemand hat dir einen Ordner freigegeben. Ein Konto brauchst du nicht.\n**Andere Cloud (WebDAV):** Alle anderen, die WebDAV anbieten.",
     "cloud_server": "Die Adresse, die du auch im Browser für deine Cloud benutzt.\nBei anderen Clouds die WebDAV-Adresse. Sie steht meist in der Hilfe des Anbieters.",
     "cloud_password": "Am besten ein App-Passwort, das nur für MusicTrack gilt. In Nextcloud findest du es in den Einstellungen unter „Sicherheit“.\nDort kannst du es jederzeit wieder löschen, ohne dein richtiges Passwort zu ändern.",
-    "cloud_path": "**Synchronisieren:** Dieser Ordner und die App bleiben gleich. Tippe rechts auf den Ordner, um ihn auszusuchen.\n**Nur lesen:** Hier beginnst du beim Aussuchen der Noten."
+    "cloud_path": "**Synchronisieren:** Dieser Ordner und die App bleiben gleich. Tippe rechts auf den Ordner, um ihn auszusuchen.\n**Nur lesen:** Hier beginnst du beim Aussuchen der Noten.",
+    "pair": "So bekommt ein Gerät deine Clouds samt Passwort, ohne dass du etwas eintippst. Welches Gerät den Code zeigt und welches ihn scannt, ist egal.\nIm Code steht kein Passwort. Die Zugänge gehen verschlüsselt von Gerät zu Gerät.\nHast du später eine weitere Cloud verbunden, kopple einfach noch einmal. Übertragen wird nur, was fehlt."
   },
   "help": {
     "title": "Hilfe",
@@ -568,7 +569,7 @@
       "cloud": {
         "title": "Noten aus der Cloud",
         "short": "Aus Nextcloud und anderen Clouds holen oder synchronisieren",
-        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Klick dich durch die Ordner, wähle Stücke aus und tippe auf **Holen**. In der Cloud wird nichts verändert.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Danach wirst du auf jedem Gerät einmal gefragt."
+        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Klick dich durch die Ordner, wähle Stücke aus und tippe auf **Holen**. In der Cloud wird nichts verändert.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Die holst du auf dem anderen Gerät mit **Gerät koppeln** und einem QR-Code."
       }
     }
   },
@@ -586,5 +587,24 @@
     "keep": "Behalten und wieder hochladen",
     "delete": "Auch hier löschen",
     "later": "Später"
+  },
+  "pair": {
+    "title": "Gerät koppeln",
+    "short": "Zugänge per QR-Code übernehmen oder weitergeben",
+    "from_other": "Von anderem Gerät übernehmen",
+    "show_text": "Scanne den Code mit MusicTrack auf dem anderen Gerät. Er gilt 2 Minuten.",
+    "scan_instead": "Stattdessen scannen",
+    "scan_title": "Code vom anderen Gerät scannen",
+    "compare": "Steht auf dem anderen Gerät dieselbe Zahl?",
+    "give_title": "Zugänge weitergeben?",
+    "give_text": "Nur weitergeben, wenn die Zahl gleich ist und das andere Gerät dir gehört. Es bekommt auch die Passwörter.",
+    "give": "Weitergeben",
+    "wait": "Bestätige auf dem anderen Gerät. Dort steht dieselbe Zahl:",
+    "done": "Gekoppelt",
+    "received": "Übernommen:",
+    "given": "Weitergegeben:",
+    "nothing": "Beide Geräte haben schon alle Zugänge.",
+    "expired": "Der Code gilt nicht mehr. Zeig auf dem anderen Gerät einen neuen an.",
+    "cancelled": "Das Koppeln wurde abgebrochen."
   }
 }

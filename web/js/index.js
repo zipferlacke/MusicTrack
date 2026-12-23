@@ -6,13 +6,14 @@ import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
-import {openClouds} from "./cloud_dialog.js";
+import {openClouds, usePairing} from "./cloud_dialog.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import "./info.js";
 import {openJam} from "./jam/join.js";
 import {initFolderDrag} from "./folder_drag.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
+import {takeInvitation} from "./pair.js";
 import {shareSheet} from "./share.js";
 import {SyncRunner} from "./sync_runner.js";
 import {importConcert, isConcertFile, shareConcert} from "./concert_file.js";
@@ -92,6 +93,10 @@ async function init(){
         openJam(invitation);
     }
 
+    // QR-Code zum Koppeln mit der Kamera-App gescannt
+    const pairing = takeInvitation();
+    if(pairing && !session) await usePairing(db_helper, runner, pairing);
+
     // Native App: Noten, die aus anderen Apps an MusicTrack geteilt wurden
     if(isNative){
         takeShared();
@@ -126,7 +131,7 @@ function listen(){
 let runner;
 function initCloud(){
     const button = document.querySelector(".openCloud");
-    const icons = {off:"cloud_download", running:"cloud_sync", ok:"cloud_done", offline:"cloud_off", ask:"cloud_alert", error:"cloud_alert"};
+    const icons = {off:"cloud_download", running:"cloud_sync", ok:"cloud_done", offline:"cloud_off", ask:"sync_problem", error:"sync_problem"};
     runner = new SyncRunner(db_helper, {
         // Andere Sprache: Die Texte werden beim Laden der Seite gesetzt
         onChanged:({language}) => language ? location.reload() : refresh(),

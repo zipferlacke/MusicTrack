@@ -512,7 +512,8 @@
     "cloud_type": "**Nextcloud (inloggning):** Ditt eget konto.\n**Nextcloud (delningslänk):** Någon har delat en mapp med dig. Du behöver inget konto.\n**Annat moln (WebDAV):** Alla andra som erbjuder WebDAV.",
     "cloud_server": "Adressen som du också använder till ditt moln i webbläsaren.\nFör andra moln är det WebDAV-adressen. Den står oftast på leverantörens hjälpsidor.",
     "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
-    "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter."
+    "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter.",
+    "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs."
   },
   "help": {
     "title": "Hjälp",
@@ -568,7 +569,7 @@
       "cloud": {
         "title": "Noter från molnet",
         "short": "Hämta från Nextcloud och andra moln, eller synkronisera",
-        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Klicka dig igenom mapparna, välj stycken och tryck på **Hämta**. Inget ändras i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Varje enhet frågar efter dem en gång."
+        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Klicka dig igenom mapparna, välj stycken och tryck på **Hämta**. Inget ändras i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Dem hämtar du på den andra enheten med **Koppla enhet** och en QR-kod."
       }
     }
   },
@@ -586,5 +587,24 @@
     "keep": "Behåll och ladda upp igen",
     "delete": "Ta bort även här",
     "later": "Senare"
+  },
+  "pair": {
+    "title": "Koppla enhet",
+    "short": "Hämta eller lämna vidare inloggningar med QR-kod",
+    "from_other": "Hämta från en annan enhet",
+    "show_text": "Skanna koden med MusicTrack på den andra enheten. Den gäller i 2 minuter.",
+    "scan_instead": "Skanna i stället",
+    "scan_title": "Skanna koden från den andra enheten",
+    "compare": "Visar den andra enheten samma tal?",
+    "give_title": "Lämna vidare inloggningar?",
+    "give_text": "Lämna bara vidare om talet är samma och den andra enheten är din. Den får även lösenorden.",
+    "give": "Lämna vidare",
+    "wait": "Bekräfta på den andra enheten. Där står samma tal:",
+    "done": "Kopplad",
+    "received": "Mottaget:",
+    "given": "Lämnat vidare:",
+    "nothing": "Båda enheterna har redan alla inloggningar.",
+    "expired": "Koden gäller inte längre. Visa en ny på den andra enheten.",
+    "cancelled": "Kopplingen avbröts."
   }
 }
