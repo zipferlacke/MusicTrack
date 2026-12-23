@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>MusicTrack</title>
+  <!-- Das Wuefl-W als Note: links mit Schlenker und Kopf eine schiefe Achtel,
+       rechts (Mitte niedriger) ein Haken – „richtig gespielt“. Darunter der Pegel.
+       Durchsichtig; alles liegt im inneren Kreis, damit runde Masken nichts abschneiden.
+       Farben: Blau wie WNews/WMucon, Rot→Gelb wie wuefl.de/mtrack. -->
+  <style>
+    /* Pegel schwarz, im Dark Mode weiß */
+    .pegel { fill: #111; }
+    @media (prefers-color-scheme: dark) { .pegel { fill: #fff; } }
+  </style>
+  <defs>
+    <linearGradient id="blau" x1="0" y1="445" x2="0" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6cbcf7"/><stop offset="1" stop-color="#1565b0"/>
+    </linearGradient>
+    <linearGradient id="rot" x1="180" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d64354"/><stop offset="1" stop-color="#fcc55f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 256) scale(1.09) translate(-258 -280)">
+    <!-- W (Koordinaten des Wuefl-W) -->
+    <g transform="translate(170 -142) scale(.56)" fill="none" stroke-linecap="round" stroke-width="60">
+      <path d="M-54 674.8 C13.1 674.8 22.6 493.8 75 470.677" stroke="url(#blau)"/>
+      <path d="M75 470.677 L166.53 793.723" stroke="url(#blau)"/>
+      <ellipse cx="114" cy="830" rx="80" ry="58" transform="rotate(-18 114 830)" fill="url(#blau)" stroke="none"/>
+      <g transform="translate(28 0)">
+        <path d="M187.9 632.7 L233.475 793.723" stroke="url(#rot)"/>
+        <path d="M277.6 642.3 L295.291 579.98" stroke="url(#rot)"/>
+        <path d="M313.349 511.823 L325.005 470.677" stroke="url(#rot)"/>
+      </g>
+    </g>
+    <!-- Pegel -->
+    <g class="pegel" transform="translate(4 28)">
+      <rect x="150" y="334" width="22" height="38" rx="11"/>
+      <rect x="186" y="314" width="22" height="98" rx="11"/>
+      <rect x="222" y="300" width="22" height="134" rx="11"/>
+      <rect x="258" y="318" width="22" height="78" rx="11"/>
+      <rect x="294" y="334" width="22" height="38" rx="11"/>
+      <rect x="330" y="344" width="22" height="18" rx="9"/>
+    </g>
+  </g>
+</svg>

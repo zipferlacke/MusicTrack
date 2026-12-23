@@ -1,0 +1,239 @@
+<de-DE>
+MusicTrack ist eine moderne App für deine Noten – gemacht für das Tablet am Notenständer, genauso auf Handy und Rechner. Sie zeigt deine Stücke klar an, hilft dir beim Lernen und spielt dir vor, wie es klingen soll. Und mit anderen probst du zusammen: Alle sehen dasselbe Stück und starten gleichzeitig.
+
+Beim Üben hört MusicTrack über das Mikrofon mit. Jede Note färbt sich, sobald du sie spielst: grün für getroffen, gelb für knapp daneben. So siehst du sofort, was sitzt und wo du noch üben willst.
+
+Live-Bewertung
+• Erkennt die Tonhöhe genau auf den Cent und vergleicht sie mit den Noten
+• Jede Note bekommt ihre Farbe, nach dem Durchgang gibt es Punkte für das ganze Stück
+• Ton-Diagramme zeigen deinen Tonverlauf – auf Wunsch auch im Nachhinein auf einer eigenen Seite
+• Zwei Arten zu üben: im Rhythmus oder so, dass die Noten auf dich warten
+• Einzelne Takte üben, mit Vorschlägen für die schwächsten Stellen
+• Vorzählen und automatisches Überspringen von Pausen
+
+Deine Noten
+• Klare Notenschrift für jedes Stück, auch mehrstimmig
+• Stücke als MusicXML oder MEI laden (.mxl, .musicxml, .xml, .mei) – etwa aus MuseScore, vom Gerät oder aus deiner Cloud
+• Für jede Stimme einstellen, ob sie angezeigt, vorgespielt oder bewertet wird – etwa die eigene Stimme üben und die anderen dazu spielen lassen
+• Transponieren, Notennamen einblenden und den Kammerton einstellen
+• Mit Stift oder Finger in die Noten schreiben und markieren
+• Abspielen mit echtem Instrumentenklang, damit du hörst, wie es klingen soll
+• Ordner und eine Suche nach Titel, Komponist oder Instrument
+
+Zusammen spielen
+• Konzerte: mehrere Stücke in fester Reihenfolge, mit einem Tipp zum nächsten
+• Gemeinsame Probe: Alle sehen dasselbe Stück und starten gleichzeitig. Beitreten mit Code oder QR-Code
+
+Fortschritt im Blick
+Für jedes Stück zeigt MusicTrack deine Punkte – so merkst du, wie du dich von Durchgang zu Durchgang steigerst.
+
+Für Tablet, Handy und Rechner
+MusicTrack ist für das Tablet am Notenständer gemacht und läuft genauso auf dem Handy. Es gibt die App auch im Browser unter app.wuefl.de/musicTrack. Mit einem Backup nimmst du deinen ganzen Stand auf ein anderes Gerät mit.
+
+Deine Daten bleiben bei dir
+Noten und Fortschritt liegen nur auf deinem Gerät, ohne Konto und ohne Werbung. Die Mikrofonaufnahme wird direkt auf dem Gerät ausgewertet und nie hochgeladen. Noten verlassen dein Gerät nur, wenn du sie selbst teilst oder eine gemeinsame Probe startest.
+</de-DE>
+
+<en-GB>
+MusicTrack is your practice partner for instruments and singing. Open your sheet music, start playing – and MusicTrack listens through the microphone. Each note changes colour as soon as you play it: green for spot on, yellow for just off. You see straight away what works and where you want to practise more.
+
+Live feedback
+• Detects your pitch to the cent and compares it with the music
+• Every note gets its colour, and after each run you get a score for the whole piece
+• Pitch charts show how your notes develop – also afterwards on a separate page, if you like
+• Two ways to practise: in time, or with the music waiting for you
+• Practise single bars, with suggestions for your weakest passages
+• Count-in and automatic skipping of rests
+
+Your sheet music
+• Clear notation for every piece, including multi-part music
+• Load pieces as MusicXML or MEI (.mxl, .musicxml, .xml, .mei) – from MuseScore, for example, from your device or your cloud
+• Choose for each part whether it is shown, played or scored – practise your own part while the others play along
+• Transpose, show note names and set the concert pitch
+• Write and highlight in the music with a pen or your finger
+• Playback with real instrument sounds, so you can hear how it should sound
+• Folders and a search by title, composer or instrument
+
+Playing together
+• Concerts: several pieces in a fixed order, one tap to the next
+• Group rehearsal: everyone sees the same piece and starts at the same time. Join with a code or QR code
+
+Your progress at a glance
+MusicTrack shows your score for every piece – so you notice how you improve from run to run.
+
+For tablet, phone and computer
+MusicTrack is made for the tablet on your music stand and works just as well on your phone. You can also use it in the browser at app.wuefl.de/musicTrack. With a backup you take everything with you to another device.
+
+Your data stays with you
+Sheet music and progress are stored only on your device, without an account and without ads. The microphone recording is analysed right on the device and never uploaded. Sheet music only leaves your device if you share it yourself or start a group rehearsal.
+</en-GB>
+
+<da-DK>
+MusicTrack er din øvepartner til instrument og sang. Du åbner dine noder, begynder at spille – og MusicTrack lytter med via mikrofonen. Hver node skifter farve, så snart du spiller den: grøn for ramt, gul for lige ved siden af. Så ser du med det samme, hvad der sidder, og hvor du vil øve mere.
+
+Vurdering live
+• Registrerer tonehøjden helt ned til cent og sammenligner den med noderne
+• Hver node får sin farve, og efter gennemspilningen får du point for hele stykket
+• Tonediagrammer viser, hvordan dine toner forløber – også bagefter på en særskilt side, hvis du vil
+• To måder at øve på: i tempo, eller så noderne venter på dig
+• Øv enkelte takter, med forslag til de svageste steder
+• Optælling og automatisk spring over pauser
+
+Dine noder
+• Tydelig nodeskrift til alle stykker, også flerstemmige
+• Hent stykker som MusicXML eller MEI (.mxl, .musicxml, .xml, .mei) – for eksempel fra MuseScore, fra enheden eller din cloud
+• Vælg for hver stemme, om den skal vises, afspilles eller vurderes – øv for eksempel din egen stemme, mens de andre spiller med
+• Transponér, vis nodenavne og indstil kammertonen
+• Skriv og markér i noderne med pen eller finger
+• Afspilning med rigtig instrumentklang, så du hører, hvordan det skal lyde
+• Mapper og søgning efter titel, komponist eller instrument
+
+Spil sammen
+• Koncerter: flere stykker i fast rækkefølge, videre til det næste med et tryk
+• Fælles prøve: Alle ser det samme stykke og starter samtidig. Deltag med kode eller QR-kode
+
+Følg dine fremskridt
+MusicTrack viser dine point for hvert stykke – så du mærker, hvordan du bliver bedre fra gang til gang.
+
+Til tablet, telefon og computer
+MusicTrack er lavet til tabletten på nodestativet og fungerer lige så godt på telefonen. Du kan også bruge appen i browseren på app.wuefl.de/musicTrack. Med en backup tager du det hele med til en anden enhed.
+
+Dine data bliver hos dig
+Noder og fremskridt ligger kun på din enhed, uden konto og uden reklamer. Mikrofonoptagelsen analyseres direkte på enheden og uploades aldrig. Noder forlader kun din enhed, hvis du selv deler dem eller starter en fælles prøve.
+</da-DK>
+
+<fr-FR>
+MusicTrack t’accompagne quand tu travailles ton instrument ou ta voix. Ouvre ta partition, commence à jouer – et MusicTrack t’écoute avec le micro. Chaque note se colore dès que tu la joues : vert si elle est juste, jaune si tu es tout près. Tu vois tout de suite ce qui est acquis et ce que tu veux encore travailler.
+
+Évaluation en direct
+• Reconnaît la hauteur au cent près et la compare à la partition
+• Chaque note reçoit sa couleur et, à la fin, tu obtiens des points pour tout le morceau
+• Des diagrammes montrent l’évolution de tes notes – aussi après coup sur une page à part, si tu veux
+• Deux façons de travailler : en rythme, ou avec la partition qui t’attend
+• Travaille quelques mesures seulement, avec des suggestions pour les passages les plus faibles
+• Décompte et saut automatique des silences
+
+Tes partitions
+• Une notation claire pour chaque morceau, même à plusieurs voix
+• Charge tes morceaux en MusicXML ou MEI (.mxl, .musicxml, .xml, .mei) – par exemple depuis MuseScore, ton appareil ou ton cloud
+• Choisis pour chaque voix si elle est affichée, jouée ou évaluée – travaille par exemple la tienne pendant que les autres jouent
+• Transpose, affiche le nom des notes et règle le diapason
+• Écris et surligne dans la partition au stylet ou au doigt
+• Lecture avec de vrais sons d’instruments, pour entendre ce que ça doit donner
+• Des dossiers et une recherche par titre, compositeur ou instrument
+
+Jouer ensemble
+• Concerts : plusieurs morceaux dans un ordre fixe, un geste pour passer au suivant
+• Répéter ensemble : tout le monde voit le même morceau et démarre en même temps. On rejoint avec un code ou un QR code
+
+Tes progrès en un coup d’œil
+MusicTrack affiche tes points pour chaque morceau – tu vois ainsi comment tu progresses d’une fois à l’autre.
+
+Pour tablette, téléphone et ordinateur
+MusicTrack est conçu pour la tablette posée sur le pupitre et marche tout aussi bien sur le téléphone. Tu peux aussi l’utiliser dans le navigateur sur app.wuefl.de/musicTrack. Avec une sauvegarde, tu emportes tout sur un autre appareil.
+
+Tes données restent chez toi
+Tes partitions et tes progrès sont enregistrés uniquement sur ton appareil, sans compte et sans publicité. Le son du micro est analysé directement sur l’appareil et n’est jamais envoyé. Une partition ne quitte ton appareil que si tu la partages toi-même ou si tu lances « Répéter ensemble ».
+</fr-FR>
+
+<no-NO>
+MusicTrack er øvepartneren din for instrument og sang. Du åpner notene, begynner å spille – og MusicTrack lytter gjennom mikrofonen. Hver note får farge så snart du spiller den: grønn for truffet, gul for rett ved siden av. Slik ser du med en gang hva som sitter, og hvor du vil øve mer.
+
+Vurdering mens du spiller
+• Registrerer tonehøyden helt ned til cent og sammenligner den med notene
+• Hver note får sin farge, og etter gjennomspillingen får du poeng for hele stykket
+• Tonediagrammer viser hvordan tonene dine utvikler seg – også etterpå på en egen side, om du vil
+• To måter å øve på: i rytmen, eller slik at notene venter på deg
+• Øv på enkelte takter, med forslag til de svakeste stedene
+• Opptelling og automatisk hopp over pauser
+
+Notene dine
+• Tydelig noteskrift for alle stykker, også flerstemte
+• Last inn stykker som MusicXML eller MEI (.mxl, .musicxml, .xml, .mei) – for eksempel fra MuseScore, fra enheten eller skyen din
+• Velg for hver stemme om den skal vises, spilles av eller vurderes – øv for eksempel på din egen stemme mens de andre spiller med
+• Transponer, vis notenavn og still inn kammertonen
+• Skriv og marker i notene med penn eller finger
+• Avspilling med ekte instrumentklang, så du hører hvordan det skal låte
+• Mapper og søk etter tittel, komponist eller instrument
+
+Spill sammen
+• Konserter: flere stykker i fast rekkefølge, videre til neste med ett trykk
+• Felles øvelse: Alle ser det samme stykket og starter samtidig. Bli med via kode eller QR-kode
+
+Følg fremgangen din
+MusicTrack viser poengene dine for hvert stykke – så du merker hvordan du blir bedre fra gang til gang.
+
+For nettbrett, telefon og datamaskin
+MusicTrack er laget for nettbrettet på notestativet og fungerer like godt på telefonen. Du kan også bruke appen i nettleseren på app.wuefl.de/musicTrack. Med en sikkerhetskopi tar du med deg alt til en annen enhet.
+
+Dataene dine blir hos deg
+Noter og fremgang ligger bare på enheten din, uten konto og uten reklame. Mikrofonopptaket analyseres rett på enheten og lastes aldri opp. Noter forlater bare enheten hvis du selv deler dem eller starter en felles øvelse.
+</no-NO>
+
+<pl-PL>
+MusicTrack pomaga ćwiczyć grę na instrumencie i śpiew. Otwierasz nuty, zaczynasz grać – a MusicTrack słucha przez mikrofon. Każda nuta zmienia kolor, gdy tylko ją zagrasz: zielony oznacza trafioną, żółty – prawie trafioną. Od razu widzisz, co już wychodzi, a co chcesz jeszcze poćwiczyć.
+
+Ocena na żywo
+• Rozpoznaje wysokość dźwięku z dokładnością do centa i porównuje ją z nutami
+• Każda nuta dostaje swój kolor, a po zagraniu widzisz punkty za cały utwór
+• Wykresy pokazują przebieg twoich dźwięków – jeśli chcesz, także później na osobnej stronie
+• Dwa sposoby ćwiczenia: w rytmie albo tak, że nuty czekają na ciebie
+• Ćwicz pojedyncze takty, z podpowiedzią, które miejsca są najsłabsze
+• Odliczanie i automatyczne pomijanie pauz
+
+Twoje nuty
+• Czytelny zapis każdego utworu, także wielogłosowego
+• Wczytuj utwory jako MusicXML lub MEI (.mxl, .musicxml, .xml, .mei) – na przykład z MuseScore, z urządzenia albo z chmury
+• Dla każdego głosu wybierz, czy ma być widoczny, odtwarzany czy oceniany – ćwicz na przykład swój głos, a pozostałe niech grają z tobą
+• Transponuj, wyświetlaj nazwy nut i ustaw strój (dźwięk A)
+• Pisz i zaznaczaj w nutach rysikiem lub palcem
+• Odtwarzanie z prawdziwym brzmieniem instrumentów, żeby usłyszeć, jak ma to brzmieć
+• Foldery i wyszukiwanie po tytule, kompozytorze lub instrumencie
+
+Wspólne granie
+• Koncerty: kilka utworów w ustalonej kolejności, jedno dotknięcie do następnego
+• Wspólna próba: wszyscy widzą ten sam utwór i zaczynają jednocześnie. Dołączysz kodem lub kodem QR
+
+Postępy na oku
+MusicTrack pokazuje punkty za każdy utwór – widzisz, jak z każdym razem idzie ci lepiej.
+
+Na tablet, telefon i komputer
+MusicTrack powstał z myślą o tablecie na pulpicie i równie dobrze działa na telefonie. Możesz go też używać w przeglądarce: app.wuefl.de/musicTrack. Dzięki kopii zapasowej zabierzesz wszystko na inne urządzenie.
+
+Twoje dane zostają u ciebie
+Nuty i postępy są tylko na twoim urządzeniu, bez konta i bez reklam. Dźwięk z mikrofonu jest analizowany bezpośrednio na urządzeniu i nigdy nie jest wysyłany. Nuty opuszczają urządzenie tylko wtedy, gdy je udostępnisz lub zaczniesz wspólną próbę.
+</pl-PL>
+
+<sv-SE>
+MusicTrack är din övningspartner för instrument och sång. Du öppnar dina noter, börjar spela – och MusicTrack lyssnar via mikrofonen. Varje not får färg så fort du spelar den: grönt för träff, gult för nästan rätt. Då ser du direkt vad som sitter och var du vill öva mer.
+
+Bedömning direkt
+• Känner av tonhöjden ner till centen och jämför den med noterna
+• Varje not får sin färg, och efter genomspelningen får du poäng för hela stycket
+• Tondiagram visar hur dina toner utvecklas – även i efterhand på en egen sida, om du vill
+• Två sätt att öva: i rytmen, eller så att noterna väntar på dig
+• Öva enskilda takter, med förslag på de svagaste ställena
+• Inräkning och automatiskt hopp över pauser
+
+Dina noter
+• Tydlig notskrift för alla stycken, även flerstämmiga
+• Läs in stycken som MusicXML eller MEI (.mxl, .musicxml, .xml, .mei) – till exempel från MuseScore, från enheten eller ditt moln
+• Välj för varje stämma om den ska visas, spelas upp eller bedömas – öva till exempel din egen stämma medan de andra spelar med
+• Transponera, visa notnamn och ställ in kammartonen
+• Skriv och markera i noterna med penna eller finger
+• Uppspelning med riktigt instrumentljud, så att du hör hur det ska låta
+• Mappar och sökning på titel, kompositör eller instrument
+
+Spela tillsammans
+• Konserter: flera stycken i fast ordning, vidare till nästa med ett tryck
+• Gemensamt rep: Alla ser samma stycke och startar samtidigt. Gå med via kod eller QR-kod
+
+Följ dina framsteg
+MusicTrack visar dina poäng för varje stycke – så att du märker hur du blir bättre från gång till gång.
+
+För surfplatta, telefon och dator
+MusicTrack är gjord för surfplattan på notstället och fungerar lika bra på telefonen. Du kan också använda appen i webbläsaren på app.wuefl.de/musicTrack. Med en säkerhetskopia tar du med dig allt till en annan enhet.
+
+Dina data stannar hos dig
+Noter och framsteg ligger bara på din enhet, utan konto och utan reklam. Mikrofonljudet analyseras direkt på enheten och laddas aldrig upp. Noter lämnar bara din enhet om du själv delar dem eller startar ett gemensamt rep.
+</sv-SE>

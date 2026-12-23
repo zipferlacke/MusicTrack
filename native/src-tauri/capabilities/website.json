@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/remote-schema.json",
+  "identifier": "website",
+  "description": "Nur die MusicTrack-Webseite darf Cloud und Teilen benutzen. Tauri prüft hier nur die Domain, den Pfad begrenzt is_own_page in lib.rs.",
+  "windows": ["main"],
+  "local": false,
+  "remote": {
+    "urls": ["https://app.wuefl.de/*"]
+  },
+  "permissions": ["musictrack:default"]
+}

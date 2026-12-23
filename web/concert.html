@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg">
+    <link rel="apple-touch-icon" href="./appdata/mTrack-maskable-512.png">
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" href="./css/controll.css">
+    <link rel="stylesheet" href="./css/concert.css">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <script type="module" src="./js/start.js" data-page="concert"></script>
+    <title data-i18n="concert.page_title">Konzert – MusicTrack</title>
+</head>
+<body>
+    <header>
+        <a class="button" data-shape="square" href="./index.html" data-i18n-aria-label="common.back"><span class="msr">arrow_back_ios_new</span></a>
+        <input type="text" id="concert_name" data-i18n-aria-label="concert.name" maxlength="80">
+        <button class="button" id="concert_share" disabled data-shape="square" data-i18n-aria-label="concert.share" data-i18n-title="concert.share"><span class="msr">share</span></button>
+        <button class="button" id="concert_start" disabled><span class="msr">play_arrow</span><span data-i18n="concert.start">Starten</span></button>
+    </header>
+    <main>
+        <section class="programme">
+            <h1 class="heading-2"><span data-i18n="concert.programme">Programm</span> <button type="button" class="info" data-info="programme"></button></h1>
+            <p class="programme-total" role="status"></p>
+            <ol class="programme-list"></ol>
+            <p class="programme-empty" data-i18n="concert.empty">Stücke aus der Liste hier hinein ziehen oder mit + hinzufügen.</p>
+        </section>
+        <section class="pool">
+            <h2 class="heading-2" data-i18n="concert.add_pieces">Stücke hinzufügen</h2>
+            <input type="text" inputmode="search" enterkeyhint="search" id="pool_search" data-i18n-placeholder="concert.search" data-i18n-aria-label="concert.search" autocomplete="off">
+            <ul class="pool-list"></ul>
+        </section>
+    </main>
+</body>
+</html>

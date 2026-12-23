@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg">
+    <link rel="apple-touch-icon" href="./appdata/mTrack-maskable-512.png">
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" href="./css/controll.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="./css/ink.css">
+    <link rel="stylesheet" href="./css/jam.css">
+    <link rel="stylesheet" href="./css/play.css">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <script type="module" src="./js/start.js" data-page="app"></script>
+    <style class="no_analyse_css"></style>
+    <style class="notes_validation_css"></style>
+    <title>MusicTrack</title>
+</head>
+<body class="loading">
+    <header>
+        <div>
+            <a href="./index.html"><button class="button" data-shape="nobackground square" data-i18n-aria-label="common.back"><span class="msr">arrow_back_ios_new</span></button></a>
+            <h1 class="heading-1 sheet_title"></h1>
+        </div>
+        <p class="sheet_composer"></p>
+        <div class="sheet_score"></div>
+
+    </header>
+    <main class="app_content">
+        <div id="jamPanel" hidden></div>
+        <div id="concertBar" hidden></div>
+        <div class="review">
+            <h1 class="heading-2"><span class="msr">leaderboard</span><span data-i18n="play.feedback">Feedback</span></h1> <button class="button" id="sheet_close_review" data-i18n="play.close_feedback">Feedback schließen</button>
+        </div>
+        <div class="controll"> 
+            
+            <div class="mode-switch" role="radiogroup" data-i18n-aria-label="play.way">
+                <button role="radio" data-mode="normal" data-i18n-title="play.in_rhythm_hint"><span class="msr">timer</span><span data-i18n="play.in_rhythm">Im Rhythmus</span></button>
+                <button role="radio" data-mode="learn" data-i18n-title="play.waits_hint"><span class="msr">hourglass_top</span><span data-i18n="play.waits">Üben (eigenes Tempo)</span></button>
+                <button role="radio" data-mode="listen" data-i18n-title="play.listen_hint"><span class="msr solo">headphones</span><span class="solo" data-i18n="play.listen">Nur hören</span><span class="msr stage">mic_external_on</span><span class="stage" data-i18n="play.perform">Auftritt</span></button>
+            </div>
+
+            <button type="button" class="info" data-info="mode"></button>
+            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm"><span data-i18n="play.bpm">BPM</span></label>            
+            <button class="playVolume button" data-shape="square" data-active="mute" data-i18n-aria-label="play.sound_toggle" data-i18n-title="play.sound_toggle"><span class="msr"></span></button>
+            <button class="button" data-shape="square" id="sheet_restart" data-i18n-aria-label="play.restart" data-i18n-title="play.restart"><span class="msr">replay</span></button>
+            <div class="zoom" role="group" data-i18n-aria-label="play.zoom">
+                <button class="button" data-zoom="-1" data-i18n-aria-label="play.zoom_out" data-i18n-title="play.zoom_out"><span class="msr">remove</span></button>
+                <button class="button" data-zoom="0" data-i18n-title="play.zoom_reset"><output></output></button>
+                <button class="button" data-zoom="1" data-i18n-aria-label="play.zoom_in" data-i18n-title="play.zoom_in"><span class="msr">add</span></button>
+            </div>
+            <button class="button" data-shape="square" id="sheet_scroll" data-i18n-aria-label="play.scroll" data-i18n-title="play.scroll"><span class="msr">swap_vert</span></button>
+            <button class="button" data-shape="square" id="sheet_settings" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></button>
+            <button class="button" data-shape="square" id="sheet_edit" data-i18n-aria-label="play.edit" data-i18n-title="play.edit"><span class="msr">edit</span></button>
+        </div>
+        <div id="practice"></div>
+        <div class="notes"></div>
+        <div id="inkTools"></div>
+        <div id="noteDiagrams"></div>
+        <ul id="legend">
+            
+        </ul>
+    </main>
+    <div id="playView"></div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+@import "../libs/wuefl-libs/css/import.css";
+
+/* Defaults */
+@import "./colors.css"                   layer(defaults);
+
+@layer custom{
+    :root {
+        /*Size*/
+        --width-small: 800px;
+        --width-normal: 1000px;
+        --width-large: 1200px;
+        --width-full: 100%;
+
+        --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;;
+        --text-size: var(--fs-300);
+        --text-color: var(--clr-neutral-900);
+        /* Schrift auf der kräftigen Grundfarbe, hell wie dunkel */
+        --clr-on-primary: hsl(0 0% 10%);
+        --text-hover: var(--clr-neutral-700);
+        --text-height: 1.6;
+        
+        --bg-default: var(--clr-neutral-50);
+        --br-default: 1rem;
+        
+        /*Überschriften*/
+        --clr-headings: var(--clr-primary-900);
+
+        /*Header*/
+        --header-height: 4rem;
+        --header-nav-height: 0rem;
+        --bg-header: var(--clr-primary-600);
+        --bg-header-nav: var(--clr-primary-500);
+        --clr-header: var(--clr-primary-100);
+        --clr-header-nav: var(--clr-primary-900);
+
+        /*Footer*/
+        --nav-bottom-height: 3.5rem;
+
+        /*Nav*/
+        --clr-nav: var(--text-color);
+        --clr-nav-accent: var(--clr-secondary-900);
+
+        --footer-nav-items: 3;
+
+        /*Inputs*/
+        --fs-input: var(--text-size);
+        --bg-input: var(--clr-primary-300);
+        --bg-input-hover: var(--clr-primary-400);
+        --bg-input-selected: var(--clr-primary-600);
+        --clr-input: var(--clr-neutral-800);
+        --clr-input-selected: var(--clr-neutral-400);
+        --br-input: var(--br-default);
+        --input-height: 2.25rem;
+
+        /*Images*/
+        --img-aspect-ratio: 16/9;
+
+        /*Sidebar*/
+        --bg-sidemenue-blur: var(--clr-neutral-200);
+        --bg-sidemenu: var(--bg-header);
+
+
+        /*Dialog*/
+        --bg-dialog-close: var(--clr-danger-500);
+        --bg-dialog-close-hover: var(--clr-danger-600);
+
+        --clr-dialog-submit: var(--clr-on-primary);
+        --bg-dialog-submit: var(--clr-primary-500);
+        --bg-dialog-submit-hover: var(--clr-primary-600);
+        
+        /*Picker*/
+
+        --bg-input: var(--clr-primary-300);
+        --bg-input-hover: var(--clr-primary-400);
+        --bg-input-selected: var(--clr-primary-500);
+        --clr-input: var(--clr-neutral-800);
+        --clr-input-selected: var(--clr-neutral-400);
+        --br-input: var(--br-default);
+        --input-height: 2.25rem;
+        
+        --clr-picker: var(--clr-neutral);
+        --fs-picker-header: 1rem;
+        --fs-input-picker: 0.9rem;
+        --br-picker: var(--br-default);
+        --height-input-picker: 2rem;
+        
+        --slideshow-ratio: none;
+    }
+
+    /* Feste Texte erst zeigen, wenn sie übersetzt sind (js/i18n.js) */
+    html:not([data-translated]) [data-i18n] {
+        visibility: hidden;
+    }
+
+    html, body{
+        font-size: var(--text-size);
+        line-height: var(--text-height);
+        color: var(--text-color);
+        fill: var(--text-color);
+        font-family: var(--font-family);
+    }
+
+    /*
+     * Schriftgrößen wie auf der Hauptseite: Seitentitel --fs-600, Dialoge und Abschnitte --fs-500, darunter Text (--fs-300)
+     * und Beschriftungen (--fs-200). Eingaben bleiben bei --fs-300, sonst zoomt das iPad beim Antippen.
+     */
+    /*
+     * Pop-ups schlicht: feine Linien statt gefüllter Flächen, nur der wichtigste Knopf ist gefüllt.
+     * X und Schließen daneben: js/dialog.js
+     */
+    .userDialog {
+        --bg-input: transparent;
+        --bg-dialog-close: transparent;
+        --bg-dialog-close-hover: var(--clr-neutral-200);
+        header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            &>:first-child {
+                flex: 1;
+            }
+        }
+        .dialog-x {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            margin: -0.25rem 0 -0.25rem auto;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: none;
+            color: var(--clr-neutral-700);
+            cursor: pointer;
+            &:hover {
+                background-color: var(--clr-neutral-200);
+            }
+            &:focus-visible {
+                outline: 2px solid var(--clr-primary-700);
+            }
+        }
+        .button:not(.dialog_submit, [data-shape~="round"], [data-shape~="no-background"]), .select, input:is([type="text"], [type="password"], [type="number"]), textarea {
+            border: 1px solid var(--clr-neutral-400);
+            border-radius: 0.75rem;
+            &:hover {
+                background-color: var(--clr-neutral-100) !important;
+            }
+        }
+        :is(.select, input, textarea):is(:focus, :focus-within) {
+            border-color: var(--clr-primary-700);
+        }
+        .dialog_submit {
+            border-radius: 0.75rem;
+            &:hover {
+                background-color: var(--bg-dialog-submit-hover) !important;
+            }
+            &:disabled {
+                opacity: 0.4;
+            }
+        }
+        footer {
+            justify-content: flex-end !important;
+        }
+        &.without-footer footer {
+            display: none !important;
+        }
+        &.wide {
+            --uD-width: min(56rem, 94vw);
+        }
+        header {
+            font-size: var(--fs-500);
+        }
+        main {
+            h2 {
+                font-size: var(--fs-300);
+                line-height: 1.4;
+            }
+            h3, h4 {
+                font-size: var(--fs-200);
+                line-height: 1.4;
+            }
+            h4 {
+                font-weight: 400;
+                font-style: normal;
+            }
+        }
+    }
+
+    /* Eingaben so hoch wie die Knöpfe daneben */
+    input:is([type="text"], [type="password"], [type="number"]) {
+        box-sizing: border-box;
+        min-height: var(--input-height);
+        padding: 0 0.75rem;
+    }
+
+    /* Auswahlfelder in der Farbe der App. Die Schrift ist dunkel, weiß wäre auf Orange kaum lesbar. */
+    .sp_trigger, .sp_popover {
+        --_clr-picker-trigger-800: var(--bg-input);
+        --_clr-picker-trigger-700: var(--bg-input-hover);
+        --_clr-picker-trigger-100: var(--text-color);
+        --_clr-picker-input-500: var(--clr-primary-500);
+        --_clr-picker-input-600: var(--clr-primary-400);
+        --_clr-picker-input-900: var(--clr-on-primary);
+    }
+
+    /* (i) mit Erklärung, siehe js/info.js */
+    .info {
+        display: inline-grid;
+        place-items: center;
+        /* Größer zu treffen als zu sehen, ohne die Zeile zu strecken */
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: -0.5rem -0.25rem;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: none;
+        color: var(--clr-neutral-700);
+        vertical-align: middle;
+        cursor: pointer;
+        .msr {
+            font-size: 1.25rem;
+        }
+        &:hover, &[aria-expanded] {
+            color: var(--clr-primary-700);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--clr-primary-700);
+            outline-offset: -4px;
+        }
+    }
+    .info-popup {
+        position: fixed;
+        inset: auto;
+        box-sizing: border-box;
+        width: max-content;
+        height: auto;
+        max-width: min(21rem, calc(100vw - 1rem));
+        margin: 0;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--clr-neutral-300);
+        border-radius: var(--br-default);
+        background-color: var(--clr-neutral-50);
+        color: var(--text-color);
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+        font-size: var(--fs-200);
+        font-weight: 400;
+        line-height: 1.45;
+        text-align: left;
+        p {
+            margin: 0;
+            font-size: inherit;
+            &+p {
+                margin-top: 0.5rem;
+            }
+        }
+    }
+
+    .busy-hint {
+        position: fixed;
+        inset: auto 0 1.5rem;
+        z-index: 20;
+        width: max-content;
+        max-width: calc(100vw - 2rem);
+        margin-inline: auto;
+        padding: 0.75rem 1.25rem;
+        border-radius: 1.5rem;
+        background-color: var(--clr-neutral-900);
+        color: var(--clr-neutral-50);
+        box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.3);
+    }
+
+    /* Was in einer Version neu ist, im Update-Fenster und in den Einstellungen */
+    .changes {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        p {
+            margin: 0;
+            &:has(+ ul) {
+                margin-top: 0.5rem;
+            }
+        }
+        ul {
+            display: grid;
+            gap: 0.25rem;
+            margin: 0;
+            padding-left: 1.25rem;
+            list-style: disc;
+        }
+    }
+}

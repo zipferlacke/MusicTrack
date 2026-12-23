@@ -1,0 +1,8 @@
+• Gemeinsame Probe: Stücke austeilen und zusammen starten, per Code oder QR-Code
+• Konzerte: Stücke zusammenstellen und nacheinander spielen
+• Ordner, Suche und die zuletzt genutzten Stücke oben
+• Mit Stift oder Finger in die Noten schreiben
+• Abschnitte üben, mit Empfehlung für schwierige Takte
+• App-Backup und Noten aus Nextcloud und anderen Clouds
+• Sieben Sprachen, Kammerton einstellbar
+• Fix: Tiefe Töne und Instrumente werden genauer erkannt

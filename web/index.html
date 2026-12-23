@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg">
+    <link rel="apple-touch-icon" href="./appdata/mTrack-maskable-512.png">
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" href="./css/controll.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/library.css">
+    <link rel="stylesheet" href="./css/jam.css">
+    <script type="module" src="./js/start.js" data-page="index"></script>
+    <link rel="manifest" href="./appdata/manifest.json">
+    <title>MusicTrack</title>
+</head>
+<body>
+    <header>
+        <div class="session-bar" hidden></div>
+        <h1 class="heading-1">
+            <!-- favicon.svg, der Pegel in der Textfarbe, damit er zu Hell und Dunkel in der App passt -->
+            <svg class="logo" viewBox="60 60 392 392" aria-hidden="true">
+                    <defs>
+                    <linearGradient id="logo-blue" x1="0" y1="445" x2="0" y2="880" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#6cbcf7"/><stop offset="1" stop-color="#1565b0"/>
+                    </linearGradient>
+                    <linearGradient id="logo-red" x1="180" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#d64354"/><stop offset="1" stop-color="#fcc55f"/>
+                    </linearGradient>
+                    </defs>
+                    <g transform="translate(256 256) scale(1.09) translate(-258 -280)">
+                    <g transform="translate(170 -142) scale(.56)" fill="none" stroke-linecap="round" stroke-width="60">
+                    <path d="M-54 674.8 C13.1 674.8 22.6 493.8 75 470.677" stroke="url(#logo-blue)"/>
+                    <path d="M75 470.677 L166.53 793.723" stroke="url(#logo-blue)"/>
+                    <ellipse cx="114" cy="830" rx="80" ry="58" transform="rotate(-18 114 830)" fill="url(#logo-blue)" stroke="none"/>
+                    <g transform="translate(28 0)">
+                    <path d="M187.9 632.7 L233.475 793.723" stroke="url(#logo-red)"/>
+                    <path d="M277.6 642.3 L295.291 579.98" stroke="url(#logo-red)"/>
+                    <path d="M313.349 511.823 L325.005 470.677" stroke="url(#logo-red)"/>
+                    </g>
+                    </g>
+                    <g fill="currentColor" transform="translate(4 28)">
+                    <rect x="150" y="334" width="22" height="38" rx="11"/>
+                    <rect x="186" y="314" width="22" height="98" rx="11"/>
+                    <rect x="222" y="300" width="22" height="134" rx="11"/>
+                    <rect x="258" y="318" width="22" height="78" rx="11"/>
+                    <rect x="294" y="334" width="22" height="38" rx="11"/>
+                    <rect x="330" y="344" width="22" height="18" rx="9"/>
+                    </g>
+                    </g>
+            </svg>
+            MusicTrack
+        </h1>
+        <div class="header-actions">
+            <button class="button openJam"><span class="msr">groups</span><span data-i18n="home.together">Gemeinsame Probe</span></button>
+            <button class="button openCloud"><span class="msr">cloud_download</span><span data-i18n="home.cloud">Cloud</span></button>
+            <a class="button" href="tuner.html"><span class="msr">graphic_eq</span><span data-i18n="tuner.title">Stimmen</span></a>
+            <a class="button" data-shape="square" href="help.html" data-i18n-aria-label="home.help" data-i18n-title="home.help"><span class="msr">question_mark</span></a>
+            <a class="button" data-shape="square" href="settings.html" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></a>
+        </div>
+    </header>
+    <main>
+        <label class="library-search">
+            <span class="msr">search</span>
+            <input type="text" inputmode="search" enterkeyhint="search" data-i18n-placeholder="home.search" data-i18n-aria-label="home.search" autocomplete="off">
+            <button class="button" data-shape="no-background" type="button" data-i18n-aria-label="home.clear_search" hidden><span class="msr">close</span></button>
+        </label>
+
+        <section class="results" hidden>
+            <h2 class="heading-2" data-i18n="home.results">Suchergebnisse</h2>
+            <div class="concert-list"></div>
+            <div class="sheets"></div>
+        </section>
+
+        <div class="library">
+            <section class="recent" hidden>
+                <h2 class="heading-2" data-i18n="home.recent">Zuletzt genutzt</h2>
+                <div class="sheets"></div>
+                <details class="fold">
+                    <summary data-i18n="home.more_recent">Weitere zuletzt genutzte</summary>
+                    <div class="sheets"></div>
+                </details>
+            </section>
+
+            <section class="concerts">
+                <div class="section-head">
+                    <details class="fold" open>
+                        <summary><h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2></summary>
+                    </details>
+                    <button type="button" class="info" data-info="concerts"></button>
+                    <button class="button addConcertFolder" data-i18n-aria-label="home.new_folder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
+                    <button class="button addConcert"><span class="msr">playlist_add</span><span data-i18n="home.concert">Konzert</span></button>
+                </div>
+                <div class="concert-list" data-concert-folder=""></div>
+            </section>
+
+            <section class="sidebar">
+                <h2 class="heading-2" data-i18n="home.folders">Ordner</h2>
+                <nav class="folder-tree" data-i18n-aria-label="home.folders"></nav>
+                <h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2>
+                <nav class="concert-tree" data-concert-folder="" data-i18n-aria-label="home.concerts"></nav>
+            </section>
+
+            <section class="collection">
+                <div class="section-head">
+                    <nav class="breadcrumb" data-i18n-aria-label="home.path"></nav>
+                    <button type="button" class="info" data-info="sheets"></button>
+                    <button class="button addFolder" data-i18n-aria-label="home.new_folder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
+                    <button class="button addFiles"><span class="msr">add</span><span data-i18n="home.sheets">Noten</span></button>
+                </div>
+                <div class="sheets"></div>
+                <div class="empty" hidden>
+                    <span class="msr">library_music</span>
+                    <p data-i18n="home.empty">Hier liegen noch keine Noten.</p>
+                    <button class="button addFiles"><span class="msr">add</span><span data-i18n="home.add_sheets">Noten hinzufügen</span></button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

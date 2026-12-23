@@ -1,0 +1,246 @@
+@layer custom {
+    #jamPanel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        padding: 0.375rem 0.5rem 0.375rem 1rem;
+        border-radius: var(--br-default);
+        background-color: hsl(from var(--clr-primary-600) h s l / 0.2);
+        &[hidden] {
+            display: none;
+        }
+        p {
+            display: grid;
+            margin: 0;
+            overflow-wrap: anywhere;
+            .jam-members, .jam-hint {
+                font-size: var(--fs-200);
+            }
+            .jam-hint:empty {
+                display: none;
+            }
+        }
+        .jam-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+            gap: 0.5rem;
+            .button {
+                height: var(--input-height);
+                &[hidden] {
+                    display: none;
+                }
+            }
+        }
+        @media screen and (max-width: 700px) {
+            .jam-actions {
+                grid-column: 1/-1;
+                justify-content: start;
+            }
+        }
+    }
+
+    /* Übe-Empfehlungen gelten nur für das eigene Üben */
+    body[data-jam] #practice {
+        display: none !important;
+    }
+    .app_content[data-empty] :is(.controll, #legend, .notes),
+    .app_content[data-empty] ~ #playView {
+        display: none !important;
+    }
+
+    .jam-choose {
+        display: grid;
+        gap: 0.25rem;
+        [hidden] {
+            display: none !important;
+        }
+        p {
+            margin: 0;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: var(--input-height);
+            text-align: left;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 3rem;
+            cursor: pointer;
+            &:has(:disabled) {
+                opacity: 0.55;
+                cursor: default;
+            }
+            input {
+                flex: none;
+                width: 1.25rem;
+                height: 1.25rem;
+                min-width: 0;
+            }
+        }
+        small {
+            display: block;
+            color: var(--clr-neutral-700);
+        }
+    }
+    /* Beitreten oder eröffnen */
+    dialog main:has(>.jam-start) {
+        width: 100%;
+    }
+    .jam-start {
+        display: grid;
+        gap: 1rem;
+        [hidden] {
+            display: none !important;
+        }
+        p {
+            margin: 0;
+        }
+        .jam-error {
+            color: var(--clr-danger-600);
+            font-weight: 600;
+        }
+        label {
+            display: grid;
+            gap: 0.25rem;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: var(--input-height);
+            text-align: left;
+        }
+        .jam-way {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .jam-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.25rem;
+            padding: 0.25rem;
+            border-radius: 1.75rem;
+            background-color: var(--clr-neutral-50);
+            label {
+                place-items: center;
+                min-height: 2.25rem;
+                border-radius: 1.5rem;
+                font-weight: 600;
+                cursor: pointer;
+                &:has(:checked) {
+                    background-color: var(--clr-primary-500);
+                    color: var(--clr-on-primary);
+                }
+                &:has(:focus-visible) {
+                    outline: 3px solid var(--clr-primary-700);
+                }
+            }
+            input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+        .jam-code {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 0.5rem;
+            input {
+                font-size: var(--fs-300);
+                text-transform: uppercase;
+                letter-spacing: 0.2em;
+            }
+            .button {
+                width: var(--input-height);
+                height: var(--input-height);
+            }
+        }
+    }
+
+    /* Übersicht während einer Session, die Noten laufen dahinter weiter */
+    .jam-home {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background-color: var(--bg-default);
+    }
+    body:has(>.jam-home) {
+        overflow: hidden;
+    }
+
+    .jam-invite {
+        display: grid;
+        justify-items: center;
+        gap: 0.5rem;
+        text-align: center;
+        .jam-error {
+            color: var(--clr-danger-600);
+            font-weight: 600;
+        }
+        .jam-camera {
+            width: min(24rem, 100%);
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 1rem;
+            background-color: black;
+        }
+        .jam-qr {
+            /* Heller Rand gehört zum QR-Code, sonst finden ihn manche Kameras nicht */
+            box-sizing: border-box;
+            width: min(20rem, 100%, 50dvh);
+            padding: 0.75rem;
+            border-radius: 1rem;
+            background-color: white;
+            aspect-ratio: 1;
+            :is(div, canvas) {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        /* Quer steht alles neben dem QR-Code, dann passt es ohne Scrollen */
+        &.jam-session {
+            gap: 1rem 2rem;
+            @media screen and (min-width: 700px) {
+                grid-template-columns: auto minmax(0, 1fr);
+                align-items: center;
+                .jam-qr {
+                    width: min(20rem, 40vw, 100dvh - 17rem);
+                }
+                .jam-info:only-child {
+                    grid-column: 1/-1;
+                }
+            }
+        }
+        .jam-info {
+            display: grid;
+            justify-items: center;
+            gap: 0.75rem;
+            overflow-wrap: anywhere;
+        }
+        .jam-session-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            .button {
+                height: var(--input-height);
+            }
+        }
+        strong {
+            font-size: var(--fs-600);
+            letter-spacing: 0.2em;
+        }
+        p {
+            margin: 0;
+        }
+    }
+}

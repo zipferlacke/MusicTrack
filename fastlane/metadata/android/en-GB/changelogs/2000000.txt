@@ -1,0 +1,8 @@
+• Group rehearsal: hand out pieces and start together, with a code or QR code
+• Concerts: put pieces together and play them one after another
+• Folders, search and your recently used pieces at the top
+• Write in the score with a pen or your finger
+• Practise sections, with tips on which bars need work
+• App backup and scores from Nextcloud and other clouds
+• Seven languages, adjustable concert pitch
+• Fix: low notes and instruments are recognised more accurately

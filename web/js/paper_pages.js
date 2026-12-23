@@ -1,0 +1,76 @@
+import createVerovioModule from "./libs/node_modules/verovio/dist/verovio-module.mjs";
+import {VerovioToolkit} from "./libs/node_modules/verovio/dist/verovio.mjs";
+
+/** A4 in 1/10 mm, damit jedes Gerät gleich umbricht */
+const A4 = {pageWidth:2100, pageHeight:2970, scale:40};
+
+/**
+ * Seiten wie auf Papier. Sie hängen an den Takten der ganzen Partitur und nicht am Bildschirm,
+ * deshalb ist „Seite 4“ auf jedem Gerät dieselbe Stelle.
+ *
+ * Stehen Seitenumbrüche in den Noten, gelten diese. Sonst wird auf A4 aufgeteilt.
+ */
+export class PaperPages{
+    #mei;
+    #toolkit = null;
+    #amount;
+    #encoded;
+    #hasLines;
+
+    /** @param {string} mei Noten mit allen Stimmen */
+    constructor(mei){
+        this.#mei = mei;
+        const xml = new DOMParser().parseFromString(mei, "text/xml");
+        this.#encoded = [];
+        this.#hasLines = xml.querySelector("sb") !== null;
+        this.#amount = 0;
+        let isNew = true;
+        for(const elm of xml.querySelectorAll("pb, measure")){
+            if(elm.localName == "pb"){
+                isNew = true;
+                continue;
+            }
+            if(isNew) this.#encoded.push(this.#amount);
+            isNew = false;
+            this.#amount++;
+        }
+        this.ids = [...xml.querySelectorAll("measure")].map(measure => measure.getAttribute("xml:id"));
+    }
+
+    get #fromFile(){
+        return this.#encoded.length > 1;
+    }
+
+    async #load(){
+        if(this.#toolkit) return this.#toolkit;
+        this.#toolkit = new VerovioToolkit(await createVerovioModule());
+        this.#toolkit.setOptions({...A4, breaks:this.#fromFile && this.#hasLines ? "encoded" : "auto", header:"none", footer:"none"});
+        if(!this.#toolkit.loadData(this.#mei)) throw new Error("Noten nicht lesbar");
+        return this.#toolkit;
+    }
+
+    /** @returns {Promise<number[]>} Index vom ersten Takt jeder Seite */
+    async starts(){
+        if(this.#fromFile) return this.#encoded;
+        const toolkit = await this.#load();
+        const pages = this.ids.map(id => toolkit.getPageWithElement(id));
+        return pages.flatMap((page, index) => page !== pages[index-1] ? [index] : []);
+    }
+
+    /**
+     * Zeichnet eine Seite für die Übersicht
+     * @param {number} page Index
+     * @returns {Promise<string>} Adresse vom Bild, danach mit URL.revokeObjectURL freigeben
+     */
+    async image(page){
+        const toolkit = await this.#load();
+        let svg;
+        if(this.#fromFile && !this.#hasLines){
+            // Nur Seiten, aber keine Zeilen in der Datei: jede Seite einzeln umbrechen
+            toolkit.select({measureRange:`${this.#encoded[page]+1}-${this.#encoded[page+1] ?? this.#amount}`});
+            toolkit.redoLayout();
+            svg = toolkit.renderToSVG(1);
+        }else svg = toolkit.renderToSVG(page+1);
+        return URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
+    }
+}

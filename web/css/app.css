@@ -1,0 +1,288 @@
+@layer custom {
+    body {    
+        display: grid;
+        grid-template-rows: 2;
+        justify-items: center;
+        background-color: var(--bg-default);
+        padding: 1rem;
+        gap: 1rem;
+
+        &>* {
+            width: clamp(0px, 100%, 1200px);
+        }
+
+        header {
+            padding-block: 0.5rem;
+            padding-inline: 1rem;
+
+            div {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+
+        main {
+            display:grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap:1rem;
+
+            &[data-state="review"]{
+                .controll{display: none;}
+                .review{display: grid;}
+            }
+            #concertBar{
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.25rem 0.5rem;
+                border-radius: var(--br-default);
+                background-color: var(--clr-neutral-100);
+                &[hidden]{display: none;}
+                .button{
+                    height: var(--input-height);
+                    &:disabled{opacity: 0.35; pointer-events: none;}
+                }
+                /* Name und Stück in einer Zeile, das lässt Platz für die Noten */
+                label{
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.125rem 0.75rem;
+                    .concert-name{font-size: var(--fs-200);}
+                    .select{max-width: 100%;}
+                }
+            }
+            .review{
+                display: none;
+                grid-template-columns: 1fr auto;
+                h1{justify-self:center;display:flex; align-items:center;  gap:0.5rem; font-size:var(--fs-500)}
+                
+                
+            }
+            .controll {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1rem;
+                div, label{
+                    display: flex;
+                    width: min-content;
+                }
+                
+                &:has([data-state="edit"]){
+                    /* Die Größe der Noten lässt sich auch beim Schreiben ändern */
+                    &>*:not([data-state="edit"], .zoom){
+                        pointer-events: none;
+                        opacity: 0.4;
+                    }
+                    #sheet_edit{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
+                }
+                div{gap:0.5rem}
+
+                .mode-switch{
+                    gap: 0.25rem;
+                    padding: 0.1875rem;
+                    border-radius: 1.25rem;
+                    font-size: var(--fs-200);
+                    background-color: var(--clr-neutral-200);
+                    button{
+                        display: flex;
+                        align-items: center;
+                        gap: 0.375rem;
+                        height: calc(var(--input-height) - 0.375rem);
+                        padding-inline: 0.75rem;
+                        border: none;
+                        border-radius: 1.25rem;
+                        background-color: transparent;
+                        color: var(--text-color);
+                        font: inherit;
+                        white-space: nowrap;
+                        cursor: pointer;
+                        &[aria-checked="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 600;}
+                    }
+                    /* In einer Session spielen alle im selben Rhythmus */
+                    body[data-jam]:not([data-concert]) &{display: none;}
+                    body[data-jam] & [data-mode="learn"]{display: none;}
+                    body:not([data-concert]) & .stage, body[data-concert] & .solo{display: none;}
+                }
+                .button {
+                    height: var(--input-height);
+                }
+                /* Von vorn gibt es nur beim Spielen, sonst reicht der Zeiger im Balken */
+                body:not([data-playing]) & #sheet_restart{display: none;}
+                #sheet_scroll[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
+                /* In der einfachen Ansicht (Handy) scrollt ohnehin alles untereinander */
+                body[data-view="line"] & #sheet_scroll{display: none;}
+                .zoom{
+                    gap: 2px;
+                    .button{
+                        padding-inline: 0.5rem;
+                        border-radius: 0;
+                        &:first-child{border-start-start-radius: 1rem; border-end-start-radius: 1rem;}
+                        &:last-child{border-start-end-radius: 1rem; border-end-end-radius: 1rem;}
+                        &:disabled{opacity: 0.35; pointer-events: none;}
+                    }
+                    output{min-width: 3.25rem; text-align: center; font-size: var(--fs-200); font-variant-numeric: tabular-nums;}
+                }
+                @media screen and (max-width: 700px){
+                    .mode-switch button:not([aria-checked="true"]) span:not(.msr){display: none;}
+                }
+
+                .playVolume {
+                    &[data-active="mute"] {
+                        span::before {
+                            content: "volume_off";
+                        }
+                    }
+
+                    &[data-active="unmute"] {
+                        span::before {
+                            content: "volume_up";
+                        }
+                    }
+                }
+            }
+            /* Beim Auftritt ist kein Platz für Übe-Tipps */
+            body[data-concert][data-way="listen"] & #practice{display: none !important;}
+            #practice{
+                font-size: var(--fs-200);
+                display: grid;
+                gap: 0.5rem;
+                justify-items: center;
+                p{
+                    display: flex;
+                    gap: 0.5rem;
+                    align-items: center;
+                    margin: 0;
+                }
+                .spots{
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 0.5rem;
+                }
+                .button{
+                    height: 2rem;
+                    padding-inline: 0.75rem;
+                    font-size: inherit;
+                    white-space: nowrap;
+                    &[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary); font-weight: 700;}
+                }
+            }
+            &:is([data-state="running"], [data-state="waiting"], [data-state="paused"], [data-state="edit"]) #practice{display: none;}
+
+            .notes{
+                height: max-content;
+                rect.bg_note{fill:transparent; stroke:none!important;}
+                g.measure.outside{opacity:0.3;}
+                &[data-playing="true"]{ 
+                    overflow-x:auto;
+                    scrollbar-width: none;
+                }
+                g.playing {
+                    rect.bg_note{fill:var(--clr-info-500);}
+                };
+                g.playing[wait] {
+                    rect.bg_note{fill:var(--clr-warning-500);}
+                };
+                
+                g.note { fill: var(--note-color, var(--text-clr)); }
+                
+                /* Was statt der richtigen Note gespielt wurde */
+                .wrong-note{
+                    fill: currentColor;
+                    stroke: none;
+                    opacity: 0.4;
+                    pointer-events: none;
+                    path{fill: none; stroke: currentColor;}
+                }
+
+                g.notehead{
+                    use {
+                        color:transparent;
+                        stroke-width: 340px; 
+                    }
+                }
+            }
+            
+            #legend{
+                list-style:none;
+                li{
+                    display:flex;
+                    gap:1rem;
+                    span:first-child{
+                        height: 1rem;
+                        width: 1rem;
+                    }
+                    [data-color="green"]{background-color: green;}
+                    [data-color="yellow"]{background-color: yellow;}
+                    [data-color="red"]{background-color: red;}
+                }
+            }
+        }
+        
+
+        #noteDetailInfo{
+            width:fit-content;
+            display: grid;
+            gap: 1rem;
+            justify-content:center;
+            header{
+                display: flex;
+                justify-content:space-between;
+                padding:0em;
+            }
+        }
+    }
+    .noteDiagram{
+        display: grid;
+        justify-items: center;
+        gap: 0.25rem;
+        svg{
+            border-radius: var(--br-default);
+            max-width: 100%;
+        }
+        /* Über den Noten braucht der Name einen Grund. Ohne Ton bleibt der Platz frei, damit nichts springt. */
+        .played{
+            min-height: 1.5em;
+            padding-inline: 0.6em;
+            border-radius: var(--br-default);
+            background: var(--clr-neutral-200);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            &:empty{visibility: hidden;}
+        }
+        --noteDiagram_line: black;
+        --noteDiagram_red:var(--clr-danger-400);
+        --noteDiagram_yellow: var(--clr-warning-500);
+        --noteDiagram_green: var(--clr-success-300);
+    }
+    dialog main{
+        & > * {
+            background:var(--clr-neutral-200);
+            padding:1rem;
+            border-radius: var(--br-default);
+        }
+        .settings_group{
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap:1rem;
+            & > h2{
+                grid-column: 1/-1;
+            }
+            align-items: start;
+        }
+        details.details{
+            padding:0;
+            summary{
+                background-color: var(--bg-input);
+            }
+        }    
+    }
+}

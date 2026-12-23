@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg">
+    <link rel="apple-touch-icon" href="./appdata/mTrack-maskable-512.png">
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" href="./css/controll.css">
+    <link rel="stylesheet" href="./css/settings.css">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <script type="module" src="./js/start.js" data-page="settings"></script>
+    <title data-i18n="common.settings">Einstellungen</title>
+</head>
+<body>
+    <header>
+        <a class="button" data-shape="square" href="./index.html" data-i18n-aria-label="common.back"><span class="msr">arrow_back_ios_new</span></a>
+        <h1 class="heading-1" data-i18n="common.settings">Einstellungen</h1>
+    </header>
+    <main>
+        <section class="settings">
+            <div class="setting">
+                <span id="label_color" data-i18n="settings.color">Farbe</span>
+                <div id="set_color" class="swatches" role="radiogroup" aria-labelledby="label_color"></div>
+            </div>
+            <div class="setting">
+                <span id="label_scheme" data-i18n="settings.scheme">Hell oder dunkel</span>
+                <div id="set_scheme" class="segments" role="radiogroup" aria-labelledby="label_scheme"></div>
+            </div>
+            <label class="setting"><span data-i18n="settings.language">Sprache</span>
+                <div class="select"><select id="set_language"></select></div>
+            </label>
+            <label class="setting"><span><span data-i18n="settings.name">Dein Name</span><small data-i18n="settings.name_hint">So sehen dich die anderen in einer Session</small></span>
+                <input type="text" id="set_name" maxlength="40" data-i18n-placeholder="jam.name_example" autocomplete="off">
+            </label>
+            <label class="setting" for="set_tuning"><span><span data-i18n="settings.tuning">Kammerton (A4 in Hz)</span> <button type="button" class="info" data-info="tuning"></button><small data-i18n="settings.tuning_hint">Gilt für alle Stücke. Üblich sind 440 bis 443.</small></span>
+                <input type="number" id="set_tuning" step="0.1" inputmode="decimal">
+            </label>
+        </section>
+
+        <section class="backup">
+            <div class="versions-head">
+                <h2 class="heading-2"><span data-i18n="settings.backup.title">Backup</span> <button type="button" class="info" data-info="backup"></button></h2>
+                <div class="backup-actions">
+                    <button class="button" id="backup_create"><span class="msr">download</span><span data-i18n="settings.backup.create">Backup erstellen</span></button>
+                    <button class="button" id="backup_restore"><span class="msr">upload</span><span data-i18n="settings.backup.restore">Backup einspielen</span></button>
+                </div>
+            </div>
+            <small data-i18n="settings.backup.hint">Alles in einer Datei, zum Sichern oder für ein anderes Gerät.</small>
+        </section>
+
+        <section class="versions">
+            <div class="versions-head">
+                <h2 class="heading-2"><span data-i18n="settings.version">Version</span> <span id="version"></span></h2>
+                <button class="button" id="update"><span class="msr">update</span><span data-i18n="settings.check_update">Nach Update suchen</span></button>
+            </div>
+            <div id="changelog"></div>
+        </section>
+    </main>
+</body>
+</html>

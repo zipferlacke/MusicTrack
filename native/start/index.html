@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicTrack</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body {
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 1rem;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            text-align: center;
+            font-family: system-ui, sans-serif;
+
+            [hidden] { display: none; }
+            h1, p { margin: 0; }
+            button {
+                min-height: 2.75rem;
+                padding-inline: 1.5rem;
+                border: none;
+                border-radius: 1rem;
+                font: inherit;
+                background-color: #ffd17d;
+                color: #1a1a1a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>MusicTrack</h1>
+    <p class="wait">Wird geöffnet …</p>
+    <div class="offline" hidden>
+        <p>Beim ersten Start braucht MusicTrack einmal Internet. Danach läuft es auch ohne.</p><br>
+        <button type="button">Nochmal versuchen</button>
+    </div>
+    <script>
+        // Die App selbst ist die Webseite. Nach dem ersten Besuch liegt sie im Service Worker
+        // und startet auch ohne Netz, Updates holt sie sich dort im Hintergrund.
+        const app = "https://app.wuefl.de/musicTrack/";
+        const wait = document.querySelector(".wait");
+        const offline = document.querySelector(".offline");
+
+        async function start(){
+            wait.hidden = false;
+            offline.hidden = true;
+            if(localStorage.getItem("visited") != "1"){
+                try{
+                    await fetch(app, {mode:"no-cors", cache:"no-store"});
+                    localStorage.setItem("visited", "1");
+                }catch{
+                    wait.hidden = true;
+                    offline.hidden = false;
+                    return;
+                }
+            }
+            location.replace(app);
+        }
+        document.querySelector("button").addEventListener("click", start);
+        start();
+    </script>
+</body>
+</html>
