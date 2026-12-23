@@ -7,6 +7,9 @@
  * @property {number[]} centDeviations - Array mit den Abweichungen
  * @property {number} maxCountDeviations - Maximal mögliche Anzahl an abweiungen die eine Note haben kann
  * @property {number} midi - Midiwert der Note
+ * @property {number} written - Midiwert, wie er in den Noten steht (ohne Transposition)
+ * @property {number} [wrong] - so viele Halbtöne liegt der Ton daneben, der stattdessen klingt (0 = richtig)
+ * @property {number} [ringing] - Abstand zum Ton davor in Halbtönen
  */
 
 /**

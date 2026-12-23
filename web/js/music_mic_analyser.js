@@ -121,6 +121,8 @@ export class MicAnalyser {
         const power = micRawData.reduce((sum, sample) => sum + sample*sample, 0) / micRawData.length;
         const threshold = Math.max(this.options.threshold_db, 10*Math.log10(power + 1e-12) - 40);
 
+        const heard = noteData.length == 1 && power > 1e-7 ? this.#detectPitch(micRawData, noteData[0].frequency) : null;
+
         this.#applyHanningWindow(micRawData);
 
         // Canvas wird zurück gesetzt
@@ -155,6 +157,8 @@ export class MicAnalyser {
                 note.centDeviations.push(null);
                 note.score.push(0);
             }
+
+            this.#setWrongNote(note, heard, maxAmplitude > threshold && Math.abs(maxCent) < this.options.centVarianceAnalyse - 1 ? maxAmplitude : null, micRawData);
 
             if(note.score.length > note.maxCountDeviations ) {
                 note.score.shift();
@@ -197,6 +201,77 @@ export class MicAnalyser {
         // }
         
         //this.drawSpectrum(fftData_plot, freq_stop, "rgba(255 50 50 / 0.5)");
+    }
+
+    /**
+     * Klingt ein ganz anderer Ton, merkt sich die Note, wie viele Halbtöne er daneben liegt: note.wrong,
+     * 0 = der richtige Ton klingt. Verklingt der Ton, bleibt das letzte Ergebnis stehen.
+     * Damit nichts flackert, muss es ein paar Messungen lang gleich bleiben.
+     * @param {object} note
+     * @param {number|null} heard Frequenz, die gerade klingt
+     * @param {number|null} hit Pegel (dB) vom Zielton, falls er zu hören ist
+     * @param {Float32Array} samples
+     */
+    #setWrongNote(note, heard, hit, samples){
+        let wrong = hit === null ? null : 0;
+        if(heard !== null){
+            const cents = 1200*Math.log2(heard/note.frequency);
+            const level = 20*Math.log10(this.#goertzel_padded(samples, this.audioCTX.sampleRate, heard, this.audioCTX.sampleRate) + 1e-12);
+            // Ein sehr leiser Treffer neben einem lauten anderen Ton ist nur dessen Rand
+            if(Math.abs(cents) > this.options.centVarianceAnalyse*1.2 && (hit === null || hit < level - 26)) {
+                // Genau zwischen zwei Halbtönen nicht hin und her springen
+                wrong = Math.abs(cents/100 - note.nextWrong) < 0.75 && note.nextWrong ? note.nextWrong : Math.round(cents/100);
+            }
+        }
+        note.wrongCount = wrong === note.nextWrong ? (note.wrongCount ?? 0) + 1 : 1;
+        note.nextWrong = wrong;
+        // Der Ton davor darf nachklingen, ohne gleich als falsch zu gelten
+        const needed = wrong !== null && wrong === note.ringing ? 16 : 4;
+        if(wrong !== null && note.wrongCount >= needed) note.wrong = wrong;
+    }
+
+    /**
+     * Grundton von dem, was gerade klingt (Autokorrelation nach McLeod). Klappt nur bei einem einzelnen Ton.
+     * @param {Float32Array} samples
+     * @param {number} target Frequenz, die gespielt werden soll
+     * @returns {number|null} Hz, null = kein klarer Ton
+     */
+    #detectPitch(samples, target){
+        // Bei tiefen Tönen reicht die halbe Abtastrate und spart drei Viertel der Rechnung, bei hohen reichen kurze Abstände
+        const isLow = target < 700;
+        const signal = isLow ? Float32Array.from({length:samples.length >> 1}, (_, i) => (samples[2*i] + samples[2*i+1])/2) : samples;
+        const rate = this.audioCTX.sampleRate/(isLow ? 2 : 1);
+        const size = signal.length >> 1;
+        const maxLag = Math.min(size - 1, Math.ceil(rate/(isLow ? 35 : 140)));
+
+        const match = new Float32Array(maxLag + 1);
+        for(let lag = 0; lag <= maxLag; lag++){
+            let product = 0, energy = 0;
+            for(let i = 0; i < size; i++){
+                const a = signal[i], b = signal[i + lag];
+                product += a*b;
+                energy += a*a + b*b;
+            }
+            match[lag] = energy > 0 ? 2*product/energy : 0;
+        }
+
+        // Höchster Punkt von jedem Berg nach dem ersten Tal, zwischen den Messpunkten geschätzt
+        const peaks = [];
+        let lag = 1;
+        while(lag < maxLag && match[lag] > 0) lag++;
+        for(let best = 0; lag < maxLag; lag++){
+            if(match[lag] > 0 && (best == 0 || match[lag] > match[best])) best = lag;
+            if(best && match[lag + 1] <= 0){
+                const [left, middle, right] = [match[best - 1], match[best], match[best + 1]];
+                const bend = left - 2*middle + right;
+                const shift = bend < 0 ? (left - right)/(2*bend) : 0;
+                peaks.push({lag:best + shift, value:middle - (left - right)*shift/4});
+                best = 0;
+            }
+        }
+        const highest = Math.max(0, ...peaks.map(({value}) => value));
+        if(highest < 0.85) return null;
+        return rate/peaks.find(({value}) => value >= highest*0.93).lag;
     }
 
     /**

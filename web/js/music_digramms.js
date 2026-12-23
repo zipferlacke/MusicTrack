@@ -1,3 +1,5 @@
+import {t} from "./i18n.js";
+
 export class MusicDiagrams{
     /**
      * Erstellt ein SVG-Diagramm für Noten
@@ -17,6 +19,10 @@ export class MusicDiagrams{
             <line x1="0" y1="0" x2="${width}" y2="0" stroke="var(--noteDiagram_line)" stroke-dasharray="2" stroke-width="1" opacity="0.5" />
             <text id="score_text" x="${width - 10}" y="${-variance + 20}" text-anchor="end" fill="white" pointer-events: none;">0%</text>
             <g id="data_layer"></g>
+            <g class="direction" fill="var(--text-color)" display="none">
+                <path d="M-46 9 V-1 H-53 L-41 -13 L-29 -1 H-36 V9 Z" />
+                <text x="-20" y="0" dominant-baseline="central" font-size="24" font-weight="600"></text>
+            </g>
         </svg>`;
         return document.createRange().createContextualFragment(svgHTML).firstElementChild;
     }
@@ -27,8 +33,10 @@ export class MusicDiagrams{
      * @param {number[]} divergations 
      * @param {number} max 
      * @param {SVGElement} svg 
+     * @param {number} [direction] weit daneben: 1 = höher, -1 = tiefer spielen
      */
-    updateNoteDiagram(score, divergations, maxPoints, svg){
+    updateNoteDiagram(score, divergations, maxPoints, svg, direction=0){
+        this.#showDirection(svg, direction);
         const stepWidth = parseInt(svg.getAttribute("width"))/maxPoints;
         const dataLayer = svg.querySelector(`#data_layer`);
         svg.querySelector(`#score_text`).textContent =  (score*100).toFixed(0) + "%";
@@ -50,5 +58,23 @@ export class MusicDiagrams{
             lastY = y;
         }
         dataLayer.innerHTML = elements;
+    }
+
+    /**
+     * Der Pfeil steht dort, wo man gerade ist (zu tief = unten), und zeigt zur Mitte
+     * @param {SVGElement} svg
+     * @param {number} direction
+     */
+    #showDirection(svg, direction){
+        const group = svg.querySelector(".direction");
+        if(direction == 0) return group.setAttribute("display", "none");
+        const {width, height, y} = svg.viewBox.baseVal;
+        const box = svg.getBoundingClientRect();
+        // Das Diagramm wird in die Breite gezogen oder gestaucht, der Pfeil soll das nicht mitmachen
+        const stretch = box.width > 0 ? (box.height/height)/(box.width/width) : 1;
+        group.setAttribute("transform", `translate(${width/2} ${-direction*y*0.68}) scale(${stretch} 1)`);
+        group.querySelector("path").setAttribute("transform", direction < 0 ? "translate(0 -4) scale(1 -1)" : "");
+        group.querySelector("text").textContent = direction > 0 ? t("play.higher") : t("play.lower");
+        group.removeAttribute("display");
     }
 }

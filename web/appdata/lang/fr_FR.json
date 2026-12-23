@@ -195,7 +195,9 @@
     "yes": "Oui",
     "live_diagram": "Courbe de justesse en direct",
     "diagram": "Courbe de justesse",
-    "annotation": "Texte sur la note"
+    "annotation": "Texte sur la note",
+    "higher": "plus haut",
+    "lower": "plus bas"
   },
   "practice": {
     "new": "Joue le morceau une fois en entier, les passages à travailler s’afficheront ensuite ici.",
@@ -501,7 +503,7 @@
     "tuning": "C’est la hauteur du la3 (A4). L’évaluation et le son du morceau s’y adaptent.\n440 Hz est la valeur courante, beaucoup d’orchestres s’accordent à 442 ou 443 Hz.",
     "visible": "Ces parties sont affichées dans la partition.",
     "practise": "Ces parties sont évaluées. Choisis ici ton propre instrument.",
-    "diagram_practise": "Affiche une courbe pour chaque note pendant que tu joues. Tu y vois si tu étais trop haut ou trop bas.",
+    "diagram_practise": "Affiche une courbe pour chaque note pendant que tu joues. Tu y vois si tu étais trop haut ou trop bas. Si tu es loin de la note, une flèche indique s’il faut jouer plus haut ou plus bas.",
     "diagram_tap": "Avant de jouer, touche une note pour l’entendre : une courbe montre en direct si tu la joues trop haut, trop bas ou juste. Pratique pour travailler une note difficile.",
     "feedback": "À la fin, la partition montre avec quelle justesse tu as joué chaque note : vert, jaune ou rouge.\nSi l’option est désactivée, tu reviens à la partition sans cette évaluation.",
     "view": "Valable pour tous les morceaux.\n**Automatique :** des pages sur tablette et ordinateur, une seule ligne sur téléphone.\n**Pages à tourner :** comme sur papier. Quand tu joues, les pages se tournent toutes seules.\n**Ligne continue :** la partition défile sur une seule longue ligne.",

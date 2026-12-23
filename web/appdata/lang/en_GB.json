@@ -195,7 +195,9 @@
     "yes": "Yes",
     "live_diagram": "Live pitch chart",
     "diagram": "Pitch chart",
-    "annotation": "Text on the note"
+    "annotation": "Text on the note",
+    "higher": "higher",
+    "lower": "lower"
   },
   "practice": {
     "new": "Play it through once, then you’ll find the spots to practise here.",
@@ -501,7 +503,7 @@
     "tuning": "This is the pitch A4 (a′) is tuned to. Feedback and playback both follow it.\n440 Hz is usual, many orchestras tune to 442 or 443 Hz.",
     "visible": "These parts are shown in the music.",
     "practise": "You get feedback on these parts. Choose your own instrument here.",
-    "diagram_practise": "Shows a curve for each note as you play, so you can see whether you were sharp or flat.",
+    "diagram_practise": "Shows a curve for each note as you play, so you can see whether you were sharp or flat. If you are far off, an arrow shows whether to play higher or lower.",
     "diagram_tap": "Tap a note before you start playing to hear it. A chart then shows live whether you are sharp, flat or spot on. Good for single tricky notes.",
     "feedback": "At the end, the music shows how accurately you hit each note: green, yellow or red.\nWhen switched off, you go straight back to the music without this feedback.",
     "view": "Applies to all pieces.\n**Automatic:** Pages on tablets and computers, a single line on phones.\n**Pages to turn:** Just like on paper. While you play, the pages turn by themselves.\n**Continuous line:** The music moves past in one long line.",

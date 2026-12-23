@@ -57,6 +57,7 @@ const urlsToCache = [
     "js/mode.js",
     "js/music_db.js",
     "js/music_digramms.js",
+    "js/wrong_note.js",
     "js/music_engine.js",
     "js/music_metadata_extender.js",
     "js/music_mic_analyser.js",

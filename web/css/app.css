@@ -193,6 +193,15 @@
                 
                 g.note { fill: var(--note-color, var(--text-clr)); }
                 
+                /* Was statt der richtigen Note gespielt wurde */
+                .wrong-note{
+                    fill: currentColor;
+                    stroke: none;
+                    opacity: 0.4;
+                    pointer-events: none;
+                    path{fill: none; stroke: currentColor;}
+                }
+
                 g.notehead{
                     use {
                         color:transparent;

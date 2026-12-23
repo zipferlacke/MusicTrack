@@ -195,7 +195,9 @@
     "yes": "Ja",
     "live_diagram": "Ton-Live-Diagramm",
     "diagram": "Ton-Diagramm",
-    "annotation": "Text an der Note"
+    "annotation": "Text an der Note",
+    "higher": "höher",
+    "lower": "tiefer"
   },
   "practice": {
     "new": "Einmal ganz durchspielen, danach stehen hier die Stellen zum Üben.",
@@ -501,7 +503,7 @@
     "tuning": "Auf diese Tonhöhe ist das A4 (a′) gestimmt. Danach richten sich die Bewertung und das Vorspielen.\n440 Hz ist üblich, viele Orchester stimmen auf 442 oder 443 Hz.",
     "visible": "Diese Stimmen sind in den Noten zu sehen.",
     "practise": "Diese Stimmen werden bewertet. Wähle hier dein eigenes Instrument.",
-    "diagram_practise": "Zeigt beim Spielen zu jedem Ton eine Kurve. Daran siehst du, ob du zu hoch oder zu tief warst.",
+    "diagram_practise": "Zeigt beim Spielen zu jedem Ton eine Kurve. Daran siehst du, ob du zu hoch oder zu tief warst. Liegst du weit daneben, zeigt ein Pfeil, ob du höher oder tiefer spielen musst.",
     "diagram_tap": "Tippst du vor dem Spielen auf eine Note, hörst du sie, und ein Diagramm zeigt live, ob du sie zu hoch, zu tief oder genau triffst. Gut für einzelne schwierige Töne.",
     "feedback": "Am Ende siehst du in den Noten, wie genau du jeden Ton getroffen hast: grün, gelb oder rot.\nAusgeschaltet geht es ohne diese Auswertung zurück zu den Noten.",
     "view": "Gilt für alle Stücke.\n**Automatisch:** Seiten auf Tablet und PC, eine Zeile auf dem Handy.\n**Seiten zum Blättern:** Wie auf Papier. Beim Spielen wird von selbst geblättert.\n**Durchlaufende Zeile:** Die Noten ziehen in einer langen Zeile vorbei.",

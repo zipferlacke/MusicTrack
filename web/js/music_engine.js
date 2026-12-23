@@ -11,6 +11,7 @@ import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
 import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
+import {WrongNote} from "./wrong_note.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import {composerName, escapeHtml} from "./utils.js";
 import { mergeRun } from "./practice.js";
@@ -44,6 +45,10 @@ export class MusicEngine extends EventTarget{
 
     /** @type {Object<string, {sum:number, count:number}>} Ergebnis vom laufenden Durchgang je Takt-Id */
     #run = {};
+    /** Schon bewertete Noten in diesem Durchgang: Id → Punkte */
+    #scored = new Map();
+    /** Ton, der zuletzt dran war, er darf noch nachklingen */
+    #lastPitch = null;
 
     /** @type {number|null} Zeitstempel-Index, an dem der Abschnitt endet */
     /** Takt vom Zeiger (Index) */
@@ -171,6 +176,7 @@ export class MusicEngine extends EventTarget{
 
         this.micAnalyser = new MicAnalyser(this.audioCTX, this.sheetData.htmlElm.micGraphElm, {listinigQualityMs:this.options.listinigQualityMs, centVarianceAnalyse:this.options.centOptions.analyseRadius});
         this.diagramHelper = new MusicDiagrams();
+        this.wrongNote = new WrongNote();
 
         if (navigator.maxTouchPoints > 1 && (/iPad|iPhone|iPod|MacIntel/.test(navigator.userAgent)||/iPad|iPhone|iPod|MacIntel/.test(navigator.platform))) {
             showBanner(t("play.apple_sound"), "warning", 5000);
@@ -483,6 +489,10 @@ export class MusicEngine extends EventTarget{
         this.musicData.activeNotesMap = {};
         this.musicData.activeRests = [];
         this.musicData.previewNotes = [];
+        // Nach einer Pause beginnt der Takt von vorn, seine Noten bekommen dann neue Diagramme
+        this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
+        this.wrongNote.clear();
+        this.#lastPitch = null;
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
@@ -490,10 +500,10 @@ export class MusicEngine extends EventTarget{
             this.musicData.timestamps = this.options.view == "pages" ? this.musicSheet.renderOverview() : this.musicSheet.renderPlay();
             [...this.sheetData.htmlElm.sheetNotes.querySelectorAll(`.note`)].map(noteElm => noteElm?.style.removeProperty('--note-color'));
             this.sheetData.style.notesValidationCss.textContent = "";
-            this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
             this.sheetData.score.scoresSum = 0;
             this.sheetData.score.scoresAmount = 0;
             this.#run = {};
+            this.#scored.clear();
             this.#limitToSection();
         }
         this.options.playIndex = this.#indexAt(this.#position);
@@ -689,6 +699,7 @@ export class MusicEngine extends EventTarget{
         clearTimeout(this.#stepTimer);
         this.#wakeLock.disable();
 
+        this.wrongNote.clear();
         if(wasPlaying){
             this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
             if(review && this.sheetData.options.showReview && !this.#isListening) this.#setState("review");
@@ -794,13 +805,15 @@ export class MusicEngine extends EventTarget{
             for(const id of onEvents){
                 const midi = this.musicSheet.getMIDIValuesForElementId(id);
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midi.staff];
+                const written = midi.pitch;
                 midi.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
                 
                 if(this.sheetData.staffInstrumentMap[realStaff].analyse && !this.#isListening){
                     /** 
                      * @type {Types.Note}
                      */
-                    const note = {id:midi.id, midi:midi.pitch, frequency:this.#midiToFrequency(midi.pitch), duration:midi.duration, score:[], centDeviations:[], maxCountDeviations:Math.floor(midi.duration/this.options.listinigQualityMs)}
+                    const note = {id:midi.id, midi:midi.pitch, written, ringing:this.#lastPitch === null ? undefined : this.#lastPitch - midi.pitch, frequency:this.#midiToFrequency(midi.pitch), duration:midi.duration, score:[], centDeviations:[], maxCountDeviations:Math.floor(midi.duration/this.options.listinigQualityMs)}
+                    this.#lastPitch = midi.pitch;
                     this.musicData.activeNotes.push(note);
                     this.musicData.activeNotesMap[note.id] = note;
                     this.musicData.noteDiagramMap[note.id] = this.diagramHelper.createNoteDiagram({id:note.id, centVarianceAnalyse:this.options.centOptions.analyseRadius, centVarianceOk:this.options.centOptions.yellowRadius, centVarianceTop:this.options.centOptions.greenRadius})
@@ -893,11 +906,12 @@ export class MusicEngine extends EventTarget{
             const midiValue = this.musicSheet.highlightNotes([note.getAttribute("id")]).list[0];
             if(this.options.state == "idle"){
                 const realStaff = this.sheetData.staffInstrumentMap.internal[midiValue.staff];
+                const written = midiValue.pitch;
                 midiValue.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
                 this.playSound(realStaff, midiValue.pitch, midiValue.duration);
 
                 if(this.sheetData.options.showNoteDiagramOnTab){
-                    const note = {id:midiValue.id, midi:midiValue.pitch, frequency:this.#midiToFrequency(midiValue.pitch), duration:midiValue.duration, score:[], centDeviations:[], maxCountDeviations:Math.floor(midiValue.duration/this.options.listinigQualityMs)}
+                    const note = {id:midiValue.id, midi:midiValue.pitch, written, frequency:this.#midiToFrequency(midiValue.pitch), duration:midiValue.duration, score:[], centDeviations:[], maxCountDeviations:Math.floor(midiValue.duration/this.options.listinigQualityMs)}
                     this.musicData.activeNotes.push(note);
                     this.musicData.activeNotesMap[note.id] = note;
                     this.musicData.noteDiagramMap[note.id] = this.diagramHelper.createNoteDiagram({id:note.id, centVarianceAnalyse:this.options.centOptions.analyseRadius, centVarianceOk:this.options.centOptions.yellowRadius, centVarianceTop:this.options.centOptions.greenRadius})
@@ -908,7 +922,7 @@ export class MusicEngine extends EventTarget{
                         ()=>{this.#processActiveNotes()},
                         this.options.listinigQualityMs
                     );
-                    dialog(t("play.live_diagram"), ()=>{clearInterval(this.sheetData.intervallAnalyse); this.musicData.activeNotes = []; this.musicData.activeNotesMap = {}});        
+                    dialog(t("play.live_diagram"), ()=>{clearInterval(this.sheetData.intervallAnalyse); this.wrongNote.clear(); this.musicData.activeNotes = []; this.musicData.activeNotesMap = {}});        
                 }
             }else if(this.options.state == "review"){
                 if(this.musicData.noteDiagramMap[midiValue.id])
@@ -959,7 +973,10 @@ export class MusicEngine extends EventTarget{
         this.micAnalyser.analyseMic(this.musicData.activeNotes);
         for (const noteObj of this.musicData.activeNotes){
             const {valid, score} = this.#validateNote(noteObj.id, false);
-            this.diagramHelper.updateNoteDiagram(score, noteObj.centDeviations, noteObj.maxCountDeviations, this.musicData.noteDiagramMap[noteObj.id]);
+            this.diagramHelper.updateNoteDiagram(score, noteObj.centDeviations, noteObj.maxCountDeviations, this.musicData.noteDiagramMap[noteObj.id], -Math.sign(noteObj.wrong ?? 0));
+            // Verschwindet erst, wenn der richtige oder ein anderer Ton kommt
+            if(noteObj.wrong) this.wrongNote.show(noteObj.id, noteObj.written, noteObj.wrong);
+            else if(noteObj.wrong === 0) this.wrongNote.clear();
             if (this.#isLearning()){
                 const now = Date.now();
                 if((noteObj.score[noteObj.score.length-1] || 0) < 0.1){
@@ -1045,15 +1062,18 @@ export class MusicEngine extends EventTarget{
 
         noteElm?.style.setProperty('--note-color', color);
         if (isFinalCheck) {
-            this.sheetData.score.scoresSum += score;
-            this.sheetData.score.scoresAmount += 1;
+            // Nach einer Pause kommt der Takt noch einmal, dann zählt der neue Versuch statt beider
+            const previous = this.#scored.get(note.id);
+            this.#scored.set(note.id, score);
+            this.sheetData.score.scoresSum += score - (previous ?? 0);
+            this.sheetData.score.scoresAmount += previous === undefined ? 1 : 0;
 
             // Im Lernmodus wird gewartet, bis der Ton stimmt. Das sagt nichts über schwache Takte.
             const measureId = noteElm?.closest("g.measure")?.id;
             if(measureId && !this.#isLearning()){
                 this.#run[measureId] ??= {sum:0, count:0};
-                this.#run[measureId].sum += score;
-                this.#run[measureId].count += 1;
+                this.#run[measureId].sum += score - (previous ?? 0);
+                this.#run[measureId].count += previous === undefined ? 1 : 0;
             }
             this.sheetData.style.notesValidationCss.textContent += `[id="${note.id}"]{--note-color:${color}}`
         }

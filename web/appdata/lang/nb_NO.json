@@ -195,7 +195,9 @@
     "yes": "Ja",
     "live_diagram": "Live tonediagram",
     "diagram": "Tonediagram",
-    "annotation": "Tekst ved noten"
+    "annotation": "Tekst ved noten",
+    "higher": "høyere",
+    "lower": "lavere"
   },
   "practice": {
     "new": "Spill gjennom hele stykket én gang, så ser du her hva du bør øve på.",
@@ -501,7 +503,7 @@
     "tuning": "Dette er tonehøyden A4 (a′) er stemt til. Vurderingen og avspillingen retter seg etter den.\n440 Hz er vanlig, men mange orkestre stemmer til 442 eller 443 Hz.",
     "visible": "Disse stemmene vises i notene.",
     "practise": "Disse stemmene blir vurdert. Velg ditt eget instrument her.",
-    "diagram_practise": "Viser en kurve for hver tone mens du spiller. Der ser du om du lå for høyt eller for lavt.",
+    "diagram_practise": "Viser en kurve for hver tone mens du spiller. Der ser du om du lå for høyt eller for lavt. Er du langt unna, viser en pil om du må spille høyere eller lavere.",
     "diagram_tap": "Trykker du på en note før du spiller, får du høre den, og et diagram viser direkte om du ligger for høyt, for lavt eller treffer helt. Fint for enkelttoner som er vanskelige.",
     "feedback": "Til slutt ser du i notene hvor godt du traff hver tone: grønt, gult eller rødt.\nNår dette er slått av, kommer du rett tilbake til notene uten denne vurderingen.",
     "view": "Gjelder for alle stykker.\n**Automatisk:** Sider på nettbrett og PC, én linje på mobilen.\n**Sider å bla i:** Som på papir. Når du spiller, blar appen av seg selv.\n**Sammenhengende linje:** Notene glir forbi på én lang linje.",

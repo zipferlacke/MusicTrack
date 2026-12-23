@@ -43,7 +43,7 @@ export class MusicSheet{
             console.log("Musikstück geladen");
             
             this.verovioToolkit.setOptions({
-                svgAdditionalAttribute:"staff@n",
+                svgAdditionalAttribute:["staff@n", "note@pname"],
                 midiTempoAdjustment: BPMfactor,
                 
                 // Zeilen in einem System enger als üblich (12), das lässt mehr Platz für die Noten.
