@@ -289,10 +289,11 @@
     "bad_answer": "Réponse inattendue du cloud.",
     "show_password": "Afficher le mot de passe",
     "skipped": "Ces dossiers ne répondent pas pour le moment et manquent dans la liste : {folders}",
-    "searching_count": "Recherche dans le cloud … dossiers : {folders}, partitions : {files}",
+    "searching_count": "Recherche dans tout le cloud … dossiers : {folders}, partitions : {files}",
     "limited": "Ton cloud contient beaucoup de dossiers, ils n’ont pas tous été parcourus. Indique de préférence le dossier de tes partitions lors de la connexion.",
     "edit_title": "Modifier le cloud",
-    "password_keep": "inchangé"
+    "password_keep": "inchangé",
+    "searching_folder": "Recherche dans « {folder} » … sous-dossiers : {folders}, partitions : {files}"
   },
   "jam": {
     "title": "Répéter ensemble",

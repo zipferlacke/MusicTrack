@@ -289,10 +289,11 @@
     "bad_answer": "Oväntat svar från molnet.",
     "show_password": "Visa lösenord",
     "skipped": "De här mapparna svarar inte just nu och saknas i listan: {folders}",
-    "searching_count": "Söker igenom molnet … mappar: {folders}, noter: {files}",
+    "searching_count": "Söker igenom hela molnet … mappar: {folders}, noter: {files}",
     "limited": "Ditt moln har väldigt många mappar, så alla söktes inte igenom. Ange helst mappen med dina noter när du ansluter.",
     "edit_title": "Redigera moln",
-    "password_keep": "oförändrat"
+    "password_keep": "oförändrat",
+    "searching_folder": "Söker igenom ”{folder}” … undermappar: {folders}, noter: {files}"
   },
   "jam": {
     "title": "Gemensamt rep",

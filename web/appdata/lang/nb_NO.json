@@ -289,10 +289,11 @@
     "bad_answer": "Uventet svar fra skyen.",
     "show_password": "Vis passord",
     "skipped": "Disse mappene svarer ikke akkurat nå og mangler i listen: {folders}",
-    "searching_count": "Søker gjennom skyen … mapper: {folders}, noter: {files}",
+    "searching_count": "Søker gjennom hele skyen … mapper: {folders}, noter: {files}",
     "limited": "Skyen din har svært mange mapper, så ikke alle ble gjennomsøkt. Oppgi helst mappen med notene dine når du kobler til.",
     "edit_title": "Rediger sky",
-    "password_keep": "uendret"
+    "password_keep": "uendret",
+    "searching_folder": "Søker gjennom «{folder}» … undermapper: {folders}, noter: {files}"
   },
   "jam": {
     "title": "Felles øvelse",

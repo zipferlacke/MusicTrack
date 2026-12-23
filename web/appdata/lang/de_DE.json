@@ -289,10 +289,11 @@
     "bad_answer": "Unerwartete Antwort der Cloud.",
     "show_password": "Passwort anzeigen",
     "skipped": "Diese Ordner antworten gerade nicht und fehlen in der Liste: {folders}",
-    "searching_count": "Cloud wird durchsucht … Ordner: {folders}, Noten: {files}",
+    "searching_count": "Ganze Cloud wird durchsucht … Ordner: {folders}, Noten: {files}",
     "limited": "Deine Cloud hat sehr viele Ordner, es wurden nicht alle durchsucht. Gib beim Verbinden am besten den Ordner mit deinen Noten an.",
     "edit_title": "Cloud bearbeiten",
-    "password_keep": "unverändert"
+    "password_keep": "unverändert",
+    "searching_folder": "„{folder}“ wird durchsucht … Unterordner: {folders}, Noten: {files}"
   },
   "jam": {
     "title": "Gemeinsame Probe",

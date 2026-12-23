@@ -180,12 +180,16 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=n
 async function fetchFrom(db_helper, cloud){
     let files, skipped, limited;
     let found = {folders:0, files:0};
+    let started = false;
+    const {path:folder} = cloudInput(cloud);
     const cancel = new AbortController();
     try{
-        ({files, skipped, limited} = await busy(() => found.folders ? t("cloud.searching_count", found) : t("cloud.searching"), (update) => listCloud(cloud, {
+        ({files, skipped, limited} = await busy(() => started ? (folder ? t("cloud.searching_folder", {...found, folder}) : t("cloud.searching_count", found)) : t("cloud.searching"), (update) => listCloud(cloud, {
             signal:cancel.signal,
             onProgress:(folders, files) => {
-                found = {folders, files};
+                // Der gewählte Ordner selbst zählt nicht als Unterordner
+                found = {folders:folders - 1, files};
+                started = true;
                 update();
             }
         }), cancel));

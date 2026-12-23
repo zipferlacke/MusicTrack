@@ -295,10 +295,11 @@
     "bad_answer": "Nieoczekiwana odpowiedź chmury.",
     "show_password": "Pokaż hasło",
     "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}",
-    "searching_count": "Przeszukiwanie chmury … foldery: {folders}, nuty: {files}",
+    "searching_count": "Przeszukiwanie całej chmury … foldery: {folders}, nuty: {files}",
     "limited": "Twoja chmura ma bardzo dużo folderów i nie wszystkie zostały przeszukane. Najlepiej podaj przy łączeniu folder ze swoimi nutami.",
     "edit_title": "Edytuj chmurę",
-    "password_keep": "bez zmian"
+    "password_keep": "bez zmian",
+    "searching_folder": "Przeszukiwanie „{folder}” … podfoldery: {folders}, nuty: {files}"
   },
   "jam": {
     "title": "Wspólna próba",

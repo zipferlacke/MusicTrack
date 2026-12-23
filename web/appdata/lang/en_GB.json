@@ -289,10 +289,11 @@
     "bad_answer": "Unexpected response from the cloud.",
     "show_password": "Show password",
     "skipped": "These folders are not responding right now and are missing from the list: {folders}",
-    "searching_count": "Searching cloud … folders: {folders}, sheets: {files}",
+    "searching_count": "Searching the whole cloud … folders: {folders}, sheets: {files}",
     "limited": "Your cloud has a lot of folders, so not all of them were searched. It is best to enter the folder with your sheet music when connecting.",
     "edit_title": "Edit cloud",
-    "password_keep": "unchanged"
+    "password_keep": "unchanged",
+    "searching_folder": "Searching “{folder}” … subfolders: {folders}, sheets: {files}"
   },
   "jam": {
     "title": "Group rehearsal",
