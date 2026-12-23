@@ -1480,8 +1480,8 @@
       "elements": [
         {
           "type": "stack",
-          "left": 6,
-          "right": 6,
+          "left": 5,
+          "right": 54,
           "top": 0,
           "bottom": 0,
           "align": "left",
@@ -1490,13 +1490,13 @@
           "items": [
             {
               "type": "logo",
-              "size": 34
+              "size": 26
             },
             {
               "type": "text",
               "style": "title",
               "text": "{name}",
-              "size": 14
+              "size": 10
             },
             {
               "type": "text",
@@ -1510,10 +1510,25 @@
                 "pl-PL": "Nowoczesny podgląd nut – z oceną na żywo, odtwarzaniem i wspólną próbą.",
                 "sv-SE": "Modern notvisning – med livebedömning, uppspelning och gemensam repetition."
               },
-              "size": 6.4,
+              "size": 4.3,
               "width": 70
             }
           ]
+        },
+        {
+          "type": "tablet",
+          "screen": "../web/appdata/screenshot-wide-1.png",
+          "left": 52,
+          "right": 3,
+          "top": 13,
+          "bottom": 13
+        },
+        {
+          "type": "phone",
+          "screen": "../web/appdata/screenshot-narrow-2.png",
+          "left": 45,
+          "top": 24,
+          "height": 70
         }
       ],
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
