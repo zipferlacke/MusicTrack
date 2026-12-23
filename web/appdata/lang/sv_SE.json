@@ -282,7 +282,8 @@
     "needs_https": "Adressen måste börja med https.",
     "no_share_link": "Det här är ingen delningslänk från Nextcloud (…/s/…).",
     "bad_answer": "Oväntat svar från molnet.",
-    "show_password": "Visa lösenord"
+    "show_password": "Visa lösenord",
+    "skipped": "De här mapparna svarar inte just nu och saknas i listan: {folders}"
   },
   "jam": {
     "title": "Gemensamt rep",

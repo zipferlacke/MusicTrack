@@ -282,7 +282,8 @@
     "needs_https": "L’adresse doit commencer par https.",
     "no_share_link": "Ce n’est pas un lien de partage Nextcloud (…/s/…).",
     "bad_answer": "Réponse inattendue du cloud.",
-    "show_password": "Afficher le mot de passe"
+    "show_password": "Afficher le mot de passe",
+    "skipped": "Ces dossiers ne répondent pas pour le moment et manquent dans la liste : {folders}"
   },
   "jam": {
     "title": "Répéter ensemble",

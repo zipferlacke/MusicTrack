@@ -5,6 +5,8 @@ import {callNative, fromBase64, isNative, toBase64} from "./native.js";
 /** Tiefer verschachtelte Ordner werden nicht durchsucht */
 const MAX_DEPTH = 5;
 const MAX_FOLDERS = 200;
+/** So viele Ordner hintereinander dürfen ausfallen, danach gilt die ganze Cloud als nicht erreichbar */
+const MAX_FAILED = 3;
 
 export const CLOUD_TYPES = {
     nextcloud:{label:t("cloud.types.nextcloud"), needs:["server", "user", "password", "path"]},
@@ -99,19 +101,30 @@ export function parseListing(xml, base){
 /**
  * Sucht alle Noten in der Cloud, auch in Unterordnern
  * @param {Cloud} cloud
- * @returns {Promise<CloudFile[]>}
+ * @returns {Promise<{files:CloudFile[], skipped:string[]}>} skipped: Unterordner, die nicht geantwortet haben
  */
 export async function listCloud(cloud){
     const root = new URL(cloud.base);
     const files = [];
     const queue = [{url:root.href, depth:0}];
     const seen = new Set();
+    const skipped = [];
+    let failed = 0;
     while(queue.length > 0 && seen.size < MAX_FOLDERS){
         const {url, depth} = queue.shift();
         if(seen.has(url)) continue;
         seen.add(url);
-        const xml = new TextDecoder().decode(await request("PROPFIND", url, cloud));
-        for(const entry of parseListing(xml, url)){
+        let entries;
+        try{
+            entries = parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), url);
+            failed = 0;
+        }catch(error){
+            // Ein einzelner Unterordner (z.B. ein externer Speicher) soll nicht alles verhindern
+            if(depth == 0 || ++failed >= MAX_FAILED) throw error;
+            skipped.push(url.slice(root.href.length).split("/").filter(Boolean).map(decodeURIComponent).join("/"));
+            continue;
+        }
+        for(const entry of entries){
             // Nur, was wirklich unter dem gewählten Ordner liegt
             if(!entry.url.startsWith(root.href) || entry.url.replace(/\/$/, "") === url.replace(/\/$/, "")) continue;
             const parts = entry.url.slice(root.href.length).split("/").filter(Boolean).map(decodeURIComponent);
@@ -122,7 +135,7 @@ export async function listCloud(cloud){
             }
         }
     }
-    return files.sort((a, b) => compareNames(a.path, b.path));
+    return {files:files.sort((a, b) => compareNames(a.path, b.path)), skipped};
 }
 
 /**

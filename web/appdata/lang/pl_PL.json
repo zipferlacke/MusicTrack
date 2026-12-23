@@ -288,7 +288,8 @@
     "needs_https": "Adres musi zaczynać się od https.",
     "no_share_link": "To nie jest link udostępniania Nextcloud (…/s/…).",
     "bad_answer": "Nieoczekiwana odpowiedź chmury.",
-    "show_password": "Pokaż hasło"
+    "show_password": "Pokaż hasło",
+    "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}"
   },
   "jam": {
     "title": "Wspólna próba",

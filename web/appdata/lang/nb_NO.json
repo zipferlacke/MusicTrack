@@ -282,7 +282,8 @@
     "needs_https": "Adressen må begynne med https.",
     "no_share_link": "Dette er ikke en delingslenke fra Nextcloud (…/s/…).",
     "bad_answer": "Uventet svar fra skyen.",
-    "show_password": "Vis passord"
+    "show_password": "Vis passord",
+    "skipped": "Disse mappene svarer ikke akkurat nå og mangler i listen: {folders}"
   },
   "jam": {
     "title": "Felles øvelse",

@@ -282,7 +282,8 @@
     "needs_https": "Adressen skal begynde med https.",
     "no_share_link": "Det er ikke et delingslink fra Nextcloud (…/s/…).",
     "bad_answer": "Uventet svar fra clouden.",
-    "show_password": "Vis adgangskode"
+    "show_password": "Vis adgangskode",
+    "skipped": "Disse mapper svarer ikke lige nu og mangler på listen: {folders}"
   },
   "jam": {
     "title": "Fælles prøve",

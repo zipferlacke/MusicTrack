@@ -154,13 +154,14 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
  * Zeigt, was in der Cloud liegt, und legt die Auswahl als eigene lokale Dateien ab
  */
 async function fetchFrom(db_helper, cloud){
-    let files;
+    let files, skipped;
     try{
-        files = await busy(t("cloud.searching"), () => listCloud(cloud));
+        ({files, skipped} = await busy(t("cloud.searching"), () => listCloud(cloud)));
     }catch(problem){
         showBanner(`${escapeHtml(cloud.name)}: ${escapeHtml(problem.message)}`, "error", 6000);
         return false;
     }
+    if(skipped.length > 0) showBanner(escapeHtml(t("cloud.skipped", {folders:skipped.join(", ")})), "info", 8000);
     if(files.length == 0){
         showBanner(t("cloud.no_sheets"), "info", 5000);
         return false;

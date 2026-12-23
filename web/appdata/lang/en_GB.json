@@ -282,7 +282,8 @@
     "needs_https": "The address must start with https.",
     "no_share_link": "This is not a Nextcloud share link (…/s/…).",
     "bad_answer": "Unexpected response from the cloud.",
-    "show_password": "Show password"
+    "show_password": "Show password",
+    "skipped": "These folders are not responding right now and are missing from the list: {folders}"
   },
   "jam": {
     "title": "Group rehearsal",
