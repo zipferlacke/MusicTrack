@@ -199,6 +199,33 @@
     "higher": "högre",
     "lower": "lägre"
   },
+  "tuner": {
+    "title": "Stämma",
+    "instrument": "Instrument",
+    "strings": "Strängar",
+    "choose": "Välj ditt instrument",
+    "tap": "Tryck på ditt instrument",
+    "play_string": "Spela en sträng",
+    "play_any": "Spela en ton",
+    "in_tune": "Stämmer",
+    "low": "{n} cent för lågt",
+    "high": "{n} cent för högt",
+    "far_low": "Högre, upp till {name}",
+    "far_high": "Lägre, ner till {name}",
+    "all_done": "Allt är stämt",
+    "instruments": {
+      "guitar": "Gitarr",
+      "bass": "Elbas",
+      "bass5": "Elbas (5 strängar)",
+      "ukulele": "Ukulele",
+      "violin": "Fiol",
+      "viola": "Altfiol",
+      "cello": "Cello",
+      "doublebass": "Kontrabas",
+      "mandolin": "Mandolin",
+      "any": "Annat"
+    }
+  },
   "practice": {
     "new": "Spela igenom hela stycket en gång, sedan ser du här vilka ställen du bör öva på.",
     "whole": "Många takter sitter inte än. Öva helst hela stycket långsamt.",
@@ -547,6 +574,16 @@
         "title": "Öva bara ett ställe",
         "short": "Välj takter och upprepa dem målinriktat",
         "steps": "Dra de två punkterna på linjen längst ner till den första och den sista takten.\nEller tryck på **Allt** och ange taktnumren.\nNär du har spelat igenom hela stycket en gång föreslår appen de svagaste ställena. Tryck på ett förslag för att välja det.\nDe streckade linjerna i fältet längst ner visar var skärmen vänder blad."
+      },
+      "tuner": {
+        "title": "Stäm ditt instrument",
+        "short": "Spela en sträng och se om den ska högre eller lägre",
+        "steps": "Tryck på **Stämma** på startsidan och välj ditt instrument. Tillåt mikrofonen första gången.\nSpela en sträng. Appen känner igen den själv och en pil visar om den ska **högre** eller **lägre**.\nHåller sig kurvan i det gröna området stämmer strängen och blir grön längst ner.\nÄr en sträng mycket ostämd trycker du på dess namn längst ner. Då gäller bara den tills du trycker igen.\nBlåsare och alla andra väljer **Annat**. Där räknas varje ton som den klingar."
+      },
+      "cents": {
+        "title": "Vad är cent?",
+        "short": "Så mäter man hur väl en ton stämmer",
+        "steps": "Cent är ett mått på små skillnader i tonhöjd. Det har inget med pengar att göra.\nFrån en halvton till nästa är det **100 cent**, till exempel från A till B♭. På gitarren är det exakt ett band. En oktav har 1200 cent.\n**0 cent** betyder helt rätt. **20 cent för lågt** betyder att tonen ligger en femtedels halvton under den rätta.\nSkillnader på ungefär 5 cent hörs knappt. Därför är allt upp till 5 cent grönt under **Stämma**.\nNär du **spelar med** är appen generösare: Diagrammet är grönt upp till 10 cent, gult upp till 25 cent och rött däröver."
       },
       "folders": {
         "title": "Mappar",

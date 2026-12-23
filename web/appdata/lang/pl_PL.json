@@ -207,6 +207,33 @@
     "higher": "wyżej",
     "lower": "niżej"
   },
+  "tuner": {
+    "title": "Strojenie",
+    "instrument": "Instrument",
+    "strings": "Struny",
+    "choose": "Wybierz swój instrument",
+    "tap": "Dotknij swojego instrumentu",
+    "play_string": "Zagraj na strunie",
+    "play_any": "Zagraj dźwięk",
+    "in_tune": "Stroi",
+    "low": "{n} centów za nisko",
+    "high": "{n} centów za wysoko",
+    "far_low": "Wyżej, aż do {name}",
+    "far_high": "Niżej, aż do {name}",
+    "all_done": "Wszystko nastrojone",
+    "instruments": {
+      "guitar": "Gitara",
+      "bass": "Gitara basowa",
+      "bass5": "Gitara basowa (5 strun)",
+      "ukulele": "Ukulele",
+      "violin": "Skrzypce",
+      "viola": "Altówka",
+      "cello": "Wiolonczela",
+      "doublebass": "Kontrabas",
+      "mandolin": "Mandolina",
+      "any": "Inne"
+    }
+  },
   "practice": {
     "new": "Zagraj raz całość, a potem pojawią się tu miejsca do ćwiczenia.",
     "whole": "Wiele taktów jeszcze nie wychodzi. Najlepiej ćwicz cały utwór w wolnym tempie.",
@@ -559,6 +586,16 @@
         "title": "Ćwiczenie jednego fragmentu",
         "short": "Wybierz takty i powtarzaj tylko je",
         "steps": "Na pasku u dołu przeciągnij oba punkty na pierwszy i ostatni takt.\nMożesz też dotknąć **Całość** i wpisać numery taktów.\nGdy zagrasz raz cały utwór, aplikacja zaproponuje najsłabsze miejsca. Dotknij jednego z nich, aby je wybrać.\nPrzerywane linie na pasku pokazują, gdzie ekran przewraca stronę."
+      },
+      "tuner": {
+        "title": "Strojenie instrumentu",
+        "short": "Zagraj na strunie i zobacz, czy ma być wyżej, czy niżej",
+        "steps": "Na stronie głównej dotknij **Strojenie** i wybierz instrument. Za pierwszym razem zezwól na mikrofon.\nZagraj na strunie. Aplikacja sama ją rozpozna, a strzałka pokaże, czy ma być **wyżej**, czy **niżej**.\nJeśli wykres zostaje w zielonym polu, struna stroi i na dole robi się zielona.\nGdy struna jest mocno rozstrojona, dotknij jej nazwy na dole. Wtedy liczy się tylko ona, aż dotkniesz jej ponownie.\nDla instrumentów dętych i wszystkich innych wybierz **Inne**. Tam każdy dźwięk liczy się tak, jak brzmi."
+      },
+      "cents": {
+        "title": "Co to są centy?",
+        "short": "Jak zmierzyć, czy dźwięk dobrze stroi",
+        "steps": "Centy to miara małych różnic w wysokości dźwięku. Nie mają nic wspólnego z pieniędzmi.\nOd jednego półtonu do następnego jest **100 centów**, na przykład od A do B♭. Na gitarze to dokładnie jeden próg. Oktawa ma 1200 centów.\n**0 centów** oznacza idealne trafienie. **20 centów za nisko** oznacza, że dźwięk leży o jedną piątą półtonu poniżej właściwego.\nRóżnic około 5 centów prawie nie słychać. Dlatego w **Strojeniu** wszystko do 5 centów jest zielone.\nGdy **grasz razem** z aplikacją, jest ona łagodniejsza: wykres jest zielony do 10 centów, żółty do 25, a powyżej czerwony."
       },
       "folders": {
         "title": "Foldery",

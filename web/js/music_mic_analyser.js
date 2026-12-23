@@ -14,6 +14,7 @@ export class MicAnalyser {
      * @property {number} threshold_db Minimale Lautstärke in db für ein Ton (-80) 
      * @property {number} listinigQualityMs Wie häufig die Audiospur ausgewerte werden soll (25ms)
      * @property {number} fftSize=4096
+     * @property {number} lowestFrequency Tiefster Ton, der erkannt wird, in Hz (35)
      * @property {{drawFlag:boolean, startFrequency:Number, stopFrequency:Number, freqAreaColor:String, freqColor:String}} draw
      * 
      */
@@ -27,6 +28,7 @@ export class MicAnalyser {
         threshold_db: -80, 
         listinigQualityMs:25,
         fftSize:4096, 
+        lowestFrequency:35,
         draw:{
             drawFlag:false, 
             startFrequency:0, 
@@ -208,6 +210,20 @@ export class MicAnalyser {
     }
 
     /**
+     * Welcher Ton gerade klingt, ohne dass eine bestimmte Note verlangt ist (Stimmen)
+     * @returns {number|null} Hz, null = kein klarer Ton
+     */
+    listenPitch(){
+        const samples = new Float32Array(this.micAnalyser.fftSize);
+        this.micAnalyser.getFloatTimeDomainData(samples);
+        const power = samples.reduce((sum, sample) => sum + sample*sample, 0) / samples.length;
+        if(power <= 1e-7) return null;
+        const heard = this.#detectPitch(samples, 0);
+        // Hohe Töne noch einmal mit voller Abtastrate, das ist genauer
+        return heard > 700 ? this.#detectPitch(samples, heard) ?? heard : heard;
+    }
+
+    /**
      * Klingt ein ganz anderer Ton, merkt sich die Note, wie viele Halbtöne er daneben liegt: note.wrong,
      * 0 = der richtige Ton klingt. Verklingt der Ton, bleibt das letzte Ergebnis stehen.
      * note.playing ist dasselbe, aber null, sobald nichts mehr klingt.
@@ -249,7 +265,7 @@ export class MicAnalyser {
         const signal = isLow ? Float32Array.from({length:samples.length >> 1}, (_, i) => (samples[2*i] + samples[2*i+1])/2) : samples;
         const rate = this.audioCTX.sampleRate/(isLow ? 2 : 1);
         const size = signal.length >> 1;
-        const maxLag = Math.min(size - 1, Math.ceil(rate/(isLow ? 35 : 140)));
+        const maxLag = Math.min(size - 1, Math.ceil(rate/(isLow ? this.options.lowestFrequency : 140)));
 
         const match = new Float32Array(maxLag + 1);
         for(let lag = 0; lag <= maxLag; lag++){
@@ -280,7 +296,8 @@ export class MicAnalyser {
         if(highest < 0.85) return null;
         const peak = peaks.find(({value}) => value >= highest*0.93);
         const double = peaks.find(({lag}) => Math.abs(lag/peak.lag/2 - 1) < 0.02);
-        if(double && double.value > peak.value && this.#isOctaveBelow(samples, peak.lag*(isLow ? 2 : 1))) return rate/double.lag;
+        // Ein echter tieferer Ton passt spürbar besser, sonst ist es nur Rauschen
+        if(double && double.value > peak.value + 0.02 && this.#isOctaveBelow(samples, peak.lag*(isLow ? 2 : 1))) return rate/double.lag;
         return rate/peak.lag;
     }
 

@@ -199,6 +199,33 @@
     "higher": "höher",
     "lower": "tiefer"
   },
+  "tuner": {
+    "title": "Stimmen",
+    "instrument": "Instrument",
+    "strings": "Saiten",
+    "choose": "Wähle dein Instrument",
+    "tap": "Tippe auf dein Instrument",
+    "play_string": "Spiel eine Saite",
+    "play_any": "Spiel einen Ton",
+    "in_tune": "Stimmt",
+    "low": "{n} Cent zu tief",
+    "high": "{n} Cent zu hoch",
+    "far_low": "Höher bis zum {name}",
+    "far_high": "Tiefer bis zum {name}",
+    "all_done": "Alles gestimmt",
+    "instruments": {
+      "guitar": "Gitarre",
+      "bass": "E-Bass",
+      "bass5": "E-Bass (5 Saiten)",
+      "ukulele": "Ukulele",
+      "violin": "Geige",
+      "viola": "Bratsche",
+      "cello": "Cello",
+      "doublebass": "Kontrabass",
+      "mandolin": "Mandoline",
+      "any": "Andere"
+    }
+  },
   "practice": {
     "new": "Einmal ganz durchspielen, danach stehen hier die Stellen zum Üben.",
     "whole": "Viele Takte sitzen noch nicht. Am besten das ganze Stück langsam üben.",
@@ -547,6 +574,16 @@
         "title": "Nur eine Stelle üben",
         "short": "Takte auswählen und gezielt wiederholen",
         "steps": "Zieh die beiden Punkte am Balken unten auf den ersten und den letzten Takt.\nOder tippe auf **Alles** und gib die Takte als Zahl ein.\nHast du ein Stück einmal ganz gespielt, schlägt dir die App die schwächsten Stellen vor. Ein Tipp darauf wählt sie aus.\nDie gestrichelten Linien im Balken zeigen, wo dein Bildschirm umblättert."
+      },
+      "tuner": {
+        "title": "Instrument stimmen",
+        "short": "Saite spielen und sehen, ob sie höher oder tiefer muss",
+        "steps": "Tippe auf der Hauptseite auf **Stimmen** und wähle dein Instrument. Erlaube beim ersten Mal das Mikrofon.\nSpiel eine Saite. Die App erkennt sie selbst und zeigt mit einem Pfeil, ob sie **höher** oder **tiefer** muss.\nBleibt die Kurve im grünen Bereich, stimmt die Saite und wird unten grün.\nIst eine Saite stark verstimmt, tippe unten auf ihren Namen. Dann gilt nur noch diese, bis du wieder darauf tippst.\nBläser und alle anderen wählen **Andere**, dort zählt jeder Ton so, wie er klingt."
+      },
+      "cents": {
+        "title": "Was sind Cent?",
+        "short": "So misst man, wie genau ein Ton stimmt",
+        "steps": "Cent sind ein Maß für kleine Unterschiede in der Tonhöhe. Mit Geld hat das nichts zu tun.\nVon einem Halbton zum nächsten sind es **100 Cent**, zum Beispiel vom A zum B♭. Auf der Gitarre ist das genau ein Bund. Eine Oktave hat 1200 Cent.\n**0 Cent** heißt: genau getroffen. **20 Cent zu tief** heißt: Der Ton liegt ein Fünftel von einem Halbton unter dem richtigen.\nUnterschiede von etwa 5 Cent hört man kaum. Beim **Stimmen** ist deshalb bis 5 Cent alles grün.\nBeim **Mitspielen** ist die App großzügiger: Bis 10 Cent ist das Diagramm grün, bis 25 Cent gelb, darüber rot."
       },
       "folders": {
         "title": "Ordner",

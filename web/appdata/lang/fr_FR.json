@@ -199,6 +199,33 @@
     "higher": "plus haut",
     "lower": "plus bas"
   },
+  "tuner": {
+    "title": "Accorder",
+    "instrument": "Instrument",
+    "strings": "Cordes",
+    "choose": "Choisis ton instrument",
+    "tap": "Touche ton instrument",
+    "play_string": "Joue une corde",
+    "play_any": "Joue une note",
+    "in_tune": "Juste",
+    "low": "{n} cents trop bas",
+    "high": "{n} cents trop haut",
+    "far_low": "Plus haut, jusqu’au {name}",
+    "far_high": "Plus bas, jusqu’au {name}",
+    "all_done": "Tout est accordé",
+    "instruments": {
+      "guitar": "Guitare",
+      "bass": "Basse",
+      "bass5": "Basse (5 cordes)",
+      "ukulele": "Ukulélé",
+      "violin": "Violon",
+      "viola": "Alto",
+      "cello": "Violoncelle",
+      "doublebass": "Contrebasse",
+      "mandolin": "Mandoline",
+      "any": "Autre"
+    }
+  },
   "practice": {
     "new": "Joue le morceau une fois en entier, les passages à travailler s’afficheront ensuite ici.",
     "whole": "Beaucoup de mesures ne sont pas encore en place. Le mieux est de travailler tout le morceau lentement.",
@@ -547,6 +574,16 @@
         "title": "Travailler un seul passage",
         "short": "Choisir des mesures et les répéter",
         "steps": "Sur la barre du bas, fais glisser les deux points sur la première et la dernière mesure.\nOu touche **Tout** et saisis les numéros des mesures.\nQuand tu as joué un morceau une fois en entier, l’application te propose les passages les plus fragiles. Touches-en un pour le sélectionner.\nLes lignes pointillées dans la barre indiquent où ton écran tourne la page."
+      },
+      "tuner": {
+        "title": "Accorder ton instrument",
+        "short": "Joue une corde et vois si elle doit monter ou descendre",
+        "steps": "Sur la page d’accueil, touche **Accorder** et choisis ton instrument. Autorise le micro la première fois.\nJoue une corde. L’application la reconnaît et une flèche indique s’il faut aller **plus haut** ou **plus bas**.\nSi la courbe reste dans la zone verte, la corde est juste et devient verte en bas.\nSi une corde est très désaccordée, touche son nom en bas. Elle seule compte alors, jusqu’à ce que tu la touches à nouveau.\nPour les vents et tous les autres, choisis **Autre** : chaque note y compte telle qu’elle sonne."
+      },
+      "cents": {
+        "title": "Que sont les cents ?",
+        "short": "Pour mesurer si une note est juste",
+        "steps": "Les cents mesurent de petites différences de hauteur. Rien à voir avec l’argent.\nD’un demi-ton au suivant, il y a **100 cents**, par exemple de A (la) à B♭ (si bémol). Sur la guitare, c’est exactement une case. Une octave compte 1200 cents.\n**0 cent** veut dire parfaitement juste. **20 cents trop bas** veut dire que la note est un cinquième de demi-ton en dessous de la bonne.\nOn entend à peine un écart d’environ 5 cents. C’est pourquoi tout est vert jusqu’à 5 cents dans **Accorder**.\nQuand tu **joues avec** l’application, elle est plus tolérante : le diagramme est vert jusqu’à 10 cents, jaune jusqu’à 25 et rouge au-delà."
       },
       "folders": {
         "title": "Dossiers",

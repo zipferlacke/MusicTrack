@@ -199,6 +199,33 @@
     "higher": "higher",
     "lower": "lower"
   },
+  "tuner": {
+    "title": "Tuner",
+    "instrument": "Instrument",
+    "strings": "Strings",
+    "choose": "Choose your instrument",
+    "tap": "Tap your instrument",
+    "play_string": "Play a string",
+    "play_any": "Play a note",
+    "in_tune": "In tune",
+    "low": "{n} cents flat",
+    "high": "{n} cents sharp",
+    "far_low": "Higher, up to {name}",
+    "far_high": "Lower, down to {name}",
+    "all_done": "All in tune",
+    "instruments": {
+      "guitar": "Guitar",
+      "bass": "Bass guitar",
+      "bass5": "Bass guitar (5 strings)",
+      "ukulele": "Ukulele",
+      "violin": "Violin",
+      "viola": "Viola",
+      "cello": "Cello",
+      "doublebass": "Double bass",
+      "mandolin": "Mandolin",
+      "any": "Other"
+    }
+  },
   "practice": {
     "new": "Play it through once, then you’ll find the spots to practise here.",
     "whole": "Many bars aren’t secure yet. It’s best to practise the whole piece slowly.",
@@ -547,6 +574,16 @@
         "title": "Practise just one spot",
         "short": "Choose bars and repeat them",
         "steps": "On the slider at the bottom, drag the two dots to the first and last bar.\nOr tap **All** and enter the bar numbers.\nOnce you have played a piece all the way through, the app suggests your weakest spots. Tap one to select it.\nThe dashed lines in the bar show where your screen turns the page."
+      },
+      "tuner": {
+        "title": "Tuning your instrument",
+        "short": "Play a string and see whether it needs to go higher or lower",
+        "steps": "Tap **Tuner** on the home page and choose your instrument. Allow the microphone the first time.\nPlay a string. The app recognises it and an arrow shows whether it needs to go **higher** or **lower**.\nWhen the curve stays in the green area, the string is in tune and turns green below.\nIf a string is far off, tap its name below. Only that string counts until you tap it again.\nFor wind and all other instruments choose **Other**. There, every note counts as it sounds."
+      },
+      "cents": {
+        "title": "What are cents?",
+        "short": "How to measure how well a note is in tune",
+        "steps": "Cents measure small differences in pitch. They have nothing to do with money.\nFrom one semitone to the next there are **100 cents**, for example from A to B♭. On a guitar that is exactly one fret. An octave has 1200 cents.\n**0 cents** means spot on. **20 cents flat** means the note is a fifth of a semitone below the right one.\nDifferences of about 5 cents are hard to hear. That is why everything up to 5 cents is green in the **Tuner**.\nWhen you **play along**, the app is more generous: the diagram is green up to 10 cents, yellow up to 25 and red beyond that."
       },
       "folders": {
         "title": "Folders",

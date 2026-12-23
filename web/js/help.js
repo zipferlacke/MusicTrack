@@ -19,6 +19,8 @@ const TOPICS = {
     play:["play_circle", () => notes("green", "green", "yellow", "green", "red", "green", "green")],
     modes:["timer", () => `<div class="switch"><b>${icon("timer")}${escapeHtml(t("play.in_rhythm"))}</b><span>${icon("hourglass_top")}${escapeHtml(t("play.waits"))}</span><span>${icon("headphones")}${escapeHtml(t("play.listen"))}</span></div>`],
     section:["straighten", () => `<div class="strip"><i></i><u></u><u></u><b>1</b><b>2</b><b>3</b></div><div class="line">${chip("", "play.from")}<span class="file">5</span>${chip("", "play.to")}<span class="file">12</span></div>`],
+    tuner:["graphic_eq", () => `<div class="line">${["E", "A", "D", "G", "B", "E"].map(name => `<span class="file">${name}</span>`).join("")}</div>`],
+    cents:["speed", () => `<div class="line"><span class="file">A</span>${icon("arrow_forward")}<span class="code">100 Cent</span>${icon("arrow_forward")}<span class="file">B♭</span></div>`],
     folders:["folder", () => row("folder_open", t("home.folder")) + PIECES.slice(0, 2).map(title => `<div class="inside">${row("music_note", title, icon("more_vert"))}</div>`).join("")],
     concerts:["queue_music", () => PIECES.map((title, index) => row("drag_indicator", `${index+1}. ${title}`)).join("")],
     pen:["edit", () => `<div class="line">${["ink_pen", "ink_highlighter", "ink_eraser", "undo"].map(name => chip(name)).join("")}</div><div class="drawn">${notes()}<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M22 27 q8 -3 16 0 t16 0"/></svg></div>`],
