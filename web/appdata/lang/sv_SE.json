@@ -503,7 +503,7 @@
     "tuning": "Det här är tonhöjden som A4 (a′) är stämt till. Bedömningen och uppspelningen rättar sig efter den.\n440 Hz är vanligt, men många orkestrar stämmer till 442 eller 443 Hz.",
     "visible": "De här stämmorna visas i noterna.",
     "practise": "De här stämmorna bedöms. Välj ditt eget instrument här.",
-    "diagram_practise": "Visar en kurva för varje ton medan du spelar. Där ser du om du låg för högt eller för lågt. Är du långt ifrån visar en pil om du ska spela högre eller lägre.",
+    "diagram_practise": "Visar en kurva för varje ton medan du spelar. Där ser du om du låg för högt eller för lågt. Är du långt ifrån visar en pil om du ska spela högre eller lägre. Ovanför står tonen som klingar just nu.",
     "diagram_tap": "Trycker du på en not innan du spelar får du höra den, och ett diagram visar direkt om du ligger för högt, för lågt eller träffar precis. Bra för enstaka toner som är svåra.",
     "feedback": "I slutet ser du i noterna hur väl du träffade varje ton: grönt, gult eller rött.\nNär det är avstängt kommer du direkt tillbaka till noterna utan den här bedömningen.",
     "view": "Gäller för alla stycken.\n**Automatiskt:** Sidor på surfplatta och dator, en rad på mobilen.\n**Sidor att bläddra i:** Som på papper. När du spelar bläddrar appen av sig själv.\n**Löpande rad:** Noterna glider förbi på en enda lång rad.",

@@ -485,13 +485,12 @@ export class MusicEngine extends EventTarget{
         if(this.options.state == "review") this.closeReview();
         if(at !== null) this.#position = this.#clampPosition(at);
         this.#showLoadingAnimation(true);
-        this.musicData.activeNotes = [];
-        this.musicData.activeNotesMap = {};
+        // Das Live-Diagramm kann noch offen sein
+        this.#stopLive();
         this.musicData.activeRests = [];
         this.musicData.previewNotes = [];
         // Nach einer Pause beginnt der Takt von vorn, seine Noten bekommen dann neue Diagramme
         this.sheetData.htmlElm.noteDiagrams.innerHTML = "";
-        this.wrongNote.clear();
         this.#lastPitch = null;
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
@@ -876,6 +875,15 @@ export class MusicEngine extends EventTarget{
         }
     }
 
+    /** Beendet das Live-Diagramm und schaltet das Mikrofon aus */
+    #stopLive(){
+        clearInterval(this.sheetData.intervallAnalyse);
+        this.micAnalyser.stopListinig();
+        this.wrongNote.clear();
+        this.musicData.activeNotes = [];
+        this.musicData.activeNotesMap = {};
+    }
+
     async #noteTab(e){
         /**@type {HTMLElement} */
         const note = e.target.closest(".note")
@@ -912,17 +920,22 @@ export class MusicEngine extends EventTarget{
 
                 if(this.sheetData.options.showNoteDiagramOnTab){
                     const note = {id:midiValue.id, midi:midiValue.pitch, written, frequency:this.#midiToFrequency(midiValue.pitch), duration:midiValue.duration, score:[], centDeviations:[], maxCountDeviations:Math.floor(midiValue.duration/this.options.listinigQualityMs)}
-                    this.musicData.activeNotes.push(note);
-                    this.musicData.activeNotesMap[note.id] = note;
+                    this.#stopLive();
+                    this.musicData.activeNotes = [note];
+                    this.musicData.activeNotesMap = {[note.id]:note};
                     this.musicData.noteDiagramMap[note.id] = this.diagramHelper.createNoteDiagram({id:note.id, centVarianceAnalyse:this.options.centOptions.analyseRadius, centVarianceOk:this.options.centOptions.yellowRadius, centVarianceTop:this.options.centOptions.greenRadius})
                     this.sheetData.htmlElm.noteDiagrams.insertAdjacentElement("beforeend", this.musicData.noteDiagramMap[note.id]);
                     
-                    await this.micAnalyser.startListinig();
+                    // Bis das Mikrofon an ist, kann schon die nächste Note angetippt sein
+                    if(!await this.micAnalyser.startListinig()) return;
                     this.sheetData.intervallAnalyse = setInterval(
                         ()=>{this.#processActiveNotes()},
                         this.options.listinigQualityMs
                     );
-                    dialog(t("play.live_diagram"), ()=>{clearInterval(this.sheetData.intervallAnalyse); this.wrongNote.clear(); this.musicData.activeNotes = []; this.musicData.activeNotesMap = {}});        
+                    dialog(t("play.live_diagram"), ()=>{
+                        // Das Fenster meldet sich verspätet ab, dann gehört alles vielleicht schon der nächsten Note
+                        if(this.musicData.activeNotesMap[note.id] === note) this.#stopLive();
+                    });        
                 }
             }else if(this.options.state == "review"){
                 if(this.musicData.noteDiagramMap[midiValue.id])
@@ -973,7 +986,8 @@ export class MusicEngine extends EventTarget{
         this.micAnalyser.analyseMic(this.musicData.activeNotes);
         for (const noteObj of this.musicData.activeNotes){
             const {valid, score} = this.#validateNote(noteObj.id, false);
-            this.diagramHelper.updateNoteDiagram(score, noteObj.centDeviations, noteObj.maxCountDeviations, this.musicData.noteDiagramMap[noteObj.id], -Math.sign(noteObj.wrong ?? 0));
+            const played = noteObj.playing == null ? "" : this.wrongNote.nameOf(noteObj.id, noteObj.written, noteObj.playing);
+            this.diagramHelper.updateNoteDiagram(score, noteObj.centDeviations, noteObj.maxCountDeviations, this.musicData.noteDiagramMap[noteObj.id], -Math.sign(noteObj.wrong ?? 0), played);
             // Verschwindet erst, wenn der richtige oder ein anderer Ton kommt
             if(noteObj.wrong) this.wrongNote.show(noteObj.id, noteObj.written, noteObj.wrong);
             else if(noteObj.wrong === 0) this.wrongNote.clear();

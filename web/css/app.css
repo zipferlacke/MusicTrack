@@ -240,7 +240,24 @@
         }
     }
     .noteDiagram{
-        border-radius: var(--br-default);
+        display: grid;
+        justify-items: center;
+        gap: 0.25rem;
+        svg{
+            border-radius: var(--br-default);
+            max-width: 100%;
+        }
+        /* Über den Noten braucht der Name einen Grund. Ohne Ton bleibt der Platz frei, damit nichts springt. */
+        .played{
+            min-height: 1.5em;
+            padding-inline: 0.6em;
+            border-radius: var(--br-default);
+            background: var(--clr-neutral-200);
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            &:empty{visibility: hidden;}
+        }
         --noteDiagram_line: black;
         --noteDiagram_red:var(--clr-danger-400);
         --noteDiagram_yellow: var(--clr-warning-500);

@@ -2,9 +2,9 @@ import {t} from "./i18n.js";
 
 export class MusicDiagrams{
     /**
-     * Erstellt ein SVG-Diagramm für Noten
+     * Erstellt ein SVG-Diagramm für Noten, darüber steht der gespielte Ton
      * @param {{id:string, centVarianceAnalyse:number, centVarianceOk:number, centVarianceTop:number, width:number}} param0 
-     * @returns {SVGElement} 
+     * @returns {HTMLElement} 
      */
     createNoteDiagram({id, centVarianceAnalyse=75, centVarianceOk=12.5, centVarianceTop=7.5, width=500}){
         const height = centVarianceAnalyse*2;
@@ -12,7 +12,9 @@ export class MusicDiagrams{
         const parser = new DOMParser();
 
         const svgHTML = `
-        <svg class="noteDiagram" id="noteDiagram_${id}" viewBox="0 ${-variance} ${width} ${height}" width="${width}" height="200px" preserveAspectRatio="none">
+        <div class="noteDiagram" id="noteDiagram_${id}">
+        <output class="played"></output>
+        <svg viewBox="0 ${-variance} ${width} ${height}" width="${width}" height="200px" preserveAspectRatio="none">
             <rect x="0" y="${-variance}" width="${width}" height="${height}" fill="var(--noteDiagram_red)" />
             <rect x="0" y="-${centVarianceOk}" width="${width}" height="${centVarianceOk*2}" fill="var(--noteDiagram_yellow)" />
             <rect x="0" y="-${centVarianceTop}" width="${width}" height="${centVarianceTop*2}" fill="var(--noteDiagram_green)" />
@@ -23,7 +25,8 @@ export class MusicDiagrams{
                 <path d="M-46 9 V-1 H-53 L-41 -13 L-29 -1 H-36 V9 Z" />
                 <text x="-20" y="0" dominant-baseline="central" font-size="24" font-weight="600"></text>
             </g>
-        </svg>`;
+        </svg>
+        </div>`;
         return document.createRange().createContextualFragment(svgHTML).firstElementChild;
     }
     
@@ -32,11 +35,14 @@ export class MusicDiagrams{
      * @param {string} id 
      * @param {number[]} divergations 
      * @param {number} max 
-     * @param {SVGElement} svg 
+     * @param {HTMLElement} diagram 
      * @param {number} [direction] weit daneben: 1 = höher, -1 = tiefer spielen
+     * @param {string} [played] Name vom Ton, der gerade gespielt wird
      */
-    updateNoteDiagram(score, divergations, maxPoints, svg, direction=0){
+    updateNoteDiagram(score, divergations, maxPoints, diagram, direction=0, played=""){
+        const svg = diagram.querySelector("svg");
         this.#showDirection(svg, direction);
+        diagram.querySelector(".played").textContent = played;
         const stepWidth = parseInt(svg.getAttribute("width"))/maxPoints;
         const dataLayer = svg.querySelector(`#data_layer`);
         svg.querySelector(`#score_text`).textContent =  (score*100).toFixed(0) + "%";

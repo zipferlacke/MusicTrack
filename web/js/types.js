@@ -9,6 +9,7 @@
  * @property {number} midi - Midiwert der Note
  * @property {number} written - Midiwert, wie er in den Noten steht (ohne Transposition)
  * @property {number} [wrong] - so viele Halbtöne liegt der Ton daneben, der stattdessen klingt (0 = richtig)
+ * @property {number|null} [playing] - wie wrong, aber null, wenn gerade nichts klingt
  * @property {number} [ringing] - Abstand zum Ton davor in Halbtönen
  */
 

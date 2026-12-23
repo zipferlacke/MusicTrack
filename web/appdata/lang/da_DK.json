@@ -503,7 +503,7 @@
     "tuning": "Det er den tonehøjde, A4 (a′) er stemt til. Både bedømmelsen og afspilningen retter sig efter den.\n440 Hz er normalt, mange orkestre stemmer til 442 eller 443 Hz.",
     "visible": "Disse stemmer kan ses i noderne.",
     "practise": "Disse stemmer bliver bedømt. Vælg dit eget instrument her.",
-    "diagram_practise": "Viser en kurve for hver tone, mens du spiller. Her kan du se, om du lå for højt eller for lavt. Er du langt fra, viser en pil, om du skal spille højere eller lavere.",
+    "diagram_practise": "Viser en kurve for hver tone, mens du spiller. Her kan du se, om du lå for højt eller for lavt. Er du langt fra, viser en pil, om du skal spille højere eller lavere. Over kurven står den tone, der klinger lige nu.",
     "diagram_tap": "Hvis du trykker på en node, før du spiller, hører du den, og et diagram viser live, om du rammer den for højt, for lavt eller præcist. Godt til enkelte svære toner.",
     "feedback": "Til sidst kan du se i noderne, hvor præcist du har ramt hver tone: grøn, gul eller rød.\nNår det er slået fra, kommer du tilbage til noderne uden denne feedback.",
     "view": "Gælder for alle stykker.\n**Automatisk:** Sider på tablet og pc, én linje på mobilen.\n**Sider til at bladre i:** Som på papir. Der bladres af sig selv, mens du spiller.\n**Fortløbende linje:** Noderne glider forbi i én lang linje.",

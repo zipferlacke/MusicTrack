@@ -20,6 +20,8 @@ export class WrongNote{
     /** @type {SVGGElement|null} */
     #elm = null;
     #shown = "";
+    /** Wird bei jeder Messung gefragt, ändert sich aber selten */
+    #named = {key:"", name:""};
 
     /**
      * @param {string} id Note, die gespielt werden soll
@@ -69,8 +71,30 @@ export class WrongNote{
     }
 
     /**
+     * Name vom gespielten Ton, so wie er in den Noten steht: "F♯"
+     * @param {string} id Note, die gespielt werden soll
+     * @param {number} pitch ihr geschriebener Midi-Wert
+     * @param {number} semitones so viele Halbtöne liegt der gespielte Ton daneben
+     * @returns {string}
+     */
+    nameOf(id, pitch, semitones){
+        const key = `${id} ${semitones}`;
+        if(this.#named.key == key) return this.#named.name;
+        const note = document.querySelector(`.notes [id="${id}"]`);
+        const staff = note?.closest(".staff");
+        const wanted = NAMES.indexOf(note?.dataset.pname);
+        if(!staff || wanted < 0) return "";
+        const {name, alter} = semitones == 0
+            ? {name:NAMES[wanted], alter:mod(pitch - STEPS[NAMES[wanted]] + 6, 12) - 6}
+            : this.#spell(note, staff, wanted, pitch, semitones);
+        const written = name.toUpperCase() + (alter < 0 ? "♭" : "♯").repeat(Math.abs(alter));
+        this.#named = {key, name:written};
+        return written;
+    }
+
+    /**
      * Welche Note auf welcher Linie das ist
-     * @returns {{step:number, alter:number, sign:boolean}} step = Linien und Zwischenräume bis dorthin, alter = -1, 0 oder 1, sign = braucht ein Vorzeichen
+     * @returns {{name:string, step:number, alter:number, sign:boolean}} step = Linien und Zwischenräume bis dorthin, alter = -1, 0 oder 1, sign = braucht ein Vorzeichen
      */
     #spell(note, staff, wanted, pitch, semitones){
         const wantedAlter = mod(pitch - STEPS[NAMES[wanted]] + 6, 12) - 6;
@@ -90,7 +114,7 @@ export class WrongNote{
         // Quintenzirkel: fis, cis, gis … und b, es, as …
         const changed = key > 0 ? "fcgdaeb".slice(0, key) : "beadgcf".slice(0, -key);
         const inKey = changed.includes(NAMES[name]) ? Math.sign(key) : 0;
-        return {step, alter, sign:alter != inKey || (step == 0 && alter != wantedAlter)};
+        return {name:NAMES[name], step, alter, sign:alter != inKey || (step == 0 && alter != wantedAlter)};
     }
 
     /** Vorzeichen der Tonart, die an dieser Stelle gilt: 2 = zwei Kreuze, -1 = ein b */

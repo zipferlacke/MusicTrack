@@ -132,10 +132,14 @@ export class MicAnalyser {
         }
 
         for(const note of noteData){
+            // Bei tiefen Tönen nimmt das Mikrofon den Grundton kaum auf. Die Schwingung samt Obertönen verrät ihn trotzdem.
+            const heardCent = heard === null ? null : 1200*Math.log2(heard/note.frequency);
+            const isHeard = heardCent !== null && Math.abs(heardCent) <= this.options.centVarianceAnalyse;
+
             let maxAmplitude = -100;
             let maxCent = 0;
-            // Amplitude für Frequnz wird berechnet + die der Unsicherheit
-            for(let i = -this.options.centVarianceAnalyse; i<this.options.centVarianceAnalyse+1; i+=this.options.centStepAnalyse){
+            // Amplitude für Frequnz wird berechnet + die der Unsicherheit. Aufwendig, deshalb nur, wenn der Ton nicht schon erkannt ist
+            for(let i = -this.options.centVarianceAnalyse; !isHeard && i<this.options.centVarianceAnalyse+1; i+=this.options.centStepAnalyse){
                 const frequency = note.frequency * Math.pow(2, i/1200);
                 let amplitude = this.#goertzel_padded(micRawData, this.audioCTX.sampleRate, frequency, this.audioCTX.sampleRate);
                 if (amplitude < 1e-10) {
@@ -149,10 +153,10 @@ export class MicAnalyser {
                 }
             }
             // Bewertung ob frequnz getroffen wurde wird erstellt
-            if(maxAmplitude > threshold){
-                const centDeviation = Math.abs(maxCent);
-                note.centDeviations.push(maxCent);   
-                note.score.push(1 - centDeviation/this.options.centVarianceAnalyse);
+            if(isHeard || maxAmplitude > threshold){
+                const cent = isHeard ? heardCent : maxCent;
+                note.centDeviations.push(cent);
+                note.score.push(1 - Math.abs(cent)/this.options.centVarianceAnalyse);
             }else{
                 note.centDeviations.push(null);
                 note.score.push(0);
@@ -206,6 +210,7 @@ export class MicAnalyser {
     /**
      * Klingt ein ganz anderer Ton, merkt sich die Note, wie viele Halbtöne er daneben liegt: note.wrong,
      * 0 = der richtige Ton klingt. Verklingt der Ton, bleibt das letzte Ergebnis stehen.
+     * note.playing ist dasselbe, aber null, sobald nichts mehr klingt.
      * Damit nichts flackert, muss es ein paar Messungen lang gleich bleiben.
      * @param {object} note
      * @param {number|null} heard Frequenz, die gerade klingt
@@ -213,12 +218,12 @@ export class MicAnalyser {
      * @param {Float32Array} samples
      */
     #setWrongNote(note, heard, hit, samples){
-        let wrong = hit === null ? null : 0;
-        if(heard !== null){
-            const cents = 1200*Math.log2(heard/note.frequency);
+        const cents = heard === null ? null : 1200*Math.log2(heard/note.frequency);
+        let wrong = hit !== null || (cents !== null && Math.abs(cents) <= this.options.centVarianceAnalyse) ? 0 : null;
+        if(cents !== null){
             const level = 20*Math.log10(this.#goertzel_padded(samples, this.audioCTX.sampleRate, heard, this.audioCTX.sampleRate) + 1e-12);
             // Ein sehr leiser Treffer neben einem lauten anderen Ton ist nur dessen Rand
-            if(Math.abs(cents) > this.options.centVarianceAnalyse*1.2 && (hit === null || hit < level - 26)) {
+            if(Math.abs(cents) > this.options.centVarianceAnalyse && (hit === null || hit < level - 26)) {
                 // Genau zwischen zwei Halbtönen nicht hin und her springen
                 wrong = Math.abs(cents/100 - note.nextWrong) < 0.75 && note.nextWrong ? note.nextWrong : Math.round(cents/100);
             }
@@ -227,7 +232,9 @@ export class MicAnalyser {
         note.nextWrong = wrong;
         // Der Ton davor darf nachklingen, ohne gleich als falsch zu gelten
         const needed = wrong !== null && wrong === note.ringing ? 16 : 4;
-        if(wrong !== null && note.wrongCount >= needed) note.wrong = wrong;
+        if(wrong !== null && note.wrongCount >= needed) note.wrong = note.playing = wrong;
+        // Kurze Aussetzer beim Ausklingen nicht gleich als Stille werten
+        if(wrong === null && note.wrongCount >= 12) note.playing = null;
     }
 
     /**
@@ -271,7 +278,26 @@ export class MicAnalyser {
         }
         const highest = Math.max(0, ...peaks.map(({value}) => value));
         if(highest < 0.85) return null;
-        return rate/peaks.find(({value}) => value >= highest*0.93).lag;
+        const peak = peaks.find(({value}) => value >= highest*0.93);
+        const double = peaks.find(({lag}) => Math.abs(lag/peak.lag/2 - 1) < 0.02);
+        if(double && double.value > peak.value && this.#isOctaveBelow(samples, peak.lag*(isLow ? 2 : 1))) return rate/double.lag;
+        return rate/peak.lag;
+    }
+
+    /**
+     * Ist der erste Oberton viel lauter als der Grundton (oft bei Gitarren), sieht der Ton eine Oktave zu hoch aus.
+     * Klingt etwas bei der halben oder anderthalbfachen Frequenz, gehört es zum Ton eine Oktave tiefer.
+     * @param {Float32Array} samples
+     * @param {number} period Abstand der Schwingungen in Samples
+     * @returns {boolean}
+     */
+    #isOctaveBelow(samples, period){
+        const windowed = samples.slice();
+        this.#applyHanningWindow(windowed);
+        const rate = this.audioCTX.sampleRate;
+        const level = (factor) => this.#goertzel_padded(windowed, rate, factor*rate/period, rate);
+        // 0.06 = 24 dB leiser
+        return Math.max(level(0.5), level(1.5)) > 0.06*Math.max(level(1), level(2));
     }
 
     /**

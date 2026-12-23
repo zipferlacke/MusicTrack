@@ -515,7 +515,7 @@
     "tuning": "Do tej wysokości nastrojony jest dźwięk A4 (a¹). Według niej działają ocena i odtwarzanie utworu.\nZwykle jest to 440 Hz, wiele orkiestr stroi do 442 lub 443 Hz.",
     "visible": "Te partie widać w nutach.",
     "practise": "Te partie są oceniane. Wybierz tu swój instrument.",
-    "diagram_practise": "Podczas gry pokazuje wykres przy każdym dźwięku. Widać na nim, czy dźwięk był za wysoki, czy za niski. Gdy dźwięk jest daleko, strzałka pokazuje, czy zagrać wyżej, czy niżej.",
+    "diagram_practise": "Podczas gry pokazuje wykres przy każdym dźwięku. Widać na nim, czy dźwięk był za wysoki, czy za niski. Gdy dźwięk jest daleko, strzałka pokazuje, czy zagrać wyżej, czy niżej. Nad wykresem widać nazwę dźwięku, który właśnie brzmi.",
     "diagram_tap": "Dotknij nuty przed rozpoczęciem gry, a usłyszysz jej dźwięk. Wykres pokaże na żywo, czy grasz go za wysoko, za nisko, czy czysto. Dobre do pojedynczych trudnych dźwięków.",
     "feedback": "Na koniec widać w nutach, jak dokładnie udało się trafić w każdy dźwięk: na zielono, żółto lub czerwono.\nPo wyłączeniu wracasz do nut bez tej oceny.",
     "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** strony na tablecie i komputerze, jedna linia na telefonie.\n**Strony do przewracania:** jak na papierze. Podczas gry strony przewracają się same.\n**Jedna ciągła linia:** nuty przesuwają się w jednej długiej linii.",
