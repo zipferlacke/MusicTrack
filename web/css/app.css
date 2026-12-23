@@ -115,6 +115,9 @@
                 }
                 /* Von vorn gibt es nur beim Spielen, sonst reicht der Zeiger im Balken */
                 body:not([data-playing]) & #sheet_restart{display: none;}
+                #sheet_scroll[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
+                /* In der einfachen Ansicht (Handy) scrollt ohnehin alles untereinander */
+                body[data-view="line"] & #sheet_scroll{display: none;}
                 .zoom{
                     gap: 2px;
                     .button{

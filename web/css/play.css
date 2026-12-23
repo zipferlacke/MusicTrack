@@ -462,7 +462,7 @@
                 background-color: var(--clr-neutral-100);
                 box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
             }
-            .mode-switch, .info, label, #sheet_settings, #sheet_edit {
+            .mode-switch, .info, label, #sheet_scroll, #sheet_settings, #sheet_edit {
                 display: none;
             }
         }
@@ -577,7 +577,7 @@
         .app_content[data-state="edit"] .notes {
             padding-top: 1.5rem;
         }
-        .app_content[data-state="review"] .notes>svg {
+        .notes[data-scroll]>svg {
             margin-bottom: 0;
         }
         &[data-playing] .notes {
@@ -632,6 +632,11 @@
             font-size: 420px;
             font-style: normal;
             font-weight: 700;
+        }
+        .measure_number {
+            font-size: 320px;
+            font-weight: 700;
+            fill: var(--clr-neutral-700);
         }
         .page_mark {
             font-size: 320px;

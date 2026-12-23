@@ -19,6 +19,7 @@ const FOLDER = "Proben";
  * Lokale Noten, gefunden über ihre Prüfsumme
  */
 class SheetStore{
+    #saving = Promise.resolve();
     #db;
 
     constructor(db_helper){
@@ -53,7 +54,14 @@ class SheetStore{
         return sheet ? (await this.#db.getSheetBuffer(sheet.id)).sheetBuffer : null;
     }
 
-    async save(hash, data){
+    /** Nacheinander: Kommen zwei Stücke gleichzeitig an, entstünde der Ordner sonst doppelt */
+    save(hash, data){
+        const saved = this.#saving.then(() => this.#saveNow(hash, data));
+        this.#saving = saved.catch(() => {});
+        return saved;
+    }
+
+    async #saveNow(hash, data){
         const metaData = new FileHelper().extendMetaDataMEI(data);
         const folder = (await this.#db.getFolders()).find(({name, parentId}) => name === FOLDER && parentId === null);
         const folderId = folder?.id ?? await this.#db.saveFolder({name:FOLDER, parentId:null});

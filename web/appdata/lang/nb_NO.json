@@ -160,6 +160,7 @@
     "zoom_out": "Mindre noter",
     "zoom_in": "Større noter",
     "zoom_reset": "Normal størrelse",
+    "scroll": "Rull sidene loddrett",
     "bpm": "BPM",
     "sound_toggle": "Slå avspilling av eller på",
     "edit": "Notater",
@@ -485,7 +486,7 @@
       "play": {
         "title": "Spill av og spill med",
         "short": "Velg instrument, la appen lytte, samle poeng",
-        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene.\nBla ved å sveipe til venstre eller høyre, også uten å starte stykket. Rammen i feltet nederst viser hvilken del du ser."
+        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene.\nBla ved å sveipe til venstre eller høyre, også uten å starte stykket. Rammen i feltet nederst viser hvilken del du ser. Vil du heller rulle gjennom alt ovenfra og ned? Bruk knappen med de to pilene øverst."
       },
       "modes": {
         "title": "De tre øvemåtene",

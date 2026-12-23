@@ -160,6 +160,7 @@
     "zoom_out": "Mindre noter",
     "zoom_in": "Större noter",
     "zoom_reset": "Normal storlek",
+    "scroll": "Rulla sidorna lodrätt",
     "bpm": "BPM",
     "sound_toggle": "Slå på eller av uppspelning",
     "edit": "Anteckna",
@@ -485,7 +486,7 @@
       "play": {
         "title": "Spela upp och spela med",
         "short": "Välj instrument, låt appen lyssna, samla poäng",
-        "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek.\nBläddra genom att svepa åt vänster eller höger, även utan att starta stycket. Ramen i fältet längst ner visar vilken del du ser."
+        "steps": "Öppna ett stycke. Tryck på **kugghjulet** och välj ditt instrument under **Öva**.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek.\nBläddra genom att svepa åt vänster eller höger, även utan att starta stycket. Ramen i fältet längst ner visar vilken del du ser. Vill du hellre rulla genom allt uppifrån och ner? Använd knappen med de två pilarna högst upp."
       },
       "modes": {
         "title": "De tre sätten att öva",

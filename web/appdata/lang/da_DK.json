@@ -160,6 +160,7 @@
     "zoom_out": "Mindre noder",
     "zoom_in": "Større noder",
     "zoom_reset": "Normal størrelse",
+    "scroll": "Rul siderne lodret",
     "bpm": "BPM",
     "sound_toggle": "Afspilning til eller fra",
     "edit": "Notater",
@@ -485,7 +486,7 @@
       "play": {
         "title": "Afspil og spil med",
         "short": "Vælg instrument, lad appen lytte, og saml point",
-        "steps": "Åbn et stykke. Tryk på **tandhjulet**, og vælg dit instrument under **Øv**.\nTryk på **Afspil**, og giv adgang til mikrofonen den første gang.\nSpil med. Hver node får farve: **grøn** er ramt, **gul** er næsten, **rød** er ved siden af.\nTil sidst ser du dine point fra 0 til 100. Hovedtelefoner hjælper, når appen spiller for dig.\nTryk hurtigt to gange et vilkårligt sted på skærmen for at vise eller skjule linjerne. Det virker også, mens du spiller. Der finder du så lyd, **Forfra** og nodernes størrelse.\nBladr ved at stryge til venstre eller højre, også uden at starte stykket. Rammen i bjælken nederst viser, hvilken del du ser."
+        "steps": "Åbn et stykke. Tryk på **tandhjulet**, og vælg dit instrument under **Øv**.\nTryk på **Afspil**, og giv adgang til mikrofonen den første gang.\nSpil med. Hver node får farve: **grøn** er ramt, **gul** er næsten, **rød** er ved siden af.\nTil sidst ser du dine point fra 0 til 100. Hovedtelefoner hjælper, når appen spiller for dig.\nTryk hurtigt to gange et vilkårligt sted på skærmen for at vise eller skjule linjerne. Det virker også, mens du spiller. Der finder du så lyd, **Forfra** og nodernes størrelse.\nBladr ved at stryge til venstre eller højre, også uden at starte stykket. Rammen i bjælken nederst viser, hvilken del du ser. Vil du hellere rulle gennem det hele oppefra og ned? Brug knappen med de to pile foroven."
       },
       "modes": {
         "title": "De tre øvemåder",

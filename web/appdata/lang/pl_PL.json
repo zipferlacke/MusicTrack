@@ -164,6 +164,7 @@
     "zoom_out": "Mniejsze nuty",
     "zoom_in": "Większe nuty",
     "zoom_reset": "Normalna wielkość",
+    "scroll": "Przewijaj strony w pionie",
     "bpm": "BPM",
     "sound_toggle": "Włącz lub wyłącz dźwięk utworu",
     "edit": "Notatki",
@@ -495,7 +496,7 @@
       "play": {
         "title": "Odtwarzanie i granie",
         "short": "Wybierz instrument, graj i zbieraj punkty",
-        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać."
+        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać. Wolisz przewijać wszystko z góry na dół? Użyj u góry przycisku z dwiema strzałkami."
       },
       "modes": {
         "title": "Trzy sposoby ćwiczenia",

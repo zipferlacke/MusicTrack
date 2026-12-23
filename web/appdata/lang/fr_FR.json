@@ -160,6 +160,7 @@
     "zoom_out": "Plus petit",
     "zoom_in": "Plus grand",
     "zoom_reset": "Taille normale",
+    "scroll": "Faire défiler les pages à la verticale",
     "bpm": "BPM",
     "sound_toggle": "Activer ou couper le son du morceau",
     "edit": "Annotations",
@@ -485,7 +486,7 @@
       "play": {
         "title": "Lancer la lecture et jouer",
         "short": "Choisir l’instrument, jouer et marquer des points",
-        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée."
+        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée. Tu préfères tout faire défiler de haut en bas ? Utilise en haut le bouton avec les deux flèches."
       },
       "modes": {
         "title": "Les trois façons de travailler",
