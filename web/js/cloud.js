@@ -100,6 +100,21 @@ export function parseListing(xml, base){
     }));
 }
 
+/**
+ * Gegenstück zu createCloud: füllt das Formular zum Bearbeiten. Das Passwort bleibt draußen
+ * @param {Cloud} cloud
+ */
+export function cloudInput({name, type, base, user}){
+    if(type == "share") return {type, name, link:base.replace(/\/public\.php\/webdav\/$/, `/s/${user}`)};
+    const folder = (from) => base.slice(from).split("/").filter(Boolean).map(decodeURIComponent).join("/");
+    if(type == "hidrive") return {type, name, user, path:folder(new URL(base).origin.length)};
+    const root = `/remote.php/dav/files/${encodeURIComponent(user)}/`;
+    const at = type == "nextcloud" ? base.indexOf(root) : -1;
+    if(at < 0) return {type, name, user, server:base};
+    const path = folder(at + root.length);
+    return {type, name, user, server:base.slice(0, at), path};
+}
+
 const listFolder = async (cloud, url) => parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), url);
 
 /**

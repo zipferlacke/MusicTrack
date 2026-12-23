@@ -31,7 +31,8 @@
     "search": "Søg",
     "settings": "Indstillinger",
     "to_overview": "Til oversigten",
-    "unknown": "Ukendt"
+    "unknown": "Ukendt",
+    "edit": "Rediger {name}"
   },
   "home": {
     "together": "Fælles prøve",
@@ -285,7 +286,9 @@
     "show_password": "Vis adgangskode",
     "skipped": "Disse mapper svarer ikke lige nu og mangler på listen: {folders}",
     "searching_count": "Gennemsøger clouden … mapper: {folders}, noder: {files}",
-    "limited": "Din cloud har rigtig mange mapper, så ikke alle blev gennemsøgt. Angiv helst mappen med dine noder, når du opretter forbindelse."
+    "limited": "Din cloud har rigtig mange mapper, så ikke alle blev gennemsøgt. Angiv helst mappen med dine noder, når du opretter forbindelse.",
+    "edit_title": "Rediger cloud",
+    "password_keep": "uændret"
   },
   "jam": {
     "title": "Fælles prøve",

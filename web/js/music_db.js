@@ -484,6 +484,28 @@ export class MusicDB {
     }
 
     /**
+     * Ändert einen Zugang. Zeigt er danach auf einen anderen Ordner, werden die Pfade der schon geholten
+     * Stücke angepasst, sonst gälten sie alle wieder als neu
+     * @param {import("./cloud.js").Cloud} cloud
+     * @param {string} oldBase
+     */
+    async updateCloud(cloud, oldBase) {
+        const db = await this.dbPromise;
+        const folder = (base) => decodeURIComponent(new URL(base).pathname);
+        const [from, to] = [folder(oldBase), folder(cloud.base)];
+        const tx = db.transaction(['clouds', 'sheetMetaData'], 'readwrite');
+        tx.objectStore('clouds').put(cloud);
+        if (from !== to) {
+            const store = tx.objectStore('sheetMetaData');
+            for (const sheet of await store.getAll()) {
+                if (sheet.source?.cloudId !== cloud.id || !(from + sheet.source.path).startsWith(to)) continue;
+                await store.put({...sheet, source:{...sheet.source, path:(from + sheet.source.path).slice(to.length)}});
+            }
+        }
+        await tx.done;
+    }
+
+    /**
      * Entfernt einen Zugang. Bereits geholte Stücke bleiben.
      * @param {number} cloudId
      */

@@ -33,7 +33,8 @@
     "search": "Szukaj",
     "settings": "Ustawienia",
     "to_overview": "Do przeglądu",
-    "unknown": "Nieznane"
+    "unknown": "Nieznane",
+    "edit": "Edytuj {name}"
   },
   "home": {
     "together": "Wspólna próba",
@@ -291,7 +292,9 @@
     "show_password": "Pokaż hasło",
     "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}",
     "searching_count": "Przeszukiwanie chmury … foldery: {folders}, nuty: {files}",
-    "limited": "Twoja chmura ma bardzo dużo folderów i nie wszystkie zostały przeszukane. Najlepiej podaj przy łączeniu folder ze swoimi nutami."
+    "limited": "Twoja chmura ma bardzo dużo folderów i nie wszystkie zostały przeszukane. Najlepiej podaj przy łączeniu folder ze swoimi nutami.",
+    "edit_title": "Edytuj chmurę",
+    "password_keep": "bez zmian"
   },
   "jam": {
     "title": "Wspólna próba",

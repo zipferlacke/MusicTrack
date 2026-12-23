@@ -3,7 +3,7 @@ import {busy} from "./busy.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
-import {CLOUD_TYPES, checkCloud, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
+import {CLOUD_TYPES, checkCloud, cloudInput, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
 import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
 import {escapeHtml} from "./utils.js";
@@ -36,6 +36,7 @@ export async function openClouds(db_helper){
         return cloud ? await fetchFrom(db_helper, cloud) : false;
     }
     let chosen = null;
+    let edit = null;
     const result = await userDialog({
         title:t("cloud.title"),
         content:`
@@ -45,6 +46,7 @@ export async function openClouds(db_helper){
                         <input type="radio" name="cloud" value="${id}" ${index == 0 ? "checked" : ""}>
                         <span class="msr">cloud</span>
                         <span>${escapeHtml(name)}<small>${CLOUD_TYPES[type]?.label ?? ""}</small></span>
+                        <button type="button" class="button" data-shape="round" data-edit="${id}" aria-label="${escapeHtml(t("common.edit", {name}))}"><span class="msr">edit</span></button>
                         <button type="button" class="button" data-shape="round" data-remove="${id}" aria-label="${escapeHtml(t("common.remove", {name}))}"><span class="msr">delete</span></button>
                     </label>`).join("")}
                 <label class="cloud-entry">
@@ -55,7 +57,15 @@ export async function openClouds(db_helper){
             </div>`,
         confirmText:t("common.next"),
         onInsert:(id) => {
-            document.getElementById(id).addEventListener("click", async (e) => {
+            const dialog = document.getElementById(id);
+            dialog.addEventListener("click", async (e) => {
+                const pencil = e.target.closest("[data-edit]");
+                if(pencil){
+                    e.preventDefault();
+                    edit = clouds.find(({id}) => id === Number(pencil.dataset.edit));
+                    dialog.querySelector(".dialog_close").click();
+                    return;
+                }
                 const button = e.target.closest("[data-remove]");
                 if(!button) return;
                 e.preventDefault();
@@ -64,6 +74,10 @@ export async function openClouds(db_helper){
             });
         }
     });
+    if(edit){
+        await askCloud(db_helper, cloudInput(edit), "", edit);
+        return await openClouds(db_helper);
+    }
     if(!result.submit) return false;
     if(result.data.cloud === "new") chosen = await askCloud(db_helper);
     else chosen = (await db_helper.getClouds()).find(({id}) => id === Number(result.data.cloud));
@@ -101,16 +115,19 @@ async function askPassword(db_helper, cloud, error=""){
 }
 
 /**
- * Fragt nach einem neuen Zugang und prüft ihn gleich
+ * Fragt nach einem Zugang und prüft ihn gleich
+ * @param {object} previous was schon im Formular steht
+ * @param {import("./cloud.js").Cloud} [edit] dieser Zugang wird geändert statt ein neuer angelegt
  */
-async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
+async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=null){
+    const keep = edit?.password ? `placeholder="${t("cloud.password_keep")}"` : "";
     let input = {};
     const field = (name, label, attributes="", info="") => {
         const all = `id="cloud_${name}" name="${name}" value="${escapeHtml(previous[name])}" autocomplete="off" autocapitalize="off" spellcheck="false" ${attributes}`;
         return `<label data-field="${name}" for="cloud_${name}"><span>${label} ${info && infoButton(info)}</span> ${/password/i.test(name) ? passwordInput(all) : `<input ${all}>`}</label>`;
     };
     const result = await userDialog({
-        title:t("cloud.connect_title"),
+        title:edit ? t("cloud.edit_title") : t("cloud.connect_title"),
         content:`
             <div class="cloud-form">
                 ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
@@ -118,13 +135,13 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
                 ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`, "cloud_server")}
                 ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://${t("cloud.address_example")}/s/…"`)}
                 ${field("user", t("cloud.user"), `type="text"`)}
-                ${field("password", t("cloud.password"), "", "cloud_password")}
-                ${field("sharePassword", t("cloud.share_password"))}
+                ${field("password", t("cloud.password"), keep, "cloud_password")}
+                ${field("sharePassword", t("cloud.share_password"), keep)}
                 ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`, "cloud_path")}
                 ${field("name", t("cloud.display_name"), `type="text" maxlength="60"`)}
                 <p>${t("cloud.privacy")}${isNative ? "" : ` ${t("cloud.privacy_web")}`}</p>
             </div>`,
-        confirmText:t("cloud.connect"),
+        confirmText:t(edit ? "common.save" : "cloud.connect"),
         onInsert:(id) => {
             const dialog = document.getElementById(id);
             const select = dialog.querySelector("select");
@@ -142,11 +159,18 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error=""){
 
     try{
         const cloud = createCloud(input);
+        // Leer gelassen heißt: Passwort behalten
+        if(edit && !cloud.password && cloud.type == edit.type) cloud.password = edit.password;
         await busy(t("cloud.checking"), () => checkCloud(cloud));
-        cloud.id = await db_helper.saveCloud(cloud);
+        if(edit){
+            cloud.id = edit.id;
+            await db_helper.updateCloud(cloud, edit.base);
+        }else{
+            cloud.id = await db_helper.saveCloud(cloud);
+        }
         return cloud;
     }catch(problem){
-        return await askCloud(db_helper, input, problem.message);
+        return await askCloud(db_helper, input, problem.message, edit);
     }
 }
 

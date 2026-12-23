@@ -31,7 +31,8 @@
     "search": "Suchen",
     "settings": "Einstellungen",
     "to_overview": "Zur Übersicht",
-    "unknown": "Unbekannt"
+    "unknown": "Unbekannt",
+    "edit": "{name} bearbeiten"
   },
   "home": {
     "together": "Gemeinsame Probe",
@@ -285,7 +286,9 @@
     "show_password": "Passwort anzeigen",
     "skipped": "Diese Ordner antworten gerade nicht und fehlen in der Liste: {folders}",
     "searching_count": "Cloud wird durchsucht … Ordner: {folders}, Noten: {files}",
-    "limited": "Deine Cloud hat sehr viele Ordner, es wurden nicht alle durchsucht. Gib beim Verbinden am besten den Ordner mit deinen Noten an."
+    "limited": "Deine Cloud hat sehr viele Ordner, es wurden nicht alle durchsucht. Gib beim Verbinden am besten den Ordner mit deinen Noten an.",
+    "edit_title": "Cloud bearbeiten",
+    "password_keep": "unverändert"
   },
   "jam": {
     "title": "Gemeinsame Probe",

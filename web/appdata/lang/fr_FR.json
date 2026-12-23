@@ -31,7 +31,8 @@
     "search": "Rechercher",
     "settings": "Réglages",
     "to_overview": "Vue d’ensemble",
-    "unknown": "Inconnu"
+    "unknown": "Inconnu",
+    "edit": "Modifier {name}"
   },
   "home": {
     "together": "Répéter ensemble",
@@ -285,7 +286,9 @@
     "show_password": "Afficher le mot de passe",
     "skipped": "Ces dossiers ne répondent pas pour le moment et manquent dans la liste : {folders}",
     "searching_count": "Recherche dans le cloud … dossiers : {folders}, partitions : {files}",
-    "limited": "Ton cloud contient beaucoup de dossiers, ils n’ont pas tous été parcourus. Indique de préférence le dossier de tes partitions lors de la connexion."
+    "limited": "Ton cloud contient beaucoup de dossiers, ils n’ont pas tous été parcourus. Indique de préférence le dossier de tes partitions lors de la connexion.",
+    "edit_title": "Modifier le cloud",
+    "password_keep": "inchangé"
   },
   "jam": {
     "title": "Répéter ensemble",
