@@ -45,6 +45,27 @@ async function pieceLength(mei){
     return Math.round(verovio.renderToTimemap().at(-1)?.tstamp ?? 0);
 }
 
+/**
+ * Noten nur ansehen, ohne sie zu speichern
+ * @param {string} mei
+ * @returns {Promise<{pages:number, svg:(page:number)=>string}>}
+ */
+export async function previewPages(mei){
+    const verovio = await loadToolkit();
+    const options = {pageWidth:2100, pageHeight:2970, scale:40, header:"auto", footer:"none", svgViewBox:true, breaks:"auto"};
+    const load = () => {
+        verovio.setOptions(options);
+        if(!verovio.loadData(mei)) throw new Error("nicht lesbar");
+    };
+    load();
+    const pages = verovio.getPageCount();
+    // Dazwischen kann jemand anderes das Werkzeug benutzt haben, deshalb jedes Mal neu laden
+    return {pages, svg:(page) => {
+        load();
+        return verovio.renderToSVG(page);
+    }};
+}
+
 /** Der Abgleich mit der Cloud trägt nur die Kennung ein, das geht viel schneller */
 export const hasLength = ({piece}) => piece?.version === VERSION && piece.length !== undefined;
 

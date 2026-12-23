@@ -15,7 +15,6 @@
     "error_text": "Ett fel har uppstått:",
     "move": "Flytta",
     "name": "Namn",
-    "next": "Nästa",
     "no_data": "Inga data …",
     "nothing_found": "Inga träffar.",
     "nothing_selected": "Inget valt …",
@@ -32,7 +31,9 @@
     "settings": "Inställningar",
     "to_overview": "Till översikten",
     "unknown": "Okänt",
-    "edit": "Redigera {name}"
+    "discard_title": "Kasta det du har skrivit?",
+    "discard_text": "Du har redan skrivit något.",
+    "discard": "Kasta"
   },
   "home": {
     "together": "Gemensamt rep",
@@ -260,8 +261,6 @@
   },
   "cloud": {
     "password_again": "Lösenordet för den här anslutningen saknas.",
-    "title": "Noter från molnet",
-    "new": "Anslut nytt moln",
     "connect_title": "Anslut moln",
     "connect": "Anslut",
     "provider": "Leverantör",
@@ -282,37 +281,22 @@
     "privacy": "Inloggningen sparas på den här enheten.",
     "privacy_web": "I webbversionen går förfrågningar via MusicTrack-servern, som inte sparar något av det.",
     "checking": "Kontrollerar anslutningen …",
-    "searching": "Söker igenom molnet …",
-    "no_sheets": "Det finns inga noter i den här mappen (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "ny",
     "state_changed": "ny version",
     "state_known": "finns redan",
-    "select_all": "Markera alla",
-    "fetch": "Hämta",
-    "fetching": "Hämtar noter … {x} av {total}",
-    "fetched": {
-      "one": "{n} stycke hämtat.",
-      "other": "{n} stycken hämtade."
-    },
-    "not_fetched": "Inte hämtade: {names}",
     "needs_https": "Adressen måste börja med https.",
     "no_share_link": "Det här är ingen delningslänk från Nextcloud (…/s/…).",
     "bad_answer": "Oväntat svar från molnet.",
     "show_password": "Visa lösenord",
     "skipped": "De här mapparna svarar inte just nu och saknas i listan: {folders}",
-    "searching_count": "Söker igenom hela molnet … mappar: {folders}, noter: {files}",
     "limited": "Ditt moln har väldigt många mappar, så alla söktes inte igenom. Ange helst mappen med dina noter när du ansluter.",
     "edit_title": "Redigera moln",
     "password_keep": "oförändrat",
-    "searching_folder": "Söker igenom ”{folder}” … undermappar: {folders}, noter: {files}",
     "loading": "Laddar …",
     "empty_folder": "Här finns inga mappar och inga noter.",
     "pick_sync": "Vilken mapp ska synkroniseras?",
     "pick_read": "Vilken mapp?",
     "pick": "Den här mappen",
-    "fetch_count": "Hämta ({n})",
     "is_synced": "synkroniseras",
-    "search_below": "Sök även i undermappar",
     "read_only": "Endast läsa",
     "sync_started": "”{name}” synkroniseras nu. Det sker i bakgrunden.",
     "mode": "Vad ska molnet användas till?",
@@ -320,7 +304,23 @@
     "mode_read": "Endast läsa",
     "mode_sync_text": "Samma sak på alla dina enheter. MusicTrack läser och skriver i en mapp. Tar du bort ett stycke tas det bort även där, för gott efter {n} dagar.",
     "mode_read_text": "Hämta enstaka noter. Inget ändras någonsin i molnet.",
-    "choose_folder": "Välj mapp"
+    "choose_folder": "Välj mapp",
+    "no_subfolders": "Det finns inga fler mappar här.",
+    "target": "I vilken mapp?",
+    "target_like": "Som i molnet: {name}",
+    "download": "Ladda ner",
+    "get_update": "Hämta ny version",
+    "fetch_new": "Ladda ner alla nya ({n})",
+    "preview": "Förhandsvisning",
+    "new_count": "{n} nya",
+    "reading": "Läser fortfarande mappar, {n} stycken hittills …",
+    "search_failed": "Molnet kunde inte genomsökas.",
+    "search": "Sök efter ett stycke i det här molnet",
+    "list_title": "Moln",
+    "edit": "Redigera",
+    "remove": "Ta bort",
+    "remove_title": "Ta bort molnet?",
+    "remove_text": "”{name}” tas bort från appen. Dina noter finns kvar här och i molnet."
   },
   "jam": {
     "title": "Gemensamt rep",
@@ -554,7 +554,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flera stycken i fast ordning",
-        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nI en konsert är **Uppträdande** förvalt: utan mikrofon och poäng, och efter varje stycke ligger nästa redo. Vill du öva väljer du **I rytmen** högst upp.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning.\nI ett synkroniserat moln ligger varje konsert som en fil i **Konzerte-mtrack**, och filnamnet är konsertens namn. Du kan också skriva en sådan fil (**Namn.mtrack**) själv: en rad per stycke med ett nummer och titeln eller filen, till exempel **1. Marsch.mxl**. MusicTrack lägger till resten."
+        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nI en konsert är **Uppträdande** förvalt: utan mikrofon och poäng, och efter varje stycke ligger nästa redo. Vill du öva väljer du **I rytmen** högst upp.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Konsert** → **Importera konsert** vid konserterna och får allt i rätt ordning.\nI ett synkroniserat moln ligger varje konsert som en fil i **Konzerte-mtrack**, och filnamnet är konsertens namn. Du kan också skriva en sådan fil (**Namn.mtrack**) själv: en rad per stycke med ett nummer och titeln eller filen, till exempel **1. Marsch.mxl**. MusicTrack lägger till resten."
       },
       "pen": {
         "title": "Anteckningar med pennan",
@@ -569,7 +569,7 @@
       "cloud": {
         "title": "Noter från molnet",
         "short": "Hämta från Nextcloud och andra moln, eller synkronisera",
-        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Klicka dig igenom mapparna, välj stycken och tryck på **Hämta**. Inget ändras i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Dem hämtar du på den andra enheten med **Koppla enhet** och en QR-kod."
+        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Sök efter ett namn eller klicka dig igenom mapparna. Stycken med bock har du redan, nya är markerade. Tryck på namnet för en förhandsvisning eller på pilen för att ladda ner och välj sedan mapp. Inget ändras i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Dem hämtar du på den andra enheten med **Koppla enhet** och en QR-kod."
       }
     }
   },
@@ -590,7 +590,6 @@
   },
   "pair": {
     "title": "Koppla enhet",
-    "short": "Hämta eller lämna vidare inloggningar med QR-kod",
     "from_other": "Hämta från en annan enhet",
     "show_text": "Skanna koden med MusicTrack på den andra enheten. Den gäller i 2 minuter.",
     "scan_instead": "Skanna i stället",

@@ -4,7 +4,7 @@ import {t} from "./i18n.js";
 import {isMusicFile, readFile} from "./import_files.js";
 import {SHARED_GROUPS} from "./music_db.js";
 import {completeIds, completePieces, pieceId} from "./piece.js";
-import {isEmpty, mergeShared, readIds, summarize, toLocal, toShared} from "./sheet_refs.js";
+import {isEmpty, mergeShared, readIds, replaceSheet, summarize, toLocal, toShared} from "./sheet_refs.js";
 import {syncSettings} from "./sync_settings.js";
 import {hashText} from "./utils.js";
 
@@ -27,7 +27,7 @@ import {hashText} from "./utils.js";
  *
  * @typedef {object} SyncState
  * @property {number} cloudId
- * @property {Object<string, {etag:string, fileId:string, sheetId:number}>} files
+ * @property {Object<string, {etag:string, fileId:string, sheetId:number, content:number}>} files content = Stempel der Noten, siehe replaceSheet()
  * @property {Object<string, number>} folders Pfad => Ordner in der App
  * @property {Object<string, true>} ignored Ordner in der Cloud, die in der App gelöscht wurden, aber noch anderes enthalten
  * @property {Object<string, {etag:string, fileId:string, concertId:number, plan:string}>} concerts
@@ -478,7 +478,7 @@ export class Sync{
 
     #link(path, sheetId){
         const {etag, fileId} = this.#remote.files.get(path);
-        this.#state.files[path] = {etag, fileId, sheetId};
+        this.#state.files[path] = {etag, fileId, sheetId, content:this.#sheets.get(sheetId)?.content ?? 0};
         delete this.#state.unreadable[path];
     }
 
@@ -530,20 +530,9 @@ export class Sync{
         const read = await this.#read(path, original);
         this.#link(path, sheetId);
         if(!read) return;
-        const {file, mei, meta} = read;
-        const sheet = await this.#db.getSheetMetaData(sheetId);
-        const {sheetBuffer} = await this.#db.getSheetBuffer(sheetId);
-        const [oldIds, newIds] = [readIds(sheetBuffer), readIds(mei)];
-        const shared = Object.assign({}, ...Object.keys(SHARED_GROUPS).map(group => toLocal(group, toShared(group, sheet, oldIds), newIds)));
-        const sameStaves = Object.keys(sheet.staffInstrumentMap ?? {}).length === Object.keys(meta.staffInstrumentMap).length;
-        await this.#setSheet(sheetId, {
-            ...shared,
-            title:meta.title, subtitle:meta.subtitle, composer:meta.composer, fileName:file.name,
-            // Welche Stimmen man sieht und übt, bleibt eingestellt
-            ...(sameStaves ? {} : {instruments:meta.instruments, staffInstrumentMap:meta.staffInstrumentMap}),
-            options:{...sheet.options, defaultBPM:meta.defaultBPM},
-            piece:{version:1, id:await pieceId(mei)}, text:null, hash:null
-        }, mei, file);
+        const values = await replaceSheet(this.#db, sheetId, read);
+        this.#sheets.set(sheetId, {...this.#sheets.get(sheetId), ...values});
+        this.#changed.library = true;
         this.#changed.content.add(sheetId);
     }
 
@@ -592,6 +581,17 @@ export class Sync{
         }
         // Die Nummer vergibt erst der Server. Sie kommt beim nächsten Abgleich dazu
         for(const [path, entry] of Object.entries(this.#state.files)) entry.fileId ||= this.#remote.files.get(path)?.fileId ?? "";
+
+        // Hier eine neue Fassung aus einer anderen Cloud geholt
+        for(const [path, entry] of Object.entries(this.#state.files)){
+            const content = this.#sheets.get(entry.sheetId)?.content ?? 0;
+            if(content === (entry.content ?? 0)) continue;
+            await this.#attempt(path, async () => {
+                const original = await this.#db.getOriginal(entry.sheetId);
+                if(original) entry.etag = await uploadFile(this.#cloud, path, original.data, entry.etag);
+                entry.content = content;
+            });
+        }
     }
 
     /* ===== Notizen und Punkte ===== */

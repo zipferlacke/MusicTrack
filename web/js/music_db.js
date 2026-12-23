@@ -92,6 +92,7 @@ export class MusicDB {
             instruments: fileMetaData.instruments,
             staffInstrumentMap: fileMetaData.staffInstrumentMap,
             fileName: file.name,
+            fileSize: original.byteLength,
             mimeType: file.type,
             noteAnnotations:[],
             ink:[],
@@ -226,7 +227,7 @@ export class MusicDB {
         const tx = db.transaction(['sheetMetaData', 'sheetBuffers', 'originals'], 'readwrite');
         const sheet = await tx.objectStore('sheetMetaData').get(sheetId);
         if (sheet) {
-            tx.objectStore('sheetMetaData').put({...sheet, ...values});
+            tx.objectStore('sheetMetaData').put({...sheet, ...values, ...(original ? {fileSize:original.byteLength} : {})});
             if (sheetBuffer) tx.objectStore('sheetBuffers').put({id:sheetId, sheetBuffer});
             if (original) tx.objectStore('originals').put({id:sheetId, name:file.name, data:original});
         }
@@ -413,6 +414,7 @@ export class MusicDB {
         return allFiles.map(file => ({
             id: file.id,
             fileName: file.fileName,
+            fileSize: file.fileSize ?? 0,
             title: file.title,
             subtitle: file.subtitle,
             composer: file.composer,

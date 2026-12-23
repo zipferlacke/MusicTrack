@@ -15,7 +15,6 @@
     "error_text": "Une erreur est survenue :",
     "move": "Déplacer",
     "name": "Nom",
-    "next": "Suivant",
     "no_data": "Pas de données …",
     "nothing_found": "Aucun résultat.",
     "nothing_selected": "Rien de choisi …",
@@ -32,7 +31,9 @@
     "settings": "Réglages",
     "to_overview": "Vue d’ensemble",
     "unknown": "Inconnu",
-    "edit": "Modifier {name}"
+    "discard_title": "Abandonner la saisie ?",
+    "discard_text": "Tu as déjà saisi quelque chose.",
+    "discard": "Abandonner"
   },
   "home": {
     "together": "Répéter ensemble",
@@ -260,8 +261,6 @@
   },
   "cloud": {
     "password_again": "Il manque encore le mot de passe pour cet accès.",
-    "title": "Partitions du cloud",
-    "new": "Connecter un nouveau cloud",
     "connect_title": "Connecter un cloud",
     "connect": "Connecter",
     "provider": "Fournisseur",
@@ -282,37 +281,22 @@
     "privacy": "L’accès est enregistré sur cet appareil.",
     "privacy_web": "Dans la version web, les requêtes passent par le serveur MusicTrack, qui n’en conserve rien.",
     "checking": "Vérification de la connexion …",
-    "searching": "Recherche dans le cloud …",
-    "no_sheets": "Ce dossier ne contient pas de partitions (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "nouveau",
     "state_changed": "nouvelle version",
     "state_known": "déjà là",
-    "select_all": "Tout sélectionner",
-    "fetch": "Récupérer",
-    "fetching": "Récupération des partitions … {x} sur {total}",
-    "fetched": {
-      "one": "{n} morceau récupéré.",
-      "other": "{n} morceaux récupérés."
-    },
-    "not_fetched": "Non récupéré : {names}",
     "needs_https": "L’adresse doit commencer par https.",
     "no_share_link": "Ce n’est pas un lien de partage Nextcloud (…/s/…).",
     "bad_answer": "Réponse inattendue du cloud.",
     "show_password": "Afficher le mot de passe",
     "skipped": "Ces dossiers ne répondent pas pour le moment et manquent dans la liste : {folders}",
-    "searching_count": "Recherche dans tout le cloud … dossiers : {folders}, partitions : {files}",
     "limited": "Ton cloud contient beaucoup de dossiers, ils n’ont pas tous été parcourus. Indique de préférence le dossier de tes partitions lors de la connexion.",
     "edit_title": "Modifier le cloud",
     "password_keep": "inchangé",
-    "searching_folder": "Recherche dans « {folder} » … sous-dossiers : {folders}, partitions : {files}",
     "loading": "Chargement …",
     "empty_folder": "Il n’y a ici ni dossier ni partition.",
     "pick_sync": "Quel dossier synchroniser ?",
     "pick_read": "Quel dossier ?",
     "pick": "Ce dossier",
-    "fetch_count": "Récupérer ({n})",
     "is_synced": "synchronisé",
-    "search_below": "Chercher aussi dans les sous-dossiers",
     "read_only": "Lecture seule",
     "sync_started": "« {name} » est en cours de synchronisation, en arrière-plan.",
     "mode": "À quoi sert ce cloud ?",
@@ -320,7 +304,23 @@
     "mode_read": "Lecture seule",
     "mode_sync_text": "La même chose sur tous tes appareils. MusicTrack lit et écrit dans un dossier. Si tu supprimes un morceau, il y est supprimé aussi, définitivement après {n} jours.",
     "mode_read_text": "Récupérer des partitions une par une. Rien n’est jamais modifié dans le cloud.",
-    "choose_folder": "Choisir un dossier"
+    "choose_folder": "Choisir un dossier",
+    "no_subfolders": "Il n’y a pas d’autres dossiers ici.",
+    "target": "Dans quel dossier ?",
+    "target_like": "Comme dans le cloud : {name}",
+    "download": "Télécharger",
+    "get_update": "Récupérer la nouvelle version",
+    "fetch_new": "Télécharger tous les nouveaux ({n})",
+    "preview": "Aperçu",
+    "new_count": "{n} nouveaux",
+    "reading": "Lecture des dossiers en cours, {n} morceaux pour l’instant …",
+    "search_failed": "Impossible de chercher dans le cloud.",
+    "search": "Chercher un morceau dans ce cloud",
+    "list_title": "Clouds",
+    "edit": "Modifier",
+    "remove": "Retirer",
+    "remove_title": "Retirer le cloud ?",
+    "remove_text": "« {name} » est retiré de l’application. Tes partitions restent ici et dans le cloud."
   },
   "jam": {
     "title": "Répéter ensemble",
@@ -554,7 +554,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Plusieurs morceaux dans un ordre fixe",
-        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre.\nDans un cloud synchronisé, chaque concert est un fichier dans **Konzerte-mtrack**, et le nom du fichier est le nom du concert. Tu peux aussi écrire un tel fichier (**Nom.mtrack**) toi-même : une ligne par morceau avec un numéro et le titre ou le fichier, par exemple **1. Marche.mxl**. MusicTrack complète le reste."
+        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Concert** → **Importer un concert** dans les concerts pour tout avoir dans le bon ordre.\nDans un cloud synchronisé, chaque concert est un fichier dans **Konzerte-mtrack**, et le nom du fichier est le nom du concert. Tu peux aussi écrire un tel fichier (**Nom.mtrack**) toi-même : une ligne par morceau avec un numéro et le titre ou le fichier, par exemple **1. Marche.mxl**. MusicTrack complète le reste."
       },
       "pen": {
         "title": "Annoter au stylo",
@@ -569,7 +569,7 @@
       "cloud": {
         "title": "Partitions du cloud",
         "short": "Récupérer depuis Nextcloud et d’autres clouds, ou synchroniser",
-        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Parcours les dossiers, choisis des morceaux et touche **Récupérer**. Rien n’est modifié dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Récupère-les sur l’autre appareil avec **Associer un appareil** et un QR code."
+        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Cherche un nom ou parcours les dossiers. Tu as déjà les morceaux cochés, les nouveaux sont mis en évidence. Touche le nom pour un aperçu ou la flèche pour télécharger, puis choisis le dossier. Rien n’est modifié dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Récupère-les sur l’autre appareil avec **Associer un appareil** et un QR code."
       }
     }
   },
@@ -590,7 +590,6 @@
   },
   "pair": {
     "title": "Associer un appareil",
-    "short": "Recevoir ou transmettre les accès par QR code",
     "from_other": "Reprendre d’un autre appareil",
     "show_text": "Scanne le code avec MusicTrack sur l’autre appareil. Il est valable 2 minutes.",
     "scan_instead": "Scanner plutôt",

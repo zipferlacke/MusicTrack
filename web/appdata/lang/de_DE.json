@@ -15,7 +15,6 @@
     "error_text": "Es ist ein Fehler aufgetreten:",
     "move": "Verschieben",
     "name": "Name",
-    "next": "Weiter",
     "no_data": "Keine Daten …",
     "nothing_found": "Nichts gefunden.",
     "nothing_selected": "Nichts gewählt …",
@@ -32,7 +31,9 @@
     "settings": "Einstellungen",
     "to_overview": "Zur Übersicht",
     "unknown": "Unbekannt",
-    "edit": "{name} bearbeiten"
+    "discard_title": "Eingaben verwerfen?",
+    "discard_text": "Du hast schon etwas eingetragen.",
+    "discard": "Verwerfen"
   },
   "home": {
     "together": "Gemeinsame Probe",
@@ -260,8 +261,6 @@
   },
   "cloud": {
     "password_again": "Zu diesem Zugang fehlt noch das Passwort.",
-    "title": "Noten aus der Cloud",
-    "new": "Neue Cloud verbinden",
     "connect_title": "Cloud verbinden",
     "connect": "Verbinden",
     "provider": "Anbieter",
@@ -282,37 +281,22 @@
     "privacy": "Der Zugang wird auf diesem Gerät gespeichert.",
     "privacy_web": "In der Web-Version laufen Anfragen über den MusicTrack-Server, der nichts davon speichert.",
     "checking": "Verbindung wird geprüft …",
-    "searching": "Cloud wird durchsucht …",
-    "no_sheets": "In diesem Ordner liegen keine Noten (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "neu",
     "state_changed": "neue Fassung",
     "state_known": "schon da",
-    "select_all": "Alle auswählen",
-    "fetch": "Holen",
-    "fetching": "Noten werden geholt … {x} von {total}",
-    "fetched": {
-      "one": "{n} Stück geholt.",
-      "other": "{n} Stücke geholt."
-    },
-    "not_fetched": "Nicht geholt: {names}",
     "needs_https": "Die Adresse muss mit https beginnen.",
     "no_share_link": "Das ist kein Freigabe-Link von Nextcloud (…/s/…).",
     "bad_answer": "Unerwartete Antwort der Cloud.",
     "show_password": "Passwort anzeigen",
     "skipped": "Diese Ordner antworten gerade nicht und fehlen in der Liste: {folders}",
-    "searching_count": "Ganze Cloud wird durchsucht … Ordner: {folders}, Noten: {files}",
     "limited": "Deine Cloud hat sehr viele Ordner, es wurden nicht alle durchsucht. Gib beim Verbinden am besten den Ordner mit deinen Noten an.",
     "edit_title": "Cloud bearbeiten",
     "password_keep": "unverändert",
-    "searching_folder": "„{folder}“ wird durchsucht … Unterordner: {folders}, Noten: {files}",
     "loading": "Wird geladen …",
     "empty_folder": "Hier liegen keine Ordner und keine Noten.",
     "pick_sync": "Welchen Ordner synchronisieren?",
     "pick_read": "Welcher Ordner?",
     "pick": "Diesen Ordner",
-    "fetch_count": "Holen ({n})",
     "is_synced": "wird synchronisiert",
-    "search_below": "Auch in Unterordnern suchen",
     "read_only": "Nur lesen",
     "sync_started": "„{name}“ wird jetzt abgeglichen. Das läuft im Hintergrund.",
     "mode": "Wofür ist diese Cloud?",
@@ -320,7 +304,23 @@
     "mode_read": "Nur lesen",
     "mode_sync_text": "Auf allen Geräten dasselbe. MusicTrack liest und schreibt in einem Ordner. Löschst du ein Stück, wird es auch dort gelöscht, endgültig nach {n} Tagen.",
     "mode_read_text": "Einzelne Noten holen. In der Cloud wird nie etwas geändert.",
-    "choose_folder": "Ordner aussuchen"
+    "choose_folder": "Ordner aussuchen",
+    "no_subfolders": "Hier liegen keine weiteren Ordner.",
+    "target": "In welchen Ordner?",
+    "target_like": "Wie in der Cloud: {name}",
+    "download": "Herunterladen",
+    "get_update": "Neue Fassung holen",
+    "fetch_new": "Alle neuen herunterladen ({n})",
+    "preview": "Vorschau",
+    "new_count": "{n} neu",
+    "reading": "Ordner werden noch gelesen, bisher {n} Stücke …",
+    "search_failed": "Die Cloud ließ sich nicht durchsuchen.",
+    "search": "Stück in dieser Cloud suchen",
+    "list_title": "Clouds",
+    "edit": "Bearbeiten",
+    "remove": "Entfernen",
+    "remove_title": "Cloud entfernen?",
+    "remove_text": "„{name}“ wird aus der App entfernt. Deine Noten bleiben hier und in der Cloud erhalten."
   },
   "jam": {
     "title": "Gemeinsame Probe",
@@ -554,7 +554,7 @@
       "concerts": {
         "title": "Konzerte",
         "short": "Mehrere Stücke in fester Reihenfolge",
-        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nIm Konzert ist **Auftritt** voreingestellt: ohne Mikrofon und Punkte, und nach jedem Stück liegt gleich das nächste bereit. Willst du üben, wähle oben **Im Rhythmus**.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Importieren** und hat alles in der richtigen Reihenfolge.\nIn einer synchronisierten Cloud liegt jedes Konzert als Datei in **Konzerte-mtrack**, der Dateiname ist der Name vom Konzert. Du kannst so eine Datei (**Name.mtrack**) auch selbst schreiben: je Zeile eine Nummer und der Titel oder die Datei, zum Beispiel **1. Marsch.mxl**. MusicTrack ergänzt den Rest."
+        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nIm Konzert ist **Auftritt** voreingestellt: ohne Mikrofon und Punkte, und nach jedem Stück liegt gleich das nächste bereit. Willst du üben, wähle oben **Im Rhythmus**.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Konzert** → **Konzert importieren** und hat alles in der richtigen Reihenfolge.\nIn einer synchronisierten Cloud liegt jedes Konzert als Datei in **Konzerte-mtrack**, der Dateiname ist der Name vom Konzert. Du kannst so eine Datei (**Name.mtrack**) auch selbst schreiben: je Zeile eine Nummer und der Titel oder die Datei, zum Beispiel **1. Marsch.mxl**. MusicTrack ergänzt den Rest."
       },
       "pen": {
         "title": "Notizen mit dem Stift",
@@ -569,7 +569,7 @@
       "cloud": {
         "title": "Noten aus der Cloud",
         "short": "Aus Nextcloud und anderen Clouds holen oder synchronisieren",
-        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Klick dich durch die Ordner, wähle Stücke aus und tippe auf **Holen**. In der Cloud wird nichts verändert.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Die holst du auf dem anderen Gerät mit **Gerät koppeln** und einem QR-Code."
+        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Such nach einem Namen oder klick dich durch die Ordner. Stücke mit Haken hast du schon, neue sind hervorgehoben. Tippe auf den Namen für eine Vorschau oder auf den Pfeil zum Herunterladen, dann wählst du den Ordner. In der Cloud wird nichts verändert.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Die holst du auf dem anderen Gerät mit **Gerät koppeln** und einem QR-Code."
       }
     }
   },
@@ -590,7 +590,6 @@
   },
   "pair": {
     "title": "Gerät koppeln",
-    "short": "Zugänge per QR-Code übernehmen oder weitergeben",
     "from_other": "Von anderem Gerät übernehmen",
     "show_text": "Scanne den Code mit MusicTrack auf dem anderen Gerät. Er gilt 2 Minuten.",
     "scan_instead": "Stattdessen scannen",

@@ -111,9 +111,11 @@ function listen(){
     initCloud();
     document.querySelector(".openJam").addEventListener("click", () => openJam());
     document.querySelector(".addFolder").addEventListener("click", () => editFolder());
-    document.querySelector(".addConcert").addEventListener("click", () => createConcert());
+    document.querySelector(".addConcert").addEventListener("click", (e) => openMenu(e.currentTarget, [
+        {icon:"playlist_add", label:t("home.new_concert"), action:() => createConcert()},
+        {icon:"file_open", label:t("concert.file.import"), action:chooseConcertFile}
+    ]));
     document.querySelector(".addConcertFolder").addEventListener("click", () => editConcertFolder());
-    document.querySelector(".importConcert").addEventListener("click", chooseConcertFile);
     initConcertFold();
     elm.search.addEventListener("input", showResults);
     elm.searchClear.addEventListener("click", () => {

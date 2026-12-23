@@ -203,16 +203,15 @@ export const isOwnFolder = (path) => path.startsWith(".") || path === CONCERT_FO
 /**
  * Sucht alle Noten in der Cloud, auch in Unterordnern. Mehrere Ordner werden gleichzeitig gelesen
  * @param {Cloud} cloud
- * @param {{signal?:AbortSignal, onProgress?:(folders:number, files:number)=>void}} [options]
- * @returns {Promise<{files:CloudFile[], skipped:string[], limited:boolean}>}
- *      skipped: Unterordner, die nicht geantwortet haben; limited: es gab mehr Ordner als MAX_FOLDERS
+ * @param {{onProgress?:(result:CloudIndex)=>void}} [options] bekommt den bisherigen Stand
+ * @returns {Promise<CloudIndex>}
+ *
+ * @typedef {{files:CloudFile[], folders:string[], read:Set<string>, skipped:string[], limited:boolean, done:boolean}} CloudIndex
+ *      read: Ordner, deren Inhalt bekannt ist; skipped: Unterordner, die nicht geantwortet haben; limited: es gab mehr als MAX_FOLDERS
  */
-export async function listCloud(cloud, {signal, onProgress}={}){
-    const files = [];
-    const skipped = [];
+export async function listCloud(cloud, {onProgress}={}){
+    const index = {files:[], folders:[], read:new Set(), skipped:[], limited:false, done:false};
     let failed = 0;
-    let read = 0;
-
     const {limited} = await walk([""], async (path) => {
         let entries;
         try{
@@ -221,14 +220,17 @@ export async function listCloud(cloud, {signal, onProgress}={}){
         }catch(error){
             // Ein einzelner Unterordner (z.B. ein externer Speicher) soll nicht alles verhindern
             if(path == "" || ++failed >= MAX_FAILED) throw error;
-            skipped.push(path);
+            index.skipped.push(path);
             return [];
         }
-        files.push(...entries.filter(({isFolder, name}) => !isFolder && isMusicFile(name)).map(toFile));
-        onProgress?.(++read, files.length);
-        return entries.filter(({isFolder, path}) => isFolder && !isOwnFolder(path)).map(({path}) => path);
-    }, {signal, maxFolders:MAX_FOLDERS, maxDepth:MAX_DEPTH});
-    return {files:files.sort((a, b) => compareNames(a.path, b.path)), skipped, limited};
+        const folders = entries.filter(({isFolder, path}) => isFolder && !isOwnFolder(path)).map(({path}) => path);
+        index.files.push(...entries.filter(({isFolder, name}) => !isFolder && isMusicFile(name)).map(toFile));
+        index.folders.push(...folders);
+        index.read.add(path);
+        onProgress?.(index);
+        return folders;
+    }, {maxFolders:MAX_FOLDERS, maxDepth:MAX_DEPTH});
+    return Object.assign(index, {limited, done:true});
 }
 
 /** @param {CloudEntry} entry @returns {CloudFile} */
@@ -322,14 +324,19 @@ async function withParent(cloud, path, action){
 }
 
 /**
- * Vergleicht mit den lokalen Stücken
- * @param {CloudFile} file
+ * Ist eine Datei aus der Cloud schon in der App?
+ * @param {CloudFile} file Pfad von ganz oben in der Cloud
  * @param {number} cloudId
- * @param {{source:object|null}[]} sheets
- * @returns {"new"|"changed"|"known"}
+ * @param {{id:number, source:object|null, fileName:string, fileSize:number}[]} sheets
+ * @returns {{state:"new"|"changed"|"known", sheetId?:number}}
  */
 export function fileState(file, cloudId, sheets){
     const versions = sheets.filter(({source}) => source?.cloudId === cloudId && source.path === file.path);
-    if(versions.length == 0) return "new";
-    return versions.some(({source}) => source.etag === file.etag) ? "known" : "changed";
+    const current = versions.find(({source}) => source.etag === file.etag);
+    if(current) return {state:"known", sheetId:current.id};
+    if(versions.length > 0) return {state:"changed", sheetId:versions[0].id};
+    // Auf einem anderen Gerät geholt und hierher synchronisiert: gleicher Name und gleiche Größe.
+    // Der Name allein reicht nicht, „Flöte.mxl“ gibt es in vielen Ordnern
+    const same = sheets.find(({fileName, fileSize}) => fileSize > 0 && fileSize === file.size && fileName === file.name);
+    return same ? {state:"known", sheetId:same.id} : {state:"new"};
 }

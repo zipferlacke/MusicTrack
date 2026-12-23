@@ -1,3 +1,5 @@
+import {pieceId} from "./piece.js";
+
 /**
  * Notizen und Punkte zwischen Geräten übersetzen.
  *
@@ -102,4 +104,31 @@ export function toLocal(group, value, ids){
         score:value.score,
         measureStats:Object.fromEntries(value.measures.filter(({measure}) => ids.measures[measure]).map(({measure, ...values}) => [ids.measures[measure], values]))
     };
+}
+
+/**
+ * Setzt eine neue Fassung der Noten ein. Notizen und Punkte bleiben an ihrem Takt
+ * @param {import("./music_db.js").MusicDB} db_helper
+ * @param {number} sheetId
+ * @param {{file:File, mei:string, meta:object}} read aus readFile()
+ * @param {object} [more] weitere Felder
+ * @returns {Promise<object>} geänderte Felder
+ */
+export async function replaceSheet(db_helper, sheetId, {file, mei, meta}, more={}){
+    const sheet = await db_helper.getSheetMetaData(sheetId);
+    const {sheetBuffer} = await db_helper.getSheetBuffer(sheetId);
+    const [oldIds, newIds] = [readIds(sheetBuffer), readIds(mei)];
+    const shared = Object.assign({}, ...["ink", "texts", "play"].map(group => toLocal(group, toShared(group, sheet, oldIds), newIds)));
+    const sameStaves = Object.keys(sheet.staffInstrumentMap ?? {}).length === Object.keys(meta.staffInstrumentMap).length;
+    const values = {
+        ...shared,
+        title:meta.title, subtitle:meta.subtitle, composer:meta.composer, fileName:file.name,
+        // Welche Stimmen man sieht und übt, bleibt eingestellt
+        ...(sameStaves ? {} : {instruments:meta.instruments, staffInstrumentMap:meta.staffInstrumentMap}),
+        options:{...sheet.options, defaultBPM:meta.defaultBPM},
+        piece:{version:1, id:await pieceId(mei)}, text:null, hash:null,
+        ...more
+    };
+    await db_helper.applySheet(sheetId, values, mei, file);
+    return values;
 }

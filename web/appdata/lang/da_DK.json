@@ -15,7 +15,6 @@
     "error_text": "Der er opstået en fejl:",
     "move": "Flyt",
     "name": "Navn",
-    "next": "Næste",
     "no_data": "Ingen data …",
     "nothing_found": "Intet fundet.",
     "nothing_selected": "Intet valgt …",
@@ -32,7 +31,9 @@
     "settings": "Indstillinger",
     "to_overview": "Til oversigten",
     "unknown": "Ukendt",
-    "edit": "Rediger {name}"
+    "discard_title": "Kassér det indtastede?",
+    "discard_text": "Du har allerede skrevet noget.",
+    "discard": "Kassér"
   },
   "home": {
     "together": "Fælles prøve",
@@ -260,8 +261,6 @@
   },
   "cloud": {
     "password_again": "Adgangskoden til denne forbindelse mangler.",
-    "title": "Noder fra clouden",
-    "new": "Forbind ny cloud",
     "connect_title": "Forbind cloud",
     "connect": "Forbind",
     "provider": "Udbyder",
@@ -282,37 +281,22 @@
     "privacy": "Adgangen gemmes på denne enhed.",
     "privacy_web": "I webversionen går forespørgsler via MusicTrack-serveren, som ikke gemmer noget af det.",
     "checking": "Kontrollerer forbindelsen …",
-    "searching": "Gennemsøger clouden …",
-    "no_sheets": "Der er ingen noder i denne mappe (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "ny",
     "state_changed": "ny version",
     "state_known": "allerede her",
-    "select_all": "Vælg alle",
-    "fetch": "Hent",
-    "fetching": "Henter noder … {x} af {total}",
-    "fetched": {
-      "one": "{n} stykke hentet.",
-      "other": "{n} stykker hentet."
-    },
-    "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen skal begynde med https.",
     "no_share_link": "Det er ikke et delingslink fra Nextcloud (…/s/…).",
     "bad_answer": "Uventet svar fra clouden.",
     "show_password": "Vis adgangskode",
     "skipped": "Disse mapper svarer ikke lige nu og mangler på listen: {folders}",
-    "searching_count": "Gennemsøger hele clouden … mapper: {folders}, noder: {files}",
     "limited": "Din cloud har rigtig mange mapper, så ikke alle blev gennemsøgt. Angiv helst mappen med dine noder, når du opretter forbindelse.",
     "edit_title": "Rediger cloud",
     "password_keep": "uændret",
-    "searching_folder": "Gennemsøger “{folder}” … undermapper: {folders}, noder: {files}",
     "loading": "Indlæser …",
     "empty_folder": "Her er ingen mapper og ingen noder.",
     "pick_sync": "Hvilken mappe skal synkroniseres?",
     "pick_read": "Hvilken mappe?",
     "pick": "Denne mappe",
-    "fetch_count": "Hent ({n})",
     "is_synced": "synkroniseres",
-    "search_below": "Søg også i undermapper",
     "read_only": "Kun læse",
     "sync_started": "“{name}” synkroniseres nu. Det kører i baggrunden.",
     "mode": "Hvad skal denne cloud bruges til?",
@@ -320,7 +304,23 @@
     "mode_read": "Kun læse",
     "mode_sync_text": "Det samme på alle dine enheder. MusicTrack læser og skriver i én mappe. Sletter du et stykke, slettes det også der, endeligt efter {n} dage.",
     "mode_read_text": "Hent enkelte noder. Der ændres aldrig noget i clouden.",
-    "choose_folder": "Vælg mappe"
+    "choose_folder": "Vælg mappe",
+    "no_subfolders": "Der er ikke flere mapper her.",
+    "target": "I hvilken mappe?",
+    "target_like": "Som i clouden: {name}",
+    "download": "Download",
+    "get_update": "Hent ny version",
+    "fetch_new": "Download alle nye ({n})",
+    "preview": "Forhåndsvisning",
+    "new_count": "{n} nye",
+    "reading": "Mapper læses stadig, {n} stykker indtil videre …",
+    "search_failed": "Clouden kunne ikke gennemsøges.",
+    "search": "Søg efter et stykke i denne cloud",
+    "list_title": "Clouds",
+    "edit": "Rediger",
+    "remove": "Fjern",
+    "remove_title": "Fjern cloud?",
+    "remove_text": "“{name}” fjernes fra appen. Dine noder bliver her og i clouden."
   },
   "jam": {
     "title": "Fælles prøve",
@@ -554,7 +554,7 @@
       "concerts": {
         "title": "Koncerter",
         "short": "Flere stykker i fast rækkefølge",
-        "steps": "Tryk på **Koncert**, og indtast et navn.\nTræk stykkerne ind i programmet, eller tryk på plusset. Øverst står der, hvor længe koncerten varer.\nTryk på **Start** for at gå i gang. Mens du spiller, skifter du til næste stykke med et enkelt tryk.\nI en koncert er **Optræden** valgt på forhånd: uden mikrofon og point, og efter hvert stykke ligger det næste klar. Vil du øve, så vælg **I tempo** foroven.\nMed **Del** giver du koncerten videre som fil. De, der har de samme noder, trykker på **Importér** ved koncerterne og har det hele i den rigtige rækkefølge.\nI en synkroniseret cloud ligger hver koncert som en fil i **Konzerte-mtrack**, og filnavnet er koncertens navn. Du kan også selv skrive sådan en fil (**Navn.mtrack**): én linje pr. stykke med et nummer og titlen eller filen, for eksempel **1. March.mxl**. MusicTrack tilføjer resten."
+        "steps": "Tryk på **Koncert**, og indtast et navn.\nTræk stykkerne ind i programmet, eller tryk på plusset. Øverst står der, hvor længe koncerten varer.\nTryk på **Start** for at gå i gang. Mens du spiller, skifter du til næste stykke med et enkelt tryk.\nI en koncert er **Optræden** valgt på forhånd: uden mikrofon og point, og efter hvert stykke ligger det næste klar. Vil du øve, så vælg **I tempo** foroven.\nMed **Del** giver du koncerten videre som fil. De, der har de samme noder, trykker på **Koncert** → **Importér koncert** ved koncerterne og har det hele i den rigtige rækkefølge.\nI en synkroniseret cloud ligger hver koncert som en fil i **Konzerte-mtrack**, og filnavnet er koncertens navn. Du kan også selv skrive sådan en fil (**Navn.mtrack**): én linje pr. stykke med et nummer og titlen eller filen, for eksempel **1. March.mxl**. MusicTrack tilføjer resten."
       },
       "pen": {
         "title": "Notater med pennen",
@@ -569,7 +569,7 @@
       "cloud": {
         "title": "Noder fra clouden",
         "short": "Hent fra Nextcloud og andre clouds, eller synkroniser",
-        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Klik dig gennem mapperne, vælg stykker, og tryk på **Hent**. Der ændres ikke noget i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem henter du på den anden enhed med **Tilknyt enhed** og en QR-kode."
+        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Søg efter et navn, eller klik dig gennem mapperne. Stykker med flueben har du allerede, nye er fremhævet. Tryk på navnet for en forhåndsvisning eller på pilen for at downloade, og vælg så mappen. Der ændres ikke noget i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem henter du på den anden enhed med **Tilknyt enhed** og en QR-kode."
       }
     }
   },
@@ -590,7 +590,6 @@
   },
   "pair": {
     "title": "Tilknyt enhed",
-    "short": "Hent eller giv adgange videre med QR-kode",
     "from_other": "Hent fra en anden enhed",
     "show_text": "Scan koden med MusicTrack på den anden enhed. Den gælder i 2 minutter.",
     "scan_instead": "Scan i stedet",

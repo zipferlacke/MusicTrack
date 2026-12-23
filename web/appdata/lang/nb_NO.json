@@ -15,7 +15,6 @@
     "error_text": "Det oppsto en feil:",
     "move": "Flytt",
     "name": "Navn",
-    "next": "Neste",
     "no_data": "Ingen data …",
     "nothing_found": "Ingen treff.",
     "nothing_selected": "Ingenting valgt …",
@@ -32,7 +31,9 @@
     "settings": "Innstillinger",
     "to_overview": "Til oversikten",
     "unknown": "Ukjent",
-    "edit": "Rediger {name}"
+    "discard_title": "Forkaste det du har skrevet?",
+    "discard_text": "Du har allerede skrevet noe.",
+    "discard": "Forkast"
   },
   "home": {
     "together": "Felles øvelse",
@@ -260,8 +261,6 @@
   },
   "cloud": {
     "password_again": "Passordet for denne tilkoblingen mangler.",
-    "title": "Noter fra skyen",
-    "new": "Koble til ny sky",
     "connect_title": "Koble til sky",
     "connect": "Koble til",
     "provider": "Leverandør",
@@ -282,37 +281,22 @@
     "privacy": "Tilgangen lagres på denne enheten.",
     "privacy_web": "I nettversjonen går forespørsler via MusicTrack-serveren, som ikke lagrer noe av det.",
     "checking": "Sjekker tilkoblingen …",
-    "searching": "Søker gjennom skyen …",
-    "no_sheets": "Det er ingen noter i denne mappen (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "ny",
     "state_changed": "ny versjon",
     "state_known": "på plass",
-    "select_all": "Velg alle",
-    "fetch": "Hent",
-    "fetching": "Henter noter … {x} av {total}",
-    "fetched": {
-      "one": "{n} stykke hentet.",
-      "other": "{n} stykker hentet."
-    },
-    "not_fetched": "Ikke hentet: {names}",
     "needs_https": "Adressen må begynne med https.",
     "no_share_link": "Dette er ikke en delingslenke fra Nextcloud (…/s/…).",
     "bad_answer": "Uventet svar fra skyen.",
     "show_password": "Vis passord",
     "skipped": "Disse mappene svarer ikke akkurat nå og mangler i listen: {folders}",
-    "searching_count": "Søker gjennom hele skyen … mapper: {folders}, noter: {files}",
     "limited": "Skyen din har svært mange mapper, så ikke alle ble gjennomsøkt. Oppgi helst mappen med notene dine når du kobler til.",
     "edit_title": "Rediger sky",
     "password_keep": "uendret",
-    "searching_folder": "Søker gjennom «{folder}» … undermapper: {folders}, noter: {files}",
     "loading": "Laster …",
     "empty_folder": "Her er det ingen mapper og ingen noter.",
     "pick_sync": "Hvilken mappe skal synkroniseres?",
     "pick_read": "Hvilken mappe?",
     "pick": "Denne mappen",
-    "fetch_count": "Hent ({n})",
     "is_synced": "synkroniseres",
-    "search_below": "Søk også i undermapper",
     "read_only": "Bare lese",
     "sync_started": "«{name}» synkroniseres nå. Det går i bakgrunnen.",
     "mode": "Hva skal denne skyen brukes til?",
@@ -320,7 +304,23 @@
     "mode_read": "Bare lese",
     "mode_sync_text": "Det samme på alle enhetene dine. MusicTrack leser og skriver i én mappe. Sletter du et stykke, slettes det også der, for godt etter {n} dager.",
     "mode_read_text": "Hent enkelte noter. Ingenting endres noen gang i skyen.",
-    "choose_folder": "Velg mappe"
+    "choose_folder": "Velg mappe",
+    "no_subfolders": "Det er ingen flere mapper her.",
+    "target": "I hvilken mappe?",
+    "target_like": "Som i skyen: {name}",
+    "download": "Last ned",
+    "get_update": "Hent ny versjon",
+    "fetch_new": "Last ned alle nye ({n})",
+    "preview": "Forhåndsvisning",
+    "new_count": "{n} nye",
+    "reading": "Leser fortsatt mapper, {n} stykker så langt …",
+    "search_failed": "Skyen kunne ikke gjennomsøkes.",
+    "search": "Søk etter et stykke i denne skyen",
+    "list_title": "Skyer",
+    "edit": "Rediger",
+    "remove": "Fjern",
+    "remove_title": "Fjerne skyen?",
+    "remove_text": "«{name}» fjernes fra appen. Notene dine blir her og i skyen."
   },
   "jam": {
     "title": "Felles øvelse",
@@ -554,7 +554,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flere stykker i fast rekkefølge",
-        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nI en konsert er **Opptreden** valgt fra før: uten mikrofon og poeng, og etter hvert stykke ligger det neste klart. Vil du øve, velger du **I rytmen** øverst.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Importer** ved konsertene og får alt i riktig rekkefølge.\nI en synkronisert sky ligger hver konsert som en fil i **Konzerte-mtrack**, og filnavnet er navnet på konserten. Du kan også skrive en slik fil (**Navn.mtrack**) selv: én linje per stykke med et nummer og tittelen eller filen, for eksempel **1. Marsj.mxl**. MusicTrack legger til resten."
+        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nI en konsert er **Opptreden** valgt fra før: uten mikrofon og poeng, og etter hvert stykke ligger det neste klart. Vil du øve, velger du **I rytmen** øverst.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Konsert** → **Importer konsert** ved konsertene og får alt i riktig rekkefølge.\nI en synkronisert sky ligger hver konsert som en fil i **Konzerte-mtrack**, og filnavnet er navnet på konserten. Du kan også skrive en slik fil (**Navn.mtrack**) selv: én linje per stykke med et nummer og tittelen eller filen, for eksempel **1. Marsj.mxl**. MusicTrack legger til resten."
       },
       "pen": {
         "title": "Notater med pennen",
@@ -569,7 +569,7 @@
       "cloud": {
         "title": "Noter fra skyen",
         "short": "Hent fra Nextcloud og andre skyer, eller synkroniser",
-        "steps": "Trykk på **Sky** på hovedsiden og skriv inn adresse og tilgang.\n**Bare lese:** Klikk deg gjennom mappene, velg stykker og trykk på **Hent**. Ingenting endres i skyen.\n**Synkroniser:** Velg mappen med samlingen din. Noter, mapper, konserter, notater og poeng er da like på alle enheter. På datamaskinen kan du bare legge filer i mappen eller flytte dem.\nDet du sletter, ligger 30 dager i skyen i den skjulte mappen **.mtrack** under **Papierkorb** (papirkurv) og slettes deretter for godt.\nSpråk og skytilkoblinger følger også med, men ikke passordene. Dem henter du på den andre enheten med **Koble til enhet** og en QR-kode."
+        "steps": "Trykk på **Sky** på hovedsiden og skriv inn adresse og tilgang.\n**Bare lese:** Søk etter et navn eller klikk deg gjennom mappene. Stykker med hake har du allerede, nye er uthevet. Trykk på navnet for en forhåndsvisning eller på pilen for å laste ned, og velg så mappen. Ingenting endres i skyen.\n**Synkroniser:** Velg mappen med samlingen din. Noter, mapper, konserter, notater og poeng er da like på alle enheter. På datamaskinen kan du bare legge filer i mappen eller flytte dem.\nDet du sletter, ligger 30 dager i skyen i den skjulte mappen **.mtrack** under **Papierkorb** (papirkurv) og slettes deretter for godt.\nSpråk og skytilkoblinger følger også med, men ikke passordene. Dem henter du på den andre enheten med **Koble til enhet** og en QR-kode."
       }
     }
   },
@@ -590,7 +590,6 @@
   },
   "pair": {
     "title": "Koble til enhet",
-    "short": "Hent eller gi videre tilganger med QR-kode",
     "from_other": "Hent fra en annen enhet",
     "show_text": "Skann koden med MusicTrack på den andre enheten. Den gjelder i 2 minutter.",
     "scan_instead": "Skann i stedet",

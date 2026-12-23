@@ -18,7 +18,8 @@ export function openMenu(button, entries){
         entry.addEventListener("click", () => {menu.hidePopover(); action();});
         menu.append(entry);
     }
-    document.body.append(menu);
+    // Hinter einem offenen Dialog ist alles gesperrt, deshalb gehört das Menü dort hinein
+    (button.closest("dialog") ?? document.body).append(menu);
     menu.showPopover();
 
     // Rechtsbündig unter dem Knopf, bei wenig Platz darüber

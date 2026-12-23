@@ -1,11 +1,11 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import {busy} from "./busy.js";
-import {userDialog} from "./dialog.js";
+import {closeDialog, userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
-import {CLOUD_TYPES, DATA_FOLDER, TRASH_DAYS, checkCloud, cloudInput, cloudPath, createCloud, createFolder, downloadFile, fileState, isSynced, listCloud, wholeCloud} from "./cloud.js";
-import {pickFiles, pickFolder} from "./cloud_browser.js";
-import {importFiles} from "./import_files.js";
+import {CLOUD_TYPES, DATA_FOLDER, TRASH_DAYS, checkCloud, cloudInput, cloudPath, createCloud, createFolder, isSynced} from "./cloud.js";
+import {browseCloud, countNew, pickFolder} from "./cloud_browser.js";
+import {openMenu} from "./menu.js";
 import {isNative} from "./native.js";
 import {pairDevice} from "./pair.js";
 import {escapeHtml} from "./utils.js";
@@ -42,67 +42,79 @@ export async function openClouds(db_helper, runner){
     const clouds = await prepareClouds(db_helper);
     if(clouds.length == 0) return await useCloud(db_helper, runner, await askCloud(db_helper));
 
-    let edit = null;
-    let pair = false;
-    const result = await userDialog({
-        title:t("cloud.title"),
+    /** Was nach dem Schließen passiert */
+    let next = () => false;
+    await userDialog({
+        title:t("cloud.list_title"),
+        footer:false,
         content:`
             <div class="cloud-list">
-                ${clouds.map((cloud, index) => `
-                    <label class="cloud-entry">
-                        <input type="radio" name="cloud" value="${cloud.id}" ${index == 0 ? "checked" : ""}>
-                        <span class="msr">${isSynced(cloud) ? "sync" : "cloud"}</span>
-                        <span>${escapeHtml(cloud.name)}<small>${isSynced(cloud) ? escapeHtml([cloudPath(cloud), runner.status.text].filter(Boolean).join(" · ")) : t("cloud.read_only")}</small></span>
-                        <button type="button" class="button" data-shape="round" data-edit="${cloud.id}" aria-label="${escapeHtml(t("common.edit", {name:cloud.name}))}"><span class="msr">edit</span></button>
-                        <button type="button" class="button" data-shape="round" data-remove="${cloud.id}" aria-label="${escapeHtml(t("common.remove", {name:cloud.name}))}"><span class="msr">delete</span></button>
-                    </label>`).join("")}
-                <label class="cloud-entry">
-                    <input type="radio" name="cloud" value="new">
-                    <span class="msr">add</span>
-                    <span>${t("cloud.new")}</span>
-                </label>
-                <button type="button" class="cloud-entry" data-pair><span class="msr">qr_code_2</span><span>${t("pair.title")}<small>${t("pair.short")}</small></span></button>
+                ${clouds.map(cloud => `
+                    <div class="cloud-row">
+                        <button type="button" data-cloud="${cloud.id}"><span class="msr">${isSynced(cloud) ? "sync" : "cloud"}</span><span>${escapeHtml(cloud.name)}<small>${isSynced(cloud) ? escapeHtml([cloudPath(cloud), runner.status.text].filter(Boolean).join(" · ")) : t("cloud.read_only")}</small></span></button>
+                        <span class="cloud-badge" hidden></span>
+                        <button type="button" data-menu="${cloud.id}" aria-label="${escapeHtml(t("home.actions", {name:cloud.name}))}"><span class="msr">more_vert</span></button>
+                    </div>`).join("")}
+            </div>
+            <div class="cloud-actions">
+                <button type="button" class="button" data-new><span class="msr">add</span>${t("cloud.connect_title")}</button>
+                <button type="button" class="button" data-pair><span class="msr">qr_code_2</span>${t("pair.title")}</button>
             </div>`,
-        confirmText:t("common.next"),
         onInsert:(id) => {
             const dialog = document.getElementById(id);
-            dialog.addEventListener("click", async (e) => {
-                if(e.target.closest("[data-pair]")){
-                    pair = true;
-                    dialog.querySelector(".dialog_close").click();
-                    return;
-                }
-                const pencil = e.target.closest("[data-edit]");
-                if(pencil){
-                    e.preventDefault();
-                    edit = clouds.find(({id}) => id === Number(pencil.dataset.edit));
-                    dialog.querySelector(".dialog_close").click();
-                    return;
-                }
-                const button = e.target.closest("[data-remove]");
+            const then = (action) => {
+                next = action;
+                closeDialog(dialog);
+            };
+            const find = (cloudId) => clouds.find(({id}) => id === Number(cloudId));
+            dialog.addEventListener("click", (e) => {
+                const button = e.target.closest("button");
                 if(!button) return;
-                e.preventDefault();
-                await db_helper.deleteCloud(Number(button.dataset.remove));
-                button.closest(".cloud-entry").remove();
-                runner.run();
+                if(button.hasAttribute("data-pair")) then(() => usePairing(db_helper, runner));
+                if(button.hasAttribute("data-new")) then(async () => {
+                    const cloud = await askCloud(db_helper);
+                    return cloud ? await useCloud(db_helper, runner, cloud) : await openClouds(db_helper, runner);
+                });
+                if(button.dataset.cloud) then(() => openCloud(db_helper, runner, find(button.dataset.cloud)));
+                if(button.dataset.menu){
+                    const cloud = find(button.dataset.menu);
+                    openMenu(button, [
+                        {icon:"edit", label:t("cloud.edit"), action:() => then(async () => {
+                            if(await askCloud(db_helper, cloudInput(cloud), "", cloud)) runner.run({full:true});
+                            return await openClouds(db_helper, runner);
+                        })},
+                        {icon:"delete", label:t("cloud.remove"), danger:true, action:() => then(async () => {
+                            const {submit} = await userDialog({title:t("cloud.remove_title"), content:`<p>${t("cloud.remove_text", {name:escapeHtml(cloud.name)})}</p>`, confirmText:t("cloud.remove")});
+                            if(submit){
+                                await db_helper.deleteCloud(cloud.id);
+                                runner.run();
+                            }
+                            return (await db_helper.getClouds()).length > 0 ? await openClouds(db_helper, runner) : false;
+                        })}
+                    ]);
+                }
+            });
+            // Wie viel Neues es gibt, kommt nach, sobald die Ordner gelesen sind
+            clouds.forEach((cloud, index) => {
+                if(isSynced(cloud) || cloud.password === undefined) return;
+                countNew(db_helper, cloud).then(amount => {
+                    const badge = dialog.querySelectorAll(".cloud-badge")[index];
+                    badge.textContent = t("cloud.new_count", {n:amount});
+                    badge.hidden = amount == 0;
+                });
             });
         }
     });
-    if(pair) return await usePairing(db_helper, runner);
-    if(edit){
-        const changed = await askCloud(db_helper, cloudInput(edit), "", edit);
-        if(changed) runner.run({full:true});
-        return await openClouds(db_helper, runner);
+    return await next();
+}
+
+/** Durchsehen, vorher ggf. nach dem Passwort fragen */
+async function openCloud(db_helper, runner, cloud){
+    if(cloud.password === undefined){
+        cloud = await askPassword(db_helper, cloud);
+        if(!cloud || cloud === PAIR || isSynced(cloud)) return await useCloud(db_helper, runner, cloud);
     }
-    if(!result.submit) return false;
-    if(result.data.cloud === "new") return await useCloud(db_helper, runner, await askCloud(db_helper));
-    let chosen = clouds.find(({id}) => id === Number(result.data.cloud));
-    if(chosen && chosen.password === undefined){
-        chosen = await askPassword(db_helper, chosen);
-        if(chosen === PAIR) return await usePairing(db_helper, runner);
-        if(chosen && isSynced(chosen)) return await useCloud(db_helper, runner, chosen);
-    }
-    return chosen ? await browseCloud(db_helper, chosen) : false;
+    return await browseCloud(db_helper, cloud);
 }
 
 /** Gerade verbunden: synchronisieren oder gleich nach Noten sehen */
@@ -135,16 +147,6 @@ async function prepareClouds(db_helper){
         await db_helper.updateCloud(clouds[index], cloud.base, cloudPath(clouds[index]));
     }
     return clouds;
-}
-
-/** Noten aus einem Ordner holen, den man sich zusammenklickt */
-async function browseCloud(db_helper, cloud){
-    const sheets = await db_helper.getAllSheetMetadata();
-    const label = {new:"", changed:t("cloud.state_changed"), known:t("cloud.state_known")};
-    const picked = await pickFiles(cloud, file => label[fileState(file, cloud.id, sheets)]);
-    if(!picked) return false;
-    if(picked.files) return await fetchFiles(db_helper, cloud, picked.files);
-    return await searchCloud(db_helper, cloud, picked.searchIn);
 }
 
 /**
@@ -226,6 +228,8 @@ async function askCloud(db_helper, previous={type:"nextcloud", mode:"read"}, err
                 <p class="cloud-error" data-problem hidden></p>
             </div>`,
         confirmText:t(edit ? "common.save" : "cloud.connect"),
+        // Nach einem Fehler steht noch da, was man eingetippt hat
+        filled:Boolean(error),
         onInsert:(id) => {
             const dialog = document.getElementById(id);
             const select = dialog.querySelector("select");
@@ -296,118 +300,4 @@ function keepPassword(cloud, edit){
     // passwordChanged: Beim Koppeln zählt das neuere Passwort
     if(edit && !cloud.password && cloud.type == edit.type) return {...cloud, password:edit.password, passwordChanged:edit.passwordChanged};
     return {...cloud, passwordChanged:Date.now()};
-}
-
-/**
- * Sucht in einem Ordner und allen darunter und zeigt, was dort liegt
- * @param {string} folder von ganz oben in der Cloud
- */
-async function searchCloud(db_helper, cloud, folder){
-    const place = {...wholeCloud(cloud)};
-    if(folder) place.base += `${folder.split("/").map(encodeURIComponent).join("/")}/`;
-    let files, skipped, limited;
-    let found = {folders:0, files:0};
-    let started = false;
-    const cancel = new AbortController();
-    try{
-        ({files, skipped, limited} = await busy(() => started ? (folder ? t("cloud.searching_folder", {...found, folder}) : t("cloud.searching_count", found)) : t("cloud.searching"), (update) => listCloud(place, {
-            signal:cancel.signal,
-            onProgress:(folders, files) => {
-                // Der gewählte Ordner selbst zählt nicht als Unterordner
-                found = {folders:folders - 1, files};
-                started = true;
-                update();
-            }
-        }), cancel));
-    }catch(problem){
-        if(cancel.signal.aborted) return false;
-        showBanner(`${escapeHtml(cloud.name)}: ${escapeHtml(problem.message)}`, "error", 6000);
-        return false;
-    }
-    if(skipped.length > 0) showBanner(escapeHtml(t("cloud.skipped", {folders:skipped.join(", ")})), "info", 8000);
-    if(limited) showBanner(t("cloud.limited"), "info", 8000);
-    if(files.length == 0){
-        showBanner(t("cloud.no_sheets"), "info", 5000);
-        return false;
-    }
-    // Von ganz oben, so wie beim Durchklicken
-    files = files.map(file => ({...file, path:[folder, file.path].filter(Boolean).join("/"), folders:[...folder.split("/").filter(Boolean), ...file.folders]}));
-    const sheets = await db_helper.getAllSheetMetadata();
-    const states = files.map(file => fileState(file, cloud.id, sheets));
-    const label = {new:t("cloud.state_new"), changed:t("cloud.state_changed"), known:t("cloud.state_known")};
-    const result = await userDialog({
-        title:escapeHtml(cloud.name),
-        content:`
-            <div class="cloud-files">
-                <label class="cloud-entry"><input type="checkbox" class="all"><span>${t("cloud.select_all")}</span></label>
-                ${files.map((file, index) => `
-                    <label class="cloud-entry">
-                        <input type="checkbox" name="file[]" value="i${index}" ${states[index] == "known" ? "" : "checked"}>
-                        <span>${escapeHtml(file.name)}<small>${escapeHtml([file.folders.join(" / "), label[states[index]]].filter(Boolean).join(" · "))}</small></span>
-                    </label>`).join("")}
-            </div>`,
-        confirmText:t("cloud.fetch"),
-        onInsert:(id) => {
-            const dialog = document.getElementById(id);
-            const all = dialog.querySelector(".all");
-            const boxes = [...dialog.querySelectorAll(`[name="file[]"]`)];
-            const show = () => {all.checked = boxes.every(box => box.checked)};
-            all.addEventListener("change", () => boxes.forEach(box => {box.checked = all.checked}));
-            boxes.forEach(box => box.addEventListener("change", show));
-            show();
-        }
-    });
-    if(!result.submit) return false;
-    const chosen = [result.data.file ?? []].flat().map(value => Number(String(value).slice(1)));
-    return await fetchFiles(db_helper, cloud, chosen.map(index => files[index]));
-}
-
-/**
- * Legt Noten aus der Cloud als eigene Stücke ab
- * @param {import("./cloud.js").CloudFile[]} files Pfade von ganz oben in der Cloud
- */
-async function fetchFiles(db_helper, cloud, chosen){
-    if(chosen.length == 0) return false;
-    const whole = wholeCloud(cloud);
-    const base = cloudPath(cloud).split("/").filter(Boolean);
-    /** Ordner wie in der Cloud ab dem gewählten Ordner. Liegt die Datei woanders, reicht ihr eigener */
-    const target = ({folders}) => {
-        const isBelow = base.every((name, index) => folders[index] === name);
-        return isSynced(cloud) ? folders.slice(-1) : [cloud.name, ...(isBelow ? folders.slice(base.length) : folders.slice(-1))];
-    };
-    let done = 0;
-    const failed = [];
-    await busy(() => t("cloud.fetching", {x:done, total:chosen.length}), async (update) => {
-        for(const file of chosen){
-            try{
-                const folderId = await localFolder(db_helper, target(file));
-                const source = {cloudId:cloud.id, path:file.path, etag:file.etag};
-                const {failed:unreadable} = await importFiles(db_helper, [await downloadFile(whole, file)], {folderId, source});
-                failed.push(...unreadable);
-            }catch(problem){
-                console.error(file.path, problem);
-                failed.push(file.name);
-            }
-            done++;
-            update();
-        }
-    });
-    const amount = chosen.length - failed.length;
-    if(amount > 0) showBanner(t("cloud.fetched", {n:amount}), "success", 4000);
-    if(failed.length > 0) showBanner(t("cloud.not_fetched", {names:failed.map(escapeHtml).join(", ")}), "error", 8000);
-    return amount > 0;
-}
-
-/**
- * Bildet den Ordnerpfad aus der Cloud lokal nach
- * @param {string[]} names
- * @returns {Promise<number>} Id vom innersten Ordner
- */
-async function localFolder(db_helper, names){
-    let parentId = null;
-    for(const name of names){
-        const folder = (await db_helper.getFolders()).find(folder => folder.parentId === parentId && folder.name === name);
-        parentId = folder?.id ?? await db_helper.saveFolder({name, parentId});
-    }
-    return parentId;
 }

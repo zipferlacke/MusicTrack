@@ -15,7 +15,6 @@
     "error_text": "Wystąpił błąd:",
     "move": "Przenieś",
     "name": "Nazwa",
-    "next": "Dalej",
     "no_data": "Brak danych …",
     "nothing_found": "Nic nie znaleziono.",
     "nothing_selected": "Nic nie wybrano …",
@@ -34,7 +33,9 @@
     "settings": "Ustawienia",
     "to_overview": "Do przeglądu",
     "unknown": "Nieznane",
-    "edit": "Edytuj {name}"
+    "discard_title": "Odrzucić wpisane dane?",
+    "discard_text": "Coś już zostało wpisane.",
+    "discard": "Odrzuć"
   },
   "home": {
     "together": "Wspólna próba",
@@ -268,8 +269,6 @@
   },
   "cloud": {
     "password_again": "Brakuje hasła do tego połączenia.",
-    "title": "Nuty z chmury",
-    "new": "Połącz nową chmurę",
     "connect_title": "Połącz chmurę",
     "connect": "Połącz",
     "provider": "Dostawca",
@@ -290,39 +289,22 @@
     "privacy": "Dane logowania są zapisywane na tym urządzeniu.",
     "privacy_web": "W wersji internetowej zapytania przechodzą przez serwer MusicTrack, który niczego z nich nie zapisuje.",
     "checking": "Sprawdzanie połączenia …",
-    "searching": "Przeszukiwanie chmury …",
-    "no_sheets": "W tym folderze nie ma nut (.mxl, .musicxml, .xml, .mei).",
-    "state_new": "nowy",
     "state_changed": "nowa wersja",
     "state_known": "już jest",
-    "select_all": "Zaznacz wszystko",
-    "fetch": "Pobierz",
-    "fetching": "Pobieranie nut … {x} z {total}",
-    "fetched": {
-      "one": "Pobrano {n} utwór.",
-      "few": "Pobrano {n} utwory.",
-      "many": "Pobrano {n} utworów.",
-      "other": "Pobrano {n} utworu."
-    },
-    "not_fetched": "Nie pobrano: {names}",
     "needs_https": "Adres musi zaczynać się od https.",
     "no_share_link": "To nie jest link udostępniania Nextcloud (…/s/…).",
     "bad_answer": "Nieoczekiwana odpowiedź chmury.",
     "show_password": "Pokaż hasło",
     "skipped": "Te foldery teraz nie odpowiadają i nie ma ich na liście: {folders}",
-    "searching_count": "Przeszukiwanie całej chmury … foldery: {folders}, nuty: {files}",
     "limited": "Twoja chmura ma bardzo dużo folderów i nie wszystkie zostały przeszukane. Najlepiej podaj przy łączeniu folder ze swoimi nutami.",
     "edit_title": "Edytuj chmurę",
     "password_keep": "bez zmian",
-    "searching_folder": "Przeszukiwanie „{folder}” … podfoldery: {folders}, nuty: {files}",
     "loading": "Ładowanie …",
     "empty_folder": "Nie ma tu folderów ani nut.",
     "pick_sync": "Który folder synchronizować?",
     "pick_read": "Który folder?",
     "pick": "Ten folder",
-    "fetch_count": "Pobierz ({n})",
     "is_synced": "synchronizowane",
-    "search_below": "Szukaj też w podfolderach",
     "read_only": "Tylko odczyt",
     "sync_started": "„{name}” jest teraz synchronizowana w tle.",
     "mode": "Do czego służy ta chmura?",
@@ -330,7 +312,23 @@
     "mode_read": "Tylko odczyt",
     "mode_sync_text": "To samo na wszystkich urządzeniach. MusicTrack czyta i zapisuje w jednym folderze. Jeśli usuniesz utwór, zostanie usunięty także tam, trwale po {n} dniach.",
     "mode_read_text": "Pobieranie pojedynczych nut. W chmurze nic się nigdy nie zmienia.",
-    "choose_folder": "Wybierz folder"
+    "choose_folder": "Wybierz folder",
+    "no_subfolders": "Nie ma tu więcej folderów.",
+    "target": "Do którego folderu?",
+    "target_like": "Tak jak w chmurze: {name}",
+    "download": "Pobierz",
+    "get_update": "Pobierz nową wersję",
+    "fetch_new": "Pobierz wszystkie nowe ({n})",
+    "preview": "Podgląd",
+    "new_count": "nowe: {n}",
+    "reading": "Trwa odczytywanie folderów, dotychczas utworów: {n} …",
+    "search_failed": "Nie udało się przeszukać chmury.",
+    "search": "Szukaj utworu w tej chmurze",
+    "list_title": "Chmury",
+    "edit": "Edytuj",
+    "remove": "Usuń",
+    "remove_title": "Usunąć chmurę?",
+    "remove_text": "„{name}” zostanie usunięta z aplikacji. Nuty pozostaną tutaj i w chmurze."
   },
   "jam": {
     "title": "Wspólna próba",
@@ -568,7 +566,7 @@
       "concerts": {
         "title": "Koncerty",
         "short": "Kilka utworów w ustalonej kolejności",
-        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nW koncercie domyślnie wybrany jest **Występ**: bez mikrofonu i punktów, a po każdym utworze czeka już następny. Jeśli chcesz ćwiczyć, wybierz u góry **W rytmie**.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Importuj** i ma wszystko we właściwej kolejności.\nW synchronizowanej chmurze każdy koncert jest plikiem w **Konzerte-mtrack**, a nazwa pliku jest nazwą koncertu. Taki plik (**Nazwa.mtrack**) możesz też napisać samodzielnie: w każdym wierszu numer oraz tytuł lub plik, na przykład **1. Marsz.mxl**. MusicTrack uzupełni resztę."
+        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nW koncercie domyślnie wybrany jest **Występ**: bez mikrofonu i punktów, a po każdym utworze czeka już następny. Jeśli chcesz ćwiczyć, wybierz u góry **W rytmie**.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Koncert** → **Importuj koncert** i ma wszystko we właściwej kolejności.\nW synchronizowanej chmurze każdy koncert jest plikiem w **Konzerte-mtrack**, a nazwa pliku jest nazwą koncertu. Taki plik (**Nazwa.mtrack**) możesz też napisać samodzielnie: w każdym wierszu numer oraz tytuł lub plik, na przykład **1. Marsz.mxl**. MusicTrack uzupełni resztę."
       },
       "pen": {
         "title": "Notatki piórem",
@@ -583,7 +581,7 @@
       "cloud": {
         "title": "Nuty z chmury",
         "short": "Pobieranie z Nextcloud i innych chmur lub synchronizacja",
-        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Przejdź przez foldery, zaznacz utwory i dotknij **Pobierz**. W chmurze nic się nie zmienia.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Pobierzesz je na drugim urządzeniu przez **Połącz urządzenie** i kod QR."
+        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Wyszukaj nazwę lub przejdź przez foldery. Utwory z ptaszkiem już masz, nowe są wyróżnione. Dotknij nazwy, aby zobaczyć podgląd, lub strzałki, aby pobrać, a potem wybierz folder. W chmurze nic się nie zmienia.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Pobierzesz je na drugim urządzeniu przez **Połącz urządzenie** i kod QR."
       }
     }
   },
@@ -604,7 +602,6 @@
   },
   "pair": {
     "title": "Połącz urządzenie",
-    "short": "Pobierz lub przekaż dane dostępu kodem QR",
     "from_other": "Pobierz z innego urządzenia",
     "show_text": "Zeskanuj kod w MusicTrack na drugim urządzeniu. Jest ważny 2 minuty.",
     "scan_instead": "Zeskanuj zamiast tego",
