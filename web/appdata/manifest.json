@@ -46,52 +46,102 @@
     ],
     "screenshots": [
         {
-            "src": "../appdata/screenshot-narrow-1.png",
-            "type": "image/png",
-            "sizes": "412x915",
-            "form_factor": "narrow"
+            "src": "../appdata/screenshots/narrow-1-titel.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "MusicTrack – moderne Notenansicht"
         },
         {
-            "src": "../appdata/screenshot-narrow-2.png",
-            "type": "image/png",
-            "sizes": "412x915",
-            "form_factor": "narrow"
+            "src": "../appdata/screenshots/narrow-2-noten.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Notenansicht mit Anmerkungen"
         },
         {
-            "src": "../appdata/screenshot-narrow-3.png",
-            "type": "image/png",
-            "sizes": "412x915",
-            "form_factor": "narrow"
+            "src": "../appdata/screenshots/narrow-3-lernen.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Live-Bewertung beim Üben"
         },
         {
-            "src": "../appdata/screenshot-narrow-4.png",
-            "type": "image/png",
-            "sizes": "412x915",
-            "form_factor": "narrow"
+            "src": "../appdata/screenshots/narrow-4-vorspielen.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Stück vorspielen lassen"
         },
         {
-            "src": "../appdata/screenshot-wide-1.png",
-            "type": "image/png",
-            "sizes": "1366x1024",
-            "form_factor": "wide"
+            "src": "../appdata/screenshots/narrow-5-probe.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Gemeinsam proben"
         },
         {
-            "src": "../appdata/screenshot-wide-2.png",
-            "type": "image/png",
-            "sizes": "1366x1024",
-            "form_factor": "wide"
+            "src": "../appdata/screenshots/narrow-6-bibliothek.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Bibliothek mit Ordnern und Konzerten"
         },
         {
-            "src": "../appdata/screenshot-wide-3.png",
-            "type": "image/png",
-            "sizes": "1366x1024",
-            "form_factor": "wide"
+            "src": "../appdata/screenshots/narrow-7-laden.webp",
+            "type": "image/webp",
+            "sizes": "1080x1920",
+            "form_factor": "narrow",
+            "label": "Eigene Noten laden"
         },
         {
-            "src": "../appdata/screenshot-wide-4.png",
-            "type": "image/png",
-            "sizes": "1366x1024",
-            "form_factor": "wide"
+            "src": "../appdata/screenshots/wide-1-titel.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "MusicTrack – moderne Notenansicht"
+        },
+        {
+            "src": "../appdata/screenshots/wide-2-noten.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Notenansicht mit Anmerkungen"
+        },
+        {
+            "src": "../appdata/screenshots/wide-3-lernen.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Live-Bewertung beim Üben"
+        },
+        {
+            "src": "../appdata/screenshots/wide-4-vorspielen.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Stück vorspielen lassen"
+        },
+        {
+            "src": "../appdata/screenshots/wide-5-probe.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Gemeinsam proben"
+        },
+        {
+            "src": "../appdata/screenshots/wide-6-bibliothek.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Bibliothek mit Ordnern und Konzerten"
+        },
+        {
+            "src": "../appdata/screenshots/wide-7-laden.webp",
+            "type": "image/webp",
+            "sizes": "1920x1080",
+            "form_factor": "wide",
+            "label": "Eigene Noten laden"
         }
     ],
     "share_target": {
@@ -103,8 +153,8 @@
                 {
                     "name": "media",
                     "accept": [
-                        ".mxl", 
-                        ".musicxml", 
+                        ".mxl",
+                        ".musicxml",
                         ".mei",
                         ".mtrack",
                         ".xml",

@@ -46,7 +46,7 @@
   "shots": [
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "../web/appdata/screenshot-narrow-1.png",
+      "out": "bilder/screenshot-narrow-1.png",
       "formats": [
         "app-narrow"
       ],
@@ -90,7 +90,7 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "../web/appdata/screenshot-narrow-2.png",
+      "out": "bilder/screenshot-narrow-2.png",
       "formats": [
         "app-narrow"
       ],
@@ -138,7 +138,7 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "../web/appdata/screenshot-narrow-3.png",
+      "out": "bilder/screenshot-narrow-3.png",
       "formats": [
         "app-narrow"
       ],
@@ -162,7 +162,7 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "../web/appdata/screenshot-narrow-4.png",
+      "out": "bilder/screenshot-narrow-4.png",
       "formats": [
         "app-narrow"
       ],
@@ -278,7 +278,7 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "../web/appdata/screenshot-wide-1.png",
+      "out": "bilder/screenshot-wide-1.png",
       "formats": [
         "app-wide"
       ],
@@ -314,7 +314,7 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "../web/appdata/screenshot-wide-2.png",
+      "out": "bilder/screenshot-wide-2.png",
       "formats": [
         "app-wide"
       ],
@@ -354,7 +354,7 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "../web/appdata/screenshot-wide-3.png",
+      "out": "bilder/screenshot-wide-3.png",
       "formats": [
         "app-wide"
       ],
@@ -378,7 +378,7 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "../web/appdata/screenshot-wide-4.png",
+      "out": "bilder/screenshot-wide-4.png",
       "formats": [
         "app-wide"
       ],
@@ -619,7 +619,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-1.png",
+          "screen": "bilder/screenshot-narrow-1.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -690,7 +690,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-2.png",
+          "screen": "bilder/screenshot-narrow-2.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -832,7 +832,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-4.png",
+          "screen": "bilder/screenshot-narrow-4.png",
           "top": 33,
           "bottom": 3
         }
@@ -901,7 +901,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-3.png",
+          "screen": "bilder/screenshot-narrow-3.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -1005,7 +1005,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-1.png",
+          "screen": "bilder/screenshot-wide-1.png",
           "left": 52,
           "right": 3,
           "top": 14,
@@ -1013,7 +1013,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-2.png",
+          "screen": "bilder/screenshot-narrow-2.png",
           "left": 46,
           "top": 22,
           "height": 72
@@ -1078,7 +1078,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-1.png",
+          "screen": "bilder/screenshot-wide-1.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1144,7 +1144,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-2.png",
+          "screen": "bilder/screenshot-wide-2.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1276,7 +1276,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-4.png",
+          "screen": "bilder/screenshot-wide-4.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1342,7 +1342,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-3.png",
+          "screen": "bilder/screenshot-wide-3.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -1350,7 +1350,7 @@
         },
         {
           "type": "phone",
-          "screen": "../web/appdata/screenshot-narrow-3.png",
+          "screen": "bilder/screenshot-narrow-3.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -1465,7 +1465,7 @@
         },
         {
           "type": "tablet",
-          "screen": "../web/appdata/screenshot-wide-1.png",
+          "screen": "bilder/screenshot-wide-1.png",
           "left": 52,
           "right": -8,
           "top": 12,
