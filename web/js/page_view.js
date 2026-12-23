@@ -20,8 +20,10 @@ const SWIPE_PX = 50;
 const MARGIN = 6;
 /** Beim Schreiben bleibt über der obersten Zeile Platz für Notizen */
 const WRITE_MARGIN = 24;
-/** Platz über einer Zeile für „Seite 4“, in Noteneinheiten */
-const MARK_HEIGHT = 320;
+/** Luft über einer Zeile, in Noteneinheiten */
+const SYSTEM_GAP = 160;
+/** Abstand der Taktnummern und Seitenzahlen zu allem, was sonst in den Noten steht */
+const MARK_GAP = 50;
 /** Ab hier fallen die Linien für die Bildschirme weg, dann auch die meisten Seitenzahlen */
 const MANY_PAGES = 12;
 const CROWDED_PAGES = 30;
@@ -225,7 +227,7 @@ export class PageView{
             if(sheetId !== this.#engine.sheetData.sheetId) return;
             this.#pages = starts;
             this.#markPages();
-            this.#showBar();
+            this.#layout();
         }catch(error){
             console.warn("Seiten nicht ermittelt:", error);
         }
@@ -241,11 +243,8 @@ export class PageView{
         this.#systems = [...this.#notes.querySelectorAll("g.system")].map(elm => {
             const measures = [...elm.querySelectorAll("g.measure")];
             const {y, height} = elm.getBBox();
-            measures.forEach((measure, index) => {
-                this.#addBackground(measure, index == 0);
-                if(index > 0) this.#addNumber(measure);
-            });
-            return {elm, from:this.#indexOf.get(measures[0]?.id) ?? 0, to:this.#indexOf.get(measures.at(-1)?.id) ?? 0, top:y-MARK_HEIGHT/2, bottom:y+height};
+            measures.forEach((measure, index) => this.#addBackground(measure, index == 0));
+            return {elm, from:this.#indexOf.get(measures[0]?.id) ?? 0, to:this.#indexOf.get(measures.at(-1)?.id) ?? 0, top:y-SYSTEM_GAP, plainTop:y-SYSTEM_GAP, bottom:y+height, boxes:null};
         });
         // Nach dem Drehen beim Spielen bleibt der aktuelle Takt markiert
         if(this.#isPlaying) this.#notes.querySelector(`g.measure[id="${this.#engine.measures[this.#current]?.id}"]`)?.classList.add("now");
@@ -272,37 +271,61 @@ export class PageView{
         measure.prepend(rect);
     }
 
-    /** Jeder fünfte Takt bekommt seine Nummer, am Zeilenanfang steht sie ohnehin */
-    #addNumber(measure){
-        const n = this.#engine.measures[this.#indexOf.get(measure.id)]?.n;
-        const rect = measure.querySelector(":scope > .bg_measure");
-        if(!rect || !(Number(n) % NUMBER_EVERY == 0)) return;
-        const text = document.createElementNS(SVG, "text");
-        text.classList.add("measure_number");
-        text.setAttribute("x", rect.dataset.mark);
-        text.setAttribute("y", Number(rect.getAttribute("y")) + 60);
-        text.textContent = n;
-        rect.after(text);
-        // Fängt hier auch eine Seite an, steht „Seite 2“ dahinter
-        rect.dataset.mark = Number(rect.dataset.mark) + 200*n.length + 200;
+    /** Jeder fünfte Takt bekommt seine Nummer, dazu steht am Beginn jeder Papierseite „Seite 2“ */
+    #markPages(){
+        this.#notes.querySelectorAll(".measure_mark").forEach(mark => mark.remove());
+        for(const system of this.#systems){
+            system.top = system.plainTop;
+            for(let index = system.from; index <= system.to; index++){
+                const {id, n} = this.#engine.measures[index] ?? {};
+                const page = this.#pages.indexOf(index);
+                const texts = [];
+                // Am Zeilenanfang steht die Nummer ohnehin
+                if(index > system.from && Number(n) % NUMBER_EVERY == 0) texts.push(["measure_number", n]);
+                if(page > 0) texts.push(["page_mark", t("play.page", {n:page+1})]);
+                const rect = texts.length > 0 && system.elm.querySelector(`g.measure[id="${id}"] > .bg_measure`);
+                if(rect) this.#addMark(system, rect, texts);
+            }
+        }
     }
 
-    /** Kennzeichnet den Beginn jeder Papierseite in den Noten */
-    #markPages(){
-        this.#notes.querySelectorAll(".page_mark").forEach(mark => mark.remove());
-        if(this.#pages.length < 2) return;
-        this.#pages.forEach((start, page) => {
-            if(page == 0) return;
-            const id = this.#engine.measures[start]?.id;
-            const rect = id && this.#notes.querySelector(`g.measure[id="${id}"] > .bg_measure`);
-            if(!rect) return;
+    /**
+     * Schreibt über einen Takt. Stehen dort schon Tonnamen, Text oder hohe Noten, rückt es darüber.
+     * @param {object} system
+     * @param {SVGRectElement} rect Fläche des Takts
+     * @param {[string, string][]} texts Klasse und Text, stehen nebeneinander
+     */
+    #addMark(system, rect, texts){
+        const mark = document.createElementNS(SVG, "g");
+        mark.classList.add("measure_mark");
+        rect.after(mark);
+        let x = Number(rect.dataset.mark);
+        for(const [name, content] of texts){
             const text = document.createElementNS(SVG, "text");
-            text.classList.add("page_mark");
-            text.setAttribute("x", rect.dataset.mark);
+            text.classList.add(name);
+            text.setAttribute("x", x);
             text.setAttribute("y", Number(rect.getAttribute("y")) + 60);
-            text.textContent = t("play.page", {n:page+1});
-            rect.after(text);
-        });
+            text.textContent = content;
+            mark.append(text);
+            const box = text.getBBox();
+            x = box.x + box.width + 150;
+        }
+
+        const {x:left, y, width, height} = mark.getBBox();
+        system.boxes ??= this.#boxes(system.elm);
+        const inWay = system.boxes.filter(box => box.x < left + width + MARK_GAP && box.x + box.width > left - MARK_GAP);
+        let top = y;
+        for(let hit; hit = inWay.find(box => box.y < top + height + MARK_GAP && box.y + box.height > top - MARK_GAP);) top = hit.y - height - MARK_GAP - 1;
+        if(top != y) mark.setAttribute("transform", `translate(0 ${top - y})`);
+        system.top = Math.min(system.top, top - MARK_GAP);
+    }
+
+    /** Umrisse von allem, was in einer Zeile gezeichnet ist */
+    #boxes(system){
+        return [...system.querySelectorAll("g:not(.measure_mark), g.beam > polygon")]
+            .filter(elm => !elm.querySelector("g"))
+            .map(elm => elm.getBBox())
+            .filter(({width, height}) => width > 0 || height > 0);
     }
 
     /* ===== Aufteilen auf den Bildschirm ===== */

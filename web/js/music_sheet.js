@@ -51,9 +51,10 @@ export class MusicSheet{
                 spacingStaff:7,
                 spacingBraceGroup:7,
                 spacingBracketGroup:7,
+                spacingSystem:6,
 
                 // 3. Andere Einstellungen
-                pageMarginTop: 0,
+                pageMarginTop: 50,
                 pageMarginLeft: 0,
                 pageMarginRight: 0, 
                 header:"none",
