@@ -348,6 +348,20 @@
         }
     }
 
+    /* Noten hinzufügen: Ohne feste Größe schrumpft der Knopf in Firefox auf einen Punkt, übrig bleibt nur das X */
+    .file_gallery .file_toolbar {
+        top: 0;
+        .upload_delete {
+            box-sizing: border-box;
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            .msr {
+                font-size: 1.25rem;
+            }
+        }
+    }
+
     .popup-menu {
         position: fixed;
         inset: auto;
