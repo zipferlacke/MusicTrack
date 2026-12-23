@@ -37,7 +37,7 @@
   "home": {
     "together": "Fælles prøve",
     "cloud": "Cloud",
-    "search": "Titel, komponist, instrument …",
+    "search": "Titel, navn, sangtekst …",
     "clear_search": "Ryd søgning",
     "results": "Søgeresultater",
     "recent": "Senest brugt",
@@ -91,7 +91,11 @@
       "text": "Vælg filer fra enheden",
       "confirm": "Tilføj"
     },
-    "help": "Hjælp"
+    "help": "Hjælp",
+    "roles": {
+      "arranger": "Arrangement",
+      "lyricist": "Tekst"
+    }
   },
   "concert": {
     "page_title": "Koncert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Program",
     "empty": "Træk stykker hertil fra listen, eller tilføj dem med +.",
     "add_pieces": "Tilføj stykker",
-    "search": "Titel, komponist, instrument …",
+    "search": "Titel, navn, sangtekst …",
     "move": "Flyt {name}",
     "add": "Tilføj {name}",
     "in_programme": "i programmet",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Mapper",
         "short": "Sortér noderne, og find dem igen",
-        "steps": "Tryk på **Mappe** på hovedsiden, og indtast et navn. Det kan du også gøre inde i en mappe, så opstår der en undermappe.\nDu flytter et stykke med de tre prikker og **Flyt til mappe**. Eller træk det ind i mappen og ud igen. På en tablet holder du først fingeren nede et øjeblik. Det virker også med mapper.\nPilen foran en mappe folder den ud og ind.\nSøgningen øverst finder stykker i alle mapper, også efter komponist, instrument eller koncert."
+        "steps": "Tryk på **Mappe** på hovedsiden, og indtast et navn. Det kan du også gøre inde i en mappe, så opstår der en undermappe.\nDu flytter et stykke med de tre prikker og **Flyt til mappe**. Eller træk det ind i mappen og ud igen. På en tablet holder du først fingeren nede et øjeblik. Det virker også med mapper.\nPilen foran en mappe folder den ud og ind.\nSøgningen øverst finder stykker i alle mapper, også efter komponist, arrangør, sangtekst, filnavn, instrument eller koncert."
       },
       "concerts": {
         "title": "Koncerter",

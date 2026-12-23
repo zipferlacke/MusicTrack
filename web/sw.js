@@ -64,6 +64,7 @@ const urlsToCache = [
     "js/page_view.js",
     "js/paper_pages.js",
     "js/piece.js",
+    "js/search.js",
     "js/practice.js",
     "js/profile.js",
     "js/section.js",

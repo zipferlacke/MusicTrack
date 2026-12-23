@@ -37,7 +37,7 @@
   "home": {
     "together": "Group rehearsal",
     "cloud": "Cloud",
-    "search": "Title, composer, instrument …",
+    "search": "Title, name, lyrics …",
     "clear_search": "Clear search",
     "results": "Search results",
     "recent": "Recently used",
@@ -91,7 +91,11 @@
       "text": "Choose files from your device",
       "confirm": "Add"
     },
-    "help": "Help"
+    "help": "Help",
+    "roles": {
+      "arranger": "Arrangement",
+      "lyricist": "Lyrics"
+    }
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Programme",
     "empty": "Drag pieces here from the list or add them with +.",
     "add_pieces": "Add pieces",
-    "search": "Title, composer, instrument …",
+    "search": "Title, name, lyrics …",
     "move": "Move {name}",
     "add": "Add {name}",
     "in_programme": "in programme",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Folders",
         "short": "Sort your sheet music and find it again",
-        "steps": "On the main page, tap **Folder** and enter a name. This also works inside a folder and creates a subfolder.\nTo move a piece, tap the three dots and then **Move to folder**. Or drag it into the folder and back out; on a tablet, press and hold first. This also works with folders.\nThe arrow in front of a folder expands and collapses it.\nThe search at the top finds pieces in all folders, also by composer, instrument or concert."
+        "steps": "On the main page, tap **Folder** and enter a name. This also works inside a folder and creates a subfolder.\nTo move a piece, tap the three dots and then **Move to folder**. Or drag it into the folder and back out; on a tablet, press and hold first. This also works with folders.\nThe arrow in front of a folder expands and collapses it.\nThe search at the top finds pieces in all folders, also by composer, arranger, lyrics, file name, instrument or concert."
       },
       "concerts": {
         "title": "Concerts",

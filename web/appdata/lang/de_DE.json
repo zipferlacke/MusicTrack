@@ -37,7 +37,7 @@
   "home": {
     "together": "Gemeinsame Probe",
     "cloud": "Cloud",
-    "search": "Titel, Komponist, Instrument …",
+    "search": "Titel, Name, Liedtext …",
     "clear_search": "Suche leeren",
     "results": "Suchergebnisse",
     "recent": "Zuletzt genutzt",
@@ -91,7 +91,11 @@
       "text": "Dateien vom Gerät auswählen",
       "confirm": "Hinzufügen"
     },
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "roles": {
+      "arranger": "Satz",
+      "lyricist": "Text"
+    }
   },
   "concert": {
     "page_title": "Konzert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Programm",
     "empty": "Stücke aus der Liste hier hinein ziehen oder mit + hinzufügen.",
     "add_pieces": "Stücke hinzufügen",
-    "search": "Titel, Komponist, Instrument …",
+    "search": "Titel, Name, Liedtext …",
     "move": "{name} verschieben",
     "add": "{name} hinzufügen",
     "in_programme": "im Programm",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Ordner",
         "short": "Noten sortieren und wiederfinden",
-        "steps": "Tippe auf der Hauptseite auf **Ordner** und gib einen Namen ein. In einem Ordner geht das auch, dann entsteht ein Unterordner.\nEin Stück verschiebst du über die drei Punkte und **In Ordner verschieben**. Oder zieh es in den Ordner und wieder heraus, auf dem Tablet erst kurz halten. Mit Ordnern geht das genauso.\nDer Pfeil vor einem Ordner klappt ihn auf und zu.\nDie Suche oben findet Stücke in allen Ordnern, auch nach Komponist, Instrument oder Konzert."
+        "steps": "Tippe auf der Hauptseite auf **Ordner** und gib einen Namen ein. In einem Ordner geht das auch, dann entsteht ein Unterordner.\nEin Stück verschiebst du über die drei Punkte und **In Ordner verschieben**. Oder zieh es in den Ordner und wieder heraus, auf dem Tablet erst kurz halten. Mit Ordnern geht das genauso.\nDer Pfeil vor einem Ordner klappt ihn auf und zu.\nDie Suche oben findet Stücke in allen Ordnern, auch nach Komponist, Arrangeur (Satz), Liedtext, Dateiname, Instrument oder Konzert."
       },
       "concerts": {
         "title": "Konzerte",

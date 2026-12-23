@@ -6,7 +6,8 @@ import {compareNames, t} from "./i18n.js";
 import "./info.js";
 import {activeSession, reportActivity} from "./jam/session.js";
 import {completePieces, formatTime, playTime} from "./piece.js";
-import {composerName, escapeHtml, searchable} from "./utils.js";
+import {completeTexts, createSearch} from "./search.js";
+import {composerName, escapeHtml} from "./utils.js";
 
 const db_helper = new MusicDB();
 const elm = {
@@ -70,6 +71,7 @@ async function init(){
 
     show();
     await showTimes();
+    if(await completeTexts(db_helper, sheets)) showPool();
 }
 init();
 
@@ -119,17 +121,12 @@ function show(){
 }
 
 function showPool(){
-    const words = searchable(elm.search.value).split(/\s+/).filter(Boolean);
-    const found = sheets.filter(sheet => {
-        const text = searchable([sheet.title, composerName(sheet.composer), ...sheet.instruments, sheet.fileName].join(" "));
-        return words.every(word => text.includes(word));
-    });
-    elm.pool.innerHTML = found.map(sheet => {
+    elm.pool.innerHTML = createSearch(elm.search.value).search(sheets).map(({sheet, reasons}) => {
         const amount = concert.items.filter(id => id === sheet.id).length;
         return `
             <li data-id="${sheet.id}">
                 <button class="button drag-handle" data-shape="no-background" tabindex="-1" aria-hidden="true"><span class="msr">drag_indicator</span></button>
-                <div><h3>${escapeHtml(sheet.title)}</h3><p>${[composerName(sheet.composer), amount && t("concert.in_programme")].filter(Boolean).map(escapeHtml).join(" · ")}</p></div>
+                <div><h3>${escapeHtml(sheet.title)}</h3><p>${[composerName(sheet.composer), ...reasons, amount && t("concert.in_programme")].filter(Boolean).map(escapeHtml).join(" · ")}</p></div>
                 <button class="button add" data-shape="no-background" aria-label="${escapeHtml(t("concert.add", {name:sheet.title}))}"><span class="msr">add</span></button>
             </li>`;
     }).join("") || `<li>${t("common.nothing_found")}</li>`;

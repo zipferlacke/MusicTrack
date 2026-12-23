@@ -39,7 +39,7 @@
   "home": {
     "together": "Wspólna próba",
     "cloud": "Chmura",
-    "search": "Tytuł, kompozytor, instrument …",
+    "search": "Tytuł, nazwisko, tekst …",
     "clear_search": "Wyczyść wyszukiwanie",
     "results": "Wyniki wyszukiwania",
     "recent": "Ostatnio używane",
@@ -95,7 +95,11 @@
       "text": "Wybierz pliki z urządzenia",
       "confirm": "Dodaj"
     },
-    "help": "Pomoc"
+    "help": "Pomoc",
+    "roles": {
+      "arranger": "Aranżacja",
+      "lyricist": "Tekst"
+    }
   },
   "concert": {
     "page_title": "Koncert – MusicTrack",
@@ -104,7 +108,7 @@
     "programme": "Program",
     "empty": "Przeciągnij tu utwory z listy albo dodaj je przyciskiem +.",
     "add_pieces": "Dodaj utwory",
-    "search": "Tytuł, kompozytor, instrument …",
+    "search": "Tytuł, nazwisko, tekst …",
     "move": "Przenieś: {name}",
     "add": "Dodaj: {name}",
     "in_programme": "w programie",
@@ -521,7 +525,7 @@
       "folders": {
         "title": "Foldery",
         "short": "Porządkuj nuty i łatwo je znajduj",
-        "steps": "Na stronie głównej dotknij **Folder** i wpisz nazwę. Wewnątrz folderu też to działa, powstaje wtedy podfolder.\nAby przenieść utwór, dotknij trzech kropek i wybierz **Przenieś do folderu**. Możesz też przeciągnąć go do folderu i z powrotem, na tablecie najpierw krótko przytrzymaj. Z folderami działa to tak samo.\nStrzałka przed folderem rozwija go i zwija.\nWyszukiwarka u góry znajduje utwory we wszystkich folderach, także po kompozytorze, instrumencie lub koncercie."
+        "steps": "Na stronie głównej dotknij **Folder** i wpisz nazwę. Wewnątrz folderu też to działa, powstaje wtedy podfolder.\nAby przenieść utwór, dotknij trzech kropek i wybierz **Przenieś do folderu**. Możesz też przeciągnąć go do folderu i z powrotem, na tablecie najpierw krótko przytrzymaj. Z folderami działa to tak samo.\nStrzałka przed folderem rozwija go i zwija.\nWyszukiwarka u góry znajduje utwory we wszystkich folderach, także po kompozytorze, aranżerze, tekście piosenki, nazwie pliku, instrumencie lub koncercie."
       },
       "concerts": {
         "title": "Koncerty",

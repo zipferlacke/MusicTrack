@@ -334,6 +334,7 @@ export class MusicDB {
             concertTags: file.concertTags ?? [],
             hash: file.hash ?? null,
             piece: file.piece ?? null,
+            text: file.text ?? null,
             bpm: file.options?.bpm ?? 120,
             defaultBPM: file.options?.defaultBPM ?? 120,
             measureStats: file.measureStats ?? {}

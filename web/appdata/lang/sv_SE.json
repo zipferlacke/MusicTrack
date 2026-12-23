@@ -37,7 +37,7 @@
   "home": {
     "together": "Gemensamt rep",
     "cloud": "Moln",
-    "search": "Titel, kompositör, instrument …",
+    "search": "Titel, namn, sångtext …",
     "clear_search": "Rensa sökningen",
     "results": "Sökresultat",
     "recent": "Senast använda",
@@ -91,7 +91,11 @@
       "text": "Välj filer från enheten",
       "confirm": "Lägg till"
     },
-    "help": "Hjälp"
+    "help": "Hjälp",
+    "roles": {
+      "arranger": "Arrangemang",
+      "lyricist": "Text"
+    }
   },
   "concert": {
     "page_title": "Konsert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Program",
     "empty": "Dra hit stycken från listan eller lägg till dem med +.",
     "add_pieces": "Lägg till stycken",
-    "search": "Titel, kompositör, instrument …",
+    "search": "Titel, namn, sångtext …",
     "move": "Flytta {name}",
     "add": "Lägg till {name}",
     "in_programme": "i programmet",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Mappar",
         "short": "Sortera noterna och hitta dem igen",
-        "steps": "Tryck på **Mapp** på huvudsidan och ange ett namn. Gör du det inne i en mapp får du en undermapp.\nDu flyttar ett stycke med de tre prickarna och **Flytta till mapp**. Eller dra det till mappen och ut igen. På surfplatta håller du först kvar fingret en stund. Det fungerar även med mappar.\nPilen framför en mapp fäller ut och ihop den.\nSökningen högst upp hittar stycken i alla mappar, även efter kompositör, instrument eller konsert."
+        "steps": "Tryck på **Mapp** på huvudsidan och ange ett namn. Gör du det inne i en mapp får du en undermapp.\nDu flyttar ett stycke med de tre prickarna och **Flytta till mapp**. Eller dra det till mappen och ut igen. På surfplatta håller du först kvar fingret en stund. Det fungerar även med mappar.\nPilen framför en mapp fäller ut och ihop den.\nSökningen högst upp hittar stycken i alla mappar, även efter kompositör, arrangör, sångtext, filnamn, instrument eller konsert."
       },
       "concerts": {
         "title": "Konserter",

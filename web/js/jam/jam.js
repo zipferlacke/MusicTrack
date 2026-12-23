@@ -4,7 +4,8 @@ import {t} from "../i18n.js";
 import {ConcertBar} from "../concert_bar.js";
 import {FileHelper} from "../music_metadata_extender.js";
 import {NAME_KEY} from "../profile.js";
-import {composerName, escapeHtml, hashText, searchable} from "../utils.js";
+import {completeTexts, createSearch} from "../search.js";
+import {composerName, escapeHtml, hashText} from "../utils.js";
 import {ScreenWakeLock} from "../wake_lock.js";
 import {askScan} from "./join.js";
 import {showQr} from "./qr.js";
@@ -422,9 +423,10 @@ export class Jam{
 
     async #choose(){
         const [sheets, concerts] = await Promise.all([this.#db.getAllSheetMetadata(), this.#db.getConcerts()]);
+        completeTexts(this.#db, sheets);
         const entries = [
             ...concerts.filter(({items}) => items.length > 0).map(({id, name, items}) => ({value:`c${id}`, icon:"queue_music", title:name, info:t("jam.choose_concert", {n:items.length})})),
-            ...sheets.sort((a, b) => b.lastUsed - a.lastUsed).map(({id, title, composer}) => ({value:`s${id}`, icon:"music_note", title, info:composerName(composer)}))
+            ...sheets.sort((a, b) => b.lastUsed - a.lastUsed).map(sheet => ({value:`s${sheet.id}`, icon:"music_note", title:sheet.title, info:composerName(sheet.composer), sheet}))
         ];
         if(entries.length == 0){
             showBanner(t("jam.no_sheets"), "info", 4000);
@@ -437,14 +439,17 @@ export class Jam{
                     <input type="text" inputmode="search" placeholder="${t("common.search")}" aria-label="${t("common.search")}" autocomplete="off">
                     <p>${t("jam.choose_hint")}</p>
                     ${entries.map(({value, icon, title, info}, index) => `
-                        <label data-search="${escapeHtml(searchable(`${title} ${info}`))}"><input type="radio" name="choice" value="${value}" ${index == 0 ? "checked" : ""}><span class="msr">${icon}</span><span>${escapeHtml(title)}<small>${escapeHtml(info)}</small></span></label>`).join("")}
+                        <label data-entry="${index}"><input type="radio" name="choice" value="${value}" ${index == 0 ? "checked" : ""}><span class="msr">${icon}</span><span>${escapeHtml(title)}<small>${escapeHtml(info)}</small></span></label>`).join("")}
                 </div>`,
             confirmText:t("jam.open_for_all"),
             onInsert:(id) => {
                 const dialog = document.getElementById(id);
                 dialog.querySelector(`input[type="text"]`).addEventListener("input", (e) => {
-                    const words = searchable(e.target.value).split(/\s+/).filter(Boolean);
-                    dialog.querySelectorAll("[data-search]").forEach(label => {label.hidden = !words.every(word => label.dataset.search.includes(word))});
+                    const {matches, find} = createSearch(e.target.value);
+                    dialog.querySelectorAll("[data-entry]").forEach(label => {
+                        const {title, sheet} = entries[label.dataset.entry];
+                        label.hidden = !(sheet ? find(sheet) : matches(title));
+                    });
                 });
             }
         });

@@ -14,7 +14,8 @@ import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
 import {shareSheet} from "./share.js";
 import {importConcert, isConcertFile, shareConcert} from "./concert_file.js";
-import {composerName, escapeHtml, searchable} from "./utils.js";
+import {completeTexts, createSearch} from "./search.js";
+import {composerName, escapeHtml} from "./utils.js";
 
 const RECENT_VISIBLE = 3;
 const RECENT_MORE = 10;
@@ -123,6 +124,8 @@ async function refresh(){
     [library.sheets, library.folders, library.concerts] = await Promise.all([db_helper.getAllSheetMetadata(), db_helper.getFolders(), db_helper.getConcerts()]);
     showLibrary();
     showResults();
+    // Läuft nebenher und nur beim ersten Mal je Stück
+    completeTexts(db_helper, library.sheets).then(changed => {if(changed) showResults()});
 }
 
 /**
@@ -257,28 +260,21 @@ function showLibrary(){
 }
 
 /**
- * Sucht in Titel, Komponist, Instrumenten, Dateiname, Ordner und Konzert sowie in den Konzerten selbst. Alle Wörter müssen vorkommen.
+ * Sucht in den Stücken (js/search.js), in ihrem Ordner und Konzert sowie in den Konzerten selbst
  */
 function showResults(){
-    const words = searchable(elm.search.value).split(/\s+/).filter(Boolean);
-    const active = words.length > 0;
+    const {active, matches, search} = createSearch(elm.search.value);
     elm.results.hidden = !active;
     elm.library.hidden = active;
     elm.searchClear.hidden = !active;
     if(!active) return;
 
-    const matches = (...texts) => {
-        const text = searchable(texts.join(" "));
-        return words.every(word => text.includes(word));
-    };
     const concertNames = (sheet) => library.concerts.filter(({id}) => sheet.concertTags.some(tag => tag.id === id)).map(({name}) => name);
-    const sheets = library.sheets.filter(sheet => 
-        matches(sheet.title, sheet.subtitle, composerName(sheet.composer), sheet.fileName, ...sheet.instruments, ...concertNames(sheet), ...folderPath(sheet.folderId).map(({name}) => name)));
-    // Über ein Instrument gefunden: dazuschreiben, sonst ist nicht klar, warum es hier steht
-    const foundInstruments = (sheet) => sheet.instruments.filter(name => words.some(word => searchable(name).includes(word)));
+    const found = search(library.sheets, sheet => [...concertNames(sheet), ...folderPath(sheet.folderId).map(({name}) => name)]);
     const concerts = library.concerts.filter(concert => matches(concert.name));
     elm.results.querySelector(".concert-list").innerHTML = concerts.map(concertHtml).join("");
-    elm.results.querySelector(".sheets").innerHTML = sheets.map(sheet => sheetHtml(sheet, {showFolder:true, extra:foundInstruments(sheet)})).join("") || (concerts.length ? "" : `<p>${t("common.nothing_found")}</p>`);
+    // Dazuschreiben, worüber ein Stück gefunden wurde, sonst ist nicht klar, warum es hier steht
+    elm.results.querySelector(".sheets").innerHTML = found.map(({sheet, reasons}) => sheetHtml(sheet, {showFolder:true, extra:reasons})).join("") || (concerts.length ? "" : `<p>${t("common.nothing_found")}</p>`);
 }
 
 /* ===== Aktionen ===== */

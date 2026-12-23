@@ -37,7 +37,7 @@
   "home": {
     "together": "Felles øvelse",
     "cloud": "Sky",
-    "search": "Tittel, komponist, instrument …",
+    "search": "Tittel, navn, sangtekst …",
     "clear_search": "Tøm søket",
     "results": "Søkeresultater",
     "recent": "Sist brukt",
@@ -91,7 +91,11 @@
       "text": "Velg filer fra enheten",
       "confirm": "Legg til"
     },
-    "help": "Hjelp"
+    "help": "Hjelp",
+    "roles": {
+      "arranger": "Arrangement",
+      "lyricist": "Tekst"
+    }
   },
   "concert": {
     "page_title": "Konsert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Program",
     "empty": "Dra stykker hit fra listen, eller legg dem til med +.",
     "add_pieces": "Legg til stykker",
-    "search": "Tittel, komponist, instrument …",
+    "search": "Tittel, navn, sangtekst …",
     "move": "Flytt {name}",
     "add": "Legg til {name}",
     "in_programme": "i programmet",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Mapper",
         "short": "Sorter notene og finn dem igjen",
-        "steps": "Trykk på **Mappe** på hovedsiden og skriv inn et navn. Gjør du det inne i en mappe, får du en undermappe.\nDu flytter et stykke med de tre prikkene og **Flytt til mappe**. Eller dra det inn i mappen og ut igjen. På nettbrett holder du først inne et øyeblikk. Det fungerer også med mapper.\nPilen foran en mappe åpner og lukker den.\nSøket øverst finner stykker i alle mapper, også etter komponist, instrument eller konsert."
+        "steps": "Trykk på **Mappe** på hovedsiden og skriv inn et navn. Gjør du det inne i en mappe, får du en undermappe.\nDu flytter et stykke med de tre prikkene og **Flytt til mappe**. Eller dra det inn i mappen og ut igjen. På nettbrett holder du først inne et øyeblikk. Det fungerer også med mapper.\nPilen foran en mappe åpner og lukker den.\nSøket øverst finner stykker i alle mapper, også etter komponist, arrangør, sangtekst, filnavn, instrument eller konsert."
       },
       "concerts": {
         "title": "Konserter",

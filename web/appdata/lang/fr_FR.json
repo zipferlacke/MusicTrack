@@ -37,7 +37,7 @@
   "home": {
     "together": "Répéter ensemble",
     "cloud": "Cloud",
-    "search": "Titre, compositeur, instrument …",
+    "search": "Titre, nom, paroles …",
     "clear_search": "Effacer la recherche",
     "results": "Résultats",
     "recent": "Récents",
@@ -91,7 +91,11 @@
       "text": "Choisir des fichiers sur l’appareil",
       "confirm": "Ajouter"
     },
-    "help": "Aide"
+    "help": "Aide",
+    "roles": {
+      "arranger": "Arrangement",
+      "lyricist": "Paroles"
+    }
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -100,7 +104,7 @@
     "programme": "Programme",
     "empty": "Fais glisser ici des morceaux de la liste ou ajoute-les avec +.",
     "add_pieces": "Ajouter des morceaux",
-    "search": "Titre, compositeur, instrument …",
+    "search": "Titre, nom, paroles …",
     "move": "Déplacer {name}",
     "add": "Ajouter {name}",
     "in_programme": "au programme",
@@ -511,7 +515,7 @@
       "folders": {
         "title": "Dossiers",
         "short": "Classer et retrouver ses partitions",
-        "steps": "Sur la page d’accueil, touche **Dossier** et saisis un nom. Cela marche aussi dans un dossier : tu crées alors un sous-dossier.\nPour déplacer un morceau, touche les trois points, puis **Déplacer vers un dossier**. Ou fais-le glisser dans le dossier et hors du dossier ; sur tablette, garde d’abord le doigt appuyé. Cela marche aussi avec les dossiers.\nLa flèche devant un dossier permet de l’ouvrir et de le refermer.\nLa recherche en haut trouve les morceaux de tous les dossiers, aussi par compositeur, instrument ou concert."
+        "steps": "Sur la page d’accueil, touche **Dossier** et saisis un nom. Cela marche aussi dans un dossier : tu crées alors un sous-dossier.\nPour déplacer un morceau, touche les trois points, puis **Déplacer vers un dossier**. Ou fais-le glisser dans le dossier et hors du dossier ; sur tablette, garde d’abord le doigt appuyé. Cela marche aussi avec les dossiers.\nLa flèche devant un dossier permet de l’ouvrir et de le refermer.\nLa recherche en haut trouve les morceaux de tous les dossiers, aussi par compositeur, arrangeur, paroles, nom de fichier, instrument ou concert."
       },
       "concerts": {
         "title": "Concerts",
