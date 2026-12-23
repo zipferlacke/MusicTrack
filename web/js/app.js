@@ -11,6 +11,7 @@ import {takeStart} from "./jam/join.js";
 import {initConcert} from "./concert_bar.js";
 import {MusicDB} from "./music_db.js";
 import {initialServiceWorker} from "./sw-functions.js"
+import {SyncRunner} from "./sync_runner.js";
 
 async function start(){
     const isJam = new URLSearchParams(location.search).has("probe");
@@ -48,18 +49,30 @@ async function start(){
         musicEngine.addEventListener("state", ({detail}) => {if(detail == "edit") inkTools.open()});
         initPractice(musicEngine, document.querySelector("#practice"));
 
+        // Beim Spielen, Bewerten und Schreiben nicht stören, danach geht es weiter
+        const startSync = () => new SyncRunner(db_helper, {
+            isBusy:() => musicEngine.options.state != "idle" || document.body.hasAttribute("data-loading"),
+            onChanged:({sheets, content}) => {
+                const {sheetId} = musicEngine.sheetData;
+                if(content.has(sheetId)) musicEngine.loadSheet();
+                else if(sheets.has(sheetId)) musicEngine.loadShared();
+            }
+        });
+
         if(jamStart){
             document.querySelector(".app_content").toggleAttribute("data-empty", true);
             await db_helper.setActiveFileId(null);
             await musicEngine.init({allowEmpty:true});
             jam = new Jam(musicEngine, db_helper, {panel:document.querySelector("#jamPanel"), bar:document.querySelector("#concertBar")});
             if(!await jam.open(jamStart)) window.location.replace("index.html");
+            startSync();
             return;
         }
 
         await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 
         await musicEngine.init();
+        startSync();
     } catch (error) {
         // Was passieren soll, wenn ein Fehler auftritt
         console.error("Es ist ein Fehler passiert:", error);

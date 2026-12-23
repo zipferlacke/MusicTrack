@@ -3,7 +3,8 @@ import {busy} from "./busy.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
-import {CLOUD_TYPES, checkCloud, cloudInput, createCloud, downloadFile, fileState, listCloud} from "./cloud.js";
+import {CLOUD_TYPES, DATA_FOLDER, TRASH_DAYS, checkCloud, cloudInput, cloudPath, createCloud, createFolder, downloadFile, fileState, isSynced, listCloud, wholeCloud} from "./cloud.js";
+import {pickFiles, pickFolder} from "./cloud_browser.js";
 import {importFiles} from "./import_files.js";
 import {isNative} from "./native.js";
 import {escapeHtml} from "./utils.js";
@@ -25,29 +26,27 @@ function watchPasswords(dialog){
 }
 
 /**
- * Noten aus einer Cloud holen. Es wird nur gelesen, nie etwas in der Cloud geändert.
+ * Clouds verwalten und Noten holen. Geschrieben wird nur in den Ordner, der synchronisiert wird (sync.js).
  * @param {import("./music_db.js").MusicDB} db_helper
+ * @param {import("./sync_runner.js").SyncRunner} runner
  * @returns {Promise<boolean>} true, wenn Noten dazugekommen sind
  */
-export async function openClouds(db_helper){
-    const clouds = await db_helper.getClouds();
-    if(clouds.length == 0){
-        const cloud = await askCloud(db_helper);
-        return cloud ? await fetchFrom(db_helper, cloud) : false;
-    }
-    let chosen = null;
+export async function openClouds(db_helper, runner){
+    const clouds = await prepareClouds(db_helper);
+    if(clouds.length == 0) return await useCloud(db_helper, runner, await askCloud(db_helper));
+
     let edit = null;
     const result = await userDialog({
         title:t("cloud.title"),
         content:`
             <div class="cloud-list">
-                ${clouds.map(({id, name, type}, index) => `
+                ${clouds.map((cloud, index) => `
                     <label class="cloud-entry">
-                        <input type="radio" name="cloud" value="${id}" ${index == 0 ? "checked" : ""}>
-                        <span class="msr">cloud</span>
-                        <span>${escapeHtml(name)}<small>${CLOUD_TYPES[type]?.label ?? ""}</small></span>
-                        <button type="button" class="button" data-shape="round" data-edit="${id}" aria-label="${escapeHtml(t("common.edit", {name}))}"><span class="msr">edit</span></button>
-                        <button type="button" class="button" data-shape="round" data-remove="${id}" aria-label="${escapeHtml(t("common.remove", {name}))}"><span class="msr">delete</span></button>
+                        <input type="radio" name="cloud" value="${cloud.id}" ${index == 0 ? "checked" : ""}>
+                        <span class="msr">${isSynced(cloud) ? "sync" : "cloud"}</span>
+                        <span>${escapeHtml(cloud.name)}<small>${isSynced(cloud) ? escapeHtml([cloudPath(cloud), runner.status.text].filter(Boolean).join(" · ")) : t("cloud.read_only")}</small></span>
+                        <button type="button" class="button" data-shape="round" data-edit="${cloud.id}" aria-label="${escapeHtml(t("common.edit", {name:cloud.name}))}"><span class="msr">edit</span></button>
+                        <button type="button" class="button" data-shape="round" data-remove="${cloud.id}" aria-label="${escapeHtml(t("common.remove", {name:cloud.name}))}"><span class="msr">delete</span></button>
                     </label>`).join("")}
                 <label class="cloud-entry">
                     <input type="radio" name="cloud" value="new">
@@ -71,18 +70,54 @@ export async function openClouds(db_helper){
                 e.preventDefault();
                 await db_helper.deleteCloud(Number(button.dataset.remove));
                 button.closest(".cloud-entry").remove();
+                runner.run();
             });
         }
     });
     if(edit){
-        await askCloud(db_helper, cloudInput(edit), "", edit);
-        return await openClouds(db_helper);
+        const changed = await askCloud(db_helper, cloudInput(edit), "", edit);
+        if(changed) runner.run({full:true});
+        return await openClouds(db_helper, runner);
     }
     if(!result.submit) return false;
-    if(result.data.cloud === "new") chosen = await askCloud(db_helper);
-    else chosen = (await db_helper.getClouds()).find(({id}) => id === Number(result.data.cloud));
-    if(chosen && chosen.password === undefined) chosen = await askPassword(db_helper, chosen);
-    return chosen ? await fetchFrom(db_helper, chosen) : false;
+    if(result.data.cloud === "new") return await useCloud(db_helper, runner, await askCloud(db_helper));
+    let chosen = clouds.find(({id}) => id === Number(result.data.cloud));
+    if(chosen && chosen.password === undefined){
+        chosen = await askPassword(db_helper, chosen);
+        if(chosen && isSynced(chosen)) return await useCloud(db_helper, runner, chosen);
+    }
+    return chosen ? await browseCloud(db_helper, chosen) : false;
+}
+
+/** Gerade verbunden: synchronisieren oder gleich nach Noten sehen */
+async function useCloud(db_helper, runner, cloud){
+    if(!cloud) return false;
+    if(!isSynced(cloud)) return await browseCloud(db_helper, cloud);
+    runner.run({full:true});
+    showBanner(t("cloud.sync_started", {name:escapeHtml(cloud.name)}), "success", 4000);
+    return false;
+}
+
+/** Zugänge aus älteren Fassungen kennen die oberste Ebene noch nicht */
+async function prepareClouds(db_helper){
+    const clouds = await db_helper.getClouds();
+    for(const [index, cloud] of clouds.entries()){
+        if(cloud.root) continue;
+        const {root} = createCloud(cloudInput(cloud));
+        clouds[index] = {...cloud, root, mode:"read"};
+        await db_helper.updateCloud(clouds[index], cloud.base, cloudPath(clouds[index]));
+    }
+    return clouds;
+}
+
+/** Noten aus einem Ordner holen, den man sich zusammenklickt */
+async function browseCloud(db_helper, cloud){
+    const sheets = await db_helper.getAllSheetMetadata();
+    const label = {new:"", changed:t("cloud.state_changed"), known:t("cloud.state_known")};
+    const picked = await pickFiles(cloud, file => label[fileState(file, cloud.id, sheets)]);
+    if(!picked) return false;
+    if(picked.files) return await fetchFiles(db_helper, cloud, picked.files);
+    return await searchCloud(db_helper, cloud, picked.searchIn);
 }
 
 /**
@@ -119,7 +154,7 @@ async function askPassword(db_helper, cloud, error=""){
  * @param {object} previous was schon im Formular steht
  * @param {import("./cloud.js").Cloud} [edit] dieser Zugang wird geändert statt ein neuer angelegt
  */
-async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=null){
+async function askCloud(db_helper, previous={type:"nextcloud", mode:"read"}, error="", edit=null){
     const keep = edit?.password ? `placeholder="${t("cloud.password_keep")}"` : "";
     let input = {};
     const field = (name, label, attributes="", info="") => {
@@ -137,9 +172,19 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=n
                 ${field("user", t("cloud.user"), `type="text"`)}
                 ${field("password", t("cloud.password"), keep, "cloud_password")}
                 ${field("sharePassword", t("cloud.share_password"), keep)}
-                ${field("path", t("cloud.path"), `type="text" placeholder="${t("cloud.path_example")}"`, "cloud_path")}
+                <fieldset class="cloud-mode">
+                    <legend>${t("cloud.mode")}</legend>
+                    ${["sync", "read"].map(mode => `
+                        <label><input type="radio" name="mode" value="${mode}" ${mode == (previous.mode ?? "read") ? "checked" : ""}><span class="msr">${mode == "sync" ? "sync" : "lock"}</span><span>${mode == "sync" ? t("cloud.mode_sync") : t("cloud.mode_read")}<small>${mode == "sync" ? t("cloud.mode_sync_text", {n:TRASH_DAYS}) : t("cloud.mode_read_text")}</small></span></label>`).join("")}
+                </fieldset>
+                <div class="cloud-folder-field" data-field="path">
+                    <label for="cloud_path"><span>${t("cloud.path")} ${infoButton("cloud_path")}</span></label>
+                    <input id="cloud_path" name="path" type="text" value="${escapeHtml(previous.path)}" placeholder="${t("cloud.path_example")}" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="button" data-shape="square" data-pick aria-label="${t("cloud.choose_folder")}" title="${t("cloud.choose_folder")}"><span class="msr">folder_open</span></button>
+                </div>
                 ${field("name", t("cloud.display_name"), `type="text" maxlength="60"`)}
                 <p>${t("cloud.privacy")}${isNative ? "" : ` ${t("cloud.privacy_web")}`}</p>
+                <p class="cloud-error" data-problem hidden></p>
             </div>`,
         confirmText:t(edit ? "common.save" : "cloud.connect"),
         onInsert:(id) => {
@@ -151,6 +196,19 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=n
             select.addEventListener("change", show);
             show();
             watchPasswords(dialog);
+            dialog.querySelector("[data-pick]").addEventListener("click", async () => {
+                const problem = dialog.querySelector("[data-problem]");
+                problem.hidden = true;
+                const input = Object.fromEntries(new FormData(dialog.querySelector("form")));
+                try{
+                    const cloud = keepPassword(createCloud({...input, path:""}), edit);
+                    const path = await pickFolder(cloud, {sync:input.mode == "sync"});
+                    if(path !== null) dialog.querySelector("#cloud_path").value = path;
+                }catch(error){
+                    problem.textContent = error.message;
+                    problem.hidden = false;
+                }
+            });
         },
         // Direkt aus dem Formular lesen: userDialog macht aus dem Passwort „0123“ sonst die Zahl 123
         onSubmit:(id) => {input = Object.fromEntries(new FormData(document.getElementById(id).querySelector("form")))}
@@ -158,10 +216,24 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=n
     if(!result.submit) return null;
 
     try{
-        const cloud = createCloud(input);
-        // Leer gelassen heißt: Passwort behalten
-        if(edit && !cloud.password && cloud.type == edit.type) cloud.password = edit.password;
-        await busy(t("cloud.checking"), () => checkCloud(cloud));
+        let cloud = keepPassword(createCloud(input), edit);
+        if(isSynced(cloud) && cloudPath(cloud) == "" && cloud.type != "share"){
+            // Nie die ganze Cloud: erst den Ordner aussuchen lassen
+            await busy(t("cloud.checking"), () => checkCloud(cloud));
+            const path = await pickFolder(cloud, {sync:true});
+            if(path === null) return await askCloud(db_helper, input, "", edit);
+            input.path = path;
+            cloud = keepPassword(createCloud(input), edit);
+        }
+        await busy(t("cloud.checking"), async () => {
+            await checkCloud(cloud);
+            // Gleich merken, wenn man dort nicht schreiben darf
+            if(isSynced(cloud)) await createFolder(cloud, DATA_FOLDER);
+        });
+        // Nur eine Cloud kann die eigene Sammlung sein
+        if(isSynced(cloud)) for(const other of await db_helper.getClouds()){
+            if(isSynced(other) && other.id !== edit?.id) await db_helper.updateCloud({...other, mode:"read"}, other.base);
+        }
         if(edit){
             cloud.id = edit.id;
             await db_helper.updateCloud(cloud, edit.base);
@@ -174,17 +246,24 @@ async function askCloud(db_helper, previous={type:"nextcloud"}, error="", edit=n
     }
 }
 
+/** Leer gelassen heißt beim Bearbeiten: Passwort behalten */
+function keepPassword(cloud, edit){
+    return edit && !cloud.password && cloud.type == edit.type ? {...cloud, password:edit.password} : cloud;
+}
+
 /**
- * Zeigt, was in der Cloud liegt, und legt die Auswahl als eigene lokale Dateien ab
+ * Sucht in einem Ordner und allen darunter und zeigt, was dort liegt
+ * @param {string} folder von ganz oben in der Cloud
  */
-async function fetchFrom(db_helper, cloud){
+async function searchCloud(db_helper, cloud, folder){
+    const place = {...wholeCloud(cloud)};
+    if(folder) place.base += `${folder.split("/").map(encodeURIComponent).join("/")}/`;
     let files, skipped, limited;
     let found = {folders:0, files:0};
     let started = false;
-    const {path:folder} = cloudInput(cloud);
     const cancel = new AbortController();
     try{
-        ({files, skipped, limited} = await busy(() => started ? (folder ? t("cloud.searching_folder", {...found, folder}) : t("cloud.searching_count", found)) : t("cloud.searching"), (update) => listCloud(cloud, {
+        ({files, skipped, limited} = await busy(() => started ? (folder ? t("cloud.searching_folder", {...found, folder}) : t("cloud.searching_count", found)) : t("cloud.searching"), (update) => listCloud(place, {
             signal:cancel.signal,
             onProgress:(folders, files) => {
                 // Der gewählte Ordner selbst zählt nicht als Unterordner
@@ -204,6 +283,8 @@ async function fetchFrom(db_helper, cloud){
         showBanner(t("cloud.no_sheets"), "info", 5000);
         return false;
     }
+    // Von ganz oben, so wie beim Durchklicken
+    files = files.map(file => ({...file, path:[folder, file.path].filter(Boolean).join("/"), folders:[...folder.split("/").filter(Boolean), ...file.folders]}));
     const sheets = await db_helper.getAllSheetMetadata();
     const states = files.map(file => fileState(file, cloud.id, sheets));
     const label = {new:t("cloud.state_new"), changed:t("cloud.state_changed"), known:t("cloud.state_known")};
@@ -231,17 +312,30 @@ async function fetchFrom(db_helper, cloud){
     });
     if(!result.submit) return false;
     const chosen = [result.data.file ?? []].flat().map(value => Number(String(value).slice(1)));
-    if(chosen.length == 0) return false;
+    return await fetchFiles(db_helper, cloud, chosen.map(index => files[index]));
+}
 
+/**
+ * Legt Noten aus der Cloud als eigene Stücke ab
+ * @param {import("./cloud.js").CloudFile[]} files Pfade von ganz oben in der Cloud
+ */
+async function fetchFiles(db_helper, cloud, chosen){
+    if(chosen.length == 0) return false;
+    const whole = wholeCloud(cloud);
+    const base = cloudPath(cloud).split("/").filter(Boolean);
+    /** Ordner wie in der Cloud ab dem gewählten Ordner. Liegt die Datei woanders, reicht ihr eigener */
+    const target = ({folders}) => {
+        const isBelow = base.every((name, index) => folders[index] === name);
+        return isSynced(cloud) ? folders.slice(-1) : [cloud.name, ...(isBelow ? folders.slice(base.length) : folders.slice(-1))];
+    };
     let done = 0;
     const failed = [];
     await busy(() => t("cloud.fetching", {x:done, total:chosen.length}), async (update) => {
-        for(const index of chosen){
-            const file = files[index];
+        for(const file of chosen){
             try{
-                const folderId = await localFolder(db_helper, [cloud.name, ...file.folders]);
+                const folderId = await localFolder(db_helper, target(file));
                 const source = {cloudId:cloud.id, path:file.path, etag:file.etag};
-                const {failed:unreadable} = await importFiles(db_helper, [await downloadFile(cloud, file)], {folderId, source});
+                const {failed:unreadable} = await importFiles(db_helper, [await downloadFile(whole, file)], {folderId, source});
                 failed.push(...unreadable);
             }catch(problem){
                 console.error(file.path, problem);

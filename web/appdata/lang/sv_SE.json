@@ -95,7 +95,12 @@
     "roles": {
       "arranger": "Arrangemang",
       "lyricist": "Text"
-    }
+    },
+    "concert_count": {
+      "one": "{n} konsert",
+      "other": "{n} konserter"
+    },
+    "top_level_concerts": "Konserter (översta nivån)"
   },
   "concert": {
     "page_title": "Konsert – MusicTrack",
@@ -125,6 +130,12 @@
       "missing_hint": "Lägg till noterna som saknas och importera filen en gång till.",
       "unreadable": "Det här är ingen konsertfil från MusicTrack.",
       "downloaded": "Konsertfilen ligger nu bland dina hämtade filer."
+    },
+    "assign_title": "Stycke för ”{name}”",
+    "assign": "Tilldela",
+    "missing_count": {
+      "one": "{n} stycke saknas",
+      "other": "{n} stycken saknas"
     }
   },
   "play": {
@@ -265,10 +276,10 @@
     "user": "Användarnamn",
     "password": "Lösenord (helst ett applösenord)",
     "share_password": "Lösenord för delningen (om det behövs)",
-    "path": "Mapp (tomt = allt)",
+    "path": "Mapp",
     "path_example": "Noter/Orkester",
     "display_name": "Visningsnamn (valfritt)",
-    "privacy": "MusicTrack läser bara från molnet. Inloggningen sparas på den här enheten.",
+    "privacy": "Inloggningen sparas på den här enheten.",
     "privacy_web": "I webbversionen går förfrågningar via MusicTrack-servern, som inte sparar något av det.",
     "checking": "Kontrollerar anslutningen …",
     "searching": "Söker igenom molnet …",
@@ -293,7 +304,23 @@
     "limited": "Ditt moln har väldigt många mappar, så alla söktes inte igenom. Ange helst mappen med dina noter när du ansluter.",
     "edit_title": "Redigera moln",
     "password_keep": "oförändrat",
-    "searching_folder": "Söker igenom ”{folder}” … undermappar: {folders}, noter: {files}"
+    "searching_folder": "Söker igenom ”{folder}” … undermappar: {folders}, noter: {files}",
+    "loading": "Laddar …",
+    "empty_folder": "Här finns inga mappar och inga noter.",
+    "pick_sync": "Vilken mapp ska synkroniseras?",
+    "pick_read": "Vilken mapp?",
+    "pick": "Den här mappen",
+    "fetch_count": "Hämta ({n})",
+    "is_synced": "synkroniseras",
+    "search_below": "Sök även i undermappar",
+    "read_only": "Endast läsa",
+    "sync_started": "”{name}” synkroniseras nu. Det sker i bakgrunden.",
+    "mode": "Vad ska molnet användas till?",
+    "mode_sync": "Synkronisera",
+    "mode_read": "Endast läsa",
+    "mode_sync_text": "Samma sak på alla dina enheter. MusicTrack läser och skriver i en mapp. Tar du bort ett stycke tas det bort även där, för gott efter {n} dagar.",
+    "mode_read_text": "Hämta enstaka noter. Inget ändras någonsin i molnet.",
+    "choose_folder": "Välj mapp"
   },
   "jam": {
     "title": "Gemensamt rep",
@@ -440,7 +467,7 @@
     "busy": "Det är för många öppna rep just nu",
     "bad_code": "Ogiltig kod",
     "not_member": "Inte med i det här repet",
-    "no_space": "Inget lagringsutrymme för fler rum",
+    "no_space": "Det finns inget mer utrymme i molnet",
     "message_too_large": "Meddelandet är för stort",
     "too_much": "För mycket data på en gång",
     "https_only": "Bara https-adresser är tillåtna",
@@ -456,7 +483,12 @@
     "status": "Molnet svarar med status {code}",
     "maintenance": "Molnet är i underhållsläge just nu",
     "not_ready": "Molnet är inte redo just nu (503): {code}",
-    "not_ready_plain": "Molnet eller servern framför det är inte redo just nu (503)"
+    "not_ready_plain": "Molnet eller servern framför det är inte redo just nu (503)",
+    "write_denied": "Ingen behörighet att skriva",
+    "exists": "Finns redan",
+    "no_parent": "Mappen ovanför saknas",
+    "changed": "Filen har ändrats under tiden",
+    "locked": "Filen är låst just nu"
   },
   "info": {
     "backup": "Den innehåller alla noter, mappar, konserter, anteckningar, poäng och inställningar.\nSå tar du med dig allt, till exempel från webbläsaren till datorappen: Skapa en säkerhetskopia här, flytta filen till den andra enheten och återställ den där i inställningarna.\nLösenord till ditt moln ingår inte. Du får frågan första gången du öppnar molnet.",
@@ -480,7 +512,7 @@
     "cloud_type": "**Nextcloud (inloggning):** Ditt eget konto.\n**Nextcloud (delningslänk):** Någon har delat en mapp med dig. Du behöver inget konto.\n**Annat moln (WebDAV):** Alla andra som erbjuder WebDAV.",
     "cloud_server": "Adressen som du också använder till ditt moln i webbläsaren.\nFör andra moln är det WebDAV-adressen. Den står oftast på leverantörens hjälpsidor.",
     "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
-    "cloud_path": "Appen letar bara efter noter i den här mappen och dess undermappar. Det går snabbare än att söka igenom hela molnet."
+    "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter."
   },
   "help": {
     "title": "Hjälp",
@@ -521,7 +553,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flera stycken i fast ordning",
-        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nI en konsert är **Uppträdande** förvalt: utan mikrofon och poäng, och efter varje stycke ligger nästa redo. Vill du öva väljer du **I rytmen** högst upp.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning."
+        "steps": "Tryck på **Konsert** och ange ett namn.\nDra in styckena i programmet eller tryck på plustecknet. Högst upp ser du hur lång konserten är.\nTryck på **Starta** för att sätta igång. Medan du spelar går du vidare till nästa stycke med ett tryck.\nI en konsert är **Uppträdande** förvalt: utan mikrofon och poäng, och efter varje stycke ligger nästa redo. Vill du öva väljer du **I rytmen** högst upp.\nMed **Dela** skickar du konserten vidare som fil. Den som har samma noter trycker på **Importera** vid konserterna och får allt i rätt ordning.\nI ett synkroniserat moln ligger varje konsert som en fil i **Konzerte-mtrack**, och filnamnet är konsertens namn. Du kan också skriva en sådan fil (**Namn.mtrack**) själv: en rad per stycke med ett nummer och titeln eller filen, till exempel **1. Marsch.mxl**. MusicTrack lägger till resten."
       },
       "pen": {
         "title": "Anteckningar med pennan",
@@ -535,9 +567,24 @@
       },
       "cloud": {
         "title": "Noter från molnet",
-        "short": "Hämta från Nextcloud och andra moln",
-        "steps": "Tryck på **Moln** på huvudsidan och fyll i adressen och inloggningen.\nVälj styckena och tryck på **Hämta**. Mapparna följer med.\nSedan ligger styckena som egna kopior på din enhet. Inget ändras i molnet."
+        "short": "Hämta från Nextcloud och andra moln, eller synkronisera",
+        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Klicka dig igenom mapparna, välj stycken och tryck på **Hämta**. Inget ändras i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Varje enhet frågar efter dem en gång."
       }
     }
+  },
+  "sync": {
+    "delete_note": "Det försvinner även från molnet och dina andra enheter. I molnet ligger det {n} dagar i papperskorgen och tas sedan bort för gott.",
+    "many_missing": "Det saknas plötsligt {n} stycken i molnet.",
+    "too_many_folders": "Mappen har för många undermappar. Välj en mindre.",
+    "offline": "Inget internet, synkroniseras senare",
+    "progress": "Synkroniserar: {x} av {total}",
+    "running": "Synkroniserar …",
+    "failed": "Synkroniserat, men dessa misslyckades: {names}",
+    "done": "Synkroniserat",
+    "ask_title": "Ta bort även här?",
+    "ask_text": "Mappen kanske bara har flyttats eller bytt namn.",
+    "keep": "Behåll och ladda upp igen",
+    "delete": "Ta bort även här",
+    "later": "Senare"
   }
 }

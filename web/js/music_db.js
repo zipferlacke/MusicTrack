@@ -3,11 +3,20 @@ import {openDB} from './libs/idb.js'
 import * as Types from "./types.js";
 
 const DB_NAME = 'MusicAppDB';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 /** Inbox und settings gehören nur zu diesem Gerät */
 const BACKUP_STORES = ['sheetMetaData', 'sheetBuffers', 'folders', 'concerts', 'clouds'];
 
+/**
+ * Was beim Abgleich mit der Cloud mitgeht, siehe sync.js. Zu jeder Gruppe steht in sheet.stamps, wann sie zuletzt
+ * geändert wurde. Tempo, Stimmen und Größe bleiben auf dem Gerät.
+ */
+export const SHARED_GROUPS = {ink:["ink"], texts:["noteAnnotations"], play:["score", "measureStats"]};
+
 export class MusicDB {
+    /** @type {Function|null} Es hat sich etwas geändert, das in die Cloud gehört */
+    onChange = null;
+
     constructor() {
         this.dbPromise = openDB(DB_NAME, DB_VERSION, {
             upgrade(db, oldVersion, newVersion, transaction) {
@@ -46,6 +55,10 @@ export class MusicDB {
                         db.createObjectStore(name, { keyPath: 'id', autoIncrement: true });
                     }
                 }
+
+                // Ab Version 4: Dateien, wie sie hinzugefügt wurden, und der Stand vom letzten Abgleich
+                if (!db.objectStoreNames.contains('originals')) db.createObjectStore('originals', { keyPath: 'id' });
+                if (!db.objectStoreNames.contains('sync')) db.createObjectStore('sync', { keyPath: 'cloudId' });
             },
             blocked() {
                 console.warn("Datenbank-Update wartet: MusicTrack ist noch in einem anderen Tab offen.");
@@ -67,6 +80,7 @@ export class MusicDB {
      */
     async saveFile(fileMetaData, fileString, file, {folderId=null, source=null}={}) {
         const db = await this.dbPromise;
+        const original = await file.arrayBuffer();
 		
         //Metadaten werden geschriben
         const tx = db.transaction('sheetMetaData', 'readwrite');
@@ -92,11 +106,14 @@ export class MusicDB {
         const sheetId = await tx.store.add(sheetMetaData);await tx.done;
 
         //Buffer wird geschrieben
-        const tx2 = db.transaction('sheetBuffers', 'readwrite');
-        tx2.store.put({
+        const tx2 = db.transaction(['sheetBuffers', 'originals'], 'readwrite');
+        tx2.objectStore('sheetBuffers').put({
             id: sheetId,
             sheetBuffer: fileString,
-        });await tx2.done;
+        });
+        tx2.objectStore('originals').put({id:sheetId, name:file.name, data:original});
+        await tx2.done;
+        this.onChange?.();
         return sheetId;
     }
     
@@ -180,11 +197,84 @@ export class MusicDB {
         const db = await this.dbPromise;
         const tx = db.transaction('sheetMetaData', 'readwrite');
         const sheetMetaData = await tx.store.get(sheetId);
+        let changed = false;
         if (sheetMetaData) {
+            const old = {...sheetMetaData};
             change(sheetMetaData);
+            for (const [group, fields] of Object.entries(SHARED_GROUPS)) {
+                if (fields.every(field => sheetMetaData[field] === old[field])) continue;
+                sheetMetaData.stamps = {...sheetMetaData.stamps, [group]:Math.max(Date.now(), (old.stamps?.[group] ?? 0) + 1)};
+                changed = true;
+            }
+            changed ||= sheetMetaData.folderId !== old.folderId || sheetMetaData.fileName !== old.fileName;
             await tx.store.put(sheetMetaData);
         }
         await tx.done;
+        if (changed) this.onChange?.();
+    }
+
+    /**
+     * Für den Abgleich: schreibt genau das, ohne es als eigene Änderung zu vermerken
+     * @param {number} sheetId
+     * @param {object} values
+     * @param {string} [sheetBuffer] neue Noten
+     * @param {File} [file] neue Originaldatei
+     */
+    async applySheet(sheetId, values, sheetBuffer, file) {
+        const db = await this.dbPromise;
+        const original = await file?.arrayBuffer();
+        const tx = db.transaction(['sheetMetaData', 'sheetBuffers', 'originals'], 'readwrite');
+        const sheet = await tx.objectStore('sheetMetaData').get(sheetId);
+        if (sheet) {
+            tx.objectStore('sheetMetaData').put({...sheet, ...values});
+            if (sheetBuffer) tx.objectStore('sheetBuffers').put({id:sheetId, sheetBuffer});
+            if (original) tx.objectStore('originals').put({id:sheetId, name:file.name, data:original});
+        }
+        await tx.done;
+    }
+
+    /**
+     * Für den Abgleich: übernimmt Notizen oder Punkte, wenn sie sich hier inzwischen nicht geändert haben
+     * @param {number} sheetId
+     * @param {string} group siehe SHARED_GROUPS
+     * @param {object} values
+     * @param {number} stamp
+     * @param {number|undefined} expected bisheriger Stempel
+     */
+    async applyGroup(sheetId, group, values, stamp, expected) {
+        const db = await this.dbPromise;
+        const tx = db.transaction('sheetMetaData', 'readwrite');
+        const sheet = await tx.store.get(sheetId);
+        if (sheet && sheet.stamps?.[group] === expected) tx.store.put({...sheet, ...values, stamps:{...sheet.stamps, [group]:stamp}});
+        await tx.done;
+    }
+
+    /** @returns {Promise<{id:number, name:string, data:ArrayBuffer}|undefined>} fehlt bei Stücken aus älteren Fassungen */
+    async getOriginal(sheetId) {
+        const db = await this.dbPromise;
+        return await db.get('originals', sheetId);
+    }
+
+    /** @returns {Promise<object|undefined>} Stand vom letzten Abgleich, siehe sync.js */
+    async getSync(cloudId) {
+        const db = await this.dbPromise;
+        return await db.get('sync', cloudId);
+    }
+
+    async saveSync(state) {
+        const db = await this.dbPromise;
+        await db.put('sync', state);
+    }
+
+    async deleteSync(cloudId) {
+        const db = await this.dbPromise;
+        await db.delete('sync', cloudId);
+    }
+
+    /** Metadaten, wie sie in der Datenbank stehen */
+    async getRawSheets() {
+        const db = await this.dbPromise;
+        return await db.getAll('sheetMetaData');
     }
 
     /**
@@ -334,6 +424,7 @@ export class MusicDB {
             concertTags: file.concertTags ?? [],
             hash: file.hash ?? null,
             piece: file.piece ?? null,
+            stamps: file.stamps ?? {},
             text: file.text ?? null,
             bpm: file.options?.bpm ?? 120,
             defaultBPM: file.options?.defaultBPM ?? 120,
@@ -358,7 +449,9 @@ export class MusicDB {
      */
     async saveFolder(folder) {
         const db = await this.dbPromise;
-        return await db.put('folders', folder);
+        const id = await db.put('folders', folder);
+        this.onChange?.();
+        return id;
     }
 
     /**
@@ -381,9 +474,13 @@ export class MusicDB {
         }
         await folderStore.delete(folderId);
         await tx.done;
+        this.onChange?.();
     }
 
     /**
+     * @typedef {{before:number, title:string, file:string, id:string}} MissingPiece
+     *      Steht im Programm vor dem Stück mit der Nummer before, ist aber nicht in der App
+     *
      * Gibt alle Konzerte aus, das zuletzt genutzte zuerst.
      * Ein Konzert ist ein Tag an den Stücken: concertTags = [{id:Konzert, position:Platz im Programm}].
      * @returns {Promise<{id:number, name:string, items:number[], lastUsed:number}[]>}
@@ -392,7 +489,7 @@ export class MusicDB {
         const db = await this.dbPromise;
         const [concerts, sheets] = await Promise.all([db.getAll('concerts'), db.getAll('sheetMetaData')]);
         return concerts
-            .map(concert => ({...concert, items:this.#concertItems(concert.id, sheets)}))
+            .map(concert => ({...concert, folder:concert.folder ?? "", missing:concert.missing ?? [], items:this.#concertItems(concert.id, sheets)}))
             .sort((a, b) => b.lastUsed - a.lastUsed);
     }
 
@@ -416,16 +513,58 @@ export class MusicDB {
 
     /**
      * Legt ein Konzert an oder ändert es. Name und Tags werden zusammen gespeichert.
-     * @param {{id?:number, name:string, items:number[]}} concert items = Ids der Stücke in Spielreihenfolge
+     * @param {{id?:number, name:string, items:number[], folder?:string, missing?:MissingPiece[]}} concert
+     *      items = Ids der Stücke in Spielreihenfolge, folder = "2026/Sommer", missing = Stücke, die noch fehlen
      * @returns {Promise<number>} Id vom Konzert
      */
-    async saveConcert({items, ...concert}) {
+    async saveConcert({items, ...concert}, changed=Date.now()) {
         const db = await this.dbPromise;
         const tx = db.transaction(['concerts', 'sheetMetaData'], 'readwrite');
-        const concertId = await tx.objectStore('concerts').put({...concert, lastUsed:Date.now()});
+        const concertId = await tx.objectStore('concerts').put({...concert, changed, lastUsed:Date.now()});
         await this.#tagSheets(tx.objectStore('sheetMetaData'), concertId, items);
         await tx.done;
+        this.onChange?.();
         return concertId;
+    }
+
+    /**
+     * Alle Ordner für Konzerte, auch leere. Ein Ordner ist nur ein Pfad, z.B. „2026/Sommer“
+     * @returns {Promise<string[]>}
+     */
+    async getConcertFolders() {
+        const db = await this.dbPromise;
+        const saved = (await db.get('settings', 'concertFolders'))?.value ?? [];
+        const used = (await db.getAll('concerts')).map(({folder}) => folder ?? "");
+        const paths = [...saved, ...used].flatMap(path => {
+            const parts = path.split("/").filter(Boolean);
+            return parts.map((_, index) => parts.slice(0, index + 1).join("/"));
+        });
+        return [...new Set(paths)].sort(compareNames);
+    }
+
+    /** @param {string[]} folders */
+    async saveConcertFolders(folders) {
+        const db = await this.dbPromise;
+        await db.put('settings', {setting_name:'concertFolders', value:[...new Set(folders)]});
+        this.onChange?.();
+    }
+
+    /**
+     * Benennt einen Ordner für Konzerte um oder verschiebt ihn, mit allem darin
+     * @param {string} from
+     * @param {string} to "" = Inhalt eine Ebene höher, auf die oberste
+     */
+    async moveConcertFolder(from, to) {
+        const rename = (path) => path === from ? to : path.startsWith(`${from}/`) ? [to, path.slice(from.length + 1)].filter(Boolean).join("/") : path;
+        const folders = (await this.getConcertFolders()).map(rename).filter(Boolean);
+        const db = await this.dbPromise;
+        const tx = db.transaction('concerts', 'readwrite');
+        for (const concert of await tx.store.getAll()) {
+            const folder = rename(concert.folder ?? "");
+            if (folder !== (concert.folder ?? "")) await tx.store.put({...concert, folder});
+        }
+        await tx.done;
+        await this.saveConcertFolders(folders);
     }
 
     /**
@@ -438,6 +577,7 @@ export class MusicDB {
         await tx.objectStore('concerts').delete(concertId);
         await this.#tagSheets(tx.objectStore('sheetMetaData'), concertId, []);
         await tx.done;
+        this.onChange?.();
     }
 
     async #tagSheets(store, concertId, items) {
@@ -485,22 +625,21 @@ export class MusicDB {
     }
 
     /**
-     * Ändert einen Zugang. Zeigt er danach auf einen anderen Ordner, werden die Pfade der schon geholten
-     * Stücke angepasst, sonst gälten sie alle wieder als neu
+     * Ändert einen Zugang
      * @param {import("./cloud.js").Cloud} cloud
      * @param {string} oldBase
+     * @param {string} [prefix] Ordner, der vor die Pfade der schon geholten Stücke gehört (Zugänge aus älteren Fassungen)
      */
-    async updateCloud(cloud, oldBase) {
+    async updateCloud(cloud, oldBase, prefix="") {
         const db = await this.dbPromise;
-        const folder = (base) => decodeURIComponent(new URL(base).pathname);
-        const [from, to] = [folder(oldBase), folder(cloud.base)];
+        // Ein anderer Ordner ist ein neuer Abgleich. Sonst sähe es aus, als wäre dort alles gelöscht worden
+        if (cloud.base !== oldBase || cloud.mode !== "sync") await db.delete('sync', cloud.id);
         const tx = db.transaction(['clouds', 'sheetMetaData'], 'readwrite');
         tx.objectStore('clouds').put(cloud);
-        if (from !== to) {
+        if (prefix) {
             const store = tx.objectStore('sheetMetaData');
             for (const sheet of await store.getAll()) {
-                if (sheet.source?.cloudId !== cloud.id || !(from + sheet.source.path).startsWith(to)) continue;
-                await store.put({...sheet, source:{...sheet.source, path:(from + sheet.source.path).slice(to.length)}});
+                if (sheet.source?.cloudId === cloud.id) await store.put({...sheet, source:{...sheet.source, path:`${prefix}/${sheet.source.path}`}});
             }
         }
         await tx.done;
@@ -513,6 +652,7 @@ export class MusicDB {
     async deleteCloud(cloudId) {
         const db = await this.dbPromise;
         await db.delete('clouds', cloudId);
+        await db.delete('sync', cloudId);
     }
 
     /**
@@ -525,8 +665,11 @@ export class MusicDB {
         
         const tx = db.transaction('sheetMetaData', 'readwrite');
         await tx.store.delete(id); await tx.done;
-        const tx2 = db.transaction('sheetBuffers', 'readwrite');
-        await tx2.store.delete(id); await tx2.done;
+        const tx2 = db.transaction(['sheetBuffers', 'originals'], 'readwrite');
+        tx2.objectStore('sheetBuffers').delete(id);
+        tx2.objectStore('originals').delete(id);
+        await tx2.done;
+        this.onChange?.();
         
         console.log(`Musikstück mit ID ${id} erfolgreich gelöscht.`);
     }
@@ -548,16 +691,19 @@ export class MusicDB {
      */
     async importData(data, replace) {
         const db = await this.dbPromise;
-        const tx = db.transaction([...BACKUP_STORES, 'settings'], 'readwrite');
+        const tx = db.transaction([...BACKUP_STORES, 'originals', 'sync', 'settings'], 'readwrite');
         const writes = BACKUP_STORES.flatMap(name => {
             const store = tx.objectStore(name);
             return [replace && store.clear(), ...data[name].map(entry => store.put(entry))];
         });
         if (replace) {
             // Die Nummern der Stücke stimmen nicht mehr
-            for (const name of ['activeFileId', 'activeConcert']) writes.push(tx.objectStore('settings').delete(name));
+            for (const name of ['activeFileId', 'activeConcert', 'concertFolders']) writes.push(tx.objectStore('settings').delete(name));
+            // Der nächste Abgleich führt dann beides wieder zusammen, statt etwas zu löschen
+            for (const name of ['originals', 'sync']) writes.push(tx.objectStore(name).clear());
         }
         await Promise.all([...writes, tx.done]);
+        this.onChange?.();
     }
 
     /**

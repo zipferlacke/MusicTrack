@@ -52,6 +52,7 @@ export let chosenLanguage = null;
 export function setLanguage(code){
     if(code) localStorage.setItem(KEY, code);
     else localStorage.removeItem(KEY);
+    chosenLanguage = code;
 }
 
 let own = null;

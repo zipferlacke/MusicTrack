@@ -95,7 +95,12 @@
     "roles": {
       "arranger": "Arrangement",
       "lyricist": "Lyrics"
-    }
+    },
+    "concert_count": {
+      "one": "{n} concert",
+      "other": "{n} concerts"
+    },
+    "top_level_concerts": "Concerts (top level)"
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -125,6 +130,12 @@
       "missing_hint": "Add the missing sheet music, then import the file again.",
       "unreadable": "This is not a MusicTrack concert file.",
       "downloaded": "The concert file is now in your downloads."
+    },
+    "assign_title": "Piece for “{name}”",
+    "assign": "Assign",
+    "missing_count": {
+      "one": "{n} piece missing",
+      "other": "{n} pieces missing"
     }
   },
   "play": {
@@ -265,10 +276,10 @@
     "user": "Username",
     "password": "Password (ideally an app password)",
     "share_password": "Share password (if needed)",
-    "path": "Folder (empty = everything)",
+    "path": "Folder",
     "path_example": "Sheet music/Orchestra",
     "display_name": "Display name (optional)",
-    "privacy": "MusicTrack only reads from the cloud. Your login is stored on this device.",
+    "privacy": "Your login is stored on this device.",
     "privacy_web": "In the web version, requests go through the MusicTrack server, which stores none of it.",
     "checking": "Checking connection …",
     "searching": "Searching cloud …",
@@ -293,7 +304,23 @@
     "limited": "Your cloud has a lot of folders, so not all of them were searched. It is best to enter the folder with your sheet music when connecting.",
     "edit_title": "Edit cloud",
     "password_keep": "unchanged",
-    "searching_folder": "Searching “{folder}” … subfolders: {folders}, sheets: {files}"
+    "searching_folder": "Searching “{folder}” … subfolders: {folders}, sheets: {files}",
+    "loading": "Loading …",
+    "empty_folder": "There are no folders and no sheet music here.",
+    "pick_sync": "Which folder do you want to sync?",
+    "pick_read": "Which folder?",
+    "pick": "This folder",
+    "fetch_count": "Get ({n})",
+    "is_synced": "synced",
+    "search_below": "Search subfolders too",
+    "read_only": "Read only",
+    "sync_started": "“{name}” is now being synced. This runs in the background.",
+    "mode": "What is this cloud for?",
+    "mode_sync": "Sync",
+    "mode_read": "Read only",
+    "mode_sync_text": "The same on all your devices. MusicTrack reads and writes in one folder. If you delete a piece, it is deleted there too, for good after {n} days.",
+    "mode_read_text": "Get individual sheets. Nothing in the cloud is ever changed.",
+    "choose_folder": "Choose folder"
   },
   "jam": {
     "title": "Group rehearsal",
@@ -440,7 +467,7 @@
     "busy": "Too many rehearsals are open right now",
     "bad_code": "Invalid code",
     "not_member": "Not in this rehearsal",
-    "no_space": "No storage space for rooms",
+    "no_space": "There is no space left in the cloud",
     "message_too_large": "Message is too large",
     "too_much": "Too much data at once",
     "https_only": "Only https addresses are allowed",
@@ -456,7 +483,12 @@
     "status": "The cloud responded with status {code}",
     "maintenance": "The cloud is currently in maintenance mode",
     "not_ready": "The cloud is currently not ready (503): {code}",
-    "not_ready_plain": "The cloud or the server in front of it is currently not ready (503)"
+    "not_ready_plain": "The cloud or the server in front of it is currently not ready (503)",
+    "write_denied": "No permission to write",
+    "exists": "Already exists",
+    "no_parent": "The folder above is missing",
+    "changed": "The file has been changed in the meantime",
+    "locked": "The file is currently locked"
   },
   "info": {
     "backup": "It contains all sheet music, folders, concerts, notes, scores and settings.\nThis is how you take everything with you, for example from the browser to the desktop app: create a backup here, copy the file to the other device and restore it there in the settings.\nPasswords for your cloud are not included. You will be asked the first time you open the cloud.",
@@ -480,7 +512,7 @@
     "cloud_type": "**Nextcloud (sign-in):** Your own account.\n**Nextcloud (share link):** Someone has shared a folder with you. You don’t need an account.\n**Other cloud (WebDAV):** Any other cloud that offers WebDAV.",
     "cloud_server": "The address you also use for your cloud in the browser.\nFor other clouds, the WebDAV address. You can usually find it in the provider’s help pages.",
     "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
-    "cloud_path": "Only this folder and its subfolders are searched for sheet music. That is faster than searching the whole cloud."
+    "cloud_path": "**Sync:** This folder and the app stay the same. Tap the folder on the right to choose it.\n**Read only:** This is where you start when choosing sheets."
   },
   "help": {
     "title": "Help",
@@ -521,7 +553,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Several pieces in a set order",
-        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nIn a concert, **Perform** is selected by default: no microphone, no score, and after each piece the next one is ready. If you want to practise, choose **In time** at the top.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Import** under Concerts and has everything in the right order."
+        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nIn a concert, **Perform** is selected by default: no microphone, no score, and after each piece the next one is ready. If you want to practise, choose **In time** at the top.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Import** under Concerts and has everything in the right order.\nIn a synced cloud every concert is a file in **Konzerte-mtrack**, and the file name is the name of the concert. You can also write such a file (**Name.mtrack**) yourself: one line per piece with a number and the title or the file, for example **1. March.mxl**. MusicTrack adds the rest."
       },
       "pen": {
         "title": "Annotating with the pen",
@@ -535,9 +567,24 @@
       },
       "cloud": {
         "title": "Sheet music from the cloud",
-        "short": "Download from Nextcloud and other clouds",
-        "steps": "On the main page, tap **Cloud** and enter the address and your login details.\nSelect the pieces and tap **Download**. Your folders are kept.\nThe pieces are then on your device as your own copy. Nothing is changed in the cloud."
+        "short": "Get from Nextcloud and other clouds, or sync",
+        "steps": "Tap **Cloud** on the main page and enter the address and login.\n**Read only:** Click through the folders, select pieces and tap **Get**. Nothing in the cloud is changed.\n**Sync:** Choose the folder with your collection. Sheets, folders, concerts, notes and scores are then the same on all devices. On your computer you can simply put files into the folder or move them.\nWhat you delete stays in the cloud for 30 days, in the hidden folder **.mtrack** under **Papierkorb** (bin), and is then deleted for good.\nLanguage and cloud connections are synced too, but not the passwords. Each device asks for them once."
       }
     }
+  },
+  "sync": {
+    "delete_note": "It also disappears from the cloud and your other devices. In the cloud it stays in the bin for {n} days and is then deleted for good.",
+    "many_missing": "{n} pieces are suddenly missing from the cloud.",
+    "too_many_folders": "The folder has too many subfolders. Choose a smaller one.",
+    "offline": "No internet, will sync later",
+    "progress": "Syncing: {x} of {total}",
+    "running": "Syncing …",
+    "failed": "Synced, but these failed: {names}",
+    "done": "Synced",
+    "ask_title": "Delete here too?",
+    "ask_text": "Maybe the folder was only moved or renamed.",
+    "keep": "Keep and upload again",
+    "delete": "Delete here too",
+    "later": "Later"
   }
 }

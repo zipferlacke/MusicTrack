@@ -303,6 +303,19 @@ export class MusicEngine extends EventTarget{
         }
     }
 
+    /** Notizen und Punkte wurden woanders geändert (sync.js) */
+    async loadShared(){
+        const raw = await this.db_helper.getSheetMetaData(this.sheetData.sheetId);
+        if(!raw || this.options.state != "idle") return;
+        this.sheetData.noteAnnotations = raw.noteAnnotations;
+        this.sheetData.measureStats = raw.measureStats ?? {};
+        this.sheetData.score.value = raw.score;
+        this.#showScore();
+        await this.setInstrumentVisibility();
+        this.ink.load(raw.ink);
+        this.dispatchEvent(new CustomEvent("stats"));
+    }
+
     /**
      * Lädt die Klänge. Ohne Netz bleibt die App nutzbar, nur eben ohne Vorspielen.
      */

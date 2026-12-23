@@ -88,16 +88,17 @@
                     </details>
                     <button type="button" class="info" data-info="concerts"></button>
                     <button class="button importConcert" data-i18n-title="concert.file.import"><span class="msr">file_open</span><span data-i18n="concert.file.import_confirm">Importieren</span></button>
+                    <button class="button addConcertFolder" data-i18n-aria-label="home.new_folder"><span class="msr">create_new_folder</span><span data-i18n="home.folder">Ordner</span></button>
                     <button class="button addConcert"><span class="msr">playlist_add</span><span data-i18n="home.concert">Konzert</span></button>
                 </div>
-                <div class="concert-list"></div>
+                <div class="concert-list" data-concert-folder=""></div>
             </section>
 
             <section class="sidebar">
                 <h2 class="heading-2" data-i18n="home.folders">Ordner</h2>
                 <nav class="folder-tree" data-i18n-aria-label="home.folders"></nav>
                 <h2 class="heading-2" data-i18n="home.concerts">Konzerte</h2>
-                <nav class="concert-tree" data-i18n-aria-label="home.concerts"></nav>
+                <nav class="concert-tree" data-concert-folder="" data-i18n-aria-label="home.concerts"></nav>
             </section>
 
             <section class="collection">

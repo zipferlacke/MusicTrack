@@ -14,12 +14,19 @@ import {composerName, escapeHtml} from "./utils.js";
  *   Dauer: 9:34 min (2 Stücke, ohne Pausen)
  *
  *   1. Stille Nacht
+ *      Datei:     Stille Nacht.mxl
  *      Komponist: Franz Xaver Gruber
  *      Dauer:     3:05 min bei Tempo 90
  *      ID:        3f9a-07c1-b2e4-55d0
  *
- * Die Wörter sind in jeder Sprache gleich, damit jeder die Datei einlesen kann. Gelesen werden Name, Titel und ID,
- * der Rest ist zum Gucken.
+ * Die Wörter sind in jeder Sprache gleich, damit jeder die Datei einlesen kann. Gelesen werden Name, Titel, Datei
+ * und ID, der Rest ist zum Gucken. Die ID kommt aus den Tönen, sie ist also auch bei anderen Dateinamen gleich.
+ *
+ * Von Hand reicht je Stück eine Zeile mit Titel oder Datei. Beim Abgleich mit der Cloud (sync.js) ergänzt
+ * MusicTrack den Rest:
+ *
+ *   1. Stille Nacht
+ *   2. Blasorchester/Marsch.mxl
  */
 const HEADER = "MusicTrack-Konzert";
 const EXTENSION = ".mtrack";
@@ -31,21 +38,56 @@ export const isConcertFile = (fileName) => /\.mtrack(\.txt)?$/i.test(fileName);
 const oneLine = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
 
 /**
- * @param {{name:string, items:number[]}} concert
+ * Programm mit den Stücken, die nicht in der App sind
+ * @param {{items:number[], missing?:import("./music_db.js").MissingPiece[]}} concert
+ * @returns {{sheetId?:number, missing?:import("./music_db.js").MissingPiece}[]}
+ */
+export function programmeOf({items, missing=[]}){
+    const rows = [];
+    for(let index = 0; index <= items.length; index++){
+        rows.push(...missing.filter(({before}) => before === index || (index == items.length && before > index)).map(piece => ({missing:piece})));
+        if(index < items.length) rows.push({sheetId:items[index]});
+    }
+    return rows;
+}
+
+/** Gegenstück zu programmeOf */
+export function fromProgramme(rows){
+    const items = [];
+    const missing = [];
+    for(const row of rows){
+        if(row.sheetId !== undefined) items.push(row.sheetId);
+        else missing.push({...row.missing, before:items.length});
+    }
+    return {items, missing};
+}
+
+/**
+ * @param {{name:string, items:number[], missing?:object[]}} concert
  * @param {object[]} sheets mit Kennung und Dauer
+ * @param {(sheet:object)=>string} [fileOf] welche Datei genannt wird
  * @returns {string}
  */
-export function writeConcert(concert, sheets){
-    const items = concert.items.map(id => sheets.find(sheet => sheet.id === id)).filter(Boolean);
+export function writeConcert(concert, sheets, fileOf=({fileName}) => fileName){
+    const rows = programmeOf(concert)
+        .map(({sheetId, missing}) => ({missing, sheet:sheets.find(({id}) => id === sheetId)}))
+        .filter(({sheet, missing}) => sheet || missing);
+    const items = rows.map(({sheet}) => sheet).filter(Boolean);
     const total = items.reduce((sum, sheet) => sum + playTime(sheet), 0);
     return [
         HEADER,
         "",
         `Name:  ${oneLine(concert.name)}`,
         `Dauer: ${formatTime(total)} (${items.length} ${items.length == 1 ? "Stück" : "Stücke"}, ohne Pausen)`,
-        ...items.flatMap((sheet, index) => [
+        ...rows.flatMap(({sheet, missing}, index) => missing ? [
+            "",
+            `${index+1}. ${oneLine(missing.title)}`,
+            ...(missing.file && missing.file !== missing.title ? [`   Datei:     ${oneLine(missing.file)}`] : []),
+            ...(missing.id ? [`   ID:        ${missing.id}`] : [])
+        ] : [
             "",
             `${index+1}. ${oneLine(sheet.title)}`,
+            `   Datei:     ${oneLine(fileOf(sheet))}`,
             composerName(sheet.composer) && `   Komponist: ${oneLine(sheet.composer)}`,
             `   Dauer:     ${formatTime(playTime(sheet))} bei Tempo ${sheet.bpm}`,
             `   ID:        ${sheet.piece?.id ?? "-"}`
@@ -55,21 +97,58 @@ export function writeConcert(concert, sheets){
 
 /**
  * @param {string} text
- * @returns {{name:string, items:{title:string, id:string}[]}|null} null = keine Konzert-Datei
+ * @param {{byHand?:boolean}} [options] byHand = die Kopfzeile darf fehlen
+ * @returns {{name:string, items:{title:string, file:string, id:string}[]}|null} null = keine Konzert-Datei
  */
-export function readConcert(text){
+export function readConcert(text, {byHand=false}={}){
     const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
-    if(lines[0].trim() != HEADER) return null;
+    const hasHeader = lines[0].trim() == HEADER;
+    if(!hasHeader && !byHand) return null;
     let name = "";
     const items = [];
-    for(const line of lines.slice(1)){
-        const title = line.match(/^\d+\.\s+(.*)$/)?.[1];
-        const [, key, value] = line.match(/^\s*(Name|ID):\s*(.*)$/) ?? [];
-        if(title !== undefined) items.push({title:title.trim(), id:""});
-        else if(key == "Name" && items.length == 0) name = value.trim();
-        else if(key == "ID" && items.length > 0) items.at(-1).id = value.trim().toLowerCase();
+    for(const line of lines.slice(hasHeader ? 1 : 0)){
+        const title = line.match(/^\s*(?:\d+[.)]|[-*])\s+(\S.*)$/)?.[1].trim();
+        const [, key, value] = line.match(/^\s*(Name|Datei|ID):\s*(.*)$/i) ?? [];
+        if(title !== undefined) items.push({title, file:MUSIC_FILE.test(title) ? title : "", id:""});
+        else if(key?.toLowerCase() == "name" && items.length == 0) name = value.trim();
+        else if(key?.toLowerCase() == "datei" && items.length > 0) items.at(-1).file = value.trim();
+        else if(key?.toLowerCase() == "id" && items.length > 0 && value.trim() != "-") items.at(-1).id = value.trim().toLowerCase();
     }
-    return {name, items};
+    return hasHeader || items.length > 0 ? {name, items} : null;
+}
+
+const MUSIC_FILE = /\.(mxl|musicxml|xml|mei)$/i;
+const plain = (text) => oneLine(text).normalize("NFC").toLowerCase();
+const baseName = (path) => path.split("/").at(-1);
+
+/**
+ * Sucht das Stück zu einem Eintrag. Mit ID zählen nur die Töne, sonst Datei und Titel. Passen mehrere, wird keins genommen.
+ * @param {{title:string, file:string, id:string}} item
+ * @param {object[]} sheets mit Kennung
+ * @param {{fileOf?:(sheet:object)=>string, strict?:boolean}} [options] strict = zur ID muss auch Titel oder Dateiname passen.
+ *      Beim Import von anderen darf beides anders sein, in der eigenen Sammlung wäre es ein anderes Lied auf dieselbe Melodie
+ * @returns {object|undefined}
+ */
+export function findPiece({title, file, id}, sheets, {fileOf=({fileName}) => fileName, strict=false}={}){
+    const sameFile = (sheet) => file && plain(fileOf(sheet)) === plain(file);
+    const sameTitle = (sheet) => plain(sheet.title) === plain(title);
+    if(id){
+        const matches = sheets.filter(({piece}) => piece?.id === id);
+        const sameName = (sheet) => file && plain(baseName(fileOf(sheet))) === plain(baseName(file));
+        return matches.find(sameFile) ?? matches.find(sameTitle) ?? matches.find(sameName) ?? (strict ? undefined : matches[0]);
+    }
+    const name = plain(baseName(file || title)).replace(MUSIC_FILE, "");
+    const rules = [
+        sameFile,
+        (sheet) => file && plain(baseName(fileOf(sheet))) === plain(baseName(file)),
+        (sheet) => plain(baseName(fileOf(sheet))).replace(MUSIC_FILE, "") === name,
+        sameTitle
+    ];
+    for(const rule of rules){
+        const matches = sheets.filter(rule);
+        // Dasselbe Stück mehrmals ist nicht mehrdeutig
+        if(matches.length > 0) return new Set(matches.map(({piece}) => piece?.id)).size == 1 ? matches[0] : undefined;
+    }
 }
 
 /**
@@ -95,13 +174,9 @@ export async function importConcert(db_helper, file){
     const sheets = (await db_helper.getAllSheetMetadata()).sort((a, b) => b.lastUsed - a.lastUsed);
     await busy(t("concert.file.import"), () => completePieces(db_helper, sheets));
     const isSame = (sheet, title) => oneLine(sheet.title).toLowerCase() === title.toLowerCase();
-    // Mehrere Stücke mit denselben Tönen: dann das mit dem richtigen Titel
-    const found = concert.items.map(({id, title}) => {
-        const matches = sheets.filter(({piece}) => piece && piece.id === id);
-        return matches.find(sheet => isSame(sheet, title)) ?? matches[0];
-    });
+    const found = concert.items.map(item => findPiece(item, sheets));
     const missing = found.filter(sheet => !sheet).length;
-    const name = concert.name || t("home.new_concert");
+    const name = concert.name || file.name.replace(/\.mtrack(\.txt)?$/i, "") || t("home.new_concert");
 
     const state = ({title}, index) => {
         if(found[index]) return "";

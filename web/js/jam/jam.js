@@ -66,7 +66,7 @@ class SheetStore{
         const metaData = new FileHelper().extendMetaDataMEI(data);
         const folder = (await this.#db.getFolders()).find(({name, parentId}) => name === FOLDER && parentId === null);
         const folderId = folder?.id ?? await this.#db.saveFolder({name:FOLDER, parentId:null});
-        const id = await this.#db.saveFile(metaData, data, {name:`${metaData.title}.mei`, type:"application/x-mei+xml"}, {folderId});
+        const id = await this.#db.saveFile(metaData, data, new File([data], `${metaData.title}.mei`, {type:"application/x-mei+xml"}), {folderId});
         await this.#db.updateSheet(id, sheet => {sheet.hash = hash});
     }
 }

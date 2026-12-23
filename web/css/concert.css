@@ -114,6 +114,15 @@
             border: 1px solid var(--clr-neutral-300);
             border-radius: 0.75rem;
             background-color: var(--clr-neutral-50);
+            &[data-missing] {
+                border-style: dashed;
+                h3 {
+                    color: var(--clr-neutral-700);
+                }
+                &>span {
+                    display: flex;
+                }
+            }
             &>div {
                 display: grid;
                 grid-template-columns: auto minmax(0, 1fr);

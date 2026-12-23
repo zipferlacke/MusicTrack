@@ -29,6 +29,17 @@
             nav>a, li>a {
                 display: flex;
             }
+            .concert-folder {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                min-height: var(--row-height);
+                padding-inline: 0.5rem;
+                color: var(--clr-neutral-700);
+                .msr {
+                    font-size: 1.25rem;
+                }
+            }
             ul {
                 display: grid;
                 list-style: none;
@@ -44,7 +55,7 @@
             }
         }
 
-        .sheets {
+        .sheets, .concert-list {
             gap: 0;
         }
 
@@ -70,8 +81,6 @@
         }
         .concert {
             grid-template-columns: minmax(0, 1fr) auto;
-            border: 1px solid var(--clr-neutral-300);
-            border-radius: 0.75rem;
         }
 
         /* Handy und Tablet hochkant: Baum weg, Pfad und Ordner reichen */

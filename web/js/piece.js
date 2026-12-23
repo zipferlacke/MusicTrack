@@ -24,7 +24,7 @@ async function loadToolkit(){
  * @param {string} mei
  * @returns {Promise<string>} z. B. "3f9a-07c1-b2e4-55d0"
  */
-async function pieceId(mei){
+export async function pieceId(mei){
     const file = new DOMParser().parseFromString(mei, "application/xml");
     const get = (elm, ...names) => names.map(name => elm.getAttribute(name) ?? "").join(",");
     const content = [...file.querySelectorAll("score note, score rest, score measure, score chord")].map(elm => {
@@ -45,6 +45,26 @@ async function pieceLength(mei){
     return Math.round(verovio.renderToTimemap().at(-1)?.tstamp ?? 0);
 }
 
+/** Der Abgleich mit der Cloud trägt nur die Kennung ein, das geht viel schneller */
+export const hasLength = ({piece}) => piece?.version === VERSION && piece.length !== undefined;
+
+/**
+ * Trägt nur die Kennung nach
+ * @param {import("./music_db.js").MusicDB} db_helper
+ * @param {object[]} sheets werden ergänzt
+ */
+export async function completeIds(db_helper, sheets){
+    for(const sheet of sheets){
+        if(sheet.piece?.version === VERSION) continue;
+        const {sheetBuffer} = await db_helper.getSheetBuffer(sheet.id) ?? {};
+        if(!sheetBuffer) continue;
+        const piece = {version:VERSION, id:await pieceId(sheetBuffer)};
+        sheet.piece = piece;
+        await db_helper.updateSheet(sheet.id, data => {data.piece = piece});
+        await new Promise(resolve => setTimeout(resolve));
+    }
+}
+
 /**
  * Trägt Kennung und Dauer bei den Stücken nach, die noch keine haben
  * @param {import("./music_db.js").MusicDB} db_helper
@@ -52,7 +72,7 @@ async function pieceLength(mei){
  */
 export async function completePieces(db_helper, sheets){
     for(const sheet of sheets){
-        if(sheet.piece?.version === VERSION) continue;
+        if(hasLength(sheet)) continue;
         const {sheetBuffer} = await db_helper.getSheetBuffer(sheet.id) ?? {};
         if(!sheetBuffer) continue;
         try{

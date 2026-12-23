@@ -95,7 +95,12 @@
     "roles": {
       "arranger": "Arrangement",
       "lyricist": "Paroles"
-    }
+    },
+    "concert_count": {
+      "one": "{n} concert",
+      "other": "{n} concerts"
+    },
+    "top_level_concerts": "Concerts (niveau supérieur)"
   },
   "concert": {
     "page_title": "Concert – MusicTrack",
@@ -125,6 +130,12 @@
       "missing_hint": "Ajoute les partitions manquantes, puis importe à nouveau le fichier.",
       "unreadable": "Ce n’est pas un fichier de concert MusicTrack.",
       "downloaded": "Le fichier du concert se trouve maintenant dans les téléchargements."
+    },
+    "assign_title": "Morceau pour « {name} »",
+    "assign": "Associer",
+    "missing_count": {
+      "one": "{n} morceau manque",
+      "other": "{n} morceaux manquent"
     }
   },
   "play": {
@@ -265,10 +276,10 @@
     "user": "Nom d’utilisateur",
     "password": "Mot de passe (de préférence un mot de passe d’application)",
     "share_password": "Mot de passe du partage (si nécessaire)",
-    "path": "Dossier (vide = tout)",
+    "path": "Dossier",
     "path_example": "Partitions/Orchestre",
     "display_name": "Nom affiché (facultatif)",
-    "privacy": "Le cloud est seulement lu, jamais modifié. L’accès est enregistré sur cet appareil.",
+    "privacy": "L’accès est enregistré sur cet appareil.",
     "privacy_web": "Dans la version web, les requêtes passent par le serveur MusicTrack, qui n’en conserve rien.",
     "checking": "Vérification de la connexion …",
     "searching": "Recherche dans le cloud …",
@@ -293,7 +304,23 @@
     "limited": "Ton cloud contient beaucoup de dossiers, ils n’ont pas tous été parcourus. Indique de préférence le dossier de tes partitions lors de la connexion.",
     "edit_title": "Modifier le cloud",
     "password_keep": "inchangé",
-    "searching_folder": "Recherche dans « {folder} » … sous-dossiers : {folders}, partitions : {files}"
+    "searching_folder": "Recherche dans « {folder} » … sous-dossiers : {folders}, partitions : {files}",
+    "loading": "Chargement …",
+    "empty_folder": "Il n’y a ici ni dossier ni partition.",
+    "pick_sync": "Quel dossier synchroniser ?",
+    "pick_read": "Quel dossier ?",
+    "pick": "Ce dossier",
+    "fetch_count": "Récupérer ({n})",
+    "is_synced": "synchronisé",
+    "search_below": "Chercher aussi dans les sous-dossiers",
+    "read_only": "Lecture seule",
+    "sync_started": "« {name} » est en cours de synchronisation, en arrière-plan.",
+    "mode": "À quoi sert ce cloud ?",
+    "mode_sync": "Synchroniser",
+    "mode_read": "Lecture seule",
+    "mode_sync_text": "La même chose sur tous tes appareils. MusicTrack lit et écrit dans un dossier. Si tu supprimes un morceau, il y est supprimé aussi, définitivement après {n} jours.",
+    "mode_read_text": "Récupérer des partitions une par une. Rien n’est jamais modifié dans le cloud.",
+    "choose_folder": "Choisir un dossier"
   },
   "jam": {
     "title": "Répéter ensemble",
@@ -440,7 +467,7 @@
     "busy": "Trop de répétitions sont ouvertes en ce moment",
     "bad_code": "Code invalide",
     "not_member": "Tu ne participes pas à cette répétition",
-    "no_space": "Plus d’espace de stockage pour les répétitions",
+    "no_space": "Il n’y a plus de place dans le cloud",
     "message_too_large": "Le message est trop volumineux",
     "too_much": "Trop de données à la fois",
     "https_only": "Seules les adresses https sont autorisées",
@@ -456,7 +483,12 @@
     "status": "Le cloud répond avec le statut {code}",
     "maintenance": "Le cloud est actuellement en mode maintenance",
     "not_ready": "Le cloud n’est pas prêt pour le moment (503) : {code}",
-    "not_ready_plain": "Le cloud ou le serveur placé devant n’est pas prêt pour le moment (503)"
+    "not_ready_plain": "Le cloud ou le serveur placé devant n’est pas prêt pour le moment (503)",
+    "write_denied": "Pas d’autorisation d’écriture",
+    "exists": "Existe déjà",
+    "no_parent": "Le dossier parent manque",
+    "changed": "Le fichier a été modifié entre-temps",
+    "locked": "Le fichier est actuellement verrouillé"
   },
   "info": {
     "backup": "Elle contient toutes les partitions, les dossiers, les concerts, les notes, les points et les réglages.\nTu peux ainsi tout emporter, par exemple du navigateur vers l’application pour ordinateur : crée une sauvegarde ici, copie le fichier sur l’autre appareil et restaure-le là-bas dans les réglages.\nLes mots de passe de ton cloud n’y sont pas. Ils te seront demandés à la première ouverture du cloud.",
@@ -480,7 +512,7 @@
     "cloud_type": "**Nextcloud (connexion) :** ton propre compte.\n**Nextcloud (lien de partage) :** quelqu’un a partagé un dossier avec toi. Tu n’as pas besoin de compte.\n**Autre cloud (WebDAV) :** tous les autres services qui proposent WebDAV.",
     "cloud_server": "L’adresse que tu utilises aussi dans le navigateur pour ton cloud.\nPour les autres clouds, l’adresse WebDAV. Elle figure en général dans l’aide du fournisseur.",
     "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
-    "cloud_path": "Les partitions sont cherchées seulement dans ce dossier et ses sous-dossiers. C’est plus rapide que de parcourir tout le cloud."
+    "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions."
   },
   "help": {
     "title": "Aide",
@@ -521,7 +553,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Plusieurs morceaux dans un ordre fixe",
-        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre."
+        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Importer** dans les concerts pour tout avoir dans le bon ordre.\nDans un cloud synchronisé, chaque concert est un fichier dans **Konzerte-mtrack**, et le nom du fichier est le nom du concert. Tu peux aussi écrire un tel fichier (**Nom.mtrack**) toi-même : une ligne par morceau avec un numéro et le titre ou le fichier, par exemple **1. Marche.mxl**. MusicTrack complète le reste."
       },
       "pen": {
         "title": "Annoter au stylo",
@@ -535,9 +567,24 @@
       },
       "cloud": {
         "title": "Partitions du cloud",
-        "short": "Depuis Nextcloud et d’autres clouds",
-        "steps": "Sur la page d’accueil, touche **Cloud** et saisis l’adresse et tes identifiants.\nSélectionne les morceaux et touche **Récupérer**. Les dossiers sont repris tels quels.\nLes morceaux se trouvent ensuite sur ton appareil, dans ta propre version. Rien n’est modifié dans le cloud."
+        "short": "Récupérer depuis Nextcloud et d’autres clouds, ou synchroniser",
+        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Parcours les dossiers, choisis des morceaux et touche **Récupérer**. Rien n’est modifié dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Chaque appareil les demande une fois."
       }
     }
+  },
+  "sync": {
+    "delete_note": "Il disparaît aussi du cloud et de tes autres appareils. Dans le cloud, il reste {n} jours dans la corbeille, puis il est supprimé définitivement.",
+    "many_missing": "{n} morceaux manquent soudain dans le cloud.",
+    "too_many_folders": "Le dossier contient trop de sous-dossiers. Choisis-en un plus petit.",
+    "offline": "Pas d’internet, synchronisation plus tard",
+    "progress": "Synchronisation : {x} sur {total}",
+    "running": "Synchronisation …",
+    "failed": "Synchronisé, sauf : {names}",
+    "done": "Synchronisé",
+    "ask_title": "Supprimer ici aussi ?",
+    "ask_text": "Le dossier a peut-être seulement été déplacé ou renommé.",
+    "keep": "Garder et envoyer à nouveau",
+    "delete": "Supprimer ici aussi",
+    "later": "Plus tard"
   }
 }

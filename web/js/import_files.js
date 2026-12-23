@@ -22,6 +22,22 @@ function musicFileName(fileName){
     return fileName.replace(/\.(mei|musicxml|xml)\.txt$/i, ".$1");
 }
 
+let reader = null;
+
+/**
+ * Liest eine Notendatei
+ * @param {File} original
+ * @returns {Promise<{file:File, mei:string, meta:object}>}
+ */
+export async function readFile(original){
+    reader ??= {fileHelper:new FileHelper(), musicSheet:new MusicSheet(null)};
+    const file = new File([original], musicFileName(original.name), {type:original.type});
+    const fileString = await reader.fileHelper.convertFiletoSting(file.name, await file.arrayBuffer());
+    if(!await reader.musicSheet.loadMusic(fileString, 1, false)) throw new Error("nicht lesbar");
+    const mei = reader.musicSheet.getMEIFile();
+    return {file, mei, meta:reader.fileHelper.extendMetaDataMEI(mei)};
+}
+
 /**
  * Wandelt Dateien um und speichert sie lokal ab
  * @param {import("./music_db.js").MusicDB} db_helper
@@ -30,21 +46,16 @@ function musicFileName(fileName){
  * @returns {Promise<{ids:number[], failed:string[]}>} Ids der gespeicherten Stücke und Namen der nicht lesbaren Dateien
  */
 export async function importFiles(db_helper, files, target={}){
-    const fileHelper = new FileHelper();
-    const musicSheet = new MusicSheet(null);
     const ids = [];
     const failed = [];
     for(const original of files){
         if(!isMusicFile(original.name)) continue;
-        const file = new File([original], musicFileName(original.name), {type:original.type});
         try{
-            const fileString = await fileHelper.convertFiletoSting(file.name, await file.arrayBuffer());
-            if(!await musicSheet.loadMusic(fileString, 1, false)) throw new Error("nicht lesbar");
-            const mei = musicSheet.getMEIFile();
-            ids.push(await db_helper.saveFile(fileHelper.extendMetaDataMEI(mei), mei, file, target));
+            const {file, mei, meta} = await readFile(original);
+            ids.push(await db_helper.saveFile(meta, mei, file, target));
         }catch(error){
-            console.error(`${file.name}:`, error);
-            failed.push(file.name);
+            console.error(`${original.name}:`, error);
+            failed.push(original.name);
         }
     }
     return {ids, failed};
