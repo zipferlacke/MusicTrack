@@ -253,6 +253,16 @@ export class Jam{
         this.#room.stop();
     }
 
+    /** Anderes Tempo für alle. Läuft das Stück, geht es im selben Takt mit neuem Vorzählen weiter. */
+    async changeTempo(bpm){
+        const engine = this.#engine;
+        const {position} = engine;
+        const running = ["running", "waiting"].includes(engine.options.state);
+        const countIn = this.#countIn*engine.sheetData.options.bpm/bpm;
+        await this.#room.setBPM(bpm);
+        if(running) await this.#room.start(position, countIn);
+    }
+
     /* ===== Stand vom Raum übernehmen ===== */
 
     async #apply(){

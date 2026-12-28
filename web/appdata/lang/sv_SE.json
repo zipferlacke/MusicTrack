@@ -142,7 +142,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "of_measures": "av {n}",
     "continues": "Fortsätter från takt {n}",
     "everything": "Allt",
     "page": "Sida {n}",
@@ -196,7 +195,15 @@
     "diagram": "Tondiagram",
     "annotation": "Text vid noten",
     "higher": "högre",
-    "lower": "lägre"
+    "lower": "lägre",
+    "from_here": "Spela härifrån",
+    "until_here": "Spela hit",
+    "only_here": "Bara den här takten",
+    "tempo": "Tempo",
+    "slower": "Långsammare",
+    "faster": "Snabbare",
+    "fullscreen": "Helskärm",
+    "fullscreen_off": "Avsluta helskärm"
   },
   "mixer": {
     "title": "Mixer",
@@ -204,7 +211,8 @@
     "mute": "Tysta {name}",
     "volume": "Volym {name}",
     "muted": "tyst",
-    "hidden": "Dold i noterna"
+    "hidden": "Dold i noterna",
+    "emphasize": "Framhäv min stämma"
   },
   "tuner": {
     "title": "Stämma",
@@ -247,23 +255,25 @@
     "diagrams": "Tondiagram",
     "while_practising": "Under övning",
     "on_tap": "Vid tryck på en not",
-    "show_feedback": "Visa feedback",
+    "show_feedback": "Återkoppling efter spelning",
     "view": "Vy",
     "view_auto": "automatiskt",
-    "view_pages": "Sidor att bläddra i",
-    "view_line": "Löpande rad",
-    "more": "Övrigt",
-    "skip_rests": "Hoppa över pauser",
+    "view_line": "En rad",
     "skip_auto": "automatiskt",
     "skip_ask": "fråga",
     "skip_never": "aldrig",
     "note_names": "Notnamn",
-    "transpose": "Transponera instrument",
+    "transpose": "Transponera",
     "tone": "Tonförlopp",
     "tone_holding": "jämnt",
     "tone_declining": "avtagande",
     "pick_visible": "Visa instrument",
-    "pick_practise": "Öva instrument"
+    "pick_practise": "Öva instrument",
+    "display": "Visning",
+    "rests": "Pauser",
+    "view_paper": "Papperssida",
+    "stage_notes": "Markera noter vid framträdande",
+    "all_voices": "alla {n}"
   },
   "ink": {
     "open": "Öppna verktygsfältet",
@@ -540,7 +550,7 @@
     "diagram_practise": "Visar en kurva för varje ton medan du spelar. Där ser du om du låg för högt eller för lågt. Är du långt ifrån visar en pil om du ska spela högre eller lägre. Ovanför står tonen som klingar just nu.",
     "diagram_tap": "Trycker du på en not innan du spelar får du höra den, och ett diagram visar direkt om du ligger för högt, för lågt eller träffar precis. Bra för enstaka toner som är svåra.",
     "feedback": "I slutet ser du i noterna hur väl du träffade varje ton: grönt, gult eller rött.\nNär det är avstängt kommer du direkt tillbaka till noterna utan den här bedömningen.",
-    "view": "Gäller för alla stycken.\n**Automatiskt:** Sidor på surfplatta och dator, en rad på mobilen.\n**Sidor att bläddra i:** Som på papper. När du spelar bläddrar appen av sig själv.\n**Löpande rad:** Noterna glider förbi på en enda lång rad.",
+    "view": "Gäller för alla stycken.\n**Automatiskt:** Så många rader som ryms på skärmen. Med − och + bestämmer du storleken.\n**Papperssida:** Alltid hela sidan som på papper, på breda skärmar två bredvid varandra.\n**En rad:** Noterna glider förbi på en enda lång rad.",
     "skip_rests": "Det här händer vid långa pauser:\n**Automatiskt:** Hoppar av sig självt till strax före nästa insats.\n**Fråga:** Visar en knapp, och du bestämmer.\n**Aldrig:** Alla pauser varar i full längd.\nI ett avsnitt och i ett gemensamt rep hoppas pauser aldrig över.",
     "note_names": "Skriver namnet vid varje not i de här stämmorna.",
     "transpose": "För instrument som klingar annorlunda än det står i noterna. Anges i halvtoner.\nExempel: En B-klarinett klingar två halvtoner lägre, alltså −2. Står det redan i filen är värdet ifyllt från början.",
@@ -549,7 +559,8 @@
     "cloud_server": "Adressen som du också använder till ditt moln i webbläsaren.\nFör andra moln är det WebDAV-adressen. Den står oftast på leverantörens hjälpsidor.",
     "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
     "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter.",
-    "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs."
+    "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs.",
+    "stage_notes": "Vid framträdanden markeras bara den aktuella takten, det stör mindre. Påslaget lyser även varje not upp."
   },
   "help": {
     "title": "Hjälp",

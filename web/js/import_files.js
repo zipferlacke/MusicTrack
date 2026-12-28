@@ -1,4 +1,3 @@
-import {MusicSheet} from "./music_sheet.js"
 import {FileHelper} from "./music_metadata_extender.js"
 
 export const validExtensions = ['mxl', 'musicxml', 'xml', 'mei'];
@@ -30,7 +29,11 @@ let reader = null;
  * @returns {Promise<{file:File, mei:string, meta:object}>}
  */
 export async function readFile(original){
-    reader ??= {fileHelper:new FileHelper(), musicSheet:new MusicSheet(null)};
+    if(!reader){
+        // Das Notenmodul ist groß und wird erst gebraucht, wenn wirklich etwas eingelesen wird
+        const {MusicSheet} = await import("./music_sheet.js");
+        reader ??= {fileHelper:new FileHelper(), musicSheet:new MusicSheet(null)};
+    }
     const file = new File([original], musicFileName(original.name), {type:original.type});
     const fileString = await reader.fileHelper.convertFiletoSting(file.name, await file.arrayBuffer());
     if(!await reader.musicSheet.loadMusic(fileString, 1, false)) throw new Error("nicht lesbar");

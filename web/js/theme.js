@@ -45,7 +45,19 @@
         set("--clr-primary-500", soft && `hsl(from ${value} h s ${soft}%)`);
         set("color-scheme", theme.scheme == "auto" ? null : theme.scheme);
         root.toggleAttribute("data-dark", theme.scheme == "auto" ? isDark.matches : theme.scheme == "dark");
+        // Leiste der installierten App oder vom Browser
+        let meta = document.querySelector('meta[name="theme-color"]');
+        if(!meta){
+            meta = document.createElement("meta");
+            meta.name = "theme-color";
+            document.head.append(meta);
+        }
+        meta.content = value;
     }
+
+    // In der Android-App liegt die Seite unter Uhr und WLAN-Anzeige, meldet den Abstand dafür aber nicht immer
+    const isAndroidApp = /Android/.test(navigator.userAgent) && Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__);
+    if(isAndroidApp && window.innerHeight >= screen.height - 1) root.style.setProperty("--inset-top", "2.25rem");
 
     apply();
     isDark.addEventListener("change", apply);

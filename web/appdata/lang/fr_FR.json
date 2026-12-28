@@ -142,7 +142,6 @@
   "play": {
     "measure": "Mesure {n}",
     "measures": "Mes. {from}–{to}",
-    "of_measures": "sur {n}",
     "continues": "Suite à la mesure {n}",
     "everything": "Tout",
     "page": "Page {n}",
@@ -196,7 +195,15 @@
     "diagram": "Courbe de justesse",
     "annotation": "Texte sur la note",
     "higher": "plus haut",
-    "lower": "plus bas"
+    "lower": "plus bas",
+    "from_here": "Jouer à partir d’ici",
+    "until_here": "Jouer jusqu’ici",
+    "only_here": "Seulement cette mesure",
+    "tempo": "Tempo",
+    "slower": "Plus lent",
+    "faster": "Plus rapide",
+    "fullscreen": "Plein écran",
+    "fullscreen_off": "Quitter le plein écran"
   },
   "mixer": {
     "title": "Table de mixage",
@@ -204,7 +211,8 @@
     "mute": "Couper le son : {name}",
     "volume": "Volume : {name}",
     "muted": "muet",
-    "hidden": "Masquée dans la partition"
+    "hidden": "Masquée dans la partition",
+    "emphasize": "Mettre ma voix en avant"
   },
   "tuner": {
     "title": "Accorder",
@@ -247,23 +255,25 @@
     "diagrams": "Courbes de justesse",
     "while_practising": "En travaillant",
     "on_tap": "En touchant une note",
-    "show_feedback": "Afficher l’évaluation",
+    "show_feedback": "Bilan après le jeu",
     "view": "Affichage",
     "view_auto": "automatique",
-    "view_pages": "Pages à tourner",
-    "view_line": "Ligne continue",
-    "more": "Autres",
-    "skip_rests": "Passer les silences",
+    "view_line": "Une seule ligne",
     "skip_auto": "automatique",
     "skip_ask": "demander",
     "skip_never": "jamais",
     "note_names": "Noms des notes",
-    "transpose": "Transposer les instruments",
+    "transpose": "Transposer",
     "tone": "Caractère du son",
     "tone_holding": "tenu",
     "tone_declining": "décroissant",
     "pick_visible": "Instruments à afficher",
-    "pick_practise": "Instruments à travailler"
+    "pick_practise": "Instruments à travailler",
+    "display": "Affichage",
+    "rests": "Silences",
+    "view_paper": "Page papier",
+    "stage_notes": "Marquer les notes en concert",
+    "all_voices": "les {n}"
   },
   "ink": {
     "open": "Déplier la barre d’outils",
@@ -540,7 +550,7 @@
     "diagram_practise": "Affiche une courbe pour chaque note pendant que tu joues. Tu y vois si tu étais trop haut ou trop bas. Si tu es loin de la note, une flèche indique s’il faut jouer plus haut ou plus bas. La note que tu joues est affichée au-dessus.",
     "diagram_tap": "Avant de jouer, touche une note pour l’entendre : une courbe montre en direct si tu la joues trop haut, trop bas ou juste. Pratique pour travailler une note difficile.",
     "feedback": "À la fin, la partition montre avec quelle justesse tu as joué chaque note : vert, jaune ou rouge.\nSi l’option est désactivée, tu reviens à la partition sans cette évaluation.",
-    "view": "Valable pour tous les morceaux.\n**Automatique :** des pages sur tablette et ordinateur, une seule ligne sur téléphone.\n**Pages à tourner :** comme sur papier. Quand tu joues, les pages se tournent toutes seules.\n**Ligne continue :** la partition défile sur une seule longue ligne.",
+    "view": "Valable pour tous les morceaux.\n**Automatique :** Autant de lignes que l’écran peut en contenir. Réglez la taille avec − et +.\n**Page papier :** Toujours la page entière comme sur papier, deux côte à côte sur les écrans larges.\n**Une seule ligne :** Les notes défilent sur une longue ligne.",
     "skip_rests": "Ce qui se passe pendant les longs silences :\n**Automatique :** saute tout seul juste avant la prochaine entrée.\n**Demander :** affiche un bouton, et c’est toi qui décides.\n**Jamais :** chaque silence défile en entier.\nDans un passage choisi et quand vous répétez ensemble, aucun silence n’est passé.",
     "note_names": "Écrit le nom de chaque note dans ces parties.",
     "transpose": "Pour les instruments dont le son réel diffère de la note écrite. Valeur en demi-tons.\nExemple : une clarinette en si bémol sonne deux demi-tons plus bas, donc −2. Si le fichier l’indique déjà, la valeur est déjà remplie.",
@@ -549,7 +559,8 @@
     "cloud_server": "L’adresse que tu utilises aussi dans le navigateur pour ton cloud.\nPour les autres clouds, l’adresse WebDAV. Elle figure en général dans l’aide du fournisseur.",
     "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
     "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions.",
-    "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis."
+    "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis.",
+    "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi."
   },
   "help": {
     "title": "Aide",

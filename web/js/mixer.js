@@ -30,6 +30,7 @@ function openMixer(engine){
         footer:false,
         content:`<div class="mixer">
             <div class="voice all"><strong>${t("mixer.all")}</strong>${muteButton(t("mixer.all"))}</div>
+            <button type="button" class="button emphasize"><span class="msr">person_raised_hand</span>${t("mixer.emphasize")}</button>
             ${voices.map(({id, name, visible}) => `
                 <div class="voice" data-voice="${id}">
                     <div>
@@ -54,7 +55,11 @@ function openMixer(engine){
             // Im Konzert und in der Probe kann inzwischen das nächste Stück dran sein
             engine.addEventListener("sheet", () => closeDialog(dialog), {signal:listeners.signal});
             showAll();
-            for(const voice of voices) initVoice(engine, voice, dialog.querySelector(`[data-voice="${voice.id}"]`));
+            const shows = voices.map(voice => initVoice(engine, voice, dialog.querySelector(`[data-voice="${voice.id}"]`)));
+            dialog.querySelector(".emphasize").addEventListener("click", () => {
+                engine.emphasizePractised();
+                shows.forEach(show => show());
+            });
         }
     }).finally(() => listeners.abort());
 }
@@ -63,6 +68,7 @@ function openMixer(engine){
  * @param {import("./music_engine.js").MusicEngine} engine
  * @param {import("./types.js").Instrument} voice
  * @param {HTMLElement} elm
+ * @returns {Function} zeigt den aktuellen Stand an
  */
 function initVoice(engine, voice, elm){
     const wedge = elm.querySelector(".wedge");
@@ -112,4 +118,5 @@ function initVoice(engine, voice, elm){
         show();
     });
     show();
+    return show;
 }

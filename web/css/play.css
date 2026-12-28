@@ -8,7 +8,7 @@
         }
         .play-bar {
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto 11.75rem;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
             align-items: center;
             gap: 0.25rem 0.75rem;
             box-sizing: border-box;
@@ -23,7 +23,7 @@
             gap: 0;
             justify-items: start;
             align-content: center;
-            width: 8.5rem;
+            min-width: 5.5rem;
             height: 3rem;
             padding-inline: 0.5rem;
             text-align: left;
@@ -160,9 +160,48 @@
                     display: none;
                 }
             }
-            &[data-crowded] button:not(:nth-child(5n), :first-child, [data-current]) b {
-                visibility: hidden;
+        }
+        /* Ab hier ein durchgehender Balken mit einzelnen Zahlen darunter */
+        .play-strip[data-long] {
+            padding-bottom: 1.125rem;
+            .strip-pages {
+                gap: 0;
+                border-radius: 0.375rem;
+                overflow: hidden;
+                cursor: pointer;
+                button {
+                    height: 1.5rem;
+                }
+                b {
+                    display: none;
+                }
+                i {
+                    border-radius: 0;
+                }
             }
+        }
+        .strip-labels span {
+            position: absolute;
+            bottom: 0;
+            font-size: 0.75rem;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            color: var(--clr-neutral-700);
+            pointer-events: none;
+        }
+        .strip-hint {
+            position: absolute;
+            bottom: calc(100% + 0.25rem);
+            z-index: 3;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            background-color: var(--clr-neutral-900);
+            color: var(--clr-neutral-50);
+            font-size: var(--fs-200);
+            font-weight: 600;
+            white-space: nowrap;
+            translate: -50% 0;
+            pointer-events: none;
         }
         /* Rahmen um den Bildschirm, der gerade zu sehen ist */
         .strip-view {
@@ -283,8 +322,8 @@
             align-items: center;
             gap: 0.75rem;
             box-sizing: border-box;
-            min-height: calc(3.75rem + env(safe-area-inset-top));
-            padding: calc(0.375rem + env(safe-area-inset-top)) 1rem 0.375rem;
+            min-height: calc(3.75rem + var(--safe-top));
+            padding: calc(0.375rem + var(--safe-top)) 1rem 0.375rem;
             background-color: var(--clr-neutral-100);
             box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
             p {
@@ -300,9 +339,9 @@
                 width: 2.25rem;
                 height: 2.25rem;
             }
-            /* Rechts daneben steht die Leiste mit Ton und Größe */
+            /* Rechts daneben steht die Leiste mit Tempo, Ton und Größe */
             @media screen and (min-width: 601px) {
-                padding-right: 18.5rem;
+                padding-right: 25rem;
             }
         }
         .play-more {
@@ -382,6 +421,7 @@
                 }
             }
             .play-where {
+                justify-self: start;
                 width: auto;
                 min-width: 0;
                 padding-inline: 0;
@@ -398,8 +438,17 @@
             .strip-handle {
                 top: 1.125rem;
             }
+            .strip-view {
+                height: calc(0.75rem + 6px);
+            }
+            .play-strip[data-long] .strip-pages button {
+                height: 0.75rem;
+            }
             .strip-cursor {
                 height: 1.75rem;
+            }
+            .play-turn {
+                display: none;
             }
             .play-set .button, .play-buttons .button {
                 width: auto;
@@ -419,7 +468,7 @@
         overflow: hidden;
         .notes {
             position: fixed;
-            inset: 0 0 calc(var(--play-bar) + env(safe-area-inset-bottom));
+            inset: var(--safe-top) 0 calc(var(--play-bar) + env(safe-area-inset-bottom));
             z-index: 20;
             box-sizing: border-box;
             width: 100%;
@@ -437,9 +486,8 @@
         #playView .play-buttons {
             display: flex;
         }
-        /* Bleibt als Lücke stehen, damit der Balken beim Start nicht unter dem Finger wegrutscht */
         #playView .play-turn {
-            visibility: hidden;
+            display: none;
         }
         /* Beim Spielen ist nur der aktuelle Takt hinterlegt */
         .notes g.measure.chosen:not(.now)>.bg_measure {
@@ -451,18 +499,24 @@
         }
         &[data-open] .controll {
             position: fixed;
-            inset: env(safe-area-inset-top) 1rem auto auto;
+            inset: var(--safe-top) 1rem auto auto;
             z-index: 23;
             display: flex !important;
             height: 3.75rem;
             margin: 0 !important;
             @media screen and (max-width: 600px) {
-                inset: calc(3.75rem + env(safe-area-inset-top)) 0 auto;
-                height: 3rem;
+                inset: calc(3.75rem + var(--safe-top)) 0 auto;
+                height: auto;
+                min-height: 3rem;
+                gap: 0.25rem;
+                padding-bottom: 0.25rem;
+                output {
+                    min-width: 2.75rem;
+                }
                 background-color: var(--clr-neutral-100);
                 box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
             }
-            .mode-switch, .info, label, #sheet_scroll, #sheet_settings, #sheet_edit {
+            .mode-switch, .info, label, #sheet_mixer, #sheet_scroll, #sheet_settings, #sheet_edit {
                 display: none;
             }
         }
@@ -480,30 +534,11 @@
             }
         }
     }
-    body[data-playing][data-view="line"] .notes {
-        display: grid;
-        align-content: center;
-    }
-    body[data-view="line"] {
-        padding-bottom: 9rem;
-        #playView .play-turn {
-            display: none;
-        }
-        #playView .play-bar {
-            position: fixed;
-            inset: auto 0 0;
-            z-index: 6;
-        }
-        &[data-playing] #playView .play-bar {
-            z-index: 21;
-        }
-    }
-
     /* Bildschirmweise blättern */
-    body[data-view="pages"] {
+    body[data-view] {
         grid-template-rows: auto minmax(0, 1fr) auto;
         gap: 0;
-        height: 100dvh;
+        height: calc(100dvh - var(--safe-top));
         padding: 0;
         overflow: hidden;
         &>* {
@@ -523,15 +558,6 @@
             padding: 0.5rem 1rem;
             .sheet_title {
                 font-size: var(--fs-500);
-            }
-            .sheet_composer {
-                flex: 1;
-                min-width: 0;
-                margin: 0;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-                color: var(--clr-neutral-700);
             }
         }
         .app_content {
@@ -559,31 +585,45 @@
         }
         .notes {
             position: relative;
-            flex: 1 1 12rem;
+            flex: 1 1 9rem;
             box-sizing: border-box;
-            min-height: 12rem;
+            min-height: 9rem;
             padding: 0 1rem;
             overflow: hidden !important;
             touch-action: pinch-zoom;
-            /* Damit sich auch die letzte Zeile ganz nach oben holen lässt */
             &>svg {
-                margin-bottom: 100dvh;
+                display: block;
+                position: relative;
             }
             &[data-tall] {
                 overflow-y: auto !important;
                 touch-action: pan-y pinch-zoom;
             }
         }
-        .app_content[data-state="edit"] .notes {
-            padding-top: 1.5rem;
+        &[data-view="line"] .notes {
+            overflow-x: auto !important;
+            touch-action: pan-x pinch-zoom;
+            &[data-tall] {
+                touch-action: pan-x pan-y pinch-zoom;
+            }
         }
-        .notes[data-scroll]>svg {
-            margin-bottom: 0;
+        /* Auf Papier zählt der ganze Platz, einen Rand hat die Seite selbst */
+        &[data-view="paper"] .notes {
+            padding-inline: 0.5rem;
         }
         &[data-playing] .notes {
             position: fixed;
-            &>svg {
-                margin-bottom: 0;
+        }
+        /* Handy quer: jede Zeile zählt */
+        @media screen and (max-height: 500px) {
+            #practice {
+                display: none;
+            }
+            &>header, .app_content .controll {
+                padding-block: 0;
+            }
+            .app_content {
+                gap: 0.25rem;
             }
         }
         #legend {
@@ -649,9 +689,31 @@
             width: 100%;
             height: 0;
         }
+        /* Papierseiten hinter den Noten */
+        .paper-sheets {
+            position: absolute;
+            inset: 0 auto auto 0;
+            width: 100%;
+            height: 0;
+            margin-left: 0.5rem;
+            div {
+                position: absolute;
+                box-sizing: border-box;
+                border: 1px solid var(--clr-neutral-300);
+                border-radius: 0.25rem;
+                background-color: light-dark(white, var(--clr-neutral-100));
+                box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.15);
+            }
+            span {
+                position: absolute;
+                inset: auto 0 0.25rem;
+                text-align: center;
+                font-size: 0.75rem;
+                color: var(--clr-neutral-700);
+            }
+        }
         .page-ahead {
             position: absolute;
-            inset: 0 0 auto;
             box-sizing: border-box;
             border-bottom: 3px solid var(--clr-primary-700);
             background-color: hsl(from var(--clr-primary-500) h s l / 0.12);

@@ -142,7 +142,6 @@
   "play": {
     "measure": "Bar {n}",
     "measures": "Bars {from}–{to}",
-    "of_measures": "of {n}",
     "continues": "On from bar {n}",
     "everything": "All",
     "page": "Page {n}",
@@ -196,7 +195,15 @@
     "diagram": "Pitch chart",
     "annotation": "Text on the note",
     "higher": "higher",
-    "lower": "lower"
+    "lower": "lower",
+    "from_here": "Play from here",
+    "until_here": "Play up to here",
+    "only_here": "Only this bar",
+    "tempo": "Tempo",
+    "slower": "Slower",
+    "faster": "Faster",
+    "fullscreen": "Full screen",
+    "fullscreen_off": "Exit full screen"
   },
   "mixer": {
     "title": "Mixer",
@@ -204,7 +211,8 @@
     "mute": "Mute {name}",
     "volume": "Volume {name}",
     "muted": "muted",
-    "hidden": "Hidden in the score"
+    "hidden": "Hidden in the score",
+    "emphasize": "Emphasise my part"
   },
   "tuner": {
     "title": "Tuner",
@@ -247,23 +255,25 @@
     "diagrams": "Pitch charts",
     "while_practising": "While practising",
     "on_tap": "When tapping a note",
-    "show_feedback": "Show feedback",
+    "show_feedback": "Feedback after playing",
     "view": "View",
     "view_auto": "automatic",
-    "view_pages": "Pages to turn",
-    "view_line": "Continuous line",
-    "more": "More",
-    "skip_rests": "Skip rests",
+    "view_line": "Single line",
     "skip_auto": "automatic",
     "skip_ask": "ask",
     "skip_never": "never",
     "note_names": "Note names",
-    "transpose": "Transpose instruments",
+    "transpose": "Transpose",
     "tone": "Tone character",
     "tone_holding": "sustained",
     "tone_declining": "decaying",
     "pick_visible": "Show instruments",
-    "pick_practise": "Practise instruments"
+    "pick_practise": "Practise instruments",
+    "display": "Display",
+    "rests": "Rests",
+    "view_paper": "Paper page",
+    "stage_notes": "Mark notes when performing",
+    "all_voices": "all {n}"
   },
   "ink": {
     "open": "Expand toolbar",
@@ -540,7 +550,7 @@
     "diagram_practise": "Shows a curve for each note as you play, so you can see whether you were sharp or flat. If you are far off, an arrow shows whether to play higher or lower. The note you are playing is shown above it.",
     "diagram_tap": "Tap a note before you start playing to hear it. A chart then shows live whether you are sharp, flat or spot on. Good for single tricky notes.",
     "feedback": "At the end, the music shows how accurately you hit each note: green, yellow or red.\nWhen switched off, you go straight back to the music without this feedback.",
-    "view": "Applies to all pieces.\n**Automatic:** Pages on tablets and computers, a single line on phones.\n**Pages to turn:** Just like on paper. While you play, the pages turn by themselves.\n**Continuous line:** The music moves past in one long line.",
+    "view": "Applies to all pieces.\n**Automatic:** As many lines as fit on the screen. Use − and + to set the size.\n**Paper page:** Always the whole page as on paper, two side by side on wide screens.\n**Single line:** The notes pass by in one long line.",
     "skip_rests": "What happens at long rests:\n**Automatic:** Jumps to just before your next entry by itself.\n**Ask:** Shows a button and you decide.\n**Never:** Every rest runs its full length.\nRests are never skipped when you play a section or in a group rehearsal.",
     "note_names": "Writes the name next to every note in these parts.",
     "transpose": "For instruments that sound different from what is written. Given in semitones.\nExample: a B-flat clarinet sounds two semitones lower, so −2. If the file already says so, the value is filled in for you.",
@@ -549,7 +559,8 @@
     "cloud_server": "The address you also use for your cloud in the browser.\nFor other clouds, the WebDAV address. You can usually find it in the provider’s help pages.",
     "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
     "cloud_path": "**Sync:** This folder and the app stay the same. Tap the folder on the right to choose it.\n**Read only:** This is where you start when choosing sheets.",
-    "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred."
+    "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred.",
+    "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well."
   },
   "help": {
     "title": "Help",

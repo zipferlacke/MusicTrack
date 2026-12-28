@@ -6,7 +6,15 @@
         {
             "version":"2.0.1",
             "changes":[
-                "- Mischpult: Lautstärke für jede Stimme einzeln, auch beim Spielen. Ausgeblendete Stimmen sind auf Wunsch trotzdem zu hören."
+                "- Mischpult: Lautstärke für jede Stimme einzeln, auch beim Spielen. Ausgeblendete Stimmen sind auf Wunsch trotzdem zu hören.",
+                "- Stücke öffnen schneller. Die Noten sind zuerst da, die Klänge laden danach.",
+                "- Neue Ansichten: „Automatisch“ zeigt auch am Handy so viele Zeilen, wie passen. „Papierseite“ zeigt immer die ganze Seite, auf breiten Bildschirmen zwei. „Einzeilig“ gibt es weiterhin.",
+                "- Lange auf einen Takt drücken: ab hier, bis hier oder nur diesen Takt spielen. Beim Ziehen von Anfang und Ende blättert es am Rand von selbst weiter.",
+                "- Lange Stücke haben unten einen durchgehenden Balken, in dem man die Stelle zieht.",
+                "- Tempo beim Spielen ändern: doppelt tippen, dann − oder +.",
+                "- Beim Auftritt und in der gemeinsamen Probe bleibt jedes Gerät stumm, auch beim Vorzählen, bis man den Ton dort einschaltet. Beim Auftritt ist nur der Takt markiert.",
+                "- Mischpult: Übestimme mit einem Tipp hervorheben. Mehrere Stimmen zusammen knistern nicht mehr.",
+                "- Einstellungen vom Stück übersichtlicher, Vollbild im Browser, Abstand zur Uhr am oberen Rand."
             ]
         },
         {

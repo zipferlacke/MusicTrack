@@ -150,7 +150,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takty {from}–{to}",
-    "of_measures": "z {n}",
     "continues": "Dalej od taktu {n}",
     "everything": "Całość",
     "page": "Str. {n}",
@@ -204,7 +203,15 @@
     "diagram": "Wykres intonacji",
     "annotation": "Tekst przy nucie",
     "higher": "wyżej",
-    "lower": "niżej"
+    "lower": "niżej",
+    "from_here": "Graj odtąd",
+    "until_here": "Graj dotąd",
+    "only_here": "Tylko ten takt",
+    "tempo": "Tempo",
+    "slower": "Wolniej",
+    "faster": "Szybciej",
+    "fullscreen": "Pełny ekran",
+    "fullscreen_off": "Zamknij pełny ekran"
   },
   "mixer": {
     "title": "Mikser",
@@ -212,7 +219,8 @@
     "mute": "Wycisz: {name}",
     "volume": "Głośność: {name}",
     "muted": "wyciszony",
-    "hidden": "Ukryty w nutach"
+    "hidden": "Ukryty w nutach",
+    "emphasize": "Wyróżnij mój głos"
   },
   "tuner": {
     "title": "Strojenie",
@@ -255,23 +263,25 @@
     "diagrams": "Wykresy intonacji",
     "while_practising": "Podczas ćwiczenia",
     "on_tap": "Po dotknięciu nuty",
-    "show_feedback": "Pokaż ocenę",
+    "show_feedback": "Ocena po zagraniu",
     "view": "Widok",
     "view_auto": "automatycznie",
-    "view_pages": "Strony do przewracania",
-    "view_line": "Jedna ciągła linia",
-    "more": "Więcej",
-    "skip_rests": "Pomijaj pauzy",
+    "view_line": "Jedna linia",
     "skip_auto": "automatycznie",
     "skip_ask": "pytaj",
     "skip_never": "nigdy",
     "note_names": "Nazwy nut",
-    "transpose": "Transponuj instrumenty",
+    "transpose": "Transpozycja",
     "tone": "Charakter dźwięku",
     "tone_holding": "równomierny",
     "tone_declining": "zanikający",
     "pick_visible": "Pokaż instrumenty",
-    "pick_practise": "Ćwicz instrumenty"
+    "pick_practise": "Ćwicz instrumenty",
+    "display": "Wyświetlanie",
+    "rests": "Pauzy",
+    "view_paper": "Strona papierowa",
+    "stage_notes": "Zaznaczaj nuty podczas występu",
+    "all_voices": "wszystkie {n}"
   },
   "ink": {
     "open": "Rozwiń pasek narzędzi",
@@ -552,7 +562,7 @@
     "diagram_practise": "Podczas gry pokazuje wykres przy każdym dźwięku. Widać na nim, czy dźwięk był za wysoki, czy za niski. Gdy dźwięk jest daleko, strzałka pokazuje, czy zagrać wyżej, czy niżej. Nad wykresem widać nazwę dźwięku, który właśnie brzmi.",
     "diagram_tap": "Dotknij nuty przed rozpoczęciem gry, a usłyszysz jej dźwięk. Wykres pokaże na żywo, czy grasz go za wysoko, za nisko, czy czysto. Dobre do pojedynczych trudnych dźwięków.",
     "feedback": "Na koniec widać w nutach, jak dokładnie udało się trafić w każdy dźwięk: na zielono, żółto lub czerwono.\nPo wyłączeniu wracasz do nut bez tej oceny.",
-    "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** strony na tablecie i komputerze, jedna linia na telefonie.\n**Strony do przewracania:** jak na papierze. Podczas gry strony przewracają się same.\n**Jedna ciągła linia:** nuty przesuwają się w jednej długiej linii.",
+    "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** Tyle linii, ile mieści się na ekranie. Rozmiar ustawiasz przyciskami − i +.\n**Strona papierowa:** Zawsze cała strona jak na papierze, na szerokich ekranach dwie obok siebie.\n**Jedna linia:** Nuty przesuwają się w jednej długiej linii.",
     "skip_rests": "Co się dzieje przy długich pauzach:\n**Automatycznie:** samo przeskakuje tuż przed następne wejście.\n**Pytaj:** pokazuje przycisk, a decyzja należy do ciebie.\n**Nigdy:** każda pauza trwa do końca.\nW wybranym fragmencie i podczas wspólnej próby pauzy nigdy nie są pomijane.",
     "note_names": "Dopisuje w tych partiach nazwę przy każdej nucie.",
     "transpose": "Dla instrumentów, które brzmią inaczej, niż zapisano w nutach. Wartość w półtonach.\nPrzykład: klarnet B brzmi o dwa półtony niżej, czyli −2. Jeśli plik już to zawiera, wartość jest od razu wpisana.",
@@ -561,7 +571,8 @@
     "cloud_server": "Adres, pod którym otwierasz swoją chmurę także w przeglądarce.\nW przypadku innych chmur adres WebDAV. Zwykle można go znaleźć w pomocy dostawcy.",
     "cloud_password": "Najlepiej hasło aplikacji, które działa tylko dla MusicTrack. W Nextcloud znajdziesz je w ustawieniach w sekcji „Bezpieczeństwo”.\nMożesz je tam w każdej chwili usunąć bez zmiany swojego właściwego hasła.",
     "cloud_path": "**Synchronizuj:** Ten folder i aplikacja pozostają takie same. Dotknij folderu po prawej, aby go wybrać.\n**Tylko odczyt:** Tutaj zaczynasz przy wybieraniu nut.",
-    "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje."
+    "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje.",
+    "stage_notes": "Podczas występu podświetlany jest tylko bieżący takt, co mniej rozprasza. Po włączeniu podświetla się też każda nuta."
   },
   "help": {
     "title": "Pomoc",

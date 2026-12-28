@@ -142,7 +142,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "of_measures": "av {n}",
     "continues": "Fortsetter fra takt {n}",
     "everything": "Alt",
     "page": "Side {n}",
@@ -196,7 +195,15 @@
     "diagram": "Tonediagram",
     "annotation": "Tekst ved noten",
     "higher": "høyere",
-    "lower": "lavere"
+    "lower": "lavere",
+    "from_here": "Spill herfra",
+    "until_here": "Spill hit",
+    "only_here": "Bare denne takten",
+    "tempo": "Tempo",
+    "slower": "Langsommere",
+    "faster": "Raskere",
+    "fullscreen": "Fullskjerm",
+    "fullscreen_off": "Avslutt fullskjerm"
   },
   "mixer": {
     "title": "Mikser",
@@ -204,7 +211,8 @@
     "mute": "Demp {name}",
     "volume": "Volum {name}",
     "muted": "dempet",
-    "hidden": "Skjult i notene"
+    "hidden": "Skjult i notene",
+    "emphasize": "Fremhev min stemme"
   },
   "tuner": {
     "title": "Stemming",
@@ -247,23 +255,25 @@
     "diagrams": "Tonediagrammer",
     "while_practising": "Under øving",
     "on_tap": "Ved trykk på en note",
-    "show_feedback": "Vis respons",
+    "show_feedback": "Tilbakemelding etter spilling",
     "view": "Visning",
     "view_auto": "automatisk",
-    "view_pages": "Sider å bla i",
-    "view_line": "Sammenhengende linje",
-    "more": "Annet",
-    "skip_rests": "Hopp over pauser",
+    "view_line": "Én linje",
     "skip_auto": "automatisk",
     "skip_ask": "spør",
     "skip_never": "aldri",
     "note_names": "Notenavn",
-    "transpose": "Transponer instrumenter",
+    "transpose": "Transponer",
     "tone": "Toneforløp",
     "tone_holding": "jevnt",
     "tone_declining": "avtagende",
     "pick_visible": "Vis instrumenter",
-    "pick_practise": "Øv på instrumenter"
+    "pick_practise": "Øv på instrumenter",
+    "display": "Visning",
+    "rests": "Pauser",
+    "view_paper": "Papirside",
+    "stage_notes": "Marker noter ved opptreden",
+    "all_voices": "alle {n}"
   },
   "ink": {
     "open": "Åpne verktøylinjen",
@@ -540,7 +550,7 @@
     "diagram_practise": "Viser en kurve for hver tone mens du spiller. Der ser du om du lå for høyt eller for lavt. Er du langt unna, viser en pil om du må spille høyere eller lavere. Over kurven står tonen som klinger akkurat nå.",
     "diagram_tap": "Trykker du på en note før du spiller, får du høre den, og et diagram viser direkte om du ligger for høyt, for lavt eller treffer helt. Fint for enkelttoner som er vanskelige.",
     "feedback": "Til slutt ser du i notene hvor godt du traff hver tone: grønt, gult eller rødt.\nNår dette er slått av, kommer du rett tilbake til notene uten denne vurderingen.",
-    "view": "Gjelder for alle stykker.\n**Automatisk:** Sider på nettbrett og PC, én linje på mobilen.\n**Sider å bla i:** Som på papir. Når du spiller, blar appen av seg selv.\n**Sammenhengende linje:** Notene glir forbi på én lang linje.",
+    "view": "Gjelder for alle stykker.\n**Automatisk:** Så mange linjer som det er plass til på skjermen. Med − og + bestemmer du størrelsen.\n**Papirside:** Alltid hele siden som på papir, på brede skjermer to ved siden av hverandre.\n**Én linje:** Notene glir forbi på én lang linje.",
     "skip_rests": "Dette skjer ved lange pauser:\n**Automatisk:** Hopper av seg selv til like før neste innsats.\n**Spør:** Viser en knapp, og du bestemmer.\n**Aldri:** Alle pauser varer i full lengde.\nI et utdrag og i en felles øvelse hoppes det aldri.",
     "note_names": "Skriver navnet ved hver note i disse stemmene.",
     "transpose": "For instrumenter som klinger annerledes enn det står i notene. Oppgis i halvtoner.\nEksempel: En B-klarinett klinger to halvtoner lavere, altså −2. Står det allerede i filen, er verdien fylt ut på forhånd.",
@@ -549,7 +559,8 @@
     "cloud_server": "Adressen du også bruker til skyen din i nettleseren.\nFor andre skyer er det WebDAV-adressen. Den står som regel på hjelpesidene til leverandøren.",
     "cloud_password": "Helst et app-passord som bare gjelder for MusicTrack. I Nextcloud finner du det i innstillingene under «Sikkerhet».\nDer kan du når som helst slette det igjen uten å endre det vanlige passordet ditt.",
     "cloud_path": "**Synkroniser:** Denne mappen og appen holdes like. Trykk på mappen til høyre for å velge den.\n**Bare lese:** Her begynner du når du velger noter.",
-    "pair": "Slik får en enhet skyene dine med passord, uten at du skriver noe. Det spiller ingen rolle hvilken enhet som viser koden, og hvilken som skanner den.\nKoden inneholder ikke noe passord. Tilgangene går kryptert fra enhet til enhet.\nKobler du til en sky til senere, kobler du bare enhetene på nytt. Bare det som mangler, overføres."
+    "pair": "Slik får en enhet skyene dine med passord, uten at du skriver noe. Det spiller ingen rolle hvilken enhet som viser koden, og hvilken som skanner den.\nKoden inneholder ikke noe passord. Tilgangene går kryptert fra enhet til enhet.\nKobler du til en sky til senere, kobler du bare enhetene på nytt. Bare det som mangler, overføres.",
+    "stage_notes": "Ved opptreden fremheves bare den aktuelle takten, det distraherer mindre. Slått på lyser hver note også opp."
   },
   "help": {
     "title": "Hjelp",
