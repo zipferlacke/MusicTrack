@@ -176,6 +176,7 @@ export class MusicEngine extends EventTarget{
             }
         });
         this.musicSheet.onRender = () => {
+            this.#measureOf = new Map();
             this.ink.draw();
             this.dispatchEvent(new CustomEvent("render"));
         };
@@ -326,6 +327,7 @@ export class MusicEngine extends EventTarget{
 
             //Initial Zustand für Visible/Analyse Select wird gesetzt
             await this.setInstrumentVisibility();
+            await this.#correctTempo();
             this.ink.load(rawSheetMataData.ink);
             this.dispatchEvent(new CustomEvent("sheet", {detail:rawSheetMataData}));
             // Die Noten sind schon zu sehen, die Klänge kommen nach
@@ -333,6 +335,27 @@ export class MusicEngine extends EventTarget{
         }finally{
             this.#showLoadingAnimation(false);
         }
+    }
+
+    /**
+     * Früher wurde das Tempo aus der Datei oft nicht erkannt und mit 120 gespeichert. Dann lief das Stück anders als angezeigt
+     * und als vorgezählt. Es zählt, womit Verovio wirklich rechnet.
+     */
+    async #correctTempo(){
+        const {options, sheetId, htmlElm} = this.sheetData;
+        const tempo = this.musicData.timestamps.find(({tempo}) => tempo)?.tempo;
+        const real = Math.round(tempo*options.defaultBPM/options.bpm);
+        if(!(real > 0) || Math.abs(real - options.defaultBPM) <= 1) return;
+        // Wer das Tempo selbst eingestellt hat, bekommt jetzt wirklich diese Zahl
+        if(options.bpm == options.defaultBPM) options.bpm = real;
+        options.defaultBPM = real;
+        htmlElm.sheetBPM.max = real*4;
+        htmlElm.sheetBPM.min = real*0.2;
+        htmlElm.sheetBPM.value = options.bpm = this.#clampBPM(options.bpm);
+        this.musicSheet.setBPMFactor(options.bpm/real);
+        this.refresh();
+        this.#loadPayerData();
+        await this.db_helper.setSheetOptions(sheetId, options);
     }
 
     /** Notizen und Punkte wurden woanders geändert (sync.js) */
@@ -657,7 +680,18 @@ export class MusicEngine extends EventTarget{
     get beat(){
         // Beim gemeinsamen Spielen zählen alle gleich, egal welche Stimme sie üben
         const instruments = this.options.together ? this.sheetData.instruments : this.sheetData.instruments.filter(({analyse}) => analyse);
-        return 60000/(this.sheetData.options.bpm * (instruments.at(-1)?.rhythm[1] ?? 4)/4);
+        return 60000/(this.#tempoAt(this.#position) * (instruments.at(-1)?.rhythm[1] ?? 4)/4);
+    }
+
+    /** Tempo in einem Takt, denn es kann sich mitten im Stück ändern */
+    #tempoAt(measure){
+        if(this.#measureOf.size == 0) this.#mapMeasures();
+        let {bpm} = this.sheetData.options;
+        for(const timestamp of this.musicData.timestamps){
+            if(timestamp.tempo) bpm = timestamp.tempo;
+            if(this.#measureAt(timestamp) >= measure) break;
+        }
+        return bpm;
     }
 
     /**
@@ -695,15 +729,18 @@ export class MusicEngine extends EventTarget{
         return null;
     }
 
-    /**
-     * Ordnet jedem Zeitpunkt seinen Takt zu und setzt das Ende vom gewählten Abschnitt
-     */
-    #limitToSection(){
+    /** Ordnet jeder Note und Pause ihren Takt zu */
+    #mapMeasures(){
         this.#measureOf = new Map();
         const elements = new Map(this.musicSheet.all("g.measure").map(elm => [elm.id, elm]));
         this.measures.forEach(({id}, index) => {
             for(const elm of elements.get(id)?.querySelectorAll("[id]") ?? []) this.#measureOf.set(elm.id, index);
         });
+    }
+
+    /** Setzt das Ende vom gewählten Abschnitt */
+    #limitToSection(){
+        this.#mapMeasures();
         this.#endIndex = null;
         if(!this.section) return;
         const start = this.#indexAt(this.section.from);
