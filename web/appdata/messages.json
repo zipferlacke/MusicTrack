@@ -14,6 +14,7 @@
                 "- Tempo beim Spielen ändern: doppelt tippen, dann − oder +.",
                 "- Beim Auftritt und in der gemeinsamen Probe bleibt jedes Gerät stumm, auch beim Vorzählen, bis man den Ton dort einschaltet. Beim Auftritt ist nur der Takt markiert.",
                 "- Mischpult: Übestimme mit einem Tipp hervorheben. Mehrere Stimmen zusammen knistern nicht mehr.",
+                "- Der Ton reißt beim Vorspielen nicht mehr ab. Nach Pause oder Stopp klingt nichts mehr in den nächsten Start hinein.",
                 "- Tempo: Das angezeigte Tempo stimmt jetzt mit den Noten überein. Vorzählen und Spielen sind gleich schnell.",
                 "- Einstellungen vom Stück übersichtlicher, Vollbild im Browser, Abstand zur Uhr am oberen Rand."
             ]

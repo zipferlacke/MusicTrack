@@ -22,7 +22,9 @@ import { InkLayer } from "./ink.js";
 import * as Types from "./types.js";
 
 /** So viel früher als sie erklingen, werden Töne an das Audiosystem übergeben */
-const AHEAD_MS = 200;
+const AHEAD_MS = 500;
+/** Mehr Verzögerung wird nicht ausgeglichen, dann ist die Angabe vom Browser unglaubwürdig */
+const MAX_LATENCY_MS = 350;
 /** Länger wartet der Start nicht auf die Klänge */
 const SOUNDS_MS = 8000;
 
@@ -194,7 +196,8 @@ export class MusicEngine extends EventTarget{
             return;
         }
 
-        this.audioCTX = new AudioContext();
+        // Mit großem Puffer reißt der Ton nicht ab, wenn das Gerät kurz beschäftigt ist. Die Verzögerung gleicht #audioTime aus.
+        this.audioCTX = new AudioContext({latencyHint:"playback"});
         this.#speaker = new Speaker(this.audioCTX);
 
         this.micAnalyser = new MicAnalyser(this.audioCTX, this.sheetData.htmlElm.micGraphElm, {listinigQualityMs:this.options.listinigQualityMs, centVarianceAnalyse:this.options.centOptions.analyseRadius});
@@ -622,6 +625,8 @@ export class MusicEngine extends EventTarget{
                 return;
             }
         }
+        // Klingt noch etwas vom letzten Mal, soll es nicht in den Anfang hineinlaufen
+        this.#speaker.silence();
         this.#clock = null;
         this.#prepared = null;
         const notesAtTime = this.musicData.timestamps[this.options.playIndex];
@@ -640,7 +645,7 @@ export class MusicEngine extends EventTarget{
         // Alle Zeitpunkte hängen am Start. So summieren sich kleine Verzögerungen nicht auf
         // und bei der gemeinsamen Probe bleiben alle Geräte zusammen.
         const total = this.countIn;
-        this.#nextStepAt = startAt ?? performance.now() + total*beat;
+        this.#nextStepAt = startAt ?? performance.now() + this.#latency + total*beat;
         const late = performance.now() - this.#nextStepAt;
         if(late > 0) this.#skipTime(late);
 
@@ -650,13 +655,15 @@ export class MusicEngine extends EventTarget{
             this.dispatchEvent(new CustomEvent("count", {detail:number < 1 || total < 2 ? null : total - number + 1}));
             this.#isCounting = number >= 1;
             if(number < 1) return this.step();
-            if(countTone) this.playSound(countTone.staff, countTone.pitch, beat);
             if(number == 1) this.#prepareNext();
             this.#schedule(()=>countdown(number-1), this.#nextStepAt - (number-1)*beat);
         }
 
         // Bei wenig Zeit bis zum Start nur noch die restlichen Schläge zählen
         const beatsLeft = Math.min(total, Math.max(0, Math.floor((this.#nextStepAt - performance.now())/beat + 0.05)));
+        if(countTone) for(let number = beatsLeft; number >= 1; number--){
+            this.playSound(countTone.staff, countTone.pitch, beat*0.8, {at:this.#nextStepAt - number*beat});
+        }
         this.#schedule(()=>countdown(beatsLeft), this.#nextStepAt - beatsLeft*beat);
     }
 
@@ -1109,14 +1116,22 @@ export class MusicEngine extends EventTarget{
         this.#speaker.play(buffer, {at:at === undefined ? 0 : this.#audioTime(at), seconds:pitchDuration/1000, cents:tuningCents(), output});
     }
 
+    /** So lange braucht ein Ton bis zum Lautsprecher, in ms */
+    get #latency(){
+        const {outputLatency, baseLatency} = this.audioCTX;
+        return Math.min((outputLatency || baseLatency || 0)*1000, MAX_LATENCY_MS);
+    }
+
     /**
-     * Rechnet performance.now in die Audio-Uhr um. Der Abstand bleibt gleich, solange die Uhren nicht auseinanderlaufen,
+     * Rechnet performance.now in die Audio-Uhr um, so dass der Ton dann auch wirklich zu hören ist. Der Abstand bleibt gleich, solange die Uhren nicht auseinanderlaufen,
      * sonst schwankt der Rhythmus um ein paar Millisekunden.
      */
     #audioTime(at){
         const clock = this.audioCTX.currentTime*1000 - performance.now();
-        if(this.#clock === null || Math.abs(clock - this.#clock) > 30) this.#clock = clock;
-        return (at + this.#clock)/1000;
+        // Die Verzögerung schwankt, deshalb gilt sie jeweils bis zum nächsten Start
+        if(this.#clock === null) this.#clock = {offset:clock, latency:this.#latency};
+        else if(Math.abs(clock - this.#clock.offset) > 60) this.#clock.offset = clock;
+        return (at + this.#clock.offset - this.#clock.latency)/1000;
     }
 
     /** Übergibt die Töne vom nächsten Schritt schon etwas früher. Wartet das Stück auf den Ton, steht der Zeitpunkt nicht fest. */
