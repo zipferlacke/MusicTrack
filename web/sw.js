@@ -57,6 +57,8 @@ const urlsToCache = [
     "js/jam/transport.js",
     "js/menu.js",
     "js/mode.js",
+    "js/mixer.js",
+    "js/background_voices.js",
     "js/music_db.js",
     "js/music_digramms.js",
     "js/wrong_note.js",

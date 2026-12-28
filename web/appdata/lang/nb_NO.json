@@ -179,7 +179,6 @@
     "zoom_reset": "Normal størrelse",
     "scroll": "Rull sidene loddrett",
     "bpm": "BPM",
-    "sound_toggle": "Slå avspilling av eller på",
     "edit": "Notater",
     "edit_on": "Modus: redigering",
     "edit_off": "Modus: normal",
@@ -198,6 +197,14 @@
     "annotation": "Tekst ved noten",
     "higher": "høyere",
     "lower": "lavere"
+  },
+  "mixer": {
+    "title": "Mikser",
+    "all": "Alt",
+    "mute": "Demp {name}",
+    "volume": "Volum {name}",
+    "muted": "dempet",
+    "hidden": "Skjult i notene"
   },
   "tuner": {
     "title": "Stemming",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "De tre øvemåtene",
         "short": "I rytmen, i ditt eget tempo eller bare lytte",
-        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Øv (eget tempo):** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**."
+        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Øv (eget tempo):** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**.\n**Mikser:** Knappen med de tre glidebryterne bestemmer hvor høyt hver stemme spilles for deg, også mens stykket går. Skjulte stemmer kan også slås på der, så du hører dem uten å se notene deres."
       },
       "section": {
         "title": "Øv på bare ett sted",

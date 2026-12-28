@@ -12,6 +12,7 @@ import {infoButton} from "./info.js";
 import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {WrongNote} from "./wrong_note.js";
+import {BackgroundVoices} from "./background_voices.js";
 import {ScreenWakeLock} from "./wake_lock.js";
 import {composerName, escapeHtml} from "./utils.js";
 import { mergeRun } from "./practice.js";
@@ -25,7 +26,7 @@ import * as Types from "./types.js";
 
 /**
  * Meldet Änderungen als Events: "sheet" (Stück geladen), "state" (Zustand),
- * "section" (Abschnitt), "bpm" (Tempo von Hand geändert), "stats" (Ergebnis je Takt) und "finished" (Durchgang beendet).
+ * "section" (Abschnitt), "bpm" (Tempo von Hand geändert), "sound" (Vorspielen an oder aus), "stats" (Ergebnis je Takt) und "finished" (Durchgang beendet).
  */
 export class MusicEngine extends EventTarget{
     /**
@@ -39,6 +40,13 @@ export class MusicEngine extends EventTarget{
 
     /** Bereits geladene Klänge nach Name */
     #sounds = {};
+
+    /** @type {Map<number, GainNode>} Regler von jeder Stimme (Instrument-Id) */
+    #voiceGains = new Map();
+    /** Ausgeblendete Stimmen, die man trotzdem hört */
+    #background = new BackgroundVoices();
+    /** Deren Töne bis zum nächsten Schritt */
+    #backgroundTimers = new Set();
 
     /** Zeitpunkt (performance.now), an dem der nächste Schritt fällig ist */
     #nextStepAt = 0;
@@ -299,6 +307,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.htmlElm.sheetBPM.min = this.sheetData.options.defaultBPM*0.2;
 
             await this.#loadInstrumentSounds();
+            this.#loadVoiceGains();
 
             //Initial Zustand für Visible/Analyse Select wird gesetzt
             await this.setInstrumentVisibility();
@@ -519,6 +528,8 @@ export class MusicEngine extends EventTarget{
                 return;
             }
         }
+        // Zusammen geht es pünktlich los, da setzen ausgeblendete Stimmen notfalls etwas später ein
+        if(this.#hasBackground && !this.options.together) await this.#background.ready;
         const notesAtTime = this.musicData.timestamps[this.options.playIndex];
 
         if(notesAtTime.on) this.#scrollToNote(notesAtTime.on[0]);
@@ -680,6 +691,7 @@ export class MusicEngine extends EventTarget{
         if(["running", "waiting"].includes(this.options.state)){
             this.#setState("paused");
             clearTimeout(this.#stepTimer);
+            this.#stopBackground();
             this.#wakeLock.disable();
             await this.micAnalyser.stopListinig();
             clearInterval(this.sheetData.intervallAnalyse);
@@ -696,6 +708,7 @@ export class MusicEngine extends EventTarget{
         // Stopp springt zurück an den Anfang
         this.#position = this.section?.from ?? 0;
         clearTimeout(this.#stepTimer);
+        this.#stopBackground();
         this.#wakeLock.disable();
 
         this.wrongNote.clear();
@@ -743,7 +756,12 @@ export class MusicEngine extends EventTarget{
             for(i; i<this.musicData.timestamps.length; i++){
                 if(this.musicData.timestamps[i].tstamp > skipToTime) break;
             }
-            if(this.sheetData.options.skipRest == "auto"){
+            // Spielt dort eine ausgeblendete Stimme, die man hören will, läuft die Pause durch
+            const {qstamp:from} = this.musicData.timestamps[this.options.playIndex];
+            const to = this.musicData.timestamps[i]?.qstamp ?? Infinity;
+            if(this.#backgroundNotes(from, to).length > 0){
+                i = this.options.playIndex;
+            }else if(this.sheetData.options.skipRest == "auto"){
                 this.options.playIndex = i;
             }else if(this.sheetData.options.skipRest == "ask"){
                 window.applySkip = () => {
@@ -823,7 +841,7 @@ export class MusicEngine extends EventTarget{
                 if(!practising) this.musicData.previewNotes.push(id);
 
                 if(this.options.sound){
-                    this.playSound(realStaff, midi.pitch, midi.duration)
+                    this.playSound(realStaff, midi.pitch, midi.duration, this.#gainOf(realStaff));
                 }
             }
         }
@@ -831,6 +849,8 @@ export class MusicEngine extends EventTarget{
             this.musicData.activeRests = this.musicData.activeRests.concat(onRestEvents);
         }
         
+
+        if(!isEnd) this.#playBackground();
 
         const allActiveCompontents = this.musicData.activeRests.concat(Object.keys(this.musicData.activeNotesMap), this.musicData.previewNotes);
         this.#scrollToNote(allActiveCompontents[allActiveCompontents.length-1]);
@@ -970,16 +990,141 @@ export class MusicEngine extends EventTarget{
      * @param {string} staff 
      * @param {number} pitch 
      * @param {number} pitchDuration - ms
+     * @param {AudioNode} [output] Regler der Stimme, sonst in voller Lautstärke
      */
-    async playSound(staff, pitch, pitchDuration) {
+    async playSound(staff, pitch, pitchDuration, output) {
         if (this.audioCTX.state === 'suspended' || this.audioCTX.state === 'interrupted') {
             await this.audioCTX.resume();
         }
-        this.musicData.instrumentFontByStaff[staff]?.play(pitch, this.audioCTX.currentTime, {
+        const node = this.musicData.instrumentFontByStaff[staff]?.play(pitch, this.audioCTX.currentTime, {
             gain: 100 / 127,      // Velocity umrechnen (0 bis 1)
             duration: pitchDuration / 1000,
             cents: tuningCents()
         });
+        // Stimmen mit demselben Klang teilen sich den Spieler, haben aber jede einen eigenen Regler
+        if(node && output){
+            node.disconnect();
+            node.connect(output);
+        }
+    }
+
+    /* ===== Lautstärke der Stimmen ===== */
+
+    /**
+     * Ob man eine Stimme hört. Ausgeblendete sind stumm, bis man sie im Mischpult einschaltet.
+     * @param {Types.Instrument} instrument
+     */
+    isHeard(instrument){
+        return instrument.visible ? !instrument.muted : Boolean(instrument.heardHidden);
+    }
+
+    /**
+     * Wirkt sofort, auch auf Töne, die gerade klingen
+     * @param {Types.Instrument} instrument
+     * @param {{volume?:number, muted?:boolean}} change Lautstärke von 0 bis 100
+     */
+    setVoice(instrument, {volume, muted}){
+        if(volume !== undefined) instrument.volume = volume;
+        if(muted !== undefined){
+            if(instrument.visible) instrument.muted = muted;
+            else instrument.heardHidden = !muted;
+        }
+        this.#applyVolumes();
+        this.#loadBackground();
+    }
+
+    saveVoices(){
+        return this.db_helper.updateSheetInstruments(this.sheetData.sheetId, this.sheetData);
+    }
+
+    /** Vorspielen an oder aus */
+    setSound(sound){
+        if(this.options.sound == sound) return;
+        this.options.sound = sound;
+        this.#applyVolumes();
+        this.dispatchEvent(new CustomEvent("sound", {detail:sound}));
+    }
+
+    #loadVoiceGains(){
+        for(const gain of this.#voiceGains.values()) gain.disconnect();
+        this.#voiceGains = new Map(this.sheetData.instruments.map(({id}) => {
+            const gain = this.audioCTX.createGain();
+            gain.gain.value = 0;
+            gain.connect(this.audioCTX.destination);
+            return [id, gain];
+        }));
+        this.#applyVolumes();
+    }
+
+    #applyVolumes(){
+        for(const instrument of this.sheetData.instruments){
+            // Das Ohr hört nicht linear, im Quadrat klingt 50 % etwa halb so laut
+            const level = this.options.sound && this.isHeard(instrument) ? ((instrument.volume ?? 100)/100)**2 : 0;
+            this.#voiceGains.get(instrument.id)?.gain.setTargetAtTime(level, this.audioCTX.currentTime, 0.02);
+        }
+    }
+
+    #gainOf(staff){
+        return this.#voiceGains.get(this.sheetData.staffInstrumentMap[staff].id);
+    }
+
+    /** Ob eine ausgeblendete Stimme zu hören ist */
+    get #hasBackground(){
+        return this.sheetData.instruments.some(instrument => !instrument.visible && this.isHeard(instrument));
+    }
+
+    /** Liest die ausgeblendeten Stimmen ein, sobald man eine davon hören will */
+    async #loadBackground(){
+        if(!this.#hasBackground) return;
+        const {sheetId} = this.sheetData;
+        const raw = await this.db_helper.getActiveSheetBuffer();
+        if(raw?.sheetBuffer && sheetId == this.sheetData.sheetId) await this.#background.load(raw.sheetBuffer);
+    }
+
+    #backgroundNotes(from, to){
+        if(!this.options.sound || !this.#hasBackground) return [];
+        return this.#background.between(from, to).filter(({staff}) => {
+            const instrument = this.sheetData.staffInstrumentMap[staff];
+            return instrument && !instrument.visible && this.isHeard(instrument);
+        });
+    }
+
+    /** Spielt die ausgeblendeten Stimmen bis zum nächsten Schritt */
+    #playBackground(){
+        const {timestamps} = this.musicData;
+        const {qstamp, tstamp} = timestamps[this.options.playIndex];
+        const next = timestamps[this.options.playIndex+1]?.qstamp ?? Infinity;
+        for(const {staff, pitch, from, to} of this.#backgroundNotes(qstamp, next)){
+            const start = this.#timeAt(from);
+            const play = () => this.playSound(staff, pitch + this.sheetData.staffInstrumentMap[staff].transSemi, this.#timeAt(to) - start, this.#gainOf(staff));
+            if(start <= tstamp){
+                play();
+                continue;
+            }
+            const timer = setTimeout(() => {
+                this.#backgroundTimers.delete(timer);
+                play();
+            }, start - tstamp);
+            this.#backgroundTimers.add(timer);
+        }
+    }
+
+    #stopBackground(){
+        for(const timer of this.#backgroundTimers) clearTimeout(timer);
+        this.#backgroundTimers.clear();
+    }
+
+    /**
+     * Zeitpunkt (ms ab Beginn) zu einer Stelle in Viertelnoten
+     * @param {number} quarters
+     */
+    #timeAt(quarters){
+        const {timestamps} = this.musicData;
+        const index = timestamps.findIndex(({qstamp}) => qstamp > quarters);
+        const after = Math.max(index == -1 ? timestamps.length-1 : index, 1);
+        const [a, b] = [timestamps[after-1], timestamps[after]];
+        if(!b || b.qstamp == a.qstamp) return a.tstamp;
+        return a.tstamp + (quarters - a.qstamp)/(b.qstamp - a.qstamp)*(b.tstamp - a.tstamp);
     }
 
     #processActiveNotes() {
@@ -1095,10 +1240,6 @@ export class MusicEngine extends EventTarget{
         return {valid:flagAllpassed,score:score};
     }
 
-    toogleVolume(){
-        this.options.sound = !this.options.sound;
-    }
-
     /**
      * Setzt Musik Sichbarkeit 
      */
@@ -1183,6 +1324,8 @@ export class MusicEngine extends EventTarget{
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM, false);
         await this.stop({review:false});
         this.#loadPayerData();
+        this.#applyVolumes();
+        this.#loadBackground();
         this.#showLoadingAnimation(false);
     }
 

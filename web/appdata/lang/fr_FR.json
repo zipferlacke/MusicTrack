@@ -179,7 +179,6 @@
     "zoom_reset": "Taille normale",
     "scroll": "Faire défiler les pages à la verticale",
     "bpm": "BPM",
-    "sound_toggle": "Activer ou couper le son du morceau",
     "edit": "Annotations",
     "edit_on": "Mode : édition",
     "edit_off": "Mode : normal",
@@ -198,6 +197,14 @@
     "annotation": "Texte sur la note",
     "higher": "plus haut",
     "lower": "plus bas"
+  },
+  "mixer": {
+    "title": "Table de mixage",
+    "all": "Tout",
+    "mute": "Couper le son : {name}",
+    "volume": "Volume : {name}",
+    "muted": "muet",
+    "hidden": "Masquée dans la partition"
   },
   "tuner": {
     "title": "Accorder",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "Les trois façons de travailler",
         "short": "En rythme, à ton propre tempo ou simplement écouter",
-        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**."
+        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**.\n**Table de mixage :** Le bouton avec les trois curseurs règle le volume de chaque voix, même pendant la lecture. Tu peux aussi y activer les voix masquées : tu les entends sans voir leurs notes."
       },
       "section": {
         "title": "Travailler un seul passage",

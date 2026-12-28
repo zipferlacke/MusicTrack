@@ -187,7 +187,6 @@
     "zoom_reset": "Normalna wielkość",
     "scroll": "Przewijaj strony w pionie",
     "bpm": "BPM",
-    "sound_toggle": "Włącz lub wyłącz dźwięk utworu",
     "edit": "Notatki",
     "edit_on": "Tryb: edycja",
     "edit_off": "Tryb: normalny",
@@ -206,6 +205,14 @@
     "annotation": "Tekst przy nucie",
     "higher": "wyżej",
     "lower": "niżej"
+  },
+  "mixer": {
+    "title": "Mikser",
+    "all": "Wszystko",
+    "mute": "Wycisz: {name}",
+    "volume": "Głośność: {name}",
+    "muted": "wyciszony",
+    "hidden": "Ukryty w nutach"
   },
   "tuner": {
     "title": "Strojenie",
@@ -580,7 +587,7 @@
       "modes": {
         "title": "Trzy sposoby ćwiczenia",
         "short": "W rytmie, we własnym tempie albo tylko słuchanie",
-        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo."
+        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo.\n**Mikser:** Przycisk z trzema suwakami ustawia głośność każdego głosu, także podczas odtwarzania. Możesz tam też włączyć ukryte głosy, wtedy je słyszysz, nie widząc ich nut."
       },
       "section": {
         "title": "Ćwiczenie jednego fragmentu",

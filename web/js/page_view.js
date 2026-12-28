@@ -120,6 +120,7 @@ export class PageView{
                     <button class="button" data-play="start" aria-label="${t("play.play")}"><span class="msr">play_arrow</span></button>
                 </div>
                 <div class="play-buttons">
+                    <button class="button" data-play="mixer" aria-label="${t("mixer.title")}"><span class="msr">instant_mix</span></button>
                     <button class="button" data-play="pause" aria-label="${t("play.pause")}"><span class="msr">pause</span></button>
                     <button class="button" data-play="resume" aria-label="${t("play.resume")}"><span class="msr">play_arrow</span></button>
                     <button class="button" data-play="stop" aria-label="${t("play.stop")}"><span class="msr">stop</span></button>

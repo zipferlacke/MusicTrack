@@ -179,7 +179,6 @@
     "zoom_reset": "Normal storlek",
     "scroll": "Rulla sidorna lodrätt",
     "bpm": "BPM",
-    "sound_toggle": "Slå på eller av uppspelning",
     "edit": "Anteckna",
     "edit_on": "Läge: redigering",
     "edit_off": "Läge: normalt",
@@ -198,6 +197,14 @@
     "annotation": "Text vid noten",
     "higher": "högre",
     "lower": "lägre"
+  },
+  "mixer": {
+    "title": "Mixer",
+    "all": "Allt",
+    "mute": "Tysta {name}",
+    "volume": "Volym {name}",
+    "muted": "tyst",
+    "hidden": "Dold i noterna"
   },
   "tuner": {
     "title": "Stämma",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "De tre sätten att öva",
         "short": "I rytmen, i ditt eget tempo eller bara lyssna",
-        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Öva (eget tempo):** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.\nDu byter högst upp, ovanför noterna. Bredvid ställer du in tempot med **BPM**."
+        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Öva (eget tempo):** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\n**Bara lyssna:** Stycket spelas upp för dig, utan mikrofon och poäng.\nDu byter högst upp, ovanför noterna. Bredvid ställer du in tempot med **BPM**.\n**Mixer:** Knappen med de tre reglagen ställer in hur högt varje stämma spelas upp för dig, även medan stycket spelas. Dolda stämmor kan också slås på där, så hör du dem utan att se deras noter."
       },
       "section": {
         "title": "Öva bara ett ställe",

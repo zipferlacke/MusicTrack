@@ -179,7 +179,6 @@
     "zoom_reset": "Normal størrelse",
     "scroll": "Rul siderne lodret",
     "bpm": "BPM",
-    "sound_toggle": "Afspilning til eller fra",
     "edit": "Notater",
     "edit_on": "Tilstand: redigering",
     "edit_off": "Tilstand: normal",
@@ -198,6 +197,14 @@
     "annotation": "Tekst ved noden",
     "higher": "højere",
     "lower": "lavere"
+  },
+  "mixer": {
+    "title": "Mixer",
+    "all": "Alt",
+    "mute": "Slå lyden fra for {name}",
+    "volume": "Lydstyrke {name}",
+    "muted": "lydløs",
+    "hidden": "Skjult i noderne"
   },
   "tuner": {
     "title": "Stemning",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "De tre øvemåder",
         "short": "I tempo, i dit eget tempo eller bare lytte",
-        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Øv (eget tempo):** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.\nDu kan skifte øverst over noderne. Ved siden af indstiller du tempoet med **BPM**."
+        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Øv (eget tempo):** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.\nDu kan skifte øverst over noderne. Ved siden af indstiller du tempoet med **BPM**.\n**Mixer:** Knappen med de tre skydere bestemmer, hvor højt hver stemme spilles for dig, også mens stykket kører. Skjulte stemmer kan også slås til dér, så du hører dem uden at se deres noder."
       },
       "section": {
         "title": "Øv kun ét sted",

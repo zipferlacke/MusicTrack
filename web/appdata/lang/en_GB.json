@@ -179,7 +179,6 @@
     "zoom_reset": "Normal size",
     "scroll": "Scroll pages vertically",
     "bpm": "BPM",
-    "sound_toggle": "Playback on or off",
     "edit": "Annotate",
     "edit_on": "Mode: editing",
     "edit_off": "Mode: normal",
@@ -198,6 +197,14 @@
     "annotation": "Text on the note",
     "higher": "higher",
     "lower": "lower"
+  },
+  "mixer": {
+    "title": "Mixer",
+    "all": "Everything",
+    "mute": "Mute {name}",
+    "volume": "Volume {name}",
+    "muted": "muted",
+    "hidden": "Hidden in the score"
   },
   "tuner": {
     "title": "Tuner",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "The three ways to practise",
         "short": "In time, at your own pace or just listening",
-        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Practise (own tempo):** It only moves on when the note is right. This is how you learn new music.\n**Just listen:** The piece plays for you, without microphone or score.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**."
+        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Practise (own tempo):** It only moves on when the note is right. This is how you learn new music.\n**Just listen:** The piece plays for you, without microphone or score.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**.\n**Mixer:** The button with the three sliders sets how loudly each part is played to you, even while the piece is running. You can switch on hidden parts there too, so you hear them without seeing their notes."
       },
       "section": {
         "title": "Practise just one spot",

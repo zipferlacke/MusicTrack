@@ -3,6 +3,7 @@ import {t} from "./i18n.js";
 import {MusicEngine} from "./music_engine.js";
 import {PageView} from "./page_view.js";
 import {initMode} from "./mode.js";
+import {initMixer} from "./mixer.js";
 import {initZoom} from "./zoom.js";
 import {initInkTools} from "./ink_tools.js";
 import {initPractice} from "./practice.js";
@@ -34,14 +35,11 @@ async function start(){
         /** @type {Jam|null} */
         let jam = null;
 
-        document.querySelector(".playVolume").addEventListener("click", (e)=>{
-            musicEngine.toogleVolume();
-            e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
-        })
-
+        
         // In einer Session gelten Start, Pause, Stopp und Zeiger für alle
         new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
 
+        initMixer(musicEngine, document.querySelectorAll("#sheet_mixer, [data-play=mixer]"));
         initMode(musicEngine, document.querySelector(".mode-switch"));
         initZoom(musicEngine, document.querySelector(".zoom"));
         const inkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));

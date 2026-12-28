@@ -179,7 +179,6 @@
     "zoom_reset": "Normale Größe",
     "scroll": "Seiten untereinander scrollen",
     "bpm": "BPM",
-    "sound_toggle": "Vorspielen an oder aus",
     "edit": "Notizen",
     "edit_on": "Modus: Bearbeiten",
     "edit_off": "Modus: normal",
@@ -198,6 +197,14 @@
     "annotation": "Text an der Note",
     "higher": "höher",
     "lower": "tiefer"
+  },
+  "mixer": {
+    "title": "Mischpult",
+    "all": "Alles",
+    "mute": "{name} stummschalten",
+    "volume": "Lautstärke {name}",
+    "muted": "stumm",
+    "hidden": "In den Noten ausgeblendet"
   },
   "tuner": {
     "title": "Stimmen",
@@ -568,7 +575,7 @@
       "modes": {
         "title": "Die drei Arten zu üben",
         "short": "Im Rhythmus, im eigenen Tempo oder nur zuhören",
-        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein."
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen."
       },
       "section": {
         "title": "Nur eine Stelle üben",
