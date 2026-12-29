@@ -274,7 +274,11 @@
     "rests": "Rests",
     "view_paper": "Paper page",
     "stage_notes": "Mark notes when performing",
-    "all_voices": "all {n}"
+    "all_voices": "all {n}",
+    "voice_upper": "{name} (upper)",
+    "voice_lower": "{name} (lower)",
+    "two_voices": "Two voices on one line",
+    "two_voices_none": "not split"
   },
   "ink": {
     "open": "Expand toolbar",
@@ -560,7 +564,8 @@
     "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
     "cloud_path": "**Sync:** This folder and the app stay the same. Tap the folder on the right to choose it.\n**Read only:** This is where you start when choosing sheets.",
     "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred.",
-    "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well."
+    "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well.",
+    "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off."
   },
   "help": {
     "title": "Help",
@@ -675,5 +680,10 @@
     "available_text": "MusicTrack {version} is here. Update now?",
     "forced_title": "Update required",
     "forced_text": "This version of MusicTrack ({version}) no longer works as it is. Please update, it only takes a moment."
+  },
+  "voices": {
+    "title": "Two voices on one line?",
+    "text": "These instruments may have two voices on one line. Is that right? Switch each line on or off. The lower voice is then shown in colour.",
+    "next": "{name}: show next place"
   }
 }

@@ -13,6 +13,7 @@ import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {WrongNote} from "./wrong_note.js";
 import {BackgroundVoices} from "./background_voices.js";
+import {readParts, splitInstruments, hideVoices, markOthers, voiceName} from "./voice_parts.js";
 import {PaperPages} from "./paper_pages.js";
 import {Speaker} from "./speaker.js";
 import {ScreenWakeLock} from "./wake_lock.js";
@@ -45,7 +46,9 @@ export class MusicEngine extends EventTarget{
     /** Bereits geladene Klänge nach Name */
     #sounds = {};
 
-    /** @type {Map<number, GainNode>} Regler von jeder Stimme (Instrument-Id) */
+    /** Zwei Stimmen in einer Zeile: zu wem welche Note gehört. source = Noten, aus denen das gelesen wurde */
+    #voiceParts = {source:null, lines:[], staffs:new Set(), parts:new Map()};
+    /** @type {Map<number|string, GainNode>} Regler von jeder Stimme (Instrument-Id), dazu je Zeile mit zwei Stimmen einer für gemeinsame Noten */
     #voiceGains = new Map();
     /** Ausgeblendete Stimmen, die man trotzdem hört */
     #background = new BackgroundVoices();
@@ -326,6 +329,7 @@ export class MusicEngine extends EventTarget{
             this.sheetData.htmlElm.sheetBPM.max = this.sheetData.options.defaultBPM*4;
             this.sheetData.htmlElm.sheetBPM.min = this.sheetData.options.defaultBPM*0.2;
 
+            this.#voiceParts.source = null;
             this.#loadVoiceGains();
 
             //Initial Zustand für Visible/Analyse Select wird gesetzt
@@ -730,7 +734,7 @@ export class MusicEngine extends EventTarget{
                 const midi = this.musicSheet.getMIDIValuesForElementId(id);
                 const staff = this.sheetData.staffInstrumentMap.internal[midi.staff];
                 const instrument = this.sheetData.staffInstrumentMap[staff];
-                if(!practising || instrument.analyse) return {staff, pitch:midi.pitch + instrument.transSemi};
+                if(!practising || this.#isPractised(id, staff)) return {staff, pitch:midi.pitch + instrument.transSemi};
             }
         }
         return null;
@@ -942,7 +946,7 @@ export class MusicEngine extends EventTarget{
                 const written = midi.pitch;
                 midi.pitch += this.sheetData.staffInstrumentMap[realStaff].transSemi;
                 
-                if(this.sheetData.staffInstrumentMap[realStaff].analyse && !this.#isListening){
+                if(this.#isPractised(id, realStaff) && !this.#isListening){
                     /** 
                      * @type {Types.Note}
                      */
@@ -1158,12 +1162,12 @@ export class MusicEngine extends EventTarget{
         for(const id of on ?? []){
             const midi = this.musicSheet.getMIDIValuesForElementId(id);
             const staff = this.sheetData.staffInstrumentMap.internal[midi.staff];
-            this.playSound(staff, midi.pitch + this.sheetData.staffInstrumentMap[staff].transSemi, midi.duration, {output:this.#gainOf(staff), at});
+            this.playSound(staff, midi.pitch + this.sheetData.staffInstrumentMap[staff].transSemi, midi.duration, {output:this.#gainOf(id, staff), at});
         }
         const next = timestamps[index+1]?.qstamp ?? Infinity;
-        for(const {staff, pitch, from, to} of this.#backgroundNotes(qstamp, next)){
+        for(const {id, staff, pitch, from, to} of this.#backgroundNotes(qstamp, next)){
             const start = this.#timeAt(from);
-            this.playSound(staff, pitch + this.sheetData.staffInstrumentMap[staff].transSemi, this.#timeAt(to) - start, {output:this.#gainOf(staff), at:at + Math.max(start - tstamp, 0)});
+            this.playSound(staff, pitch + this.sheetData.staffInstrumentMap[staff].transSemi, this.#timeAt(to) - start, {output:this.#gainOf(id, staff), at:at + Math.max(start - tstamp, 0)});
         }
     }
 
@@ -1221,7 +1225,8 @@ export class MusicEngine extends EventTarget{
 
     #loadVoiceGains(){
         for(const gain of this.#voiceGains.values()) gain.disconnect();
-        this.#voiceGains = new Map(this.sheetData.instruments.map(({id}) => {
+        const shared = [...this.#voiceParts.staffs].map(staff => ({id:`shared-${staff}`}));
+        this.#voiceGains = new Map([...this.sheetData.instruments, ...shared].map(({id}) => {
             const gain = this.audioCTX.createGain();
             gain.gain.value = 0;
             gain.connect(this.#speaker.input);
@@ -1231,15 +1236,69 @@ export class MusicEngine extends EventTarget{
     }
 
     #applyVolumes(){
-        for(const instrument of this.sheetData.instruments){
-            // Das Ohr hört nicht linear, im Quadrat klingt 50 % etwa halb so laut
-            const level = this.options.sound && this.isHeard(instrument) ? ((instrument.volume ?? 100)/100)**2 : 0;
-            this.#voiceGains.get(instrument.id)?.gain.setTargetAtTime(level, this.audioCTX.currentTime, 0.02);
-        }
+        // Das Ohr hört nicht linear, im Quadrat klingt 50 % etwa halb so laut
+        const levelOf = (instrument) => this.options.sound && this.isHeard(instrument) ? ((instrument.volume ?? 100)/100)**2 : 0;
+        const set = (id, level) => this.#voiceGains.get(id)?.gain.setTargetAtTime(level, this.audioCTX.currentTime, 0.02);
+        for(const instrument of this.sheetData.instruments) set(instrument.id, levelOf(instrument));
+        // Gemeinsame Noten klingen einmal, so laut wie die lautere der beiden Stimmen
+        for(const staff of this.#voiceParts.staffs) set(`shared-${staff}`, Math.max(...this.#instrumentsOn(staff).map(levelOf)));
     }
 
-    #gainOf(staff){
-        return this.#voiceGains.get(this.sheetData.staffInstrumentMap[staff].id);
+    #gainOf(id, staff){
+        const owners = this.#ownersOf(id, staff);
+        return this.#voiceGains.get(owners.length > 1 ? `shared-${staff}` : owners[0].id);
+    }
+
+    /* ===== Zwei Stimmen in einer Zeile ===== */
+
+    /** @param {number|string} staff Zeile, wie sie in der Datei steht */
+    #instrumentsOn(staff){
+        return this.sheetData.instruments.filter(({staffNumbers}) => staffNumbers.includes(Number(staff)));
+    }
+
+    /** @returns {import("./voice_parts.js").Part|undefined} */
+    #partOf(id){
+        // Bei Wiederholungen hängt Verovio etwas an die Id an
+        return this.#voiceParts.parts.get(id) ?? this.#voiceParts.parts.get(id.replace(/-rend\d+$/, ""));
+    }
+
+    /**
+     * Stimmen, zu denen eine Note gehört
+     * @param {string} id
+     * @param {number|string} staff
+     * @returns {Types.Instrument[]}
+     */
+    #ownersOf(id, staff){
+        const part = this.#partOf(id);
+        if(!part) return [this.sheetData.staffInstrumentMap[staff]];
+        const instruments = this.#instrumentsOn(staff);
+        return part.voices == "both" ? instruments : instruments.filter(instrument => instrument.part == part.voices);
+    }
+
+    #isPractised(id, staff){
+        if(this.#partOf(id)?.inner) return this.#instrumentsOn(staff).every(({visible, analyse}) => visible && analyse);
+        return this.#ownersOf(id, staff).some(({visible, analyse}) => visible && analyse);
+    }
+
+    /**
+     * Stehen in einer Zeile zwei Stimmen, werden daraus zwei Instrumente. Auch bei Stücken von früher.
+     * @param {string} source
+     * @param {Document} xml dieselben Noten, eingelesen
+     */
+    async #loadVoiceParts(source, xml){
+        if(this.#voiceParts.source === source) return;
+        const {sheetData} = this;
+        const choices = new Map(sheetData.instruments.filter(({split}) => split !== undefined).map(({staffNumbers, split}) => [staffNumbers[0], split]));
+        this.#voiceParts = {source, ...readParts(xml, choices)};
+        const split = splitInstruments(sheetData.instruments, this.#voiceParts.staffs);
+        if(split){
+            sheetData.instruments = split.instruments;
+            sheetData.options.showNoteNames = sheetData.options.showNoteNames.flatMap(id => split.ids.get(id) ?? []);
+        }
+        this.#loadVoiceGains();
+        if(!split) return;
+        await this.db_helper.updateSheetInstruments(sheetData.sheetId, sheetData);
+        await this.db_helper.setSheetOptions(sheetData.sheetId, sheetData.options);
     }
 
     /** Ob eine ausgeblendete Stimme zu hören ist */
@@ -1257,9 +1316,10 @@ export class MusicEngine extends EventTarget{
 
     #backgroundNotes(from, to){
         if(!this.options.sound || !this.#hasBackground) return [];
-        return this.#background.between(from, to).filter(({staff}) => {
-            const instrument = this.sheetData.staffInstrumentMap[staff];
-            return instrument && !instrument.visible && this.isHeard(instrument);
+        return this.#background.between(from, to).filter(({id, staff}) => {
+            if(!this.sheetData.staffInstrumentMap[staff]) return false;
+            const owners = this.#ownersOf(id, staff);
+            return owners.every(({visible}) => !visible) && owners.some(instrument => this.isHeard(instrument));
         });
     }
 
@@ -1376,38 +1436,48 @@ export class MusicEngine extends EventTarget{
      */
     async setInstrumentVisibility(){
         this.#showLoadingAnimation(true);
-        let hiddenInstruments = [];
-        let cssSelectors = [];
-        this.sheetData.staffInstrumentMap.internal = {};
-        for (let i = 0; i < this.sheetData.instruments.length; i++) {
-            const instrument = this.sheetData.instruments[i];
-            if(!instrument.visible){hiddenInstruments.push(instrument.staffNumbers)}
-
-            if(!instrument.analyse){
-                cssSelectors.push(instrument.staffNumbers)
-            }
-        }
-
-        
-        
         const rawSheetString = await this.db_helper.getActiveSheetBuffer();
         const parser = new DOMParser();
         const xml = parser.parseFromString(rawSheetString.sheetBuffer, "text/xml");
+        await this.#loadVoiceParts(rawSheetString.sheetBuffer, xml);
+
+        this.sheetData.staffInstrumentMap.internal = {};
+        const staffs = [...new Set(this.sheetData.instruments.flatMap(({staffNumbers}) => staffNumbers))];
+        // Eine Zeile verschwindet oder wird grau, wenn das für alle Stimmen darin gilt
+        const hiddenInstruments = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible}) => !visible));
+        let cssSelectors = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible, analyse}) => !visible || !analyse));
         this.measures = [...xml.querySelectorAll("measure")].map((measure, index) => ({id:measure.getAttribute("xml:id"), n:measure.getAttribute("n") || String(index+1)}));
         
         // Plaziere ggf. Notennamen
         const instrumentsWithNoteNames = this.sheetData.instruments.filter((e)=> this.sheetData.options.showNoteNames.includes(e.id));
         for(const instrument of instrumentsWithNoteNames){
             for(const staffNumber of instrument.staffNumbers){
+                const isLower = instrument.part == "lower";
+                const hasBoth = instrumentsWithNoteNames.some(other => other !== instrument && other.staffNumbers.includes(staffNumber));
                 for(const note of xml.querySelectorAll(`staff[n="${staffNumber}"] note`)){
-                    const text = `<dir startid="#${note.getAttribute("xml:id")}" place="above">${note.getAttribute("pname")}</dir>`;
+                    const owners = this.#ownersOf(note.getAttribute("xml:id"), staffNumber);
+                    // Gemeinsame Noten nur einmal beschriften
+                    if(!owners.includes(instrument) || (isLower && hasBoth && owners.length > 1)) continue;
+                    const text = `<dir startid="#${note.getAttribute("xml:id")}" place="${isLower && hasBoth ? "below" : "above"}">${note.getAttribute("pname")}</dir>`;
                     note.closest("measure").insertAdjacentHTML("beforeend",text);
                 }
             }
         }
 
+        // Zwei Stimmen in einer Zeile: eine ausblenden oder grau zeigen, solange die Zeile noch ihre Nummer aus der Datei hat
+        const {parts} = this.#voiceParts;
+        const hiddenVoices = new Map();
+        const mixedStaffs = new Set();
+        for(const staff of this.#voiceParts.staffs){
+            if(hiddenInstruments.includes(staff)) continue;
+            const hidden = this.#instrumentsOn(staff).find(({visible}) => !visible);
+            if(hidden) hiddenVoices.set(staff, hidden.part);
+            if(!cssSelectors.includes(staff)) mixedStaffs.add(staff);
+        }
+        hideVoices(xml, parts, hiddenVoices);
+        if(mixedStaffs.size > 0) markOthers(xml, parts, mixedStaffs, (id, staff) => !this.#isPractised(id, staff));
+
         // Lösche temporär alle Instrumnte die ausgeblendet werden aus mei-Datei
-        hiddenInstruments = hiddenInstruments.flat();
 
         const reorderElemts = (elms, att) => {
             for(const elm of elms){
@@ -1437,7 +1507,8 @@ export class MusicEngine extends EventTarget{
         for(const obj of this.sheetData.noteAnnotations){
             const measureObj = xml.querySelector(`measure:has(note[*|id="${obj.id}"])`);
             const text = `<dir startid="#${obj.id}" place="above">${escapeHtml(obj.text)}</dir>`;
-            measureObj.insertAdjacentHTML("beforeend", text);
+            // Die Note kann gerade ausgeblendet sein
+            measureObj?.insertAdjacentHTML("beforeend", text);
         }
     
         // Auf Papierseiten stehen dieselben Takte in einer Zeile wie auf Papier
@@ -1451,14 +1522,13 @@ export class MusicEngine extends EventTarget{
         const serializer = new XMLSerializer();
 
         // Färbe  Noten von nicht analysierten Instrumenten
-        cssSelectors = cssSelectors.flat();
         const staffInstrumentMapRev = Object.entries(this.sheetData.staffInstrumentMap.internal).reduce((acc, [mapStaff, realStaff]) => {
             acc[realStaff] = mapStaff;
             return acc;
         }, {});
 
-        cssSelectors = cssSelectors.map(e => `[data-n="${staffInstrumentMapRev[e]}"]`).join(", ")
-        this.sheetData.style.noAnalyseCSS.textContent = cssSelectors!= ''?`${cssSelectors}{fill:rgb(120 120 120)}`:"";
+        cssSelectors = [...cssSelectors.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"].join(", ")
+        this.sheetData.style.noAnalyseCSS.textContent = `${cssSelectors}{fill:rgb(120 120 120)}`;
 
         this.musicSheet.view = this.options.view;
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM);
@@ -1472,10 +1542,14 @@ export class MusicEngine extends EventTarget{
     async settings(){
         const {instruments, options} = this.sheetData;
         const all = instruments.length;
+        // Zeilen, in denen zwei Stimmen stehen können
+        /** Zeilen, in denen sich das beim Bearbeiten geändert hat */
+        let changed = [];
+        const doubles = instruments.filter(({part, staffNumbers}) => part != "lower" && staffNumbers.length == 1 && this.#voiceParts.lines.includes(staffNumbers[0]));
         const field = (name, info, content, type="") => `<div class="field ${type}"><h3>${name}${infoButton(info)}</h3>${content}</div>`;
         const toggle = (key, name, info) => field(name, info, `<input type="checkbox" name="${key}" aria-label="${name}" data-shape="toggle" ${options[key] ? "checked" : ""}>`, "switch");
         const select = (id, name, values, selected) => `<select id="${id}" name="${name}">${Object.entries(values).map(([value, text]) => `<option value="${value}" ${value == selected ? "selected" : ""}>${text}</option>`).join("")}</select>`;
-        const voices = (id, isSelected) => `<select id="${id}" name="${id}" multiple>${instruments.map(instrument => `<option value="${instrument.id}" ${isSelected(instrument) ? "selected" : ""}>${escapeHtml(instrument.name)}</option>`).join("")}</select>`;
+        const voices = (id, isSelected) => `<select id="${id}" name="${id}" multiple>${instruments.map(instrument => `<option value="${instrument.id}" ${isSelected(instrument) ? "selected" : ""}>${escapeHtml(voiceName(instrument))}</option>`).join("")}</select>`;
         const html = `<div class="sheet-settings">
             <section>
                 <h2>${t("sheet.instruments")}</h2>
@@ -1483,7 +1557,8 @@ export class MusicEngine extends EventTarget{
                 ${field(t("sheet.practise"), "practise", voices("analyse_instuments", ({analyse}) => analyse))}
                 ${field(t("sheet.note_names"), "note_names", voices("showNoteNames", ({id}) => options.showNoteNames.includes(id)))}
                 ${field(t("sheet.tone"), "tone", select("sheet_tone", "noteAnalyse", {holding:t("sheet.tone_holding"), declining:t("sheet.tone_declining")}, options.noteAnalyse))}
-                ${field(t("sheet.transpose"), "transpose", `<div class="transpose">${instruments.map(({id, name, transSemi}) => `
+                ${doubles.length == 0 ? "" : field(t("sheet.two_voices"), "two_voices", `<button type="button" id="two_voices" class="button"><span>${doubles.filter(({part}) => part).map(({name}) => escapeHtml(name)).join(", ") || t("sheet.two_voices_none")}</span><span class="msr">chevron_right</span></button>`, "wide")}
+                ${field(t("sheet.transpose"), "transpose", `<div class="transpose">${instruments.filter(({part}) => part != "lower").map(({id, name, transSemi}) => `
                     <div><span>${escapeHtml(name)}</span><input type="number" name="transSemi[][transSemi]" value="${transSemi}" aria-label="${escapeHtml(name)}"><input type="hidden" name="transSemi[][id]" value="${id}"></div>`).join("")}</div>`, "wide")}
             </section>
             <section>
@@ -1516,6 +1591,14 @@ export class MusicEngine extends EventTarget{
             };
             const titles = {visible_instuments:t("sheet.pick_visible"), analyse_instuments:t("sheet.pick_practise"), showNoteNames:t("sheet.note_names"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
             for(const select of dialog.querySelectorAll("select")) picker.create(select, {title:titles[select.id], ...(select.multiple ? {summary} : {})});
+            dialog.querySelector("#two_voices")?.addEventListener("click", async () => {
+                const {askVoices} = await import("./voice_dialog.js");
+                const {sheetBuffer} = await this.db_helper.getActiveSheetBuffer();
+                const chosen = await askVoices({title:this.sheetData.htmlElm.sheetTitle.textContent, mei:sheetBuffer, instruments});
+                changed = doubles.filter(({staffNumbers, part}) => chosen?.has(staffNumbers[0]) && chosen.get(staffNumbers[0]) != Boolean(part)).map(({staffNumbers}) => staffNumbers[0]);
+                // Mit den neuen Stimmen geht es gleich hier weiter
+                if(changed.length > 0) dialog.querySelector(".dialog_submit").click();
+            });
 
             // Üben lässt sich nur, was zu sehen ist
             const visible = dialog.querySelector("#visible_instuments");
@@ -1551,16 +1634,20 @@ export class MusicEngine extends EventTarget{
         options.noteAnalyse = data.noteAnalyse;
         options.showNoteNames = (data.showNoteNames ?? []).map(Number);
         for(const key of ["showNoteDiagramsOnAnalyse", "showNoteDiagramOnTab", "showReview", "showStageNotes"]) options[key] = data[key];
-        for(const {id, transSemi} of data.transSemi) instruments[id].transSemi = Number(transSemi) || 0;
+        // Zwei Stimmen in einer Zeile spielen in derselben Stimmung
+        for(const {id, transSemi} of data.transSemi) for(const instrument of this.#instrumentsOn(instruments[id].staffNumbers[0])) instrument.transSemi = Number(transSemi) || 0;
         const visible = (data.visible_instuments ?? []).map(Number);
         const practised = (data.analyse_instuments ?? []).map(Number);
         for(const instrument of instruments){
             instrument.visible = visible.includes(instrument.id);
             instrument.analyse = practised.includes(instrument.id);
         }
+        for(const staff of changed) for(const instrument of this.#instrumentsOn(staff)) instrument.split = !instrument.part;
+        if(changed.length > 0) this.#voiceParts.source = null;
         await this.db_helper.setSheetOptions(this.sheetData.sheetId, options);
         await this.db_helper.updateSheetInstruments(this.sheetData.sheetId, this.sheetData);
         await this.setInstrumentVisibility();
+        if(changed.length > 0) await this.settings();
     }
 
     /**

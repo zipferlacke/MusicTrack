@@ -21,6 +21,8 @@
  * @property {number} midiNumber - Midinumber  des Instruments
  * @property {[number, number]} rhythm - Takt des Instruments
  * @property {number[]} staffNumbers - Staffnumbers des Instruments
+ * @property {"upper"|"lower"} [part] - Obere oder untere Stimme, wenn zwei in einer Zeile stehen (siehe voice_parts.js)
+ * @property {boolean} [split] - Ob die Zeile in zwei Stimmen geteilt wird, sonst entscheidet findDoubleStaffs()
  * @property {boolean} visible - Sichbarkiets des Instruments
  * @property {boolean} analyse - Analyse des Instruments
  * @property {number} [volume] - Lautstärke von 0 bis 100, sonst 100

@@ -43,8 +43,10 @@
         const isDefault = theme.color == "orange";
         set("--clr-primary", isDefault ? null : value);
         set("--clr-primary-500", soft && `hsl(from ${value} h s ${soft}%)`);
-        set("color-scheme", theme.scheme == "auto" ? null : theme.scheme);
-        root.toggleAttribute("data-dark", theme.scheme == "auto" ? isDark.matches : theme.scheme == "dark");
+        // Immer fest setzen, damit CSS und data-dark auch bei „auto“ nie auseinanderlaufen
+        const dark = theme.scheme == "auto" ? isDark.matches : theme.scheme == "dark";
+        set("color-scheme", dark ? "dark" : "light");
+        root.toggleAttribute("data-dark", dark);
         // Leiste der installierten App oder vom Browser
         let meta = document.querySelector('meta[name="theme-color"]');
         if(!meta){
@@ -53,15 +55,46 @@
             document.head.append(meta);
         }
         meta.content = value;
+        if(document.readyState == "complete") colorBars();
     }
 
-    // In der Android-App liegt die Seite unter Uhr und WLAN-Anzeige, meldet den Abstand dafür aber nicht immer
+    /*
+     * Android-App: Ab 2.1.1 endet die Seite unter Uhr und Kamera. Den Streifen darüber färbt die App in der Farbe der Seite.
+     * In älteren liegt die Seite darunter und meldet den Abstand nicht immer.
+     */
     const isAndroidApp = /Android/.test(navigator.userAgent) && Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__);
-    if(isAndroidApp && window.innerHeight >= screen.height - 1) root.style.setProperty("--inset-top", "2.25rem");
+    const BARS_KEY = "musictrack-bars";
+    if(isAndroidApp && read(BARS_KEY, ["", "native"]) != "native" && window.innerHeight >= screen.height - 1) root.style.setProperty("--inset-top", "2.25rem");
+
+    async function colorBars(){
+        if(!isAndroidApp || !window.__TAURI__ || !document.body) return;
+        const canvas = document.createElement("canvas").getContext("2d", {willReadFrequently:true});
+        for(const elm of [root, document.body]){
+            canvas.fillStyle = getComputedStyle(elm).backgroundColor;
+            canvas.fillRect(0, 0, 1, 1);
+        }
+        const [red, green, blue, alpha] = canvas.getImageData(0, 0, 1, 1).data;
+        if(alpha < 255) return;
+        try{
+            await window.__TAURI__.core.invoke("plugin:musictrack|set_bars", {
+                color:`#${[red, green, blue].map(value => value.toString(16).padStart(2, "0")).join("")}`,
+                dark:root.hasAttribute("data-dark")
+            });
+            localStorage.setItem(BARS_KEY, "native");
+            root.style.removeProperty("--inset-top");
+        }catch{
+            // Ältere App
+            localStorage.removeItem(BARS_KEY);
+        }
+    }
 
     apply();
+    window.addEventListener("load", colorBars);
     isDark.addEventListener("change", apply);
     // In einem anderen Fenster geändert, oder in der Übersicht über einer laufenden Session
     window.addEventListener("storage", apply);
+    // Wechselt das Handy die Farben, während die App im Hintergrund ist, kommt die Meldung oben nicht immer an
+    window.addEventListener("pageshow", apply);
+    document.addEventListener("visibilitychange", () => {if(!document.hidden) apply()});
     window.musicTrackTheme = theme;
 })();

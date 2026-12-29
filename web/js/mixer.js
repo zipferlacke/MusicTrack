@@ -1,6 +1,7 @@
 import {userDialog, closeDialog} from "./dialog.js";
 import {escapeHtml} from "./utils.js";
 import {t} from "./i18n.js";
+import {voiceName} from "./voice_parts.js";
 
 const BARS = 10;
 
@@ -34,7 +35,7 @@ function openMixer(engine){
         content:`<div class="mixer">
             <div class="voice all"><strong>${t("mixer.all")}</strong>${muteButton(t("mixer.all"))}</div>
             <button type="button" class="button emphasize"><span class="msr">person_raised_hand</span>${t("mixer.emphasize")}</button>
-            ${voices.map(({id, name, visible}) => `
+            ${voices.map(instrument => ({id:instrument.id, visible:instrument.visible, name:voiceName(instrument)})).map(({id, name, visible}) => `
                 <div class="voice" data-voice="${id}">
                     <div>
                         <strong>${escapeHtml(name)}</strong>

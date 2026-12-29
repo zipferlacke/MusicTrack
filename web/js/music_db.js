@@ -418,7 +418,7 @@ export class MusicDB {
             title: file.title,
             subtitle: file.subtitle,
             composer: file.composer,
-            instruments: Object.values(file.instruments ?? {}).map(({name}) => name).filter(Boolean),
+            instruments: [...new Set(Object.values(file.instruments ?? {}).map(({name}) => name).filter(Boolean))],
             score: file.score,
             lastUsed: file.lastUsed,
             folderId: file.folderId ?? null,

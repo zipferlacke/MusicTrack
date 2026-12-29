@@ -1,6 +1,8 @@
 @layer custom {
     body {    
         display: grid;
+        /* Nie breiter als der Bildschirm, auch bei langen Titeln */
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 2;
         justify-items: center;
         background-color: var(--bg-default);
@@ -339,6 +341,21 @@
             /* Der Pfeil gehört nach rechts */
             &::before{order: 2; margin-left: auto; border-width: 0.3125rem;}
             &>*{overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+        }
+        #two_voices{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            width: 100%;
+            height: var(--input-height);
+            padding: 0 0.375rem 0 0.625rem;
+            border: none;
+            border-radius: 0.625rem;
+            background: var(--clr-neutral-200);
+            color: var(--text-color);
+            font-size: var(--fs-200);
+            &>:first-child{overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
         }
         input[type="number"]{
             box-sizing: border-box;

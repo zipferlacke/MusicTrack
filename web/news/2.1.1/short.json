@@ -1,0 +1,81 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "To stemmer på én linje",
+    "de": "Zwei Stimmen in einer Zeile",
+    "en": "Two voices on one line",
+    "fr": "Deux voix sur une portée",
+    "nb": "To stemmer på én linje",
+    "pl": "Dwa głosy na jednej pięciolinii",
+    "sv": "Två stämmor på en rad"
+   },
+   "text": {
+    "da": "Står to stemmer på samme linje, for eksempel 1. og 2. trompet, kan du vise, øve og skrue ned for dem hver for sig.",
+    "de": "Stehen zwei Stimmen in einer Zeile, etwa 1. und 2. Trompete, kannst du jede für sich anzeigen, üben und leiser stellen.",
+    "en": "If two voices share a line, such as 1st and 2nd trumpet, you can show, practise and turn down each one separately.",
+    "fr": "Si deux voix partagent une portée, par exemple 1re et 2e trompette, tu peux afficher, travailler et baisser chacune séparément.",
+    "nb": "Står to stemmer på samme linje, for eksempel 1. og 2. trompet, kan du vise, øve og skru ned hver av dem for seg.",
+    "pl": "Gdy dwa głosy są na jednej pięciolinii, na przykład 1. i 2. trąbka, każdy z nich możesz osobno pokazać, ćwiczyć i ściszyć.",
+    "sv": "Står två stämmor på samma rad, till exempel 1:a och 2:a trumpet, kan du visa, öva och sänka dem var för sig."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "I Android-appen lå beskeder og den øverste kant under ur og kamera. Det kræver den nye version af appen.",
+   "de": "In der Android-App lagen Meldungen und der obere Rand unter Uhr und Kamera. Dafür brauchst du die neue Version der App.",
+   "en": "In the Android app, messages and the top edge were underneath the clock and camera. You need the new version of the app for this.",
+   "fr": "Dans l’application Android, les messages et le bord supérieur se trouvaient sous l’heure et la caméra. Il faut pour cela la nouvelle version de l’application.",
+   "nb": "I Android-appen lå meldinger og den øvre kanten under klokke og kamera. Det krever den nye versjonen av appen.",
+   "pl": "W aplikacji na Androida komunikaty i górna krawędź były pod zegarem i kamerą. Potrzebna jest do tego nowa wersja aplikacji.",
+   "sv": "I Android-appen låg meddelanden och den övre kanten under klocka och kamera. För det behövs den nya versionen av appen."
+  },
+  {
+   "da": "En opdatering blev taget i brug, næste gang appen blev åbnet, også uden bekræftelse. Nu beholder du den nuværende version, indtil du bekræfter opdateringen.",
+   "de": "Ein Update wurde beim nächsten Öffnen auch ohne Bestätigung übernommen. Jetzt bleibt die bisherige Version, bis du auf „Aktualisieren“ tippst.",
+   "en": "An update was applied the next time you opened the app, even without confirmation. Now the current version stays until you tap “Update”.",
+   "fr": "Une mise à jour s’appliquait à l’ouverture suivante, même sans confirmation. Désormais, la version actuelle reste jusqu’à ce que tu confirmes la mise à jour.",
+   "nb": "En oppdatering ble tatt i bruk neste gang appen ble åpnet, også uten bekreftelse. Nå beholder du den nåværende versjonen til du bekrefter oppdateringen.",
+   "pl": "Aktualizacja była stosowana przy następnym otwarciu, nawet bez potwierdzenia. Teraz dotychczasowa wersja zostaje, dopóki nie potwierdzisz aktualizacji.",
+   "sv": "En uppdatering togs i bruk nästa gång appen öppnades, även utan bekräftelse. Nu behåller du den nuvarande versionen tills du bekräftar uppdateringen."
+  },
+  {
+   "da": "På telefonen var siden med noderne bredere end skærmen.",
+   "de": "Auf dem Handy war die Seite mit den Noten breiter als der Bildschirm.",
+   "en": "On phones, the page with the notes was wider than the screen.",
+   "fr": "Sur téléphone, la page avec les notes était plus large que l’écran.",
+   "nb": "På telefonen var siden med notene bredere enn skjermen.",
+   "pl": "Na telefonie strona z nutami była szersza niż ekran.",
+   "sv": "På mobilen var sidan med noterna bredare än skärmen."
+  },
+  {
+   "da": "Skift mellem lyst og mørkt virker mere pålideligt på telefonen.",
+   "de": "Der Wechsel zwischen heller und dunkler Darstellung klappt auf dem Handy zuverlässiger.",
+   "en": "Switching between light and dark now works more reliably on phones.",
+   "fr": "Le passage entre clair et sombre fonctionne mieux sur téléphone.",
+   "nb": "Bytte mellom lyst og mørkt virker mer pålitelig på telefonen.",
+   "pl": "Przełączanie między jasnym a ciemnym wyglądem działa na telefonie pewniej.",
+   "sv": "Bytet mellan ljust och mörkt fungerar mer tillförlitligt på mobilen."
+  },
+  {
+   "da": "Hvis en opdatering ikke kommer helt frem, bliver den nuværende version.",
+   "de": "Kommt ein Update nicht vollständig an, bleibt die bisherige Version.",
+   "en": "If an update does not arrive completely, the current version stays.",
+   "fr": "Si une mise à jour n’arrive pas en entier, la version actuelle reste en place.",
+   "nb": "Kommer en oppdatering ikke helt fram, beholdes den nåværende versjonen.",
+   "pl": "Jeśli aktualizacja nie dotrze w całości, zostaje dotychczasowa wersja.",
+   "sv": "Om en uppdatering inte kommer fram helt behålls den nuvarande versionen."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md",
+  "stimmen.webp"
+ ]
+}

@@ -274,7 +274,11 @@
     "rests": "Silences",
     "view_paper": "Page papier",
     "stage_notes": "Marquer les notes en concert",
-    "all_voices": "les {n}"
+    "all_voices": "les {n}",
+    "voice_upper": "{name} (haut)",
+    "voice_lower": "{name} (bas)",
+    "two_voices": "Deux voix sur une portée",
+    "two_voices_none": "non séparées"
   },
   "ink": {
     "open": "Déplier la barre d’outils",
@@ -560,7 +564,8 @@
     "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
     "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions.",
     "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis.",
-    "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi."
+    "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi.",
+    "two_voices": "Ces portées sont séparées en une voix du haut et une voix du bas, par exemple 1re et 2e trompette. Tu peux alors afficher, travailler et baisser chacune séparément.\nS’il n’y a qu’une note, elle appartient aux deux. De deux notes sur une même hampe, celle du haut va à la voix du haut, celle du bas à la voix du bas.\nSi une seule personne joue tout, par exemple des doubles cordes au violon, désactive la portée."
   },
   "help": {
     "title": "Aide",
@@ -675,5 +680,10 @@
     "available_text": "MusicTrack {version} est disponible. Mettre à jour maintenant ?",
     "forced_title": "Mise à jour nécessaire",
     "forced_text": "Cette version de MusicTrack ({version}) ne fonctionne plus ainsi. Mets-la à jour, ça ne prend qu’un instant."
+  },
+  "voices": {
+    "title": "Deux voix sur une portée ?",
+    "text": "Ces instruments ont peut-être deux voix sur une portée. Est-ce exact ? Active ou désactive chaque portée. La voix du bas apparaît alors en couleur.",
+    "next": "{name} : montrer le passage suivant"
   }
 }

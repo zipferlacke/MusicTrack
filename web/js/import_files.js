@@ -1,4 +1,5 @@
 import {FileHelper} from "./music_metadata_extender.js"
+import {findDoubleStaffs} from "./voice_parts.js";
 
 export const validExtensions = ['mxl', 'musicxml', 'xml', 'mei'];
 export const validMimeTypes = ["application/x-mei+xml","application/octet-stream","application/vnd.recordare.musicxml+xml","application/vnd.recordare.musicxml","text/xml"];
@@ -41,25 +42,36 @@ export async function readFile(original){
     return {file, mei, meta:reader.fileHelper.extendMetaDataMEI(mei)};
 }
 
+/** Ob nicht klar ist, ob in einer Zeile zwei Stimmen stehen */
+function isUnsure(mei){
+    // Meistens steht nirgends mehr als eine Note
+    if(!/<chord|<layer [^>]*n="[2-9]"/.test(mei)) return false;
+    return [...findDoubleStaffs(new DOMParser().parseFromString(mei, "text/xml")).values()].some(({isUnsure}) => isUnsure);
+}
+
 /**
  * Wandelt Dateien um und speichert sie lokal ab
  * @param {import("./music_db.js").MusicDB} db_helper
  * @param {Iterable<File>} files
  * @param {{folderId?:number|null, source?:object|null}} [target]
- * @returns {Promise<{ids:number[], failed:string[]}>} Ids der gespeicherten Stücke und Namen der nicht lesbaren Dateien
+ * @returns {Promise<{ids:number[], failed:string[], unsure:number[]}>} Ids der gespeicherten Stücke, Namen der nicht lesbaren Dateien
+ *  und Ids der Stücke, bei denen nicht klar ist, ob irgendwo zwei Stimmen in einer Zeile stehen
  */
 export async function importFiles(db_helper, files, target={}){
     const ids = [];
     const failed = [];
+    const unsure = [];
     for(const original of files){
         if(!isMusicFile(original.name)) continue;
         try{
             const {file, mei, meta} = await readFile(original);
-            ids.push(await db_helper.saveFile(meta, mei, file, target));
+            const sheetId = await db_helper.saveFile(meta, mei, file, target);
+            ids.push(sheetId);
+            if(isUnsure(mei)) unsure.push(sheetId);
         }catch(error){
             console.error(`${original.name}:`, error);
             failed.push(original.name);
         }
     }
-    return {ids, failed};
+    return {ids, failed, unsure};
 }
