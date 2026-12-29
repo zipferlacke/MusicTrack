@@ -54,8 +54,10 @@ export function getView(){
     return ["paper", "line"].includes(view) ? view : "auto";
 }
 
-/** Reihenfolge und Symbole vom Knopf für die Ansicht */
+/** Reihenfolge und Symbole im Menü für die Ansicht */
 const VIEWS = {auto:"view_agenda", paper:"description", line:"view_day"};
+
+const viewName = (view) => ({auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")})[view];
 
 /** @returns {boolean} Seiten untereinander scrollen statt seitlich blättern */
 const getScroll = () => localStorage.getItem(SCROLL_KEY) === "1";
@@ -225,11 +227,20 @@ export class PageView{
         controls.querySelector("#sheet_view_next").addEventListener("click", () => {
             // Erst fertig zeichnen, sonst überholen sich zwei Ansichten
             if(this.#isPlaying || document.body.hasAttribute("data-loading")) return;
-            const names = Object.keys(VIEWS);
-            setView(names[(names.indexOf(getView()) + 1)%names.length]);
-            engine.dispatchEvent(new CustomEvent("view"));
-            engine.setInstrumentVisibility();
+            openMenu(controls.querySelector("#sheet_view_next"), Object.keys(VIEWS).map(view => ({
+                icon:VIEWS[view], label:viewName(view), checked:view == getView(),
+                action:() => {
+                    if(view == getView() || this.#isPlaying) return;
+                    setView(view);
+                    engine.dispatchEvent(new CustomEvent("view"));
+                    engine.setInstrumentVisibility();
+                }
+            })), {title:t("sheet.view"), info:"view"});
         });
+        // Daneben getippt: Auswahl schließen. Die Punkte in den Noten gehören dazu
+        document.addEventListener("click", (e) => {
+            if(this.#draft && !e.target.closest(`.play-section, [data-play="section"], [data-play="start"], .section-handle, .info-popup, .number-picks, dialog`)) this.#endSection();
+        }, {capture:true});
         controls.querySelector("#sheet_restart").addEventListener("click", () => this.#restart());
         document.querySelector("#sheet_again").addEventListener("click", () => this.#player().start());
         // Solange jemand die Leiste benutzt, bleibt sie beim Spielen stehen
@@ -273,9 +284,8 @@ export class PageView{
     #applyView(){
         const view = this.#engine.options.view = document.body.dataset.view = getView();
         const button = document.querySelector("#sheet_view_next");
-        const name = {auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")}[view];
         button.querySelector(".msr").textContent = VIEWS[view];
-        button.title = button.ariaLabel = `${t("sheet.view")}: ${name}`;
+        button.title = button.ariaLabel = `${t("sheet.view")}: ${viewName(view)}`;
     }
 
     /* ===== Neues Stück, neu gezeichnete Noten ===== */

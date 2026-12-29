@@ -54,8 +54,8 @@ document.addEventListener("click", (e) => {
     popup.popover = "auto";
     popup.setAttribute("role", "status");
     popup.innerHTML = richText(t(`info.${button.dataset.info}`));
-    // Im Dialog selbst, sonst ist die Erklärung für Screenreader nicht erreichbar
-    (button.closest("dialog") ?? document.body).append(popup);
+    // In einem Menü bliebe das sonst nicht offen. Im Dialog selbst, sonst ist die Erklärung für Screenreader nicht erreichbar
+    (button.closest(".popup-menu, dialog") ?? document.body).append(popup);
     popup.showPopover();
     placeAt(popup, button);
     openAt = button;

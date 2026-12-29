@@ -58,7 +58,7 @@ Når du tar pause, kan du bla og trykke på en note for å velge hvor du fortset
 
 Et dobbelttrykk viser eller skjuler linjen øverst.
 
-### Bytt visning med ett trykk
+### Bytt visning rett over notene
 
 En knapp over notene bytter mellom «Automatisk», «Papirside» og «Én linje».
 
@@ -83,4 +83,6 @@ Mens du spiller, ser du alltid hele siden der. Størrelse og tempo kan du også 
 - **Fix 7:** På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.
 - **Fix 8:** På datamaskinen bladde to fingre på styreflaten ofte ikke. Nå virker det i alle visninger, både opp og ned og til siden.
 - **Fix 9:** Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.
-- **Fix 10:** «Legg til noter» åpner nå filvelgeren med en gang. Etterpå ser du tydelig hva som blir lagt til, og kan velge flere filer.
+- **Fix 10:** Akkorder i en basstemme ble oppfattet som to stemmer. Nå deles bare det som tydelig er to stemmer automatisk. Du kan fortsatt stille det inn selv.
+- **Fix 11:** Menyen ved «Alt» lukkes nå også når du trykker ved siden av.
+- **Fix 12:** «Legg til noter» åpner nå filvelgeren med en gang. Etterpå ser du tydelig hva som blir lagt til, og kan velge flere filer.

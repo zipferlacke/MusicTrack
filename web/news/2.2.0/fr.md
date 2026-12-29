@@ -58,7 +58,7 @@ En pause, tu peux tourner les pages et toucher une note pour choisir où reprend
 
 Un double appui affiche ou masque la barre du haut.
 
-### Changer de vue d’un seul geste
+### Changer de vue juste au-dessus des notes
 
 Un bouton au-dessus des notes passe de « Automatique » à « Page papier » puis « Une seule ligne ».
 
@@ -83,4 +83,6 @@ Pendant le jeu, tu y vois toujours la page entière. Tu peux aussi saisir la tai
 - **Fix 7:** Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.
 - **Fix 8:** Sur ordinateur, deux doigts sur le pavé tactile ne tournaient souvent pas la page. Cela marche maintenant dans toutes les vues, de haut en bas comme sur le côté.
 - **Fix 9:** Toucher « BPM » ou « % » ouvre maintenant aussi les suggestions. Sur téléphone, le clavier n’apparaît que si tu veux saisir toi-même une valeur.
-- **Fix 10:** « Ajouter des partitions » ouvre maintenant directement le choix des fichiers. Tu vois ensuite clairement ce qui sera ajouté et tu peux choisir d’autres fichiers.
+- **Fix 10:** Les accords d’une partie de basse étaient pris pour deux voix. Seul ce qui contient clairement deux voix est maintenant séparé automatiquement. Tu peux toujours le régler toi-même.
+- **Fix 11:** Le menu « Tout » se ferme maintenant aussi quand tu touches à côté.
+- **Fix 12:** « Ajouter des partitions » ouvre maintenant directement le choix des fichiers. Tu vois ensuite clairement ce qui sera ajouté et tu peux choisir d’autres fichiers.

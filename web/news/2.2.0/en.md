@@ -58,7 +58,7 @@ When you pause, you can turn pages and tap a note to choose where to continue.
 
 A double tap shows or hides the bar at the top.
 
-### Switch the view with one tap
+### Switch the view right above the notes
 
 A button above the notes switches between “Automatic”, “Paper page” and “Single line”.
 
@@ -83,4 +83,6 @@ While playing, you always see the whole page there. You can also type in size an
 - **Fix 7:** On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.
 - **Fix 8:** On a computer, two fingers on the trackpad often did not turn the page. Now it works in every view, up and down as well as sideways.
 - **Fix 9:** Tapping “BPM” or “%” now opens the suggestions too. On phones, the keyboard only appears when you want to type something yourself.
-- **Fix 10:** “Add sheet music” now opens the file picker right away. Then you see clearly what will be added and can choose more files.
+- **Fix 10:** Chords in a bass part were taken for two voices. Now only lines that clearly hold two voices are split automatically. You can still set it yourself.
+- **Fix 11:** The menu at “All” now also closes when you tap next to it.
+- **Fix 12:** “Add sheet music” now opens the file picker right away. Then you see clearly what will be added and can choose more files.

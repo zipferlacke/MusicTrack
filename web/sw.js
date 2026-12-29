@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.2.0';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'e733da6c07';
+const APP_BUILD = 'c4d9b2ea60';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";

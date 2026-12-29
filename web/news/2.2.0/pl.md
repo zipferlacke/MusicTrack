@@ -58,7 +58,7 @@ Podczas pauzy możesz przewracać strony i dotknąć nuty, aby wybrać, skąd gr
 
 Podwójne dotknięcie pokazuje lub ukrywa pasek u góry.
 
-### Zmiana widoku jednym dotknięciem
+### Zmiana widoku tuż nad nutami
 
 Przycisk nad nutami przełącza między „Automatycznie”, „Strona papierowa” i „Jedna linia”.
 
@@ -83,4 +83,6 @@ Podczas grania widać tam zawsze całą stronę. Rozmiar i tempo możesz też wp
 - **Fix 7:** Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.
 - **Fix 8:** Na komputerze dwa palce na gładziku często nie przewracały strony. Teraz działa to w każdym widoku, w górę i w dół oraz na boki.
 - **Fix 9:** Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.
-- **Fix 10:** „Dodaj nuty” od razu otwiera wybór plików. Potem widzisz przejrzyście, co zostanie dodane, i możesz wybrać kolejne pliki.
+- **Fix 10:** Akordy w partii basu były brane za dwa głosy. Teraz automatycznie dzielone jest tylko to, co wyraźnie zawiera dwa głosy. Nadal możesz ustawić to samodzielnie.
+- **Fix 11:** Menu przy „Całość” zamyka się teraz także po dotknięciu obok.
+- **Fix 12:** „Dodaj nuty” od razu otwiera wybór plików. Potem widzisz przejrzyście, co zostanie dodane, i możesz wybrać kolejne pliki.

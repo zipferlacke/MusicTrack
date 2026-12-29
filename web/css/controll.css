@@ -539,6 +539,11 @@
             padding: 0.25rem 0.75rem;
             font-size: var(--fs-200);
             color: var(--clr-neutral-700);
+            &:has(.info) {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
         }
         .button {
             justify-content: start;

@@ -58,7 +58,7 @@ När du pausar kan du bläddra och trycka på en not för att välja var du fort
 
 Ett dubbeltryck visar eller döljer fältet högst upp.
 
-### Byt vy med ett tryck
+### Byt vy direkt ovanför noterna
 
 En knapp ovanför noterna växlar mellan ”Automatiskt”, ”Papperssida” och ”En rad”.
 
@@ -83,4 +83,6 @@ När du spelar ser du alltid hela sidan där. Storlek och tempo kan du också sk
 - **Fix 7:** På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp.
 - **Fix 8:** På datorn bläddrade två fingrar på styrplattan ofta inte. Nu fungerar det i alla vyer, både upp och ner och åt sidan.
 - **Fix 9:** Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något.
-- **Fix 10:** ”Lägg till noter” öppnar nu filväljaren direkt. Sedan ser du tydligt vad som läggs till och kan välja fler filer.
+- **Fix 10:** Ackord i en basstämma togs för två stämmor. Nu delas bara det som tydligt är två stämmor automatiskt. Du kan fortfarande ställa in det själv.
+- **Fix 11:** Menyn vid ”Allt” stängs nu också när du trycker bredvid.
+- **Fix 12:** ”Lägg till noter” öppnar nu filväljaren direkt. Sedan ser du tydligt vad som läggs till och kan välja fler filer.

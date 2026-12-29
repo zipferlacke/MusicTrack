@@ -13,8 +13,13 @@ import {t} from "./i18n.js";
  *  Sie klingt mit ihrer Stimme, wird aber nur bewertet, wenn man beide übt.
  */
 
-/** Hier spielt eine Person mehrere Töne: Tasten, Stabspiele, Orgel, Akkordeon, Gitarren, Harfe, Schlagwerk (Midi-Nummern) */
-const CHORD_INSTRUMENTS = [[0, 31], [46, 47], [104, 108], [112, 127]];
+/** Hier spielt eine Person mehrere Töne: Tasten, Stabspiele, Orgel, Akkordeon, Gitarren, Bass, Harfe, Schlagwerk (Midi-Nummern) */
+const CHORD_INSTRUMENTS = [[0, 39], [46, 47], [104, 108], [112, 127]];
+/** Dasselbe am Namen, denn viele Dateien nennen keinen Klang */
+const CHORD_NAMES = /e-? ?bass|bass ?git|bass ?guit|elektrobass|electric bass|git|guit|kitar|ukul|klav|piano|fortepian|keyb|orgel|organ|orgue|harf|harp|akk|accord/i;
+/** Kann nur einen Ton auf einmal. Mehrere Noten an einem Hals sind also mehrere Spieler */
+const WINDS = [[56, 79], [109, 109], [111, 111]];
+const WIND_NAMES = /tromp|trump|horn|cor(?!d|o)|posaun|tromb|puzon|basun|tub|euph|bariton|kornett|cornet|flöt|flut|flût|fløjt|fløyt|flöjt|flet|obo|hautb|klar|clar|sax|fag|basson|bassoon/i;
 /** Bei Streichern geht beides: Doppelgriffe oder zwei Spieler */
 const STRINGS = [[40, 45], [48, 51], [110, 110]];
 const OTHER = "other-voice";
@@ -78,14 +83,17 @@ const overlaps = (a, b) => a.from < b.to - 0.001 && b.from < a.to - 0.001 || Mat
 
 /**
  * Zeilen, in denen mehrere Noten gleichzeitig stehen. Die lassen sich in zwei Stimmen teilen.
- * Klavier und alles andere mit zwei Zeilen gehört nicht dazu.
+ * Klavier und alles andere mit zwei Zeilen gehört nicht dazu. Von selbst geteilt wird nur, was klar ist: zwei getrennt notierte
+ * Stimmen, oder Akkorde bei Bläsern. Akkorde auf dem Bass oder bei einem unbekannten Instrument spielt meist eine Person.
  * @param {Document} xml Noten (MEI)
  * @returns {Map<number, {split:boolean, isUnsure:boolean}>} split = Vorschlag, isUnsure = lieber nachfragen
  */
 export function findDoubleStaffs(xml){
     const programs = new Map();
+    const names = new Map();
     for(const staffDef of xml.querySelectorAll("scoreDef staffDef")){
         if(staffDef.closest("staffGrp:has(> grpSym[symbol='brace'])")) continue;
+        names.set(numberOf(staffDef), staffDef.querySelector("label")?.textContent ?? "");
         programs.set(numberOf(staffDef), staffDef.querySelector("instrDef")?.getAttribute("midi.instrnum") ?? null);
     }
     const [withLayers, withChords] = [new Set(), new Set()];
@@ -100,7 +108,9 @@ export function findDoubleStaffs(xml){
         const program = programs.get(n);
         const isIn = (ranges) => program !== null && ranges.some(([from, to]) => program >= from && program <= to);
         const isUnsure = isIn(STRINGS);
-        found.set(n, {split:isUnsure ? withLayers.has(n) : !isIn(CHORD_INSTRUMENTS), isUnsure});
+        const isWind = isIn(WINDS) || (program === null && WIND_NAMES.test(names.get(n)));
+        const isChordal = isIn(CHORD_INSTRUMENTS) || (program === null && CHORD_NAMES.test(names.get(n)));
+        found.set(n, {split:!isChordal && (withLayers.has(n) || (isWind && !isUnsure)), isUnsure});
     }
     return found;
 }

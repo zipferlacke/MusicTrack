@@ -58,7 +58,7 @@ Drückst du auf Pause, kannst du blättern und mit einem Tipp auf eine Note wäh
 
 Ein Doppeltipp blendet die Leiste oben ein oder aus.
 
-### Ansicht mit einem Tipp wechseln
+### Ansicht direkt über den Noten wechseln
 
 Über den Noten wechselst du mit einem Knopf zwischen „Automatisch“, „Papierseite“ und „Einzeilig“.
 
@@ -83,4 +83,6 @@ Beim Spielen siehst du dort immer die ganze Seite. Größe und Tempo kannst du a
 - **Fix 7:** Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.
 - **Fix 8:** Am Rechner blätterten zwei Finger auf dem Trackpad oft nicht um. Jetzt geht es in jeder Ansicht, hoch und runter wie zur Seite.
 - **Fix 9:** Ein Tipp auf „BPM“ oder „%“ öffnet jetzt auch die Vorschläge. Am Handy kommt die Tastatur erst, wenn du selbst etwas eintippen willst.
-- **Fix 10:** „Noten hinzufügen“ öffnet gleich die Dateiauswahl. Danach siehst du übersichtlich, was dazukommt, und kannst weitere Dateien auswählen.
+- **Fix 10:** Akkorde beim Bass wurden für zwei Stimmen gehalten. Von selbst geteilt wird jetzt nur noch, was klar zwei Stimmen sind. Einstellen kannst du es weiterhin.
+- **Fix 11:** Das Menü bei „Alles“ schließt sich jetzt auch, wenn du daneben tippst.
+- **Fix 12:** „Noten hinzufügen“ öffnet gleich die Dateiauswahl. Danach siehst du übersichtlich, was dazukommt, und kannst weitere Dateien auswählen.

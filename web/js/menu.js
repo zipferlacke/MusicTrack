@@ -1,10 +1,12 @@
+import {infoButton} from "./info.js";
+
 /**
  * Öffnet ein kleines Menü an einem Knopf
  * @param {HTMLElement} button
  * @param {{icon:string, label:string, action:Function, danger?:boolean, checked?:boolean}[]} entries checked = Auswahl, von der eins gilt
- * @param {{title?:string, isHeld?:boolean}} [param2] isHeld = der Finger liegt noch auf, erst der nächste Tipp daneben schließt
+ * @param {{title?:string, info?:string, isHeld?:boolean}} [param2] info = Erklärung neben dem Titel (info.js), isHeld = der Finger liegt noch auf, erst der nächste Tipp daneben schließt
  */
-export function openMenu(button, entries, {title="", isHeld=false}={}){
+export function openMenu(button, entries, {title="", info="", isHeld=false}={}){
     document.querySelector(".popup-menu")?.remove();
 
     const menu = document.createElement("div");
@@ -14,6 +16,7 @@ export function openMenu(button, entries, {title="", isHeld=false}={}){
     if(title){
         const heading = document.createElement("strong");
         heading.textContent = title;
+        if(info) heading.insertAdjacentHTML("beforeend", infoButton(info));
         menu.append(heading);
     }
     for(const {icon, label, action, danger, checked} of entries){

@@ -58,7 +58,7 @@ Når du holder pause, kan du bladre og trykke på en node for at vælge, hvor du
 
 Et dobbelttryk viser eller skjuler linjen øverst.
 
-### Skift visning med ét tryk
+### Skift visning lige over noderne
 
 En knap over noderne skifter mellem ”Automatisk”, ”Papirside” og ”Én linje”.
 
@@ -83,4 +83,6 @@ Mens du spiller, ser du altid hele siden der. Størrelse og tempo kan du også s
 - **Fix 7:** På iPhone og iPad var appens øverste kant sløret. Nu er der mere plads foroven.
 - **Fix 8:** På computeren bladrede to fingre på pegefeltet ofte ikke. Nu virker det i alle visninger, både op og ned og til siden.
 - **Fix 9:** Et tryk på ”BPM” eller ”%” åbner nu også forslagene. På telefonen kommer tastaturet først, når du selv vil skrive noget.
-- **Fix 10:** ”Tilføj noder” åbner nu filvælgeren med det samme. Derefter ser du tydeligt, hvad der bliver tilføjet, og kan vælge flere filer.
+- **Fix 10:** Akkorder i en basstemme blev opfattet som to stemmer. Nu deles kun det automatisk, som tydeligt er to stemmer. Du kan stadig indstille det selv.
+- **Fix 11:** Menuen ved ”Alt” lukker nu også, når du trykker ved siden af.
+- **Fix 12:** ”Tilføj noder” åbner nu filvælgeren med det samme. Derefter ser du tydeligt, hvad der bliver tilføjet, og kan vælge flere filer.
