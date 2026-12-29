@@ -4,6 +4,14 @@ Das Mischpult kann mehr, das Feedback zeigt jeden Takt, und die Klänge sind deu
 
 ## Neuerungen
 
+### Zwei Stimmen in einer Zeile verwalten
+
+Stehen zwei Stimmen in einer Notenzeile, übst, zeigst und hörst du jede für sich. Ist unklar, ob es zwei sind, fragt MusicTrack jetzt auch beim ersten Öffnen eines Stücks.
+
+Ändern kannst du das im Mischpult unter „Stimmen in einer Zeile verwalten“. Dort siehst du die obere Stimme in Rot-Orange und die untere in Blau.
+
+![Zwei Stimmen in einer Zeile verwalten](stimmen.webp)
+
 ### Mischpult: üben, zeigen, hervorheben
 
 Im Mischpult wählst du jetzt für jede Stimme auch, ob du sie übst und ob sie in den Noten steht.
@@ -34,6 +42,12 @@ Drückst du auf Pause, kannst du blättern und mit einem Tipp auf eine Note wäh
 
 Ein Doppeltipp blendet die Leiste oben ein oder aus.
 
+### Ansicht mit einem Tipp wechseln
+
+Über den Noten wechselst du mit einem Knopf zwischen „Automatisch“, „Papierseite“ und „Einzeilig“.
+
+Bisher ging das nur in den Einstellungen des Stücks.
+
 ### Noten mit zwei Fingern vergrößern
 
 Zieh zwei Finger auseinander, um die Noten zu vergrößern, jetzt auch auf der Papierseite.
@@ -49,3 +63,5 @@ Beim Spielen siehst du dort immer die ganze Seite. Größe und Tempo kannst du a
 - **Fix 3:** In der dunklen Darstellung war der aktuelle Takt kaum zu erkennen.
 - **Fix 4:** Liedtext lief ineinander.
 - **Fix 5:** Gesangsstimmen wie Sopran und Alt klangen nach Klavier. Jetzt klingen sie nach Gesang.
+- **Fix 6:** In der installierten App war der Knopf für das Vollbild zu sehen, obwohl er dort nichts nützt. Jetzt gibt es ihn nur noch im Browser.
+- **Fix 7:** Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.

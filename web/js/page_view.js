@@ -6,7 +6,7 @@ import {modeSwitch} from "./mode.js";
 import {measureLabel, sectionLabel} from "./section.js";
 import {pathBox, union} from "./svg_boxes.js";
 import {escapeHtml} from "./utils.js";
-import {getZoom, setZoom} from "./zoom.js";
+import {getZoom, setZoom, zoomStep} from "./zoom.js";
 import {initPinch} from "./pinch.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -53,6 +53,9 @@ export function getView(){
     const view = localStorage.getItem(VIEW_KEY);
     return ["paper", "line"].includes(view) ? view : "auto";
 }
+
+/** Reihenfolge und Symbole vom Knopf für die Ansicht */
+const VIEWS = {auto:"view_agenda", paper:"description", line:"view_day"};
 
 /** @returns {boolean} Seiten untereinander scrollen statt seitlich blättern */
 const getScroll = () => localStorage.getItem(SCROLL_KEY) === "1";
@@ -219,6 +222,14 @@ export class PageView{
             }
             this.#showDraft();
         });
+        controls.querySelector("#sheet_view_next").addEventListener("click", () => {
+            // Erst fertig zeichnen, sonst überholen sich zwei Ansichten
+            if(this.#isPlaying || document.body.hasAttribute("data-loading")) return;
+            const names = Object.keys(VIEWS);
+            setView(names[(names.indexOf(getView()) + 1)%names.length]);
+            engine.dispatchEvent(new CustomEvent("view"));
+            engine.setInstrumentVisibility();
+        });
         controls.querySelector("#sheet_restart").addEventListener("click", () => this.#restart());
         document.querySelector("#sheet_again").addEventListener("click", () => this.#player().start());
         // Solange jemand die Leiste benutzt, bleibt sie beim Spielen stehen
@@ -260,7 +271,11 @@ export class PageView{
 
     /** Neu gezeichnet wird danach von der Engine */
     #applyView(){
-        this.#engine.options.view = document.body.dataset.view = getView();
+        const view = this.#engine.options.view = document.body.dataset.view = getView();
+        const button = document.querySelector("#sheet_view_next");
+        const name = {auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")}[view];
+        button.querySelector(".msr").textContent = VIEWS[view];
+        button.title = button.ariaLabel = `${t("sheet.view")}: ${name}`;
     }
 
     /* ===== Neues Stück, neu gezeichnete Noten ===== */
@@ -1572,11 +1587,12 @@ export class PageView{
 
         this.#initSwipe();
         initPinch(this.#notes, {
-            canStart:() => !this.#isPlaying && this.#engine.options.state != "edit",
+            canStart:() => this.#engine.options.state != "edit" && !(this.#isPlaying && this.#view == "paper"),
             onStart:() => {
                 if(this.#slide) this.#endSlide(0);
             },
             getZoom:() => getZoom(this.#view),
+            step:() => zoomStep(this.#view),
             setZoom:(zoom) => {
                 setZoom(zoom, this.#view);
                 this.#engine.dispatchEvent(new CustomEvent("zoom"));

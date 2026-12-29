@@ -4,6 +4,14 @@ Mixern kan mer, återkopplingen visar varje takt och ljuden är mycket starkare.
 
 ## Nyheter
 
+### Hantera två stämmor på en rad
+
+Står två stämmor på samma rad övar, visar och hör du dem var för sig. Är det oklart om det är två frågar MusicTrack nu också första gången du öppnar ett stycke.
+
+Du ändrar det i mixern under ”Hantera stämmor på en rad”. Där visas den övre stämman i rödorange och den undre i blått.
+
+![Hantera två stämmor på en rad](stimmen.webp)
+
 ### Mixer: öva, visa, framhäv
 
 I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna.
@@ -34,6 +42,12 @@ När du pausar kan du bläddra och trycka på en not för att välja var du fort
 
 Ett dubbeltryck visar eller döljer fältet högst upp.
 
+### Byt vy med ett tryck
+
+En knapp ovanför noterna växlar mellan ”Automatiskt”, ”Papperssida” och ”En rad”.
+
+Förut gick det bara i styckets inställningar.
+
 ### Förstora noterna med två fingrar
 
 Dra isär två fingrar för att göra noterna större, nu även på papperssidan.
@@ -49,3 +63,5 @@ När du spelar ser du alltid hela sidan där. Storlek och tempo kan du också sk
 - **Fix 3:** I mörkt läge var den aktuella takten svår att se.
 - **Fix 4:** Sångtexten gick ihop.
 - **Fix 5:** Sångstämmor som sopran och alt lät som piano. Nu låter de som sång.
+- **Fix 6:** Knappen för helskärm syntes i den installerade appen, där den inte gör någon nytta. Nu finns den bara i webbläsaren.
+- **Fix 7:** På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp.

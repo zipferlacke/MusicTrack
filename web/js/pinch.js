@@ -2,9 +2,9 @@
  * Mit zwei Fingern (oder auf dem Trackpad) größer und kleiner ziehen. Währenddessen wird nur das Bild gestreckt,
  * neu gezeichnet wird beim Loslassen. Die Stelle zwischen den Fingern bleibt dabei, wo sie ist.
  * @param {HTMLElement} box
- * @param {{canStart:()=>boolean, onStart:()=>void, getZoom:()=>number, setZoom:(zoom:number)=>void}} param1
+ * @param {{canStart:()=>boolean, onStart:()=>void, getZoom:()=>number, step:()=>number, setZoom:(zoom:number)=>void}} param1
  */
-export function initPinch(box, {canStart, onStart, getZoom, setZoom}){
+export function initPinch(box, {canStart, onStart, getZoom, step, setZoom}){
     let pinch = null;
     const start = (x, y, distance) => {
         onStart();
@@ -27,7 +27,11 @@ export function initPinch(box, {canStart, onStart, getZoom, setZoom}){
         for(const elm of elms) elm.style.scale = elm.style.transformOrigin = "";
         const old = getZoom();
         const place = {left:box.scrollLeft + x, top:box.scrollTop + y};
-        setZoom(Math.round(old*factor));
+        // In denselben Schritten wie − und +. Auch eine kleine Geste ändert mindestens einen, nur ein Zittern nicht
+        if(Math.abs(factor - 1) < 0.03) return;
+        const size = step();
+        const wanted = Math.round(old*factor/size)*size;
+        setZoom(factor > 1 ? Math.max(wanted, (Math.floor(old/size) + 1)*size) : Math.min(wanted, (Math.ceil(old/size) - 1)*size));
         const real = getZoom()/old;
         if(real != 1) box.scrollTo(place.left*real - x, place.top*real - y);
     };

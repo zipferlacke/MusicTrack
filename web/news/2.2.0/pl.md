@@ -4,6 +4,14 @@ Mikser potrafi więcej, ocena pokazuje każdy takt, a dźwięki są znacznie gł
 
 ## Nowości
 
+### Zarządzanie dwoma głosami na pięciolinii
+
+Gdy dwa głosy są na jednej pięciolinii, każdy z nich ćwiczysz, pokazujesz i słyszysz osobno. Jeśli nie wiadomo, czy są dwa, MusicTrack pyta teraz także przy pierwszym otwarciu utworu.
+
+Zmienisz to w mikserze pod „Zarządzaj głosami na pięciolinii”. Górny głos jest tam czerwono-pomarańczowy, a dolny niebieski.
+
+![Zarządzanie dwoma głosami na pięciolinii](stimmen.webp)
+
 ### Mikser: ćwicz, pokaż, wyróżnij
 
 W mikserze wybierasz teraz dla każdego głosu także to, czy go ćwiczysz i czy widać go w nutach.
@@ -34,6 +42,12 @@ Podczas pauzy możesz przewracać strony i dotknąć nuty, aby wybrać, skąd gr
 
 Podwójne dotknięcie pokazuje lub ukrywa pasek u góry.
 
+### Zmiana widoku jednym dotknięciem
+
+Przycisk nad nutami przełącza między „Automatycznie”, „Strona papierowa” i „Jedna linia”.
+
+Dotąd było to możliwe tylko w ustawieniach utworu.
+
 ### Powiększanie nut dwoma palcami
 
 Rozsuń dwa palce, aby powiększyć nuty, teraz także na stronie papierowej.
@@ -49,3 +63,5 @@ Podczas grania widać tam zawsze całą stronę. Rozmiar i tempo możesz też wp
 - **Fix 3:** W ciemnym wyglądzie bieżący takt był słabo widoczny.
 - **Fix 4:** Tekst piosenki nachodził na siebie.
 - **Fix 5:** Głosy wokalne, takie jak sopran i alt, brzmiały jak fortepian. Teraz brzmią jak śpiew.
+- **Fix 6:** Przycisk pełnego ekranu był widoczny w zainstalowanej aplikacji, gdzie nie jest potrzebny. Teraz jest tylko w przeglądarce.
+- **Fix 7:** Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.

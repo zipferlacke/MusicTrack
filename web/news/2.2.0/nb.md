@@ -4,6 +4,14 @@ Mikseren kan mer, tilbakemeldingen viser hver takt, og lydene er mye høyere.
 
 ## Nyheter
 
+### Administrer to stemmer på én linje
+
+Står to stemmer på samme linje, øver, viser og hører du dem hver for seg. Er det uklart om det er to, spør MusicTrack nå også første gang du åpner et stykke.
+
+Du kan endre det i mikseren under «Administrer stemmer på én linje». Der vises den øvre stemmen i rødoransje og den nedre i blått.
+
+![Administrer to stemmer på én linje](stimmen.webp)
+
 ### Mikser: øv, vis, fremhev
 
 I mikseren velger du nå også for hver stemme om du øver på den, og om den vises i notene.
@@ -34,6 +42,12 @@ Når du tar pause, kan du bla og trykke på en note for å velge hvor du fortset
 
 Et dobbelttrykk viser eller skjuler linjen øverst.
 
+### Bytt visning med ett trykk
+
+En knapp over notene bytter mellom «Automatisk», «Papirside» og «Én linje».
+
+Før gikk det bare i innstillingene for stykket.
+
 ### Forstørr notene med to fingre
 
 Spre to fingre for å gjøre notene større, nå også på papirsiden.
@@ -49,3 +63,5 @@ Mens du spiller, ser du alltid hele siden der. Størrelse og tempo kan du også 
 - **Fix 3:** I mørk visning var den aktuelle takten vanskelig å se.
 - **Fix 4:** Sangteksten fløt sammen.
 - **Fix 5:** Sangstemmer som sopran og alt hørtes ut som piano. Nå høres de ut som sang.
+- **Fix 6:** Knappen for fullskjerm var synlig i den installerte appen, der den ikke er til nytte. Nå finnes den bare i nettleseren.
+- **Fix 7:** På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.

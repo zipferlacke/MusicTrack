@@ -612,7 +612,7 @@
                 background-color: var(--clr-neutral-100);
                 box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.2);
             }
-            #sheet_scroll, #sheet_settings, #sheet_edit {
+            #sheet_view_next, #sheet_scroll, #sheet_settings, #sheet_edit {
                 display: none;
             }
         }

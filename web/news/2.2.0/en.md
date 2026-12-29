@@ -4,6 +4,14 @@ The mixer can do more, the feedback shows every bar, and the sounds are much lou
 
 ## New
 
+### Manage two voices on one line
+
+If two voices share a line, you practise, show and hear each one separately. When it is unclear whether there are two, MusicTrack now also asks the first time you open a piece.
+
+You can change this in the mixer under “Manage voices on one line”. The upper voice is shown there in red-orange, the lower one in blue.
+
+![Manage two voices on one line](stimmen.webp)
+
 ### Mixer: practise, show, emphasise
 
 In the mixer you now also choose for each voice whether you practise it and whether it is shown in the notes.
@@ -34,6 +42,12 @@ When you pause, you can turn pages and tap a note to choose where to continue.
 
 A double tap shows or hides the bar at the top.
 
+### Switch the view with one tap
+
+A button above the notes switches between “Automatic”, “Paper page” and “Single line”.
+
+Until now this was only possible in the settings of the piece.
+
 ### Zoom the notes with two fingers
 
 Spread two fingers to enlarge the notes, now on the paper page too.
@@ -49,3 +63,5 @@ While playing, you always see the whole page there. You can also type in size an
 - **Fix 3:** In dark mode, the current bar was hard to see.
 - **Fix 4:** Lyrics ran into each other.
 - **Fix 5:** Vocal parts such as soprano and alto sounded like a piano. Now they sound like singing.
+- **Fix 6:** The full screen button showed in the installed app, where it is of no use. Now it only appears in the browser.
+- **Fix 7:** On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.

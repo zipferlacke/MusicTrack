@@ -19,7 +19,7 @@
         a { color: var(--accent); }
         header {
             position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem;
-            padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; border-bottom: 1px solid var(--line); background: var(--bg);
+            padding: calc(.5rem + env(safe-area-inset-top) + var(--extra-top, 0rem)) 1rem .5rem; border-bottom: 1px solid var(--line); background: var(--bg);
             a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -.5rem; border-radius: 50%; color: inherit; text-decoration: none; }
             a:hover { background: var(--line); }
             svg { width: 1.5rem; height: 1.5rem; }
@@ -43,7 +43,7 @@
             a { padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 2rem; text-decoration: none; }
             a[aria-current] { border-color: var(--accent); font-weight: 600; } }
         .wait { color: var(--muted); }
-        h2, h3, li { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top)); }
+        h2, h3, li { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top) + var(--extra-top, 0rem)); }
         /* Inhalt der Version: nur in breiten Fenstern, ganz links am Rand; der Text bleibt in der Mitte */
         aside { display: none; }
         @media (min-width: 72rem) {
@@ -61,6 +61,10 @@
             }
         }
     </style>
+    <script>
+        // Wie js/theme.js: iPhone und iPad zeichnen den oberen Rand verschwommen
+        if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) document.documentElement.style.setProperty("--extra-top", "0.5rem");
+    </script>
 </head>
 <body>
     <header>

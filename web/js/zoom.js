@@ -16,6 +16,9 @@ export function getZoom(view){
     return zoom >= NOTES.min && zoom <= NOTES.max ? zoom : NOTES.normal;
 }
 
+/** Um so viel ändern − und + und mindestens auch zwei Finger @param {"auto"|"paper"|"line"} [view] */
+export const zoomStep = (view) => rangeOf(view).step;
+
 /** @param {number} zoom Prozent @param {"auto"|"paper"|"line"} [view] */
 export function setZoom(zoom, view){
     const {min, max} = rangeOf(view);

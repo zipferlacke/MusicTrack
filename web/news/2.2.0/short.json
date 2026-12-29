@@ -2,6 +2,26 @@
  "new": [
   {
    "title": {
+    "da": "Administrer to stemmer på én linje",
+    "de": "Zwei Stimmen in einer Zeile verwalten",
+    "en": "Manage two voices on one line",
+    "fr": "Gérer deux voix sur une portée",
+    "nb": "Administrer to stemmer på én linje",
+    "pl": "Zarządzanie dwoma głosami na pięciolinii",
+    "sv": "Hantera två stämmor på en rad"
+   },
+   "text": {
+    "da": "Står to stemmer på samme linje, øver, viser og hører du dem hver for sig. Er det uklart, om der er to, spørger MusicTrack nu også, første gang du åbner et stykke.",
+    "de": "Stehen zwei Stimmen in einer Notenzeile, übst, zeigst und hörst du jede für sich. Ist unklar, ob es zwei sind, fragt MusicTrack jetzt auch beim ersten Öffnen eines Stücks.",
+    "en": "If two voices share a line, you practise, show and hear each one separately. When it is unclear whether there are two, MusicTrack now also asks the first time you open a piece.",
+    "fr": "Si deux voix partagent une portée, tu travailles, affiches et écoutes chacune séparément. Quand on ne sait pas s’il y en a deux, MusicTrack demande maintenant aussi à la première ouverture d’un morceau.",
+    "nb": "Står to stemmer på samme linje, øver, viser og hører du dem hver for seg. Er det uklart om det er to, spør MusicTrack nå også første gang du åpner et stykke.",
+    "pl": "Gdy dwa głosy są na jednej pięciolinii, każdy z nich ćwiczysz, pokazujesz i słyszysz osobno. Jeśli nie wiadomo, czy są dwa, MusicTrack pyta teraz także przy pierwszym otwarciu utworu.",
+    "sv": "Står två stämmor på samma rad övar, visar och hör du dem var för sig. Är det oklart om det är två frågar MusicTrack nu också första gången du öppnar ett stycke."
+   }
+  },
+  {
+   "title": {
     "da": "Mixer: øv, vis, fremhæv",
     "de": "Mischpult: üben, zeigen, hervorheben",
     "en": "Mixer: practise, show, emphasise",
@@ -82,6 +102,26 @@
   },
   {
    "title": {
+    "da": "Skift visning med ét tryk",
+    "de": "Ansicht mit einem Tipp wechseln",
+    "en": "Switch the view with one tap",
+    "fr": "Changer de vue d’un seul geste",
+    "nb": "Bytt visning med ett trykk",
+    "pl": "Zmiana widoku jednym dotknięciem",
+    "sv": "Byt vy med ett tryck"
+   },
+   "text": {
+    "da": "En knap over noderne skifter mellem ”Automatisk”, ”Papirside” og ”Én linje”.",
+    "de": "Über den Noten wechselst du mit einem Knopf zwischen „Automatisch“, „Papierseite“ und „Einzeilig“.",
+    "en": "A button above the notes switches between “Automatic”, “Paper page” and “Single line”.",
+    "fr": "Un bouton au-dessus des notes passe de « Automatique » à « Page papier » puis « Une seule ligne ».",
+    "nb": "En knapp over notene bytter mellom «Automatisk», «Papirside» og «Én linje».",
+    "pl": "Przycisk nad nutami przełącza między „Automatycznie”, „Strona papierowa” i „Jedna linia”.",
+    "sv": "En knapp ovanför noterna växlar mellan ”Automatiskt”, ”Papperssida” och ”En rad”."
+   }
+  },
+  {
+   "title": {
     "da": "Forstør noderne med to fingre",
     "de": "Noten mit zwei Fingern vergrößern",
     "en": "Zoom the notes with two fingers",
@@ -146,6 +186,24 @@
    "nb": "Sangstemmer som sopran og alt hørtes ut som piano. Nå høres de ut som sang.",
    "pl": "Głosy wokalne, takie jak sopran i alt, brzmiały jak fortepian. Teraz brzmią jak śpiew.",
    "sv": "Sångstämmor som sopran och alt lät som piano. Nu låter de som sång."
+  },
+  {
+   "da": "Knappen til fuld skærm var synlig i den installerede app, hvor den ikke gør nytte. Nu findes den kun i browseren.",
+   "de": "In der installierten App war der Knopf für das Vollbild zu sehen, obwohl er dort nichts nützt. Jetzt gibt es ihn nur noch im Browser.",
+   "en": "The full screen button showed in the installed app, where it is of no use. Now it only appears in the browser.",
+   "fr": "Le bouton plein écran s’affichait dans l’application installée, où il ne sert à rien. Il n’apparaît plus que dans le navigateur.",
+   "nb": "Knappen for fullskjerm var synlig i den installerte appen, der den ikke er til nytte. Nå finnes den bare i nettleseren.",
+   "pl": "Przycisk pełnego ekranu był widoczny w zainstalowanej aplikacji, gdzie nie jest potrzebny. Teraz jest tylko w przeglądarce.",
+   "sv": "Knappen för helskärm syntes i den installerade appen, där den inte gör någon nytta. Nu finns den bara i webbläsaren."
+  },
+  {
+   "da": "På iPhone og iPad var appens øverste kant sløret. Nu er der mere plads foroven.",
+   "de": "Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.",
+   "en": "On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.",
+   "fr": "Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.",
+   "nb": "På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.",
+   "pl": "Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.",
+   "sv": "På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp."
   }
  ],
  "files": [
@@ -156,6 +214,7 @@
   "nb.md",
   "pl.md",
   "sv.md",
+  "stimmen.webp",
   "mischpult.webp",
   "modus.webp",
   "feedback.webp",

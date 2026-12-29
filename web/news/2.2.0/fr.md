@@ -4,6 +4,14 @@ La table de mixage en fait plus, le retour montre chaque mesure et les sons sont
 
 ## Nouveautés
 
+### Gérer deux voix sur une portée
+
+Si deux voix partagent une portée, tu travailles, affiches et écoutes chacune séparément. Quand on ne sait pas s’il y en a deux, MusicTrack demande maintenant aussi à la première ouverture d’un morceau.
+
+Tu peux le changer dans la table de mixage, sous « Gérer les voix sur une portée ». La voix du haut y est en rouge orangé, celle du bas en bleu.
+
+![Gérer deux voix sur une portée](stimmen.webp)
+
 ### Table de mixage : travailler, afficher, mettre en avant
 
 Dans la table de mixage, tu choisis aussi pour chaque voix si tu la travailles et si elle s’affiche dans la partition.
@@ -34,6 +42,12 @@ En pause, tu peux tourner les pages et toucher une note pour choisir où reprend
 
 Un double appui affiche ou masque la barre du haut.
 
+### Changer de vue d’un seul geste
+
+Un bouton au-dessus des notes passe de « Automatique » à « Page papier » puis « Une seule ligne ».
+
+Jusqu’ici, c’était possible seulement dans les réglages du morceau.
+
 ### Agrandir les notes avec deux doigts
 
 Écarte deux doigts pour agrandir les notes, maintenant aussi sur la page papier.
@@ -49,3 +63,5 @@ Pendant le jeu, tu y vois toujours la page entière. Tu peux aussi saisir la tai
 - **Fix 3:** En affichage sombre, la mesure en cours se voyait à peine.
 - **Fix 4:** Les paroles se chevauchaient.
 - **Fix 5:** Les voix chantées comme soprano et alto sonnaient comme un piano. Elles ont maintenant un son de voix.
+- **Fix 6:** Le bouton plein écran s’affichait dans l’application installée, où il ne sert à rien. Il n’apparaît plus que dans le navigateur.
+- **Fix 7:** Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.
