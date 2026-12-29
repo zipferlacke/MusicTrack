@@ -34,6 +34,7 @@ export async function seed(){
     const version = (await (await fetch('/web/appdata/messages.json')).json()).changelog[0].version;
     await raw.put('settings', {setting_name:'isFirstTime', value:false});
     await db.setAppVersion(version);
+    localStorage.setItem('musictrack-news', version);
 
     if((await db.getAllSheetMetadata()).length > 0){
         window.__demoFertig = true;
