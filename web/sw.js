@@ -201,24 +201,38 @@ async function saveToInboxClassic(file) {
     });
 }
 
+/**
+ * Bricht das Hochladen auf den Server ab, liegt dort eine halbe Datei. Am ehesten trifft es das große Notenmodul (8 MB).
+ * Ohne das geht weder Einlesen noch Anzeigen, deshalb bleibt dann lieber die bisherige Version.
+ */
+const ENGINE = "js/libs/node_modules/verovio/dist/verovio-module.mjs";
+async function loadEngine() {
+    const response = await fetch(ENGINE, { cache: "reload" });
+    const text = await response.clone().text();
+    if (!response.ok || !/export default \w+;?\s*$/.test(text.slice(-200))) throw new Error(`${ENGINE} ist auf dem Server unvollständig`);
+    return response;
+}
+
 // 1. Install-Event: Caching der statischen Assets
 self.addEventListener('install', event => {
     console.log('[Service Worker] Installiere und cache statische Assets...', APP_VERSION);
     event.waitUntil(
         isAsking()
-            .then(asks => asks || self.skipWaiting())
-            .then(() => caches.open(APP_VERSION))
-            .then(async cache => {
+            .then(async asks => {
+                const engine = await loadEngine();
+                if (!asks) self.skipWaiting();
+                const cache = await caches.open(APP_VERSION);
                 await cacheLibraries(cache);
                 await cacheNews(cache);
                 // Fügt alle in urlsToCache definierten Dateien dem Cache hinzu. "reload" umgeht den
                 // Browser-Cache, damit nach einem Update keine alten Dateien hineingeraten.
-                return cache.addAll(urlsToCache.map(url => new Request(url, {cache:"reload"})));
+                await cache.addAll(urlsToCache.filter(url => url !== ENGINE).map(url => new Request(url, {cache:"reload"})));
+                await cache.put(ENGINE, engine);
             })
             .catch(error => {
                 console.error('[Service Worker] Caching der URLs fehlgeschlagen:', error);
-                // Wichtig: Ein Fehler bei addAll() führt dazu, dass die Installation fehlschlägt
-                // und der Worker nicht aktiviert wird.
+                // Weitergeben, sonst gilt die Installation als gelungen und die bisherige Version ist weg
+                throw error;
             })
     );
 });

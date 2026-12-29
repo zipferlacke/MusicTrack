@@ -81,6 +81,7 @@ etwas, gilt Deutsch. Neue Sprache: `de_DE.json` kopieren, übersetzen, in `langu
 2. Nummer in `web/sw.js`, `web/js/version.js` und oben in `web/appdata/messages.json` eintragen, dort mit `"news":true`.
 3. `node tools/news.mjs` erzeugt `short.json` und prüft Sprachen, Bilder und Nummern.
 4. Beim Hochladen müssen auch die `.md`-Dateien in `web/news/` mit auf den Server.
+5. `node tools/check-live.mjs` vergleicht danach alle Dateien mit dem Server und nennt, was fehlt oder abgeschnitten ist.
 
 ## Konzert-Dateien (.mtrack)
 Eine Textdatei mit Name, Reihenfolge und Kennung der Stücke, ohne die Noten selbst (`web/js/concert_file.js`). Die Kennung
