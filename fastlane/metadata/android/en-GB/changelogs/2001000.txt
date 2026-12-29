@@ -1,0 +1,8 @@
+• Pieces open faster, the sounds load afterwards
+• New views: automatic, paper page or single line
+• Mixer: make each part louder, quieter or silent
+• Long press a bar: play from here, up to here or just this bar
+• Change the tempo while playing
+• Performances and rehearsals stay silent until you turn the sound on
+• Fix: sound no longer cuts out, tempo and count-in are correct
+• Fix: the top bar no longer sits under the clock

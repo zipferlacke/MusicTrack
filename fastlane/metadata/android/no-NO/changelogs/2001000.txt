@@ -1,0 +1,8 @@
+• Stykker åpnes raskere, lydene lastes etterpå
+• Nye visninger: automatisk, papirside eller én linje
+• Mikser: gjør hver stemme høyere, lavere eller stum
+• Hold på en takt: spill herfra, hit eller bare denne
+• Endre tempo mens du spiller
+• Opptreden og øving uten lyd til du slår den på
+• Rettet: lyden faller ikke ut, tempo og opptelling stemmer
+• Rettet: øverste linje ligger ikke lenger under klokken
