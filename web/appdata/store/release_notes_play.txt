@@ -1,41 +1,55 @@
 <de-DE>
-• Zwei Stimmen in einer Notenzeile einzeln anzeigen, üben und leiser stellen
-• Fix: Seite und Meldungen liegen nicht mehr unter Uhr und Kamera
-• Fix: Die Notenansicht passt auf dem Handy wieder auf den Bildschirm
+• Mischpult: je Stimme üben, anzeigen und hervorheben
+• Modus direkt neben Start, Feedback Takt für Takt
+• In der Pause blättern, Noten mit zwei Fingern vergrößern
+• Klänge deutlich lauter, Gesang klingt nach Gesang
+• Fix: Die Papierseite nutzt die ganze Breite
 </de-DE>
 
 <en-GB>
-• Show, practise and turn down two voices on one line separately
-• Fix: the page and messages no longer sit under the clock and camera
-• Fix: the notes page fits the phone screen again
+• Mixer: practise, show and emphasise each voice
+• Mode right next to Start, feedback bar by bar
+• Turn pages while paused, zoom with two fingers
+• Much louder sounds, vocal parts sound like singing
+• Fix: the paper page uses the full width
 </en-GB>
 
 <da-DK>
-• To stemmer på samme linje kan vises, øves og skrues ned hver for sig
-• Rettet: siden og beskeder ligger ikke længere under ur og kamera
-• Rettet: nodesiden passer igen til telefonens skærm
+• Mixer: øv, vis og fremhæv hver stemme
+• Tilstand ved siden af Start, feedback takt for takt
+• Bladr i pausen, forstør noderne med to fingre
+• Meget højere lyde, sang lyder som sang
+• Rettet: papirsiden bruger hele bredden
 </da-DK>
 
 <fr-FR>
-• Deux voix sur une portée : les afficher, travailler et baisser séparément
-• Correctif : la page et les messages ne sont plus sous l’heure et la caméra
-• Correctif : la page des notes tient à nouveau sur l’écran du téléphone
+• Table de mixage : travailler, afficher et mettre en avant chaque voix
+• Mode à côté de Démarrer, retour mesure par mesure
+• Tourner les pages en pause, agrandir avec deux doigts
+• Sons nettement plus forts, le chant sonne comme du chant
+• Correctif : la page papier utilise toute la largeur
 </fr-FR>
 
 <no-NO>
-• To stemmer på samme linje kan vises, øves og skrus ned hver for seg
-• Rettet: siden og meldinger ligger ikke lenger under klokke og kamera
-• Rettet: notesiden passer igjen på telefonskjermen
+• Mikser: øv, vis og fremhev hver stemme
+• Modus ved siden av Start, tilbakemelding takt for takt
+• Bla i pausen, forstørr notene med to fingre
+• Mye høyere lyder, sang høres ut som sang
+• Rettet: papirsiden bruker hele bredden
 </no-NO>
 
 <pl-PL>
-• Dwa głosy na jednej pięciolinii: osobno pokazuj, ćwicz i ściszaj
-• Poprawka: strona i komunikaty nie są już pod zegarem i kamerą
-• Poprawka: strona z nutami znów mieści się na ekranie telefonu
+• Mikser: ćwicz, pokaż i wyróżnij każdy głos
+• Tryb obok przycisku Start, ocena takt po takcie
+• Przewracanie stron podczas pauzy, powiększanie dwoma palcami
+• Znacznie głośniejsze dźwięki, śpiew brzmi jak śpiew
+• Poprawka: strona papierowa wykorzystuje całą szerokość
 </pl-PL>
 
 <sv-SE>
-• Två stämmor på en rad: visa, öva och sänk dem var för sig
-• Rättat: sidan och meddelanden ligger inte längre under klocka och kamera
-• Rättat: notsidan får plats på mobilskärmen igen
+• Mixer: öva, visa och framhäv varje stämma
+• Läget bredvid Start, återkoppling takt för takt
+• Bläddra i pausen, förstora med två fingrar
+• Mycket starkare ljud, sång låter som sång
+• Rättat: papperssidan använder hela bredden
 </sv-SE>

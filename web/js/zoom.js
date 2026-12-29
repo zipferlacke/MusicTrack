@@ -2,17 +2,26 @@ import {initNumberPicks, steps} from "./number_picks.js";
 
 /** Größe der Noten. Gilt für alle Stücke auf diesem Gerät. */
 const KEY = "musictrack-zoom";
-export const ZOOM = {min:40, max:250, step:10, normal:100};
+const NOTES = {min:40, max:250, step:10, normal:100};
+/** Auf Papier heißt 100 %: Die ganze Seite ist zu sehen. Das gilt nur, bis die App neu geöffnet wird. */
+const PAPER = {min:100, max:400, step:25, normal:100};
+let paper = PAPER.normal;
 
-/** @returns {number} Prozent */
-export function getZoom(){
+const rangeOf = (view) => view == "paper" ? PAPER : NOTES;
+
+/** @param {"auto"|"paper"|"line"} [view] @returns {number} Prozent */
+export function getZoom(view){
+    if(view == "paper") return paper;
     const zoom = Number(localStorage.getItem(KEY));
-    return zoom >= ZOOM.min && zoom <= ZOOM.max ? zoom : ZOOM.normal;
+    return zoom >= NOTES.min && zoom <= NOTES.max ? zoom : NOTES.normal;
 }
 
-/** @param {number} zoom Prozent */
-export function setZoom(zoom){
-    localStorage.setItem(KEY, Math.min(Math.max(zoom, ZOOM.min), ZOOM.max));
+/** @param {number} zoom Prozent @param {"auto"|"paper"|"line"} [view] */
+export function setZoom(zoom, view){
+    const {min, max} = rangeOf(view);
+    zoom = Math.min(Math.max(zoom, min), max);
+    if(view == "paper") paper = zoom;
+    else localStorage.setItem(KEY, zoom);
 }
 
 /**
@@ -22,24 +31,31 @@ export function setZoom(zoom){
  */
 export function initZoom(engine, elm){
     const input = elm.querySelector("input");
-    Object.assign(input, {min:ZOOM.min, max:ZOOM.max});
     const show = () => {
-        const zoom = getZoom();
-        input.value = zoom;
-        elm.querySelector(`[data-zoom="-1"]`).disabled = zoom <= ZOOM.min;
-        elm.querySelector(`[data-zoom="1"]`).disabled = zoom >= ZOOM.max;
+        const {view} = engine.options;
+        const {min, max} = rangeOf(view);
+        const zoom = getZoom(view);
+        Object.assign(input, {min, max, value:zoom});
+        elm.querySelector(`[data-zoom="-1"]`).disabled = zoom <= min;
+        elm.querySelector(`[data-zoom="1"]`).disabled = zoom >= max;
     };
     const change = (zoom) => {
-        const old = getZoom();
-        setZoom(zoom);
+        const {view} = engine.options;
+        const old = getZoom(view);
+        setZoom(zoom, view);
+        if(getZoom(view) != old) engine.dispatchEvent(new CustomEvent("zoom"));
         show();
-        if(getZoom() != old) engine.refresh();
     };
     elm.addEventListener("click", (e) => {
+        const {view} = engine.options;
         const direction = e.target.closest("[data-zoom]")?.dataset.zoom;
-        if(direction) change(getZoom() + direction*ZOOM.step);
+        if(direction) change(getZoom(view) + direction*rangeOf(view).step);
     });
-    input.addEventListener("change", () => change(Math.round(Number(input.value)) || ZOOM.normal));
-    initNumberPicks(input, () => ({...ZOOM, unit:"%", lower:steps(ZOOM.normal, -ZOOM.step, 4), higher:steps(ZOOM.normal, ZOOM.step, 4)}));
+    input.addEventListener("change", () => change(Math.round(Number(input.value)) || 100));
+    initNumberPicks(input, () => {
+        const range = rangeOf(engine.options.view);
+        return {...range, unit:"%", lower:steps(range.normal, -range.step, 4), higher:steps(range.normal, range.step, 4)};
+    });
+    for(const event of ["zoom", "view", "sheet"]) engine.addEventListener(event, show);
     show();
 }

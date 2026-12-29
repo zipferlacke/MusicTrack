@@ -36,6 +36,13 @@
             <label class="setting" for="set_tuning"><span><span data-i18n="settings.tuning">Kammerton (A4 in Hz)</span> <button type="button" class="info" data-info="tuning"></button><small data-i18n="settings.tuning_hint">Gilt für alle Stücke. Üblich sind 440 bis 443.</small></span>
                 <input type="number" id="set_tuning" step="0.1" inputmode="decimal">
             </label>
+            <div class="setting" role="group" aria-labelledby="label_emphasis">
+                <span><span id="label_emphasis" data-i18n="mixer.emphasize">Übestimme hervorheben</span><small data-i18n="settings.emphasis_hint">So laut werden die Stimmen, wenn du im Mischpult darauf tippst.</small></span>
+                <div class="percents">
+                    <label><span data-i18n="settings.emphasis_own">Übestimme</span><span class="percent"><input type="number" id="set_emphasis_own" min="0" max="100" inputmode="numeric">%</span></label>
+                    <label><span data-i18n="settings.emphasis_others">Andere</span><span class="percent"><input type="number" id="set_emphasis_others" min="0" max="100" inputmode="numeric">%</span></label>
+                </div>
+            </div>
         </section>
 
         <section class="backup">

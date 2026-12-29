@@ -41,11 +41,11 @@ async function start(){
         // In einer Session gelten Start, Pause, Stopp und Zeiger für alle
         new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
 
-        initMixer(musicEngine, document.querySelectorAll("#sheet_mixer, [data-play=mixer]"));
-        initMode(musicEngine, document.querySelector(".mode-switch"));
+        initMixer(musicEngine, document.querySelector("[data-play=mixer]"));
+        initMode(musicEngine, document.querySelector("#playView"));
         initZoom(musicEngine, document.querySelector(".zoom"));
-        initTempo(musicEngine, () => jam ?? musicEngine, document.querySelector(".tempo"));
-        initTempoField(musicEngine, document.querySelector("#sheet_bpm"));
+        initTempo(musicEngine, () => jam ?? musicEngine, document.querySelector(".tempo.playing"));
+        initTempoField(musicEngine, document.querySelector(".tempo.idle"));
         initFullscreen(document.querySelector("#sheet_fullscreen"));
         const inkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
         for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, inkTools.show);
@@ -74,6 +74,8 @@ async function start(){
 
         await initConcert(musicEngine, db_helper, document.querySelector("#concertBar"));
 
+        // Steht nicht fest, ob in einer Zeile zwei Stimmen stehen, wird beim ersten Öffnen gefragt. Mitten im Konzert nicht.
+        musicEngine.addEventListener("sheet", () => {if(!musicEngine.inConcert) musicEngine.askUnsureVoices()});
         await musicEngine.init();
         startSync();
     } catch (error) {

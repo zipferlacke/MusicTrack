@@ -172,13 +172,10 @@
     "to": "do",
     "tap_hint": "lub przeciągnij punkty w nutach",
     "no_measure": "Nie ma taktu {n}.",
-    "way": "Sposób ćwiczenia",
+    "way": "Tryb",
     "in_rhythm": "W rytmie",
-    "in_rhythm_hint": "Czas biegnie: jeden takt odliczania, potem graj w rytmie",
-    "waits": "Ćwicz (własne tempo)",
-    "waits_hint": "Dalej dopiero wtedy, gdy trafisz w dźwięk",
-    "listen": "Tylko słuchaj",
-    "listen_hint": "Utwór jest odtwarzany, bez mikrofonu i bez punktów",
+    "waits": "Własne tempo",
+    "listen": "Słuchaj",
     "perform": "Występ",
     "zoom": "Wielkość nut",
     "zoom_out": "Mniejsze nuty",
@@ -190,8 +187,6 @@
     "edit_off": "Tryb: normalny",
     "feedback": "Ocena",
     "close_feedback": "Zamknij ocenę",
-    "legend": "Legenda kolorów (100 centów to jeden półton)",
-    "legend_cents": "odchylenie w centach: do {n}",
     "apple_sound": "Brak dźwięku na iPhonie lub iPadzie? Może w Centrum sterowania jest włączony „Tryb cichy”.",
     "no_data": "W pliku nie ma nut do wyświetlenia. Sprawdź plik.",
     "no_instruments": "Nie udało się wczytać brzmień instrumentów. Utwór i odliczanie pozostaną bez dźwięku.",
@@ -211,7 +206,14 @@
     "faster": "Szybciej",
     "fullscreen": "Pełny ekran",
     "fullscreen_off": "Zamknij pełny ekran",
-    "session_with": "{title} · obecni: {n}"
+    "session_with": "{title} · obecni: {n}",
+    "practise": "Ćwicz",
+    "not_scored": "Bez oceny",
+    "score_good": "dokładnie",
+    "score_okay": "prawie",
+    "score_bad": "obok",
+    "again": "Jeszcze raz",
+    "close": "Zamknij"
   },
   "mixer": {
     "title": "Mikser",
@@ -219,8 +221,9 @@
     "mute": "Wycisz: {name}",
     "volume": "Głośność: {name}",
     "muted": "wyciszony",
-    "hidden": "Ukryty w nutach",
-    "emphasize": "Wyróżnij mój głos"
+    "emphasize": "Wyróżnij mój głos",
+    "practise": "Ćwicz: {name}",
+    "show": "Pokaż w nutach: {name}"
   },
   "tuner": {
     "title": "Strojenie",
@@ -258,8 +261,6 @@
   },
   "sheet": {
     "instruments": "Instrumenty",
-    "visible": "Widoczne",
-    "practise": "Ćwicz",
     "diagrams": "Wykresy intonacji",
     "while_practising": "Podczas ćwiczenia",
     "on_tap": "Po dotknięciu nuty",
@@ -275,17 +276,13 @@
     "tone": "Charakter dźwięku",
     "tone_holding": "równomierny",
     "tone_declining": "zanikający",
-    "pick_visible": "Pokaż instrumenty",
-    "pick_practise": "Ćwicz instrumenty",
     "display": "Wyświetlanie",
     "rests": "Pauzy",
     "view_paper": "Strona papierowa",
     "stage_notes": "Zaznaczaj nuty podczas występu",
     "all_voices": "wszystkie {n}",
     "voice_upper": "{name} (górny głos)",
-    "voice_lower": "{name} (dolny głos)",
-    "two_voices": "Dwa głosy na jednej pięciolinii",
-    "two_voices_none": "bez podziału"
+    "voice_lower": "{name} (dolny głos)"
   },
   "ink": {
     "open": "Rozwiń pasek narzędzi",
@@ -499,6 +496,9 @@
     "name_hint": "Tak widzą cię inni w sesji",
     "tuning": "Strój (dźwięk A4 w Hz)",
     "tuning_hint": "Dotyczy wszystkich utworów. Zwykle od 440 do 443.",
+    "emphasis_own": "Mój głos",
+    "emphasis_others": "Inne",
+    "emphasis_hint": "Tak głośne będą głosy, gdy dotkniesz tego w mikserze.",
     "tuning_range": "Możliwe wartości: od {min} do {max} Hz.",
     "version": "Wersja",
     "current": "aktualna",
@@ -558,14 +558,12 @@
     "sheets": "Tu są wszystkie twoje utwory. Możesz je uporządkować w folderach, na przykład według orkiestry lub roku.\nPod trzema kropkami przeniesiesz, udostępnisz lub usuniesz utwór.",
     "programme": "Przeciągnij utwory tak, aby były we właściwej kolejności. Po rozpoczęciu pojawiają się jeden po drugim.\nCzas trwania dotyczy tempa ustawionego w każdym utworze, bez przerw między utworami.",
     "jam": "Wszyscy widzą te same nuty i zaczynają jednocześnie.\n**Dołącz:** wpisz kod albo zeskanuj go aparatem.\n**Utwórz:** dostaniesz kod dla pozostałych. Jeśli komuś brakuje utworu, dostanie go automatycznie.",
-    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\n**Występ** (tylko w koncercie): bez mikrofonu i bez punktów. Po ostatnim takcie od razu czeka następny utwór.",
+    "mode": "**W rytmie:** jeden takt odliczania, potem czas biegnie, a ty grasz razem z utworem.\n**Własne tempo:** dalej dopiero wtedy, gdy trafisz w dźwięk. Dobre do spokojnej nauki nowych nut.\n**Słuchaj:** utwór jest odtwarzany dla ciebie.\n**Występ:** same nuty z zaznaczonym bieżącym taktem. W koncercie zaraz potem czeka następny utwór.",
     "tuning": "Do tej wysokości nastrojony jest dźwięk A4 (a¹). Według niej działają ocena i odtwarzanie utworu.\nZwykle jest to 440 Hz, wiele orkiestr stroi do 442 lub 443 Hz.",
-    "visible": "Te partie widać w nutach.",
-    "practise": "Te partie są oceniane. Wybierz tu swój instrument.",
     "diagram_practise": "Podczas gry pokazuje wykres przy każdym dźwięku. Widać na nim, czy dźwięk był za wysoki, czy za niski. Gdy dźwięk jest daleko, strzałka pokazuje, czy zagrać wyżej, czy niżej. Nad wykresem widać nazwę dźwięku, który właśnie brzmi.",
     "diagram_tap": "Dotknij nuty przed rozpoczęciem gry, a usłyszysz jej dźwięk. Wykres pokaże na żywo, czy grasz go za wysoko, za nisko, czy czysto. Dobre do pojedynczych trudnych dźwięków.",
     "feedback": "Na koniec widać w nutach, jak dokładnie udało się trafić w każdy dźwięk: na zielono, żółto lub czerwono.\nPo wyłączeniu wracasz do nut bez tej oceny.",
-    "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** Tyle linii, ile mieści się na ekranie. Rozmiar ustawiasz przyciskami − i +.\n**Strona papierowa:** Zawsze cała strona jak na papierze, na szerokich ekranach dwie obok siebie.\n**Jedna linia:** Nuty przesuwają się w jednej długiej linii.",
+    "view": "Dotyczy wszystkich utworów.\n**Automatycznie:** Tyle linii, ile mieści się na ekranie. Rozmiar ustawiasz przyciskami − i +.\n**Strona papierowa:** Zawsze cała strona jak na papierze, na szerokich ekranach dwie obok siebie. Rozsuń dwa palce, aby powiększyć.\n**Jedna linia:** Nuty przesuwają się w jednej długiej linii.",
     "skip_rests": "Co się dzieje przy długich pauzach:\n**Automatycznie:** samo przeskakuje tuż przed następne wejście.\n**Pytaj:** pokazuje przycisk, a decyzja należy do ciebie.\n**Nigdy:** każda pauza trwa do końca.\nW wybranym fragmencie i podczas wspólnej próby pauzy nigdy nie są pomijane.",
     "note_names": "Dopisuje w tych partiach nazwę przy każdej nucie.",
     "transpose": "Dla instrumentów, które brzmią inaczej, niż zapisano w nutach. Wartość w półtonach.\nPrzykład: klarnet B brzmi o dwa półtony niżej, czyli −2. Jeśli plik już to zawiera, wartość jest od razu wpisana.",
@@ -576,7 +574,8 @@
     "cloud_path": "**Synchronizuj:** Ten folder i aplikacja pozostają takie same. Dotknij folderu po prawej, aby go wybrać.\n**Tylko odczyt:** Tutaj zaczynasz przy wybieraniu nut.",
     "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje.",
     "stage_notes": "Podczas występu podświetlany jest tylko bieżący takt, co mniej rozprasza. Po włączeniu podświetla się też każda nuta.",
-    "two_voices": "Te pięciolinie są dzielone na głos górny i dolny, na przykład 1. i 2. trąbkę. Możesz je wtedy osobno pokazywać, ćwiczyć i ściszać.\nJeśli jest tylko jedna nuta, należy do obu. Z dwóch nut na jednej lasce górna należy do głosu górnego, a dolna do dolnego.\nJeśli wszystko gra jedna osoba, na przykład dwudźwięki na skrzypcach, wyłącz pięciolinię."
+    "two_voices": "Te pięciolinie są dzielone na głos górny i dolny, na przykład 1. i 2. trąbkę. Możesz je wtedy osobno pokazywać, ćwiczyć i ściszać.\nJeśli jest tylko jedna nuta, należy do obu. Z dwóch nut na jednej lasce górna należy do głosu górnego, a dolna do dolnego.\nJeśli wszystko gra jedna osoba, na przykład dwudźwięki na skrzypcach, wyłącz pięciolinię.",
+    "legend": "Kolory pokazują, jak dokładnie udało się trafić w dźwięk:\n**dokładnie:** do 10 centów różnicy\n**prawie:** do 25 centów\n**obok:** dalej albo wcale niezagrane\n100 centów to odległość między dwoma półtonami. Na pasku u dołu każdy takt ma swój kolor, szary oznacza: niezagrany."
   },
   "help": {
     "title": "Pomoc",
@@ -597,12 +596,12 @@
       "play": {
         "title": "Odtwarzanie i granie",
         "short": "Wybierz instrument, graj i zbieraj punkty",
-        "steps": "Otwórz utwór. Dotknij **koła zębatego** i w sekcji **Ćwicz** wybierz swój instrument.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać. Wolisz przewijać wszystko z góry na dół? Użyj u góry przycisku z dwiema strzałkami."
+        "steps": "Otwórz utwór. Dotknij u dołu **miksera** i przy swoim instrumencie wybierz **Ćwicz**.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać. Wolisz przewijać wszystko z góry na dół? Użyj u góry przycisku z dwiema strzałkami."
       },
       "modes": {
-        "title": "Trzy sposoby ćwiczenia",
-        "short": "W rytmie, we własnym tempie albo tylko słuchanie",
-        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Ćwicz (własne tempo):** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Tylko słuchaj:** utwór jest odtwarzany, bez mikrofonu i bez punktów.\nSposób ćwiczenia zmienisz u góry, nad nutami. Obok, w polu **BPM**, ustawisz tempo.\n**Mikser:** Przycisk z trzema suwakami ustawia głośność każdego głosu, także podczas odtwarzania. Możesz tam też włączyć ukryte głosy, wtedy je słyszysz, nie widząc ich nut."
+        "title": "Ćwiczenie, słuchanie, występ",
+        "short": "W rytmie, we własnym tempie, do słuchania albo na występ",
+        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Własne tempo:** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Słuchaj:** utwór jest odtwarzany dla ciebie.\n**Występ:** same nuty z zaznaczonym bieżącym taktem. W koncercie zaraz potem czeka następny utwór.\nTryb zmienisz u dołu: dotknij **Całość** obok przycisku odtwarzania. U góry, w polu **BPM**, ustawisz tempo.\n**Mikser:** Przycisk z trzema suwakami ustawia głośność każdego głosu, także podczas odtwarzania. Możesz tam też włączyć ukryte głosy, wtedy je słyszysz, nie widząc ich nut. Przyciskiem **Ćwicz** i okiem ustawisz tam też, co jest oceniane i co widać w nutach."
       },
       "section": {
         "title": "Ćwiczenie jednego fragmentu",
@@ -627,7 +626,7 @@
       "concerts": {
         "title": "Koncerty",
         "short": "Kilka utworów w ustalonej kolejności",
-        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nW koncercie domyślnie wybrany jest **Występ**: bez mikrofonu i punktów, a po każdym utworze czeka już następny. Jeśli chcesz ćwiczyć, wybierz u góry **W rytmie**.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Koncert** → **Importuj koncert** i ma wszystko we właściwej kolejności.\nW synchronizowanej chmurze każdy koncert jest plikiem w **Konzerte-mtrack**, a nazwa pliku jest nazwą koncertu. Taki plik (**Nazwa.mtrack**) możesz też napisać samodzielnie: w każdym wierszu numer oraz tytuł lub plik, na przykład **1. Marsz.mxl**. MusicTrack uzupełni resztę."
+        "steps": "Dotknij **Koncert** i wpisz nazwę.\nPrzeciągnij utwory do programu albo dotknij +. U góry widać, jak długo trwa koncert.\nDotknij **Rozpocznij**, aby zacząć. Podczas gry jednym dotknięciem przechodzisz do następnego utworu.\nW koncercie domyślnie wybrany jest **Występ**: bez mikrofonu i punktów, a po każdym utworze czeka już następny. Jeśli chcesz ćwiczyć, dotknij u dołu **Całość** i wybierz **W rytmie**.\nPrzez **Udostępnij** przekażesz koncert jako plik. Kto ma te same nuty, dotyka przy koncertach **Koncert** → **Importuj koncert** i ma wszystko we właściwej kolejności.\nW synchronizowanej chmurze każdy koncert jest plikiem w **Konzerte-mtrack**, a nazwa pliku jest nazwą koncertu. Taki plik (**Nazwa.mtrack**) możesz też napisać samodzielnie: w każdym wierszu numer oraz tytuł lub plik, na przykład **1. Marsz.mxl**. MusicTrack uzupełni resztę."
       },
       "pen": {
         "title": "Notatki piórem",
@@ -694,7 +693,12 @@
   },
   "voices": {
     "title": "Dwa głosy na jednej pięciolinii?",
-    "text": "Te instrumenty mogą mieć dwa głosy na jednej pięciolinii. Czy to się zgadza? Włącz lub wyłącz każdą pięciolinię. Dolny głos będzie wtedy kolorowy.",
-    "next": "{name}: pokaż następne miejsce"
+    "text": "Te instrumenty mogą mieć dwa głosy na jednej pięciolinii. Czy to się zgadza? Włącz lub wyłącz każdą pięciolinię. Głosy będą wtedy kolorowe.",
+    "next": "{name}: pokaż następne miejsce",
+    "manage": "Zarządzaj głosami na pięciolinii",
+    "check": "do sprawdzenia",
+    "upper": "górny",
+    "lower": "dolny",
+    "both": "oba"
   }
 }

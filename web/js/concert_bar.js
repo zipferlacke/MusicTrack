@@ -68,5 +68,5 @@ export async function initConcert(engine, db_helper, elm){
     bar.show({name:concert.name, titles, index:current});
     engine.inConcert = true;
     // Beim Auftritt liegt gleich das nächste Stück bereit
-    engine.addEventListener("finished", () => {if(engine.mode == "listen" && current < titles.length-1) open(current+1)});
+    engine.addEventListener("finished", () => {if(engine.mode == "perform" && current < titles.length-1) open(current+1)});
 }

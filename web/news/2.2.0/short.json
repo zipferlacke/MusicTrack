@@ -1,0 +1,164 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "Mixer: øv, vis, fremhæv",
+    "de": "Mischpult: üben, zeigen, hervorheben",
+    "en": "Mixer: practise, show, emphasise",
+    "fr": "Table de mixage : travailler, afficher, mettre en avant",
+    "nb": "Mikser: øv, vis, fremhev",
+    "pl": "Mikser: ćwicz, pokaż, wyróżnij",
+    "sv": "Mixer: öva, visa, framhäv"
+   },
+   "text": {
+    "da": "I mixeren vælger du nu også for hver stemme, om du øver den, og om den vises i noderne.",
+    "de": "Im Mischpult wählst du jetzt für jede Stimme auch, ob du sie übst und ob sie in den Noten steht.",
+    "en": "In the mixer you now also choose for each voice whether you practise it and whether it is shown in the notes.",
+    "fr": "Dans la table de mixage, tu choisis aussi pour chaque voix si tu la travailles et si elle s’affiche dans la partition.",
+    "nb": "I mikseren velger du nå også for hver stemme om du øver på den, og om den vises i notene.",
+    "pl": "W mikserze wybierasz teraz dla każdego głosu także to, czy go ćwiczysz i czy widać go w nutach.",
+    "sv": "I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna."
+   }
+  },
+  {
+   "title": {
+    "da": "Tilstand lige ved siden af Start",
+    "de": "Modus direkt neben Start",
+    "en": "Mode right next to Start",
+    "fr": "Le mode juste à côté de Démarrer",
+    "nb": "Modus rett ved siden av Start",
+    "pl": "Tryb tuż obok przycisku Start",
+    "sv": "Läget precis bredvid Start"
+   },
+   "text": {
+    "da": "Tryk på ”Alt” nederst, og vælg, hvordan du spiller: ”I tempo”, ”Eget tempo”, ”Lyt” eller ”Optræden”.",
+    "de": "Tippe unten auf „Alles“ und wähl, wie du spielst: „Im Rhythmus“, „Eigenes Tempo“, „Anhören“ oder „Auftritt“.",
+    "en": "Tap “All” at the bottom and choose how you play: “In time”, “Own tempo”, “Listen” or “Perform”.",
+    "fr": "Touche « Tout » en bas et choisis comment tu joues : « En rythme », « À ton tempo », « Écouter » ou « Sur scène ».",
+    "nb": "Trykk på «Alt» nederst og velg hvordan du spiller: «I rytmen», «Eget tempo», «Lytt» eller «Opptreden».",
+    "pl": "Dotknij na dole „Całość” i wybierz, jak grasz: „W rytmie”, „Własne tempo”, „Słuchaj” lub „Występ”.",
+    "sv": "Tryck på ”Allt” längst ner och välj hur du spelar: ”I rytmen”, ”Eget tempo”, ”Lyssna” eller ”Uppträdande”."
+   }
+  },
+  {
+   "title": {
+    "da": "Feedback takt for takt",
+    "de": "Feedback Takt für Takt",
+    "en": "Feedback bar by bar",
+    "fr": "Retour mesure par mesure",
+    "nb": "Tilbakemelding takt for takt",
+    "pl": "Ocena takt po takcie",
+    "sv": "Återkoppling takt för takt"
+   },
+   "text": {
+    "da": "Efter du har spillet, viser bjælken nederst, hvor godt hver takt gik. Tryk på et sted for at springe dertil.",
+    "de": "Nach dem Spielen zeigt der Balken unten für jeden Takt, wie gut er war. Tippe auf eine Stelle, um dorthin zu springen.",
+    "en": "After playing, the strip at the bottom shows how well each bar went. Tap a spot to jump there.",
+    "fr": "Après avoir joué, la barre du bas montre si chaque mesure était réussie. Touche un endroit pour y aller.",
+    "nb": "Etter at du har spilt, viser linjen nederst hvor bra hver takt gikk. Trykk på et sted for å hoppe dit.",
+    "pl": "Po zagraniu pasek na dole pokazuje, jak poszedł każdy takt. Dotknij miejsca, aby do niego przejść.",
+    "sv": "När du har spelat visar fältet längst ner hur bra varje takt gick. Tryck på ett ställe för att hoppa dit."
+   }
+  },
+  {
+   "title": {
+    "da": "Bladr i pausen",
+    "de": "In der Pause blättern",
+    "en": "Turn pages while paused",
+    "fr": "Tourner les pages pendant la pause",
+    "nb": "Bla i pausen",
+    "pl": "Przewracanie stron podczas pauzy",
+    "sv": "Bläddra i pausen"
+   },
+   "text": {
+    "da": "Når du holder pause, kan du bladre og trykke på en node for at vælge, hvor du fortsætter.",
+    "de": "Drückst du auf Pause, kannst du blättern und mit einem Tipp auf eine Note wählen, wo es weitergeht.",
+    "en": "When you pause, you can turn pages and tap a note to choose where to continue.",
+    "fr": "En pause, tu peux tourner les pages et toucher une note pour choisir où reprendre.",
+    "nb": "Når du tar pause, kan du bla og trykke på en note for å velge hvor du fortsetter.",
+    "pl": "Podczas pauzy możesz przewracać strony i dotknąć nuty, aby wybrać, skąd grać dalej.",
+    "sv": "När du pausar kan du bläddra och trycka på en not för att välja var du fortsätter."
+   }
+  },
+  {
+   "title": {
+    "da": "Forstør noderne med to fingre",
+    "de": "Noten mit zwei Fingern vergrößern",
+    "en": "Zoom the notes with two fingers",
+    "fr": "Agrandir les notes avec deux doigts",
+    "nb": "Forstørr notene med to fingre",
+    "pl": "Powiększanie nut dwoma palcami",
+    "sv": "Förstora noterna med två fingrar"
+   },
+   "text": {
+    "da": "Spred to fingre for at gøre noderne større, nu også på papirsiden.",
+    "de": "Zieh zwei Finger auseinander, um die Noten zu vergrößern, jetzt auch auf der Papierseite.",
+    "en": "Spread two fingers to enlarge the notes, now on the paper page too.",
+    "fr": "Écarte deux doigts pour agrandir les notes, maintenant aussi sur la page papier.",
+    "nb": "Spre to fingre for å gjøre notene større, nå også på papirsiden.",
+    "pl": "Rozsuń dwa palce, aby powiększyć nuty, teraz także na stronie papierowej.",
+    "sv": "Dra isär två fingrar för att göra noterna större, nu även på papperssidan."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "Lydene var svage selv ved fuld styrke, og tonerne var ikke lige høje. Nu er de meget højere og mere ens.",
+   "de": "Die Klänge waren auch bei voller Lautstärke leise und je Ton verschieden laut. Jetzt sind sie deutlich lauter und gleichmäßiger.",
+   "en": "Sounds were quiet even at full volume, and some notes were louder than others. They are now much louder and more even.",
+   "fr": "Les sons étaient faibles même à plein volume, et inégaux d’une note à l’autre. Ils sont maintenant nettement plus forts et plus réguliers.",
+   "nb": "Lydene var svake selv på full styrke, og tonene var ulikt høye. Nå er de mye høyere og jevnere.",
+   "pl": "Dźwięki były ciche nawet przy pełnej głośności i nierówne. Teraz są znacznie głośniejsze i bardziej wyrównane.",
+   "sv": "Ljuden var svaga även på full volym, och tonerna var olika starka. Nu är de mycket starkare och jämnare."
+  },
+  {
+   "da": "På papirsiden var noderne i nogle stykker kun en smal stribe i midten.",
+   "de": "Auf der Papierseite waren die Noten bei manchen Stücken nur ein schmaler Streifen in der Mitte.",
+   "en": "On the paper page, some pieces showed the notes only as a narrow strip in the middle.",
+   "fr": "Sur la page papier, certains morceaux n’affichaient qu’une bande étroite de notes au milieu.",
+   "nb": "På papirsiden var notene i noen stykker bare en smal stripe i midten.",
+   "pl": "Na stronie papierowej nuty niektórych utworów były tylko wąskim paskiem pośrodku.",
+   "sv": "På papperssidan var noterna i vissa stycken bara en smal remsa i mitten."
+  },
+  {
+   "da": "I mørk visning var den aktuelle takt svær at se.",
+   "de": "In der dunklen Darstellung war der aktuelle Takt kaum zu erkennen.",
+   "en": "In dark mode, the current bar was hard to see.",
+   "fr": "En affichage sombre, la mesure en cours se voyait à peine.",
+   "nb": "I mørk visning var den aktuelle takten vanskelig å se.",
+   "pl": "W ciemnym wyglądzie bieżący takt był słabo widoczny.",
+   "sv": "I mörkt läge var den aktuella takten svår att se."
+  },
+  {
+   "da": "Sangteksten løb sammen.",
+   "de": "Liedtext lief ineinander.",
+   "en": "Lyrics ran into each other.",
+   "fr": "Les paroles se chevauchaient.",
+   "nb": "Sangteksten fløt sammen.",
+   "pl": "Tekst piosenki nachodził na siebie.",
+   "sv": "Sångtexten gick ihop."
+  },
+  {
+   "da": "Sangstemmer som sopran og alt lød som klaver. Nu lyder de som sang.",
+   "de": "Gesangsstimmen wie Sopran und Alt klangen nach Klavier. Jetzt klingen sie nach Gesang.",
+   "en": "Vocal parts such as soprano and alto sounded like a piano. Now they sound like singing.",
+   "fr": "Les voix chantées comme soprano et alto sonnaient comme un piano. Elles ont maintenant un son de voix.",
+   "nb": "Sangstemmer som sopran og alt hørtes ut som piano. Nå høres de ut som sang.",
+   "pl": "Głosy wokalne, takie jak sopran i alt, brzmiały jak fortepian. Teraz brzmią jak śpiew.",
+   "sv": "Sångstämmor som sopran och alt lät som piano. Nu låter de som sång."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md",
+  "mischpult.webp",
+  "modus.webp",
+  "feedback.webp",
+  "papier.webp"
+ ]
+}

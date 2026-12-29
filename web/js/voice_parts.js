@@ -108,15 +108,16 @@ export function findDoubleStaffs(xml){
 /**
  * @param {Document} xml Noten (MEI)
  * @param {Map<number, boolean>} choices was je Zeile eingestellt ist, sonst gilt der Vorschlag
- * @returns {{lines:number[], staffs:Set<number>, parts:Map<string, Part>}} lines = Zeilen, die sich teilen lassen,
- *  staffs = davon geteilt, parts = zu wem dort jede Note und Pause gehört
+ * @returns {{lines:number[], unsure:Set<number>, staffs:Set<number>, parts:Map<string, Part>}} lines = Zeilen, die sich teilen lassen,
+ *  unsure = davon noch zu prüfen, staffs = davon geteilt, parts = zu wem dort jede Note und Pause gehört
  */
 export function readParts(xml, choices){
     const found = findDoubleStaffs(xml);
     const lines = [...found.keys()];
     const staffs = new Set(lines.filter(n => choices.get(n) ?? found.get(n).split));
     const parts = new Map();
-    if(staffs.size == 0) return {lines, staffs, parts};
+    const unsure = new Set(lines.filter(n => found.get(n).isUnsure && !choices.has(n)));
+    if(staffs.size == 0) return {lines, unsure, staffs, parts};
     for(const staff of xml.querySelectorAll("measure > staff")){
         if(!staffs.has(numberOf(staff))) continue;
         const layers = [...staff.children].filter(({localName}) => localName == "layer").sort((a, b) => numberOf(a) - numberOf(b)).map(readLayer).filter(events => events.length > 0);
@@ -136,7 +137,7 @@ export function readParts(xml, choices){
             }
         });
     }
-    return {lines, staffs, parts};
+    return {lines, unsure, staffs, parts};
 }
 
 /**
@@ -272,22 +273,24 @@ export function markOthers(xml, parts, staffs, isOther){
 }
 
 /**
- * Gibt der unteren Stimme jeder Zeile eine eigene Klasse (lower-voice-<Zeile>), damit man sie farbig zeigen kann
+ * Gibt beiden Stimmen jeder Zeile eine eigene Klasse (upper-voice-<Zeile>, lower-voice-<Zeile>), damit man sie farbig zeigen kann
  * @param {Document} xml wird geändert
  * @param {Map<string, Part>} parts
  * @param {number[]} staffs
  * @returns {Map<number, string[]>} je Zeile die Takte, in denen mehrere Noten gleichzeitig stehen
  */
-export function markLower(xml, parts, staffs){
+export function markVoices(xml, parts, staffs){
     const places = new Map(staffs.map(staff => [staff, []]));
     for(const staff of xml.querySelectorAll("measure > staff")){
         const n = numberOf(staff);
         if(!places.has(n)) continue;
-        const isLower = (elm) => parts.get(idOf(elm))?.voices == "lower";
-        const lower = [...staff.querySelectorAll("note, rest, mRest")].filter(isLower);
-        if(lower.some(({localName}) => localName == "note")) places.get(n).push(idOf(staff.closest("measure")));
-        const groups = [...staff.querySelectorAll("chord, beam, tuplet")].filter(group => group.querySelector("note") && [...group.querySelectorAll("note")].every(isLower));
-        for(const elm of [...lower, ...groups]) addType(elm, `lower-voice-${n}`);
+        for(const voice of ["upper", "lower"]){
+            const isIn = (elm) => parts.get(idOf(elm))?.voices == voice;
+            const own = [...staff.querySelectorAll("note, rest, mRest")].filter(isIn);
+            if(voice == "lower" && own.some(({localName}) => localName == "note")) places.get(n).push(idOf(staff.closest("measure")));
+            const groups = [...staff.querySelectorAll("chord, beam, tuplet")].filter(group => group.querySelector("note") && [...group.querySelectorAll("note")].every(isIn));
+            for(const elm of [...own, ...groups]) addType(elm, `${voice}-voice-${n}`);
+        }
     }
     return places;
 }

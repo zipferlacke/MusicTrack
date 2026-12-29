@@ -2,13 +2,13 @@ import {userDialog} from "./dialog.js";
 import {infoButton} from "./info.js";
 import {t} from "./i18n.js";
 import {escapeHtml} from "./utils.js";
-import {findDoubleStaffs, readParts, markLower} from "./voice_parts.js";
+import {findDoubleStaffs, readParts, markVoices} from "./voice_parts.js";
 
 const SCALES = [20, 25, 30, 35, 40, 50, 60, 75, 90, 110];
 const START = 4;
 
 /**
- * Fragt je Zeile, ob dort zwei Stimmen stehen. Die Noten dazu sieht man darunter, die untere Stimme ist farbig, sobald geteilt wird.
+ * Fragt je Zeile, ob dort zwei Stimmen stehen. Die Noten dazu sieht man darunter, die beiden Stimmen sind farbig, sobald geteilt wird.
  * @param {object} param0
  * @param {string} param0.title Name des Stücks
  * @param {string} param0.mei unveränderte Noten
@@ -19,13 +19,13 @@ const START = 4;
  */
 export async function askVoices({title, mei, instruments, step="", cancelText}){
     const xml = new DOMParser().parseFromString(mei, "text/xml");
-    const lines = [...findDoubleStaffs(xml)].map(([staff, {split}]) => {
+    const lines = [...findDoubleStaffs(xml)].map(([staff, {split, isUnsure}]) => {
         const instrument = instruments.find(({staffNumbers}) => staffNumbers.includes(staff));
         // Aufgeteilte sind schon entschieden, sonst gilt die eigene Einstellung und zuletzt der Vorschlag
-        return {staff, name:instrument?.name ?? "", split:instrument?.part ? true : instrument?.split ?? split};
+        return {staff, name:instrument?.name ?? "", isOpen:isUnsure && instrument?.split === undefined, split:instrument?.part ? true : instrument?.split ?? split};
     });
     const {parts} = readParts(xml, new Map(lines.map(({staff}) => [staff, true])));
-    const places = markLower(xml, parts, lines.map(({staff}) => staff));
+    const places = markVoices(xml, parts, lines.map(({staff}) => staff));
 
     let preview = null;
     const {submit, data} = await userDialog({
@@ -33,11 +33,12 @@ export async function askVoices({title, mei, instruments, step="", cancelText}){
         content:`<div class="two-voices">
             <p>${t("voices.text")}</p>
             <div class="piece"><strong>${escapeHtml(title)}</strong>${step ? `<small>${step}</small>` : ""}${infoButton("two_voices")}</div>
-            <div class="lines">${lines.map(({staff, name, split}) => `<div>
-                <label for="split_${staff}">${escapeHtml(name)}</label>
+            <div class="lines">${lines.map(({staff, name, split, isOpen}) => `<div ${isOpen ? "data-check" : ""}>
+                <label for="split_${staff}">${escapeHtml(name)}${isOpen ? `<small>${t("voices.check")}</small>` : ""}</label>
                 <button type="button" class="button" data-shape="square" data-next="${staff}" aria-label="${t("voices.next", {name:escapeHtml(name)})}" title="${t("voices.next", {name:escapeHtml(name)})}"><span class="msr">search</span></button>
                 <input type="checkbox" data-shape="toggle" id="split_${staff}" name="split_${staff}" ${split ? "checked" : ""}>
             </div>`).join("")}</div>
+            <div class="keys"><span data-voice="upper">${t("voices.upper")}</span><span data-voice="lower">${t("voices.lower")}</span><span>${t("voices.both")}</span></div>
             <div class="preview" tabindex="0"></div>
             <div class="zoom">
                 <button type="button" class="button" data-shape="square" data-step="-1" aria-label="${t("play.zoom_out")}" title="${t("play.zoom_out")}"><span class="msr">remove</span></button>
@@ -52,7 +53,7 @@ export async function askVoices({title, mei, instruments, step="", cancelText}){
             const box = dialog.querySelector(".preview");
             const show = () => box.dataset.split = lines.map(({staff}) => staff).filter(staff => dialog.querySelector(`#split_${staff}`).checked).join(" ");
             const style = document.createElement("style");
-            style.textContent = lines.map(({staff}) => `.two-voices .preview[data-split~="${staff}"] .lower-voice-${staff}{fill:var(--clr-lower); color:var(--clr-lower)}`).join("\n");
+            style.textContent = lines.flatMap(({staff}) => ["upper", "lower"].map(voice => `.two-voices .preview[data-split~="${staff}"] .${voice}-voice-${staff}{fill:var(--clr-${voice}); color:var(--clr-${voice})}`)).join("\n");
             dialog.append(style);
             dialog.querySelector(".lines").addEventListener("change", show);
             show();

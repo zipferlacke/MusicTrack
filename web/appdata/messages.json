@@ -4,6 +4,18 @@
 
     "changelog":[
         {
+            "version":"2.2.0",
+            "build":"4f3e80d0ba",
+            "date":"2026-12-29",
+            "news":true,
+            "changes":[
+                "- Mischpult: üben, zeigen, hervorheben",
+                "- Modus direkt neben Start",
+                "- Feedback Takt für Takt",
+                "- Klänge deutlich lauter, Gesang klingt nach Gesang"
+            ]
+        },
+        {
             "version":"2.1.1",
             "build":"b342a8b0e7",
             "date":"2026-12-29",

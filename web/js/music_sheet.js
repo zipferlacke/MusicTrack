@@ -27,6 +27,8 @@ export class MusicSheet{
     #laidOut = null;
     #drawn = null;
     #timemap = null;
+    /** Wie viel kleiner die Noten auf einer Papierseite sind, damit alles darauf passt */
+    paperShrink = 1;
     /** @type {"auto"|"paper"|"line"} */
     view = "auto";
     /** Verkleinerung, damit auch eine hohe Partitur auf den Bildschirm passt */
@@ -121,9 +123,10 @@ export class MusicSheet{
             // Umbruch nach den Zeilen aus paper_pages.js und überall, wo es sonst zu eng wird
             breaks:"smart",
             breaksSmartSb:0,
-            pageWidth:A4_WIDTH,
-            pageMarginLeft:50,
-            pageMarginRight:50,
+            // Eng bedruckte Seiten haben auch auf Papier kleinere Noten, die Zeilen bleiben so breit wie das Blatt
+            pageWidth:Math.round(A4_WIDTH/this.paperShrink),
+            pageMarginLeft:Math.round(50/this.paperShrink),
+            pageMarginRight:Math.round(50/this.paperShrink),
             // Wie groß die Seite erscheint, legt page_view.js fest
             scale:40
         };

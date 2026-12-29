@@ -1,0 +1,5 @@
+• Mischpult: je Stimme üben, anzeigen und hervorheben
+• Modus direkt neben Start, Feedback Takt für Takt
+• In der Pause blättern, Noten mit zwei Fingern vergrößern
+• Klänge deutlich lauter, Gesang klingt nach Gesang
+• Fix: Die Papierseite nutzt die ganze Breite

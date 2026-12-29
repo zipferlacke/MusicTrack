@@ -10,8 +10,15 @@ const picksOf = (engine) => {
     return {normal, lower:steps(normal, -5, 5), higher:steps(normal, 5, 2), unit:"BPM", min:Number(min), max:Number(max)};
 };
 
-/** Feld für das Tempo vor dem Start */
-export function initTempoField(engine, input){
+/** Tempo vor dem Start. Übernommen wird es von der Engine, sobald sich das Feld ändert. */
+export function initTempoField(engine, elm){
+    const input = elm.querySelector("input");
+    elm.addEventListener("click", (e) => {
+        const step = Number(e.target.closest("[data-tempo]")?.dataset.tempo);
+        if(!step) return;
+        input.value = Math.min(Math.max(Math.round(Number(input.value)) + step, Math.ceil(input.min)), Math.floor(input.max));
+        input.dispatchEvent(new Event("change", {bubbles:true}));
+    });
     initNumberPicks(input, () => picksOf(engine));
 }
 

@@ -225,7 +225,19 @@
         ],
         [
           "click",
+          "[data-play=\"section\"]"
+        ],
+        [
+          "wait",
+          400
+        ],
+        [
+          "click",
           "[data-mode=\"listen\"]"
+        ],
+        [
+          "click",
+          "[data-play=\"section\"]"
         ],
         [
           "wait",
@@ -441,7 +453,19 @@
         ],
         [
           "click",
+          "[data-play=\"section\"]"
+        ],
+        [
+          "wait",
+          400
+        ],
+        [
+          "click",
           "[data-mode=\"listen\"]"
+        ],
+        [
+          "click",
+          "[data-play=\"section\"]"
         ],
         [
           "wait",

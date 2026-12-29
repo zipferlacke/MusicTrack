@@ -1,0 +1,51 @@
+# MusicTrack 2.2.0
+
+Mixern kan mer, återkopplingen visar varje takt och ljuden är mycket starkare.
+
+## Nyheter
+
+### Mixer: öva, visa, framhäv
+
+I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna.
+
+”Framhäv min stämma” ställer din stämma på 75 % och de andra på 35 %. Båda värdena ändrar du i inställningarna på startsidan.
+
+![Mixer: öva, visa, framhäv](mischpult.webp)
+
+### Läget precis bredvid Start
+
+Tryck på ”Allt” längst ner och välj hur du spelar: ”I rytmen”, ”Eget tempo”, ”Lyssna” eller ”Uppträdande”.
+
+Vid ”Lyssna” och ”Uppträdande” bedöms ingenting.
+
+![Läget precis bredvid Start](modus.webp)
+
+### Återkoppling takt för takt
+
+När du har spelat visar fältet längst ner hur bra varje takt gick. Tryck på ett ställe för att hoppa dit.
+
+Med ”Igen” startar du samma sak igen.
+
+![Återkoppling takt för takt](feedback.webp)
+
+### Bläddra i pausen
+
+När du pausar kan du bläddra och trycka på en not för att välja var du fortsätter.
+
+Ett dubbeltryck visar eller döljer fältet högst upp.
+
+### Förstora noterna med två fingrar
+
+Dra isär två fingrar för att göra noterna större, nu även på papperssidan.
+
+När du spelar ser du alltid hela sidan där. Storlek och tempo kan du också skriva in som tal.
+
+![Förstora noterna med två fingrar](papier.webp)
+
+## Rättningar
+
+- **Fix 1:** Ljuden var svaga även på full volym, och tonerna var olika starka. Nu är de mycket starkare och jämnare.
+- **Fix 2:** På papperssidan var noterna i vissa stycken bara en smal remsa i mitten.
+- **Fix 3:** I mörkt läge var den aktuella takten svår att se.
+- **Fix 4:** Sångtexten gick ihop.
+- **Fix 5:** Sångstämmor som sopran och alt lät som piano. Nu låter de som sång.

@@ -164,13 +164,10 @@
     "to": "à",
     "tap_hint": "ou faire glisser les points dans la partition",
     "no_measure": "La mesure {n} n’existe pas.",
-    "way": "Façon de travailler",
+    "way": "Mode",
     "in_rhythm": "En rythme",
-    "in_rhythm_hint": "Le temps défile : une mesure de décompte, puis joue en rythme",
-    "waits": "Travailler (à ton tempo)",
-    "waits_hint": "La suite ne vient que lorsque tu joues la bonne note",
-    "listen": "Écouter seulement",
-    "listen_hint": "Le morceau est joué pour toi, sans micro ni points",
+    "waits": "À ton tempo",
+    "listen": "Écouter",
     "perform": "Sur scène",
     "zoom": "Taille de la partition",
     "zoom_out": "Plus petit",
@@ -182,8 +179,6 @@
     "edit_off": "Mode : normal",
     "feedback": "Évaluation",
     "close_feedback": "Fermer l’évaluation",
-    "legend": "Légende des couleurs (100 cents = un demi-ton)",
-    "legend_cents": "écart en cents : jusqu’à {n}",
     "apple_sound": "Pas de son sur iPhone ou iPad ? Le mode « Silencieux » est peut-être activé dans le centre de contrôle.",
     "no_data": "Le fichier ne contient aucune partition à afficher. Vérifie le fichier.",
     "no_instruments": "Impossible de charger les sons des instruments. Le morceau et le décompte resteront muets.",
@@ -203,7 +198,14 @@
     "faster": "Plus rapide",
     "fullscreen": "Plein écran",
     "fullscreen_off": "Quitter le plein écran",
-    "session_with": "{title} · présents : {n}"
+    "session_with": "{title} · présents : {n}",
+    "practise": "Travailler",
+    "not_scored": "Sans points",
+    "score_good": "juste",
+    "score_okay": "presque",
+    "score_bad": "à côté",
+    "again": "Rejouer",
+    "close": "Fermer"
   },
   "mixer": {
     "title": "Table de mixage",
@@ -211,8 +213,9 @@
     "mute": "Couper le son : {name}",
     "volume": "Volume : {name}",
     "muted": "muet",
-    "hidden": "Masquée dans la partition",
-    "emphasize": "Mettre ma voix en avant"
+    "emphasize": "Mettre ma voix en avant",
+    "practise": "Travailler {name}",
+    "show": "Afficher {name} dans la partition"
   },
   "tuner": {
     "title": "Accorder",
@@ -250,8 +253,6 @@
   },
   "sheet": {
     "instruments": "Instruments",
-    "visible": "Visible",
-    "practise": "Travailler",
     "diagrams": "Courbes de justesse",
     "while_practising": "En travaillant",
     "on_tap": "En touchant une note",
@@ -267,17 +268,13 @@
     "tone": "Caractère du son",
     "tone_holding": "tenu",
     "tone_declining": "décroissant",
-    "pick_visible": "Instruments à afficher",
-    "pick_practise": "Instruments à travailler",
     "display": "Affichage",
     "rests": "Silences",
     "view_paper": "Page papier",
     "stage_notes": "Marquer les notes en concert",
     "all_voices": "les {n}",
     "voice_upper": "{name} (haut)",
-    "voice_lower": "{name} (bas)",
-    "two_voices": "Deux voix sur une portée",
-    "two_voices_none": "non séparées"
+    "voice_lower": "{name} (bas)"
   },
   "ink": {
     "open": "Déplier la barre d’outils",
@@ -487,6 +484,9 @@
     "name_hint": "C’est ainsi que les autres te voient dans une session",
     "tuning": "Diapason (la3 = A4, en Hz)",
     "tuning_hint": "Valable pour tous les morceaux. En général entre 440 et 443.",
+    "emphasis_own": "Ma voix",
+    "emphasis_others": "Autres",
+    "emphasis_hint": "Volume des voix quand tu l’actives dans la table de mixage.",
     "tuning_range": "Valeurs possibles : de {min} à {max} Hz.",
     "version": "Version",
     "current": "actuelle",
@@ -546,14 +546,12 @@
     "sheets": "Tous tes morceaux se trouvent ici. Classe-les dans des dossiers, par exemple par orchestre ou par année.\nLes trois points permettent de déplacer, partager ou supprimer un morceau.",
     "programme": "Fais glisser les morceaux dans le bon ordre. Au démarrage, ils s’enchaînent l’un après l’autre.\nLa durée correspond au tempo réglé pour chaque morceau, sans les pauses entre les morceaux.",
     "jam": "Tout le monde voit les mêmes partitions et démarre en même temps.\n**Rejoindre :** saisis le code ou scanne-le avec l’appareil photo.\n**Créer :** tu reçois un code à donner aux autres. S’il manque un morceau à quelqu’un, il est envoyé automatiquement.",
-    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\n**Sur scène** (concerts seulement) : sans micro ni points. Après la dernière mesure, le morceau suivant est aussitôt prêt.",
+    "mode": "**En rythme :** une mesure de décompte, puis le temps défile et tu joues avec.\n**À ton tempo :** la suite ne vient que lorsque tu joues la bonne note. Idéal pour découvrir un nouveau morceau tranquillement.\n**Écouter :** le morceau est joué pour toi.\n**Sur scène :** seulement la partition, la mesure en cours est marquée. Dans un concert, le morceau suivant est prêt juste après.",
     "tuning": "C’est la hauteur du la3 (A4). L’évaluation et le son du morceau s’y adaptent.\n440 Hz est la valeur courante, beaucoup d’orchestres s’accordent à 442 ou 443 Hz.",
-    "visible": "Ces parties sont affichées dans la partition.",
-    "practise": "Ces parties sont évaluées. Choisis ici ton propre instrument.",
     "diagram_practise": "Affiche une courbe pour chaque note pendant que tu joues. Tu y vois si tu étais trop haut ou trop bas. Si tu es loin de la note, une flèche indique s’il faut jouer plus haut ou plus bas. La note que tu joues est affichée au-dessus.",
     "diagram_tap": "Avant de jouer, touche une note pour l’entendre : une courbe montre en direct si tu la joues trop haut, trop bas ou juste. Pratique pour travailler une note difficile.",
     "feedback": "À la fin, la partition montre avec quelle justesse tu as joué chaque note : vert, jaune ou rouge.\nSi l’option est désactivée, tu reviens à la partition sans cette évaluation.",
-    "view": "Valable pour tous les morceaux.\n**Automatique :** Autant de lignes que l’écran peut en contenir. Réglez la taille avec − et +.\n**Page papier :** Toujours la page entière comme sur papier, deux côte à côte sur les écrans larges.\n**Une seule ligne :** Les notes défilent sur une longue ligne.",
+    "view": "Valable pour tous les morceaux.\n**Automatique :** Autant de lignes que l’écran peut en contenir. Réglez la taille avec − et +.\n**Page papier :** Toujours la page entière comme sur papier, deux côte à côte sur les écrans larges. Écarte deux doigts pour agrandir.\n**Une seule ligne :** Les notes défilent sur une longue ligne.",
     "skip_rests": "Ce qui se passe pendant les longs silences :\n**Automatique :** saute tout seul juste avant la prochaine entrée.\n**Demander :** affiche un bouton, et c’est toi qui décides.\n**Jamais :** chaque silence défile en entier.\nDans un passage choisi et quand vous répétez ensemble, aucun silence n’est passé.",
     "note_names": "Écrit le nom de chaque note dans ces parties.",
     "transpose": "Pour les instruments dont le son réel diffère de la note écrite. Valeur en demi-tons.\nExemple : une clarinette en si bémol sonne deux demi-tons plus bas, donc −2. Si le fichier l’indique déjà, la valeur est déjà remplie.",
@@ -564,7 +562,8 @@
     "cloud_path": "**Synchroniser :** Ce dossier et l’application restent identiques. Touche le dossier à droite pour le choisir.\n**Lecture seule :** C’est ici que tu commences quand tu choisis des partitions.",
     "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis.",
     "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi.",
-    "two_voices": "Ces portées sont séparées en une voix du haut et une voix du bas, par exemple 1re et 2e trompette. Tu peux alors afficher, travailler et baisser chacune séparément.\nS’il n’y a qu’une note, elle appartient aux deux. De deux notes sur une même hampe, celle du haut va à la voix du haut, celle du bas à la voix du bas.\nSi une seule personne joue tout, par exemple des doubles cordes au violon, désactive la portée."
+    "two_voices": "Ces portées sont séparées en une voix du haut et une voix du bas, par exemple 1re et 2e trompette. Tu peux alors afficher, travailler et baisser chacune séparément.\nS’il n’y a qu’une note, elle appartient aux deux. De deux notes sur une même hampe, celle du haut va à la voix du haut, celle du bas à la voix du bas.\nSi une seule personne joue tout, par exemple des doubles cordes au violon, désactive la portée.",
+    "legend": "Les couleurs montrent avec quelle justesse tu as joué la note :\n**juste :** jusqu’à 10 cents d’écart\n**presque :** jusqu’à 25 cents\n**à côté :** plus loin ou pas joué du tout\n100 cents correspondent à un demi-ton. Dans la barre du bas, chaque mesure a sa couleur, le gris signifie : pas joué."
   },
   "help": {
     "title": "Aide",
@@ -585,12 +584,12 @@
       "play": {
         "title": "Lancer la lecture et jouer",
         "short": "Choisir l’instrument, jouer et marquer des points",
-        "steps": "Ouvre un morceau. Touche la **roue dentée** et choisis ton instrument sous **Travailler**.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée. Tu préfères tout faire défiler de haut en bas ? Utilise en haut le bouton avec les deux flèches."
+        "steps": "Ouvre un morceau. Touche la **table de mixage** en bas et choisis **Travailler** pour ton instrument.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée. Tu préfères tout faire défiler de haut en bas ? Utilise en haut le bouton avec les deux flèches."
       },
       "modes": {
-        "title": "Les trois façons de travailler",
-        "short": "En rythme, à ton propre tempo ou simplement écouter",
-        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**Travailler (à ton tempo) :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter seulement :** le morceau est joué pour toi, sans micro ni points.\nTu changes de mode en haut, au-dessus de la partition. Juste à côté, tu règles le tempo avec **BPM**.\n**Table de mixage :** Le bouton avec les trois curseurs règle le volume de chaque voix, même pendant la lecture. Tu peux aussi y activer les voix masquées : tu les entends sans voir leurs notes."
+        "title": "Travailler, écouter, jouer sur scène",
+        "short": "En rythme, à ton tempo, pour écouter ou pour la scène",
+        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**À ton tempo :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter :** le morceau est joué pour toi.\n**Sur scène :** seulement la partition, la mesure en cours est marquée. Dans un concert, le morceau suivant est prêt juste après.\nTu changes de mode en bas : touche **Tout** à côté du bouton de lecture. En haut, tu règles le tempo avec **BPM**.\n**Table de mixage :** Le bouton avec les trois curseurs règle le volume de chaque voix, même pendant la lecture. Tu peux aussi y activer les voix masquées : tu les entends sans voir leurs notes. Avec **Travailler** et l’œil, tu y choisis aussi ce qui est évalué et ce qui est affiché dans la partition."
       },
       "section": {
         "title": "Travailler un seul passage",
@@ -615,7 +614,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Plusieurs morceaux dans un ordre fixe",
-        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, choisis **En rythme** en haut.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Concert** → **Importer un concert** dans les concerts pour tout avoir dans le bon ordre.\nDans un cloud synchronisé, chaque concert est un fichier dans **Konzerte-mtrack**, et le nom du fichier est le nom du concert. Tu peux aussi écrire un tel fichier (**Nom.mtrack**) toi-même : une ligne par morceau avec un numéro et le titre ou le fichier, par exemple **1. Marche.mxl**. MusicTrack complète le reste."
+        "steps": "Touche **Concert** et saisis un nom.\nFais glisser les morceaux dans le programme ou touche +. La durée du concert s’affiche en haut.\nTouche **Démarrer** pour commencer. Pendant que tu joues, un simple toucher suffit pour passer au morceau suivant.\nDans un concert, **Sur scène** est choisi par défaut : sans micro ni points, et après chaque morceau, le suivant est prêt. Pour travailler, touche **Tout** en bas et choisis **En rythme**.\nAvec **Partager**, tu transmets le concert sous forme de fichier. Avec les mêmes partitions, il suffit de toucher **Concert** → **Importer un concert** dans les concerts pour tout avoir dans le bon ordre.\nDans un cloud synchronisé, chaque concert est un fichier dans **Konzerte-mtrack**, et le nom du fichier est le nom du concert. Tu peux aussi écrire un tel fichier (**Nom.mtrack**) toi-même : une ligne par morceau avec un numéro et le titre ou le fichier, par exemple **1. Marche.mxl**. MusicTrack complète le reste."
       },
       "pen": {
         "title": "Annoter au stylo",
@@ -682,7 +681,12 @@
   },
   "voices": {
     "title": "Deux voix sur une portée ?",
-    "text": "Ces instruments ont peut-être deux voix sur une portée. Est-ce exact ? Active ou désactive chaque portée. La voix du bas apparaît alors en couleur.",
-    "next": "{name} : montrer le passage suivant"
+    "text": "Ces instruments ont peut-être deux voix sur une portée. Est-ce exact ? Active ou désactive chaque portée. Les voix apparaissent alors en couleur.",
+    "next": "{name} : montrer le passage suivant",
+    "manage": "Gérer les voix sur une portée",
+    "check": "à vérifier",
+    "upper": "haut",
+    "lower": "bas",
+    "both": "les deux"
   }
 }

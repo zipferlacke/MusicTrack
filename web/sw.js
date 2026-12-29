@@ -1,6 +1,6 @@
-const APP_VERSION = 'v2.1.1';
+const APP_VERSION = 'v2.2.0';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'b342a8b0e7';
+const APP_BUILD = '4f3e80d0ba';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -47,6 +47,8 @@ const urlsToCache = [
     "js/concert_file.js",
     "js/dialog.js",
     "js/drag_sort.js",
+    "js/emphasis.js",
+    "js/singing.js",
     "js/help.js",
     "js/i18n.js",
     "js/import_files.js",
@@ -72,6 +74,7 @@ const urlsToCache = [
     "js/voice_parts.js",
     "js/lyrics.js",
     "js/number_picks.js",
+    "js/pinch.js",
     "js/voice_dialog.js",
     "js/music_db.js",
     "js/music_digramms.js",

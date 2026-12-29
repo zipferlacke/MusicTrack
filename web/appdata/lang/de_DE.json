@@ -164,13 +164,10 @@
     "to": "bis",
     "tap_hint": "oder die Punkte in den Noten ziehen",
     "no_measure": "Takt {n} gibt es nicht.",
-    "way": "Art zu üben",
+    "way": "Modus",
     "in_rhythm": "Im Rhythmus",
-    "in_rhythm_hint": "Die Zeit läuft: einen Takt vorzählen, dann im Rhythmus mitspielen",
-    "waits": "Üben (eigenes Tempo)",
-    "waits_hint": "Es geht erst weiter, wenn du den Ton triffst",
-    "listen": "Nur hören",
-    "listen_hint": "Das Stück spielt vor, ohne Mikrofon und ohne Punkte",
+    "waits": "Eigenes Tempo",
+    "listen": "Anhören",
     "perform": "Auftritt",
     "zoom": "Größe der Noten",
     "zoom_out": "Noten kleiner",
@@ -182,8 +179,6 @@
     "edit_off": "Modus: normal",
     "feedback": "Feedback",
     "close_feedback": "Feedback schließen",
-    "legend": "Farblegende (100 Cent sind der Abstand zwischen zwei Halbtönen)",
-    "legend_cents": "bis {n} Cent Abweichung",
     "apple_sound": "Kein Ton auf iPhone oder iPad? Dann ist im Kontrollzentrum vielleicht „Stumm“ an.",
     "no_data": "In der Datei sind keine Noten zum Anzeigen. Bitte die Datei prüfen.",
     "no_instruments": "Instrumentenklänge konnten nicht geladen werden. Vorspielen und Vorzählen bleiben stumm.",
@@ -203,7 +198,14 @@
     "faster": "Schneller",
     "fullscreen": "Vollbild",
     "fullscreen_off": "Vollbild beenden",
-    "session_with": "{title} · {n} dabei"
+    "session_with": "{title} · {n} dabei",
+    "practise": "Üben",
+    "not_scored": "Ohne Bewertung",
+    "score_good": "genau",
+    "score_okay": "fast",
+    "score_bad": "daneben",
+    "again": "Nochmal",
+    "close": "Schließen"
   },
   "mixer": {
     "title": "Mischpult",
@@ -211,8 +213,9 @@
     "mute": "{name} stummschalten",
     "volume": "Lautstärke {name}",
     "muted": "stumm",
-    "hidden": "In den Noten ausgeblendet",
-    "emphasize": "Übestimme hervorheben"
+    "emphasize": "Übestimme hervorheben",
+    "practise": "{name} üben",
+    "show": "{name} in den Noten zeigen"
   },
   "tuner": {
     "title": "Stimmen",
@@ -250,8 +253,6 @@
   },
   "sheet": {
     "instruments": "Instrumente",
-    "visible": "Sichtbar",
-    "practise": "Üben",
     "diagrams": "Ton-Diagramme",
     "while_practising": "Beim Üben",
     "on_tap": "Beim Tippen auf eine Note",
@@ -267,17 +268,13 @@
     "tone": "Toncharakteristik",
     "tone_holding": "gleichmäßig",
     "tone_declining": "abfallend",
-    "pick_visible": "Instrumente anzeigen",
-    "pick_practise": "Instrumente üben",
     "display": "Anzeige",
     "rests": "Pausen",
     "view_paper": "Papierseite",
     "stage_notes": "Beim Auftritt Noten markieren",
     "all_voices": "alle {n}",
     "voice_upper": "{name} (obere)",
-    "voice_lower": "{name} (untere)",
-    "two_voices": "Zwei Stimmen in einer Zeile",
-    "two_voices_none": "nicht geteilt"
+    "voice_lower": "{name} (untere)"
   },
   "ink": {
     "open": "Werkzeugleiste aufklappen",
@@ -487,6 +484,9 @@
     "name_hint": "So sehen dich die anderen in einer Session",
     "tuning": "Kammerton (A4 in Hz)",
     "tuning_hint": "Gilt für alle Stücke. Üblich sind 440 bis 443.",
+    "emphasis_own": "Übestimme",
+    "emphasis_others": "Andere",
+    "emphasis_hint": "So laut werden die Stimmen, wenn du im Mischpult darauf tippst.",
     "tuning_range": "Möglich sind {min} bis {max} Hz.",
     "version": "Version",
     "current": "aktuell",
@@ -546,14 +546,12 @@
     "sheets": "Hier liegen alle deine Stücke. Mit Ordnern sortierst du sie, zum Beispiel nach Orchester oder Jahr.\nÜber die drei Punkte verschiebst, teilst oder löschst du ein Stück.",
     "programme": "Zieh die Stücke in die richtige Reihenfolge. Beim Starten kommen sie nacheinander.\nDie Dauer gilt für das Tempo, das beim Stück eingestellt ist, ohne Pausen zwischen den Stücken.",
     "jam": "Alle sehen dieselben Noten und starten gleichzeitig.\n**Beitreten:** Code eingeben oder mit der Kamera scannen.\n**Eröffnen:** Du bekommst einen Code für die anderen. Fehlt jemandem ein Stück, wird es automatisch ausgeteilt.",
-    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\n**Auftritt** (nur im Konzert): Ohne Mikrofon und Punkte. Nach dem letzten Takt liegt gleich das nächste Stück bereit.",
+    "mode": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit und du spielst mit.\n**Eigenes Tempo:** Es geht erst weiter, wenn du den Ton triffst. Gut, um neue Noten in Ruhe zu lernen.\n**Anhören:** Das Stück wird dir vorgespielt.\n**Auftritt:** Nur die Noten, der aktuelle Takt ist markiert. Im Konzert liegt danach gleich das nächste Stück bereit.",
     "tuning": "Auf diese Tonhöhe ist das A4 (a′) gestimmt. Danach richten sich die Bewertung und das Vorspielen.\n440 Hz ist üblich, viele Orchester stimmen auf 442 oder 443 Hz.",
-    "visible": "Diese Stimmen sind in den Noten zu sehen.",
-    "practise": "Diese Stimmen werden bewertet. Wähle hier dein eigenes Instrument.",
     "diagram_practise": "Zeigt beim Spielen zu jedem Ton eine Kurve. Daran siehst du, ob du zu hoch oder zu tief warst. Liegst du weit daneben, zeigt ein Pfeil, ob du höher oder tiefer spielen musst. Darüber steht der Ton, der gerade klingt.",
     "diagram_tap": "Tippst du vor dem Spielen auf eine Note, hörst du sie, und ein Diagramm zeigt live, ob du sie zu hoch, zu tief oder genau triffst. Gut für einzelne schwierige Töne.",
     "feedback": "Am Ende siehst du in den Noten, wie genau du jeden Ton getroffen hast: grün, gelb oder rot.\nAusgeschaltet geht es ohne diese Auswertung zurück zu den Noten.",
-    "view": "Gilt für alle Stücke.\n**Automatisch:** So viele Zeilen, wie auf den Bildschirm passen. Mit − und + bestimmst du die Größe.\n**Papierseite:** Immer die ganze Seite wie auf Papier, auf breiten Bildschirmen zwei nebeneinander.\n**Einzeilig:** Die Noten ziehen in einer langen Zeile vorbei.",
+    "view": "Gilt für alle Stücke.\n**Automatisch:** So viele Zeilen, wie auf den Bildschirm passen. Mit − und + bestimmst du die Größe.\n**Papierseite:** Immer die ganze Seite wie auf Papier, auf breiten Bildschirmen zwei nebeneinander. Zum Vergrößern zwei Finger auseinanderziehen.\n**Einzeilig:** Die Noten ziehen in einer langen Zeile vorbei.",
     "skip_rests": "Was bei langen Pausen passiert:\n**Automatisch:** Springt von selbst kurz vor den nächsten Einsatz.\n**Nachfragen:** Zeigt einen Knopf, und du entscheidest.\n**Nie:** Jede Pause läuft ganz durch.\nIn einem Abschnitt und in der gemeinsamen Probe wird nie gesprungen.",
     "note_names": "Schreibt bei diesen Stimmen den Namen an jede Note.",
     "transpose": "Für Instrumente, die anders klingen, als es in den Noten steht. Angabe in Halbtönen.\nBeispiel: Eine Klarinette in B klingt zwei Halbtöne tiefer, also −2. Steht es schon in der Datei, ist der Wert bereits eingetragen.",
@@ -564,7 +562,8 @@
     "cloud_path": "**Synchronisieren:** Dieser Ordner und die App bleiben gleich. Tippe rechts auf den Ordner, um ihn auszusuchen.\n**Nur lesen:** Hier beginnst du beim Aussuchen der Noten.",
     "pair": "So bekommt ein Gerät deine Clouds samt Passwort, ohne dass du etwas eintippst. Welches Gerät den Code zeigt und welches ihn scannt, ist egal.\nIm Code steht kein Passwort. Die Zugänge gehen verschlüsselt von Gerät zu Gerät.\nHast du später eine weitere Cloud verbunden, kopple einfach noch einmal. Übertragen wird nur, was fehlt.",
     "stage_notes": "Beim Auftritt wird nur der aktuelle Takt hinterlegt, das lenkt weniger ab. Eingeschaltet leuchtet zusätzlich jede Note auf.",
-    "two_voices": "Diese Zeilen werden in eine obere und eine untere Stimme geteilt, zum Beispiel 1. und 2. Trompete. Du kannst sie dann einzeln anzeigen, üben und leiser stellen.\nSteht nur eine Note da, gehört sie beiden. Von zwei Noten an einem Hals gehört die obere zur oberen Stimme, die untere zur unteren.\nSpielt eine Person alles, etwa Doppelgriffe auf der Geige, schalte die Zeile aus."
+    "two_voices": "Diese Zeilen werden in eine obere und eine untere Stimme geteilt, zum Beispiel 1. und 2. Trompete. Du kannst sie dann einzeln anzeigen, üben und leiser stellen.\nSteht nur eine Note da, gehört sie beiden. Von zwei Noten an einem Hals gehört die obere zur oberen Stimme, die untere zur unteren.\nSpielt eine Person alles, etwa Doppelgriffe auf der Geige, schalte die Zeile aus.",
+    "legend": "Die Farben zeigen, wie genau du den Ton getroffen hast:\n**genau:** bis 10 Cent daneben\n**fast:** bis 25 Cent\n**daneben:** weiter weg oder gar nicht gespielt\n100 Cent sind der Abstand zwischen zwei Halbtönen. Unten im Balken hat jeder Takt seine Farbe, Grau heißt: nicht gespielt."
   },
   "help": {
     "title": "Hilfe",
@@ -585,12 +584,12 @@
       "play": {
         "title": "Abspielen und mitspielen",
         "short": "Instrument wählen, zuhören lassen, Punkte sammeln",
-        "steps": "Öffne ein Stück. Tippe auf das **Zahnrad** und wähle bei **Üben** dein Instrument.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße.\nBlättern geht mit einem Wisch nach links oder rechts, auch ohne das Stück zu starten. Der Rahmen im Balken unten zeigt, welcher Teil gerade zu sehen ist. Lieber alles untereinander zum Scrollen? Dafür gibt es oben den Knopf mit den zwei Pfeilen."
+        "steps": "Öffne ein Stück. Tippe unten auf das **Mischpult** und wähle bei deinem Instrument **Üben**.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße.\nBlättern geht mit einem Wisch nach links oder rechts, auch ohne das Stück zu starten. Der Rahmen im Balken unten zeigt, welcher Teil gerade zu sehen ist. Lieber alles untereinander zum Scrollen? Dafür gibt es oben den Knopf mit den zwei Pfeilen."
       },
       "modes": {
-        "title": "Die drei Arten zu üben",
-        "short": "Im Rhythmus, im eigenen Tempo oder nur zuhören",
-        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen."
+        "title": "Üben, anhören, auftreten",
+        "short": "Im Rhythmus, im eigenen Tempo, zum Zuhören oder für den Auftritt",
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Eigenes Tempo:** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Anhören:** Das Stück wird dir vorgespielt.\n**Auftritt:** Nur die Noten, der aktuelle Takt ist markiert. Im Konzert liegt danach gleich das nächste Stück bereit.\nUmschalten kannst du unten: Tippe neben dem Abspielen-Knopf auf **Alles**. Oben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen. Mit **Üben** und dem Auge legst du dort auch fest, was bewertet wird und was in den Noten zu sehen ist."
       },
       "section": {
         "title": "Nur eine Stelle üben",
@@ -615,7 +614,7 @@
       "concerts": {
         "title": "Konzerte",
         "short": "Mehrere Stücke in fester Reihenfolge",
-        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nIm Konzert ist **Auftritt** voreingestellt: ohne Mikrofon und Punkte, und nach jedem Stück liegt gleich das nächste bereit. Willst du üben, wähle oben **Im Rhythmus**.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Konzert** → **Konzert importieren** und hat alles in der richtigen Reihenfolge.\nIn einer synchronisierten Cloud liegt jedes Konzert als Datei in **Konzerte-mtrack**, der Dateiname ist der Name vom Konzert. Du kannst so eine Datei (**Name.mtrack**) auch selbst schreiben: je Zeile eine Nummer und der Titel oder die Datei, zum Beispiel **1. Marsch.mxl**. MusicTrack ergänzt den Rest."
+        "steps": "Tippe auf **Konzert** und gib einen Namen ein.\nZieh die Stücke in das Programm oder tippe auf das Plus. Oben steht, wie lange das Konzert dauert.\nMit **Starten** geht es los. Beim Spielen wechselst du mit einem Tipp zum nächsten Stück.\nIm Konzert ist **Auftritt** voreingestellt: ohne Mikrofon und Punkte, und nach jedem Stück liegt gleich das nächste bereit. Willst du üben, tippe unten auf **Alles** und wähle **Im Rhythmus**.\nÜber **Teilen** gibst du das Konzert als Datei weiter. Wer dieselben Noten hat, tippt bei den Konzerten auf **Konzert** → **Konzert importieren** und hat alles in der richtigen Reihenfolge.\nIn einer synchronisierten Cloud liegt jedes Konzert als Datei in **Konzerte-mtrack**, der Dateiname ist der Name vom Konzert. Du kannst so eine Datei (**Name.mtrack**) auch selbst schreiben: je Zeile eine Nummer und der Titel oder die Datei, zum Beispiel **1. Marsch.mxl**. MusicTrack ergänzt den Rest."
       },
       "pen": {
         "title": "Notizen mit dem Stift",
@@ -682,7 +681,12 @@
   },
   "voices": {
     "title": "Zwei Stimmen in einer Zeile?",
-    "text": "Bei folgenden Instrumenten wurden möglicherweise zwei Stimmen in einer Zeile erkannt. Stimmt das? Bitte ein- oder ausschalten. Die untere Stimme ist dann farbig.",
-    "next": "{name}: nächste Stelle zeigen"
+    "text": "Bei folgenden Instrumenten wurden möglicherweise zwei Stimmen in einer Zeile erkannt. Stimmt das? Bitte ein- oder ausschalten. Die Stimmen sind dann farbig.",
+    "next": "{name}: nächste Stelle zeigen",
+    "manage": "Stimmen in einer Zeile verwalten",
+    "check": "bitte prüfen",
+    "upper": "obere",
+    "lower": "untere",
+    "both": "beide"
   }
 }

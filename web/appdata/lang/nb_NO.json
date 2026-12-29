@@ -164,13 +164,10 @@
     "to": "til",
     "tap_hint": "eller dra punktene i notene",
     "no_measure": "Takt {n} finnes ikke.",
-    "way": "Øvemåte",
+    "way": "Modus",
     "in_rhythm": "I rytmen",
-    "in_rhythm_hint": "Tiden går: én takt opptelling, så spiller du med i rytmen",
-    "waits": "Øv (eget tempo)",
-    "waits_hint": "Det går ikke videre før du treffer tonen",
-    "listen": "Bare lytte",
-    "listen_hint": "Stykket spilles av for deg, uten mikrofon og poeng",
+    "waits": "Eget tempo",
+    "listen": "Lytt",
     "perform": "Opptreden",
     "zoom": "Størrelse på notene",
     "zoom_out": "Mindre noter",
@@ -182,8 +179,6 @@
     "edit_off": "Modus: normal",
     "feedback": "Respons",
     "close_feedback": "Lukk respons",
-    "legend": "Fargeforklaring (100 cent er avstanden mellom to halvtoner)",
-    "legend_cents": "opptil {n} cent avvik",
     "apple_sound": "Ingen lyd på iPhone eller iPad? Kanskje «Lydløs» er på i Kontrollsenter.",
     "no_data": "Filen inneholder ingen noter å vise. Sjekk filen.",
     "no_instruments": "Kunne ikke laste inn instrumentlydene. Avspilling og opptelling blir uten lyd.",
@@ -203,7 +198,14 @@
     "faster": "Raskere",
     "fullscreen": "Fullskjerm",
     "fullscreen_off": "Avslutt fullskjerm",
-    "session_with": "{title} · {n} er med"
+    "session_with": "{title} · {n} er med",
+    "practise": "Øv",
+    "not_scored": "Uten poeng",
+    "score_good": "presist",
+    "score_okay": "nesten",
+    "score_bad": "bom",
+    "again": "Igjen",
+    "close": "Lukk"
   },
   "mixer": {
     "title": "Mikser",
@@ -211,8 +213,9 @@
     "mute": "Demp {name}",
     "volume": "Volum {name}",
     "muted": "dempet",
-    "hidden": "Skjult i notene",
-    "emphasize": "Fremhev min stemme"
+    "emphasize": "Fremhev min stemme",
+    "practise": "Øv på {name}",
+    "show": "Vis {name} i notene"
   },
   "tuner": {
     "title": "Stemming",
@@ -250,8 +253,6 @@
   },
   "sheet": {
     "instruments": "Instrumenter",
-    "visible": "Synlig",
-    "practise": "Øv",
     "diagrams": "Tonediagrammer",
     "while_practising": "Under øving",
     "on_tap": "Ved trykk på en note",
@@ -267,17 +268,13 @@
     "tone": "Toneforløp",
     "tone_holding": "jevnt",
     "tone_declining": "avtagende",
-    "pick_visible": "Vis instrumenter",
-    "pick_practise": "Øv på instrumenter",
     "display": "Visning",
     "rests": "Pauser",
     "view_paper": "Papirside",
     "stage_notes": "Marker noter ved opptreden",
     "all_voices": "alle {n}",
     "voice_upper": "{name} (øvre)",
-    "voice_lower": "{name} (nedre)",
-    "two_voices": "To stemmer på én linje",
-    "two_voices_none": "ikke delt"
+    "voice_lower": "{name} (nedre)"
   },
   "ink": {
     "open": "Åpne verktøylinjen",
@@ -487,6 +484,9 @@
     "name_hint": "Slik ser de andre deg i en økt",
     "tuning": "Kammertone (A4 i Hz)",
     "tuning_hint": "Gjelder for alle stykker. Vanlig er 440 til 443.",
+    "emphasis_own": "Min stemme",
+    "emphasis_others": "Andre",
+    "emphasis_hint": "Så høye blir stemmene når du trykker på det i mikseren.",
     "tuning_range": "Du kan velge fra {min} til {max} Hz.",
     "version": "Versjon",
     "current": "gjeldende",
@@ -546,14 +546,12 @@
     "sheets": "Her ligger alle stykkene dine. Bruk mapper til å sortere dem, for eksempel etter orkester eller år.\nMed de tre prikkene kan du flytte, dele eller slette et stykke.",
     "programme": "Dra stykkene i riktig rekkefølge. Når du starter, kommer de etter hverandre.\nSpilletiden gjelder for tempoet som er valgt for hvert stykke, uten pauser mellom stykkene.",
     "jam": "Alle ser de samme notene og starter samtidig.\n**Bli med:** Skriv inn koden eller skann den med kameraet.\n**Start:** Du får en kode til de andre. Hvis noen mangler et stykke, får de det automatisk.",
-    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Øv (eget tempo):** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\n**Opptreden** (bare i konserter): Uten mikrofon og poeng. Etter siste takt ligger neste stykke klart med en gang.",
+    "mode": "**I rytmen:** Du får én takt opptelling, så går tiden og du spiller med.\n**Eget tempo:** Det går ikke videre før du treffer tonen. Fint når du vil lære nye noter i ro og mak.\n**Lytt:** Stykket blir spilt for deg.\n**Opptreden:** Bare notene, og takten du er i, er markert. I en konsert ligger neste stykke klart rett etterpå.",
     "tuning": "Dette er tonehøyden A4 (a′) er stemt til. Vurderingen og avspillingen retter seg etter den.\n440 Hz er vanlig, men mange orkestre stemmer til 442 eller 443 Hz.",
-    "visible": "Disse stemmene vises i notene.",
-    "practise": "Disse stemmene blir vurdert. Velg ditt eget instrument her.",
     "diagram_practise": "Viser en kurve for hver tone mens du spiller. Der ser du om du lå for høyt eller for lavt. Er du langt unna, viser en pil om du må spille høyere eller lavere. Over kurven står tonen som klinger akkurat nå.",
     "diagram_tap": "Trykker du på en note før du spiller, får du høre den, og et diagram viser direkte om du ligger for høyt, for lavt eller treffer helt. Fint for enkelttoner som er vanskelige.",
     "feedback": "Til slutt ser du i notene hvor godt du traff hver tone: grønt, gult eller rødt.\nNår dette er slått av, kommer du rett tilbake til notene uten denne vurderingen.",
-    "view": "Gjelder for alle stykker.\n**Automatisk:** Så mange linjer som det er plass til på skjermen. Med − og + bestemmer du størrelsen.\n**Papirside:** Alltid hele siden som på papir, på brede skjermer to ved siden av hverandre.\n**Én linje:** Notene glir forbi på én lang linje.",
+    "view": "Gjelder for alle stykker.\n**Automatisk:** Så mange linjer som det er plass til på skjermen. Med − og + bestemmer du størrelsen.\n**Papirside:** Alltid hele siden som på papir, på brede skjermer to ved siden av hverandre. Spre to fingre for å zoome inn.\n**Én linje:** Notene glir forbi på én lang linje.",
     "skip_rests": "Dette skjer ved lange pauser:\n**Automatisk:** Hopper av seg selv til like før neste innsats.\n**Spør:** Viser en knapp, og du bestemmer.\n**Aldri:** Alle pauser varer i full lengde.\nI et utdrag og i en felles øvelse hoppes det aldri.",
     "note_names": "Skriver navnet ved hver note i disse stemmene.",
     "transpose": "For instrumenter som klinger annerledes enn det står i notene. Oppgis i halvtoner.\nEksempel: En B-klarinett klinger to halvtoner lavere, altså −2. Står det allerede i filen, er verdien fylt ut på forhånd.",
@@ -564,7 +562,8 @@
     "cloud_path": "**Synkroniser:** Denne mappen og appen holdes like. Trykk på mappen til høyre for å velge den.\n**Bare lese:** Her begynner du når du velger noter.",
     "pair": "Slik får en enhet skyene dine med passord, uten at du skriver noe. Det spiller ingen rolle hvilken enhet som viser koden, og hvilken som skanner den.\nKoden inneholder ikke noe passord. Tilgangene går kryptert fra enhet til enhet.\nKobler du til en sky til senere, kobler du bare enhetene på nytt. Bare det som mangler, overføres.",
     "stage_notes": "Ved opptreden fremheves bare den aktuelle takten, det distraherer mindre. Slått på lyser hver note også opp.",
-    "two_voices": "Disse linjene deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Da kan du vise, øve og skru ned hver av dem for seg.\nStår det bare én note, hører den til begge. Av to noter på samme hals hører den øverste til den øvre stemmen og den nederste til den nedre.\nSpiller én person alt, for eksempel dobbeltgrep på fiolin, slår du av linjen."
+    "two_voices": "Disse linjene deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Da kan du vise, øve og skru ned hver av dem for seg.\nStår det bare én note, hører den til begge. Av to noter på samme hals hører den øverste til den øvre stemmen og den nederste til den nedre.\nSpiller én person alt, for eksempel dobbeltgrep på fiolin, slår du av linjen.",
+    "legend": "Fargene viser hvor presist du traff tonen:\n**presist:** opptil 10 cent unna\n**nesten:** opptil 25 cent\n**bom:** lenger unna eller ikke spilt i det hele tatt\n100 cent er avstanden mellom to halvtoner. I feltet nederst har hver takt sin farge, grått betyr: ikke spilt."
   },
   "help": {
     "title": "Hjelp",
@@ -585,12 +584,12 @@
       "play": {
         "title": "Spill av og spill med",
         "short": "Velg instrument, la appen lytte, samle poeng",
-        "steps": "Åpne et stykke. Trykk på **tannhjulet** og velg instrumentet ditt under **Øv**.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene.\nBla ved å sveipe til venstre eller høyre, også uten å starte stykket. Rammen i feltet nederst viser hvilken del du ser. Vil du heller rulle gjennom alt ovenfra og ned? Bruk knappen med de to pilene øverst."
+        "steps": "Åpne et stykke. Trykk på **mikseren** nederst og velg **Øv** ved instrumentet ditt.\nTrykk på **Spill av** og gi tilgang til mikrofonen første gang.\nSpill med. Hver note får farge: **grønt** er truffet, **gult** nesten, **rødt** er bom.\nTil slutt ser du poengene dine fra 0 til 100. Bruk gjerne hodetelefoner når appen spiller for deg.\nTrykk raskt to ganger hvor som helst på skjermen for å vise eller skjule linjene. Det fungerer også mens du spiller. Der finner du da lyd, **Fra start** og størrelsen på notene.\nBla ved å sveipe til venstre eller høyre, også uten å starte stykket. Rammen i feltet nederst viser hvilken del du ser. Vil du heller rulle gjennom alt ovenfra og ned? Bruk knappen med de to pilene øverst."
       },
       "modes": {
-        "title": "De tre øvemåtene",
-        "short": "I rytmen, i ditt eget tempo eller bare lytte",
-        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Øv (eget tempo):** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\n**Bare lytte:** Stykket spilles av for deg, uten mikrofon og poeng.\nDu bytter øverst, over notene. Ved siden av stiller du inn tempoet med **BPM**.\n**Mikser:** Knappen med de tre glidebryterne bestemmer hvor høyt hver stemme spilles for deg, også mens stykket går. Skjulte stemmer kan også slås på der, så du hører dem uten å se notene deres."
+        "title": "Øve, lytte, opptre",
+        "short": "I rytmen, i eget tempo, for å lytte eller til en opptreden",
+        "steps": "**I rytmen:** Du får én takt opptelling, så går tiden. Slik øver du på samspill.\n**Eget tempo:** Det går ikke videre før tonen stemmer. Slik lærer du nye noter.\n**Lytt:** Stykket blir spilt for deg.\n**Opptreden:** Bare notene, og takten du er i, er markert. I en konsert ligger neste stykke klart rett etterpå.\nDu bytter nederst: Trykk på **Alt** ved siden av avspillingsknappen. Øverst stiller du inn tempoet med **BPM**.\n**Mikser:** Knappen med de tre glidebryterne bestemmer hvor høyt hver stemme spilles for deg, også mens stykket går. Skjulte stemmer kan også slås på der, så du hører dem uten å se notene deres. Med **Øv** og øyet bestemmer du også der hva som får poeng, og hva som vises i notene."
       },
       "section": {
         "title": "Øv på bare ett sted",
@@ -615,7 +614,7 @@
       "concerts": {
         "title": "Konserter",
         "short": "Flere stykker i fast rekkefølge",
-        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nI en konsert er **Opptreden** valgt fra før: uten mikrofon og poeng, og etter hvert stykke ligger det neste klart. Vil du øve, velger du **I rytmen** øverst.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Konsert** → **Importer konsert** ved konsertene og får alt i riktig rekkefølge.\nI en synkronisert sky ligger hver konsert som en fil i **Konzerte-mtrack**, og filnavnet er navnet på konserten. Du kan også skrive en slik fil (**Navn.mtrack**) selv: én linje per stykke med et nummer og tittelen eller filen, for eksempel **1. Marsj.mxl**. MusicTrack legger til resten."
+        "steps": "Trykk på **Konsert** og skriv inn et navn.\nDra stykkene inn i programmet, eller trykk på plusstegnet. Øverst ser du hvor lenge konserten varer.\nTrykk på **Start** for å sette i gang. Mens du spiller, går du videre til neste stykke med ett trykk.\nI en konsert er **Opptreden** valgt fra før: uten mikrofon og poeng, og etter hvert stykke ligger det neste klart. Vil du øve, trykker du på **Alt** nederst og velger **I rytmen**.\nMed **Del** sender du konserten videre som fil. De som har de samme notene, trykker på **Konsert** → **Importer konsert** ved konsertene og får alt i riktig rekkefølge.\nI en synkronisert sky ligger hver konsert som en fil i **Konzerte-mtrack**, og filnavnet er navnet på konserten. Du kan også skrive en slik fil (**Navn.mtrack**) selv: én linje per stykke med et nummer og tittelen eller filen, for eksempel **1. Marsj.mxl**. MusicTrack legger til resten."
       },
       "pen": {
         "title": "Notater med pennen",
@@ -682,7 +681,12 @@
   },
   "voices": {
     "title": "To stemmer på én linje?",
-    "text": "Disse instrumentene har kanskje to stemmer på én linje. Stemmer det? Slå hver linje på eller av. Den nedre stemmen vises da i farge.",
-    "next": "{name}: vis neste sted"
+    "text": "Disse instrumentene har kanskje to stemmer på én linje. Stemmer det? Slå hver linje på eller av. Stemmene vises da i farger.",
+    "next": "{name}: vis neste sted",
+    "manage": "Administrer stemmer på én linje",
+    "check": "sjekk dette",
+    "upper": "øvre",
+    "lower": "nedre",
+    "both": "begge"
   }
 }
