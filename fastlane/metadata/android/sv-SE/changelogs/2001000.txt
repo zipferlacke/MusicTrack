@@ -1,0 +1,8 @@
+• Stycken öppnas snabbare, ljuden laddas efteråt
+• Nya vyer: automatisk, papperssida eller en rad
+• Mixer: gör varje stämma starkare, svagare eller tyst
+• Håll på en takt: spela härifrån, hit eller bara den
+• Ändra tempo medan du spelar
+• Framträdande och repetition utan ljud tills du slår på det
+• Åtgärdat: ljudet bryts inte längre, tempo och inräkning stämmer
+• Åtgärdat: övre raden ligger inte längre under klockan

@@ -75,6 +75,13 @@ Alle Texte stehen in `web/appdata/lang/<sprache>.json`, im Code `t("home.recent"
 etwas, gilt Deutsch. Neue Sprache: `de_DE.json` kopieren, übersetzen, in `languages.json` und `sw.js` eintragen.
 `node tools/check-lang.mjs` findet fehlende Texte und Platzhalter.
 
+## Neue Version
+
+1. `web/news/<Version>/de.md` schreiben und in alle Sprachen übersetzen, Bilder in denselben Ordner. Erst die Neuerungen, das Wichtigste zuerst, dann die Fixes. Der erste Absatz unter jeder Überschrift steht auch in der App.
+2. Nummer in `web/sw.js`, `web/js/version.js` und oben in `web/appdata/messages.json` eintragen, dort mit `"news":true`.
+3. `node tools/news.mjs` erzeugt `short.json` und prüft Sprachen, Bilder und Nummern.
+4. Beim Hochladen müssen auch die `.md`-Dateien in `web/news/` mit auf den Server.
+
 ## Konzert-Dateien (.mtrack)
 Eine Textdatei mit Name, Reihenfolge und Kennung der Stücke, ohne die Noten selbst (`web/js/concert_file.js`). Die Kennung
 wird aus den Tönen gebildet (`web/js/piece.js`): gleiche Noten, gleiche Kennung, egal wie das Stück heißt.

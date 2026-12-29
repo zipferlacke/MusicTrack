@@ -1,13 +1,13 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
-import updateData from "../appdata/messages.json" with {type:"json"};
 import {createBackup, restoreBackup} from "./backup.js";
-import {changesHtml} from "./changelog.js";
+import {readMessages, releaseHtml, versionsBetween} from "./changelog.js";
+import {VERSION} from "./version.js";
 import {activeSession, reportActivity} from "./jam/session.js";
 import {chosenLanguage, deviceLanguage, languages, setLanguage, t} from "./i18n.js";
 import {MusicDB} from "./music_db.js";
 import "./info.js";
 import {NAME_KEY} from "./profile.js";
-import {initialServiceWorker} from "./sw-functions.js";
+import {initialServiceWorker, searchUpdate} from "./sw-functions.js";
 import {getTuning, setTuning, TUNING_RANGE} from "./tuning.js";
 import {escapeHtml} from "./utils.js";
 
@@ -82,23 +82,22 @@ function initBackup(){
 }
 
 async function initVersions(){
-    const {changelog} = updateData;
-    const current = (await db_helper.getAppVersion() ?? changelog[0].version).replace(/^v/, "");
-    document.querySelector("#version").textContent = current;
-    document.querySelector("#changelog").innerHTML = changelog.map(({version, changes}) => `
-        <details ${version == current ? "open" : ""}>
-            <summary>${version}${version == current ? `<small>${t("settings.current")}</small>` : ""}</summary>
-            <div class="changes">${changesHtml(changes)}</div>
+    document.querySelector("#version").textContent = VERSION;
+    // Die Liste kommt frisch vom Server und kennt vielleicht schon neuere Versionen
+    const versions = versionsBetween((await readMessages()).changelog, "0");
+    const parts = await Promise.all(versions.map(releaseHtml));
+    document.querySelector("#changelog").innerHTML = versions.map(({version}, index) => `
+        <details ${version == VERSION ? "open" : ""}>
+            <summary>${version}${version == VERSION ? `<small>${t("settings.current")}</small>` : ""}</summary>
+            ${parts[index]}
         </details>`).join("");
 
     const button = document.querySelector("#update");
     button.addEventListener("click", async () => {
         button.disabled = true;
         try{
-            const registration = await navigator.serviceWorker?.getRegistration();
-            await registration?.update();
-            // Ist etwas Neues da, meldet sich danach der Update-Dialog
-            const isNew = registration?.installing || registration?.waiting;
+            // Ist etwas Neues da, meldet sich danach der Hinweis auf die neue Version
+            const isNew = await searchUpdate();
             showBanner(isNew ? t("settings.update_found") : t("settings.up_to_date"), "info", 4000);
         }catch(error){
             console.warn("Update:", error);
@@ -122,6 +121,5 @@ if(session){
     document.querySelector("#backup_restore").disabled = true;
 }else await initialServiceWorker({
     firstTime:await db_helper.isFirstTime(),
-    currentVersion:await db_helper.getAppVersion(),
     funcUpdateVersion:(version) => db_helper.setAppVersion(version)
 });

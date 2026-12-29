@@ -9,8 +9,8 @@
         "window-controls-overlay",
         "fullscreen"
     ],
-    "background_color": "#94cec6",
-    "theme_color": "#94cec6",
+    "background_color": "#fba200",
+    "theme_color": "#fba200",
     "description": "Lernapp für Instrument/Gesang",
     "icons": [
         {

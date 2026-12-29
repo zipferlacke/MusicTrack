@@ -1,0 +1,8 @@
+• Stykker åbner hurtigere, lydene hentes bagefter
+• Nye visninger: automatisk, papirside eller én linje
+• Mixer: gør hver stemme højere, lavere eller lydløs
+• Hold på en takt: spil herfra, hertil eller kun denne
+• Skift tempo, mens du spiller
+• Optræden og prøve uden lyd, til du slår den til
+• Rettet: lyden falder ikke ud, tempo og optælling passer
+• Rettet: øverste linje ligger ikke længere under uret

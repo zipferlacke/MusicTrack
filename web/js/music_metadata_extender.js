@@ -157,8 +157,10 @@ export class FileHelper{
         possibilities = [`[type="composer"]`, `[role="composer"]`, `[label="composer"]`, `[halign="right"][valign="bottom"]`, `composer`];
         metaData.composer = this.#getValue(root, possibilities)?.textContent?? "Unbekannt";
         const scoreDef = file.querySelector(`scoreDef`);
-        if(!scoreDef.getAttribute("midi.bpm")) scoreDef.setAttribute("midi.bpm", 120);
-        metaData.defaultBPM = parseInt(scoreDef.getAttribute("midi.bpm"));
+        // Meist steht das Tempo über dem ersten Takt und nicht im Kopf der Noten
+        const tempo = file.querySelector("measure")?.querySelector(`tempo:is([midi\\.bpm], [mm])`);
+        const mark = Number(tempo?.getAttribute("midi.bpm")) || Number(tempo?.getAttribute("mm"))*4/(Number(tempo?.getAttribute("mm.unit")) || 4);
+        metaData.defaultBPM = Math.round(mark || Number(scoreDef.getAttribute("midi.bpm")) || 120);
         metaData.currentBPM = metaData.defaultBPM;
         const instuments = [];
         const staffMap = {internal:{}};

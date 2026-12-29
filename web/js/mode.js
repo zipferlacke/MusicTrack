@@ -11,7 +11,7 @@ export function initMode(engine, elm){
         const isListening = engine.mode == "listen" && !engine.inConcert;
         if(isListening != wasSilent && isListening != engine.options.sound){
             wasSilent = isListening;
-            document.querySelector(".playVolume").click();
+            engine.setSound(isListening);
         }else if(!isListening) wasSilent = false;
         document.body.dataset.way = engine.mode;
         elm.querySelectorAll("[data-mode]").forEach(button => button.setAttribute("aria-checked", button.dataset.mode == engine.mode));

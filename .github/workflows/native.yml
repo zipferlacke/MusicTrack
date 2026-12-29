@@ -240,7 +240,7 @@ jobs:
           git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:body)' \
             | sed '/^-----BEGIN PGP SIGNATURE-----/,$d' \
             | sed '/^[[:space:]]*$/d; s/^[-*][[:space:]]*//; s/^/- /' > release-notes.md
-          echo "TITLE=MusicTrack App ${TITLE:-$GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          echo "TITLE=${TITLE:-Version ${GITHUB_REF_NAME#app-v}}" >> "$GITHUB_ENV"
           cat release-notes.md
 
       - uses: actions/download-artifact@v4

@@ -1,110 +1,145 @@
-import {changesHtml} from "./changelog.js";
+import {headlinesHtml, readMessages, releaseHtml, versionsBetween} from "./changelog.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
-import {isNative} from './native.js';
-import updateData from '../appdata/messages.json' with { type: 'json'};
+import {isNative} from "./native.js";
+import {compareVersions} from "./utils.js";
+import {VERSION} from "./version.js";
+
+/** Zuletzt gezeigte Neuigkeiten (localStorage). Bis 2.0.0 gab es das noch nicht. */
+const SEEN_KEY = "musictrack-news";
+const SEEN_BEFORE = "2.0.0";
+/** „Später“ gilt bis zum nächsten Start (sessionStorage) */
+const LATER_KEY = "musictrack-update-later";
+
+/*
+ * Ablauf bei einer neuen Version:
+ *   1. Der Browser holt den neuen Service Worker, der lädt alle Dateien und wartet (sw.js)
+ *   2. Hinweis mit den wichtigsten Neuerungen: „Aktualisieren“ oder „Später“
+ *   3. Nach dem Aktualisieren die ganze Liste mit dem Verweis auf die Seite mit Bildern
+ * Sind alle Fenster zu, übernimmt die neue Version von selbst. Dann kommt beim nächsten Start gleich die Liste.
+ */
 
 /**
- * 
- * @param {{firstTime:boolean, currentVersion:string, autoUpdate:[true], funcUpdateVersion:Function}}  
+ * @param {object} param0
+ * @param {boolean} param0.firstTime
+ * @param {(version:string)=>Promise<void>} param0.funcUpdateVersion merkt sich die Version, die läuft
+ * @param {boolean} [param0.showNews=true] false = hier stört ein Fenster, etwa beim Spielen
  * @returns {Promise<void>}
  */
-export async function initialServiceWorker({firstTime, currentVersion, autoupdate=true, funcUpdateVersion}){
-
-    if (!('serviceWorker' in navigator)) return;    
-
-    navigator.serviceWorker.register('./sw.js')
-        .then(registration => {
-            console.log('Service Worker registriert. Scope:', registration.scope);
-        })
-        .catch(error => {
-            console.error('Service Worker Registrierung fehlgeschlagen:', error);
-        });
-
-    //Prüfe ob Seite das erstmal angezeigt wird
+export async function initialServiceWorker({firstTime, funcUpdateVersion, showNews=true}){
     if(firstTime){
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-        if(!isStandalone && !isNative){
-            await userDialog({
-                title:t("start.install_title"),
-                content:`
-                    <p>
-                        ${t("start.install_text")}<br>
-                        <b>${t("start.install_ios")}</b><br>
-                        1. ${t("start.install_step_1")} <span class="msr" style="vertical-align:middle;">ios_share</span><br>
-                        2. ${t("start.install_step_2")}
-                    </p>`,
-                confirmText:t("start.install_confirm"),
-                onlyConfirm:true,
-            });
-        }
-        await userDialog({
-            title:t("start.welcome"),
-            content:`<p>${t("start.welcome_text")}<br>${t("start.welcome_privacy")}<br>${t("start.welcome_go")}</p><p>${t("settings.version")} ${updateData.changelog[0].version}</p>`,
-            confirmText:t("start.begin"),
-            onlyConfirm:true
-        });
-        // Sonst kommt nach der Begrüßung noch das Fenster mit den Neuigkeiten
-        currentVersion = `v${updateData.changelog[0].version}`;
-        await funcUpdateVersion(currentVersion);
+        await welcome();
+        localStorage.setItem(SEEN_KEY, VERSION);
     }
+    await funcUpdateVersion(`v${VERSION}`);
 
-    navigator.serviceWorker.addEventListener('message', async(event) => {
-        if (event.data && event.data.type === 'APP_VERSION') {
-            const newVersion = event.data.data;
-            if(currentVersion != newVersion){
-                console.log(`[CHANGE]: ${currentVersion} => ${newVersion}`)
-                
+    // Beides braucht nicht abgewartet zu werden, die Seite läuft schon
+    (async () => {
+        if(showNews) await showChanges();
+        await watchUpdates(showNews);
+    })().catch(error => console.warn("Update:", error));
+}
 
-                const currentVersions = updateData.changelog.filter((v) => compareVersions(parseVersion(v.version), parseVersion(currentVersion)) > 0 && compareVersions(parseVersion(v.version), parseVersion(newVersion)) <= 0)
-                let html = ``;
-                for(const version of currentVersions){
-                    html += `
-                        <h2 class="heading-2">${t("settings.version")} ${version.version}</h2>
-                        <div class="changes">${changesHtml(version.changes)}</div>
-                    `;
-                }
-                let result;
-                if(autoupdate || compareVersions(parseVersion(v.version), parseVersion(updateData.minVersion)) < 0){
-                    result = await userDialog({
-                        title:t("start.update"),
-                        content:html,
-                        confirmText:t("start.update_confirm"),
-                        onlyConfirm:true
-                    });
-                }else{
-                    result = await userDialog({
-                        title:t("start.update"),
-                        content:html,
-                        confirmText:t("start.update_confirm"),
-                        cancelText:t("start.update_later")
-                    });
-                }
-                if(result.submit){
-                    await funcUpdateVersion(newVersion);
-                    location.reload();
-                }
-            }
-        }
+async function welcome(){
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches;
+    if(!isStandalone && !isNative){
+        await userDialog({
+            title:t("start.install_title"),
+            content:`
+                <p>
+                    ${t("start.install_text")}<br>
+                    <b>${t("start.install_ios")}</b><br>
+                    1. ${t("start.install_step_1")} <span class="msr" style="vertical-align:middle;">ios_share</span><br>
+                    2. ${t("start.install_step_2")}
+                </p>`,
+            confirmText:t("start.install_confirm"),
+            onlyConfirm:true,
+        });
+    }
+    await userDialog({
+        title:t("start.welcome"),
+        content:`<p>${t("start.welcome_text")}<br>${t("start.welcome_privacy")}<br>${t("start.welcome_go")}</p><p>${t("settings.version")} ${VERSION}</p>`,
+        confirmText:t("start.begin"),
+        onlyConfirm:true
     });
 }
 
-
-function parseVersion(versionStr) {
-    if (!versionStr) return [0, 0, 0];
-    const numericPart = versionStr.match(/(\d+\.?)+/);
-    if (!numericPart) return [0, 0, 0];
-    return numericPart[0].split('.').map(Number);
+/** Nach dem Aktualisieren: alles, was seit der zuletzt gezeigten Version neu ist */
+async function showChanges(){
+    const seen = localStorage.getItem(SEEN_KEY) ?? SEEN_BEFORE;
+    if(compareVersions(seen, VERSION) >= 0) return;
+    const versions = versionsBetween((await readMessages()).changelog, seen);
+    if(versions.length > 0){
+        const parts = await Promise.all(versions.map(releaseHtml));
+        await userDialog({
+            title:versions.length == 1 ? t("news.title", {version:versions[0].version}) : t("news.since", {version:seen}),
+            content:versions.map(({version}, index) => `${versions.length > 1 ? `<h2 class="heading-2">${t("settings.version")} ${version}</h2>` : ""}${parts[index]}`).join(""),
+            confirmText:t("common.ok"),
+            onlyConfirm:true,
+            // Auch wer von hier zur Seite mit Bildern geht, hat die Liste gesehen
+            onInsert:() => localStorage.setItem(SEEN_KEY, VERSION)
+        });
+    }
+    localStorage.setItem(SEEN_KEY, VERSION);
 }
 
-function compareVersions(v1, v2) {
-    const len = Math.max(v1.length, v2.length);
-    for (let i = 0; i < len; i++) {
-        const num1 = v1[i] || 0;
-        const num2 = v2[i] || 0;
+/** Meldet sich, sobald eine neue Version bereitliegt */
+async function watchUpdates(showNews){
+    if(!("serviceWorker" in navigator)) return;
+    const registration = await navigator.serviceWorker.register("./sw.js");
+    const offer = () => registration.waiting && offerUpdate(registration.waiting, showNews);
+    registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        worker?.addEventListener("statechange", () => {if(worker.state == "installed") offer()});
+    });
+    await offer();
+}
 
-        if (num1 > num2) return 1; // v1 > v2
-        if (num1 < num2) return -1; // v1 < v2
-    }
-    return 0; // v1 == v2
+/** Für „Nach Update suchen“: fragt auch nach einem „Später“ noch einmal */
+export async function searchUpdate(){
+    sessionStorage.removeItem(LATER_KEY);
+    const registration = await navigator.serviceWorker?.getRegistration();
+    await registration?.update();
+    if(registration?.waiting) offerUpdate(registration.waiting, true);
+    return Boolean(registration?.installing || registration?.waiting);
+}
+
+/** @returns {Promise<string>} Version von einem Service Worker */
+function versionOf(worker){
+    return new Promise(resolve => {
+        const {port1, port2} = new MessageChannel();
+        port1.onmessage = ({data}) => resolve(data.replace(/^v/, ""));
+        worker.postMessage({type:"VERSION"}, [port2]);
+    });
+}
+
+let isOpen = false;
+
+/**
+ * @param {ServiceWorker} worker wartet mit der neuen Version
+ * @param {boolean} mayAsk
+ */
+async function offerUpdate(worker, mayAsk){
+    const version = await versionOf(worker);
+    // Kleine Korrektur ohne neue Nummer: gilt still ab dem nächsten Laden
+    if(version == VERSION) return worker.postMessage({type:"ACTIVATE"});
+
+    const {changelog, minVersion} = await readMessages();
+    const isForced = compareVersions(VERSION, minVersion) < 0;
+    if(!isForced && (!mayAsk || sessionStorage.getItem(LATER_KEY) == version)) return;
+    if(isOpen) return;
+    isOpen = true;
+    const news = await headlinesHtml(versionsBetween(changelog, VERSION, version));
+    const {submit} = await userDialog({
+        title:isForced ? t("news.forced_title") : t("news.available"),
+        content:`<p>${isForced ? t("news.forced_text", {version:VERSION}) : t("news.available_text", {version})}</p>${news}`,
+        confirmText:t("start.update_confirm"),
+        cancelText:t("start.update_later"),
+        onlyConfirm:isForced,
+        onInsert:(id) => document.getElementById(id).classList.add("update-dialog")
+    });
+    isOpen = false;
+    if(!submit) return sessionStorage.setItem(LATER_KEY, version);
+    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), {once:true});
+    worker.postMessage({type:"ACTIVATE"});
 }

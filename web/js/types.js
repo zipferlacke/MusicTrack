@@ -23,6 +23,9 @@
  * @property {number[]} staffNumbers - Staffnumbers des Instruments
  * @property {boolean} visible - Sichbarkiets des Instruments
  * @property {boolean} analyse - Analyse des Instruments
+ * @property {number} [volume] - Lautstärke von 0 bis 100, sonst 100
+ * @property {boolean} [muted] - Stumm, solange die Stimme zu sehen ist
+ * @property {boolean} [heardHidden] - Zu hören, obwohl die Stimme ausgeblendet ist
  */
 
 /**

@@ -1,9 +1,11 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 import {userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
-import {PaperPages} from "./paper_pages.js";
+import {openMenu} from "./menu.js";
 import {measureLabel, sectionLabel} from "./section.js";
+import {pathBox, union} from "./svg_boxes.js";
 import {escapeHtml} from "./utils.js";
+import {getZoom} from "./zoom.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const VIEW_KEY = "musictrack-view";
@@ -20,37 +22,52 @@ const SWIPE_PX = 50;
 const MARGIN = 6;
 /** Beim Schreiben bleibt über der obersten Zeile Platz für Notizen */
 const WRITE_MARGIN = 24;
+/** Schriftgröße der Taktnummern (play.css), in Noteneinheiten */
+const NUMBER_SIZE = 320;
 /** Luft über einer Zeile, in Noteneinheiten */
 const SYSTEM_GAP = 160;
 /** Abstand der Taktnummern und Seitenzahlen zu allem, was sonst in den Noten steht */
 const MARK_GAP = 50;
-/** Ab hier fallen die Linien für die Bildschirme weg, dann auch die meisten Seitenzahlen */
+/** Ab hier fallen im Balken die Linien für die Bildschirme weg, danach ist es ein durchgehender Balken */
 const MANY_PAGES = 12;
-const CROWDED_PAGES = 30;
+const LONG_PAGES = 15;
+/** Platz für eine Zahl unter dem durchgehenden Balken in px */
+const LABEL_PX = 44;
+/** A4 */
+const PAPER_RATIO = 297/210;
+const PAPER_GAP = 16;
+/** Rand oben und unten auf einer Papierseite, Anteil der Höhe */
+const PAPER_MARGIN = 0.03;
+/** Kleiner wird eine hohe Partitur nicht, dann lässt sie sich schieben */
+const MIN_SHRINK = 0.35;
+/** So lange drücken für das Menü an einem Takt */
+const HOLD_MS = 500;
+/** So nah am Rand und so lange halten, dann blättert es beim Ziehen weiter */
+const EDGE_PX = 36;
+const EDGE_MS = 600;
 
-/** @returns {"auto"|"pages"|"line"} */
+/** @returns {"auto"|"paper"|"line"} */
 export function getView(){
     const view = localStorage.getItem(VIEW_KEY);
-    return ["pages", "line"].includes(view) ? view : "auto";
+    return ["paper", "line"].includes(view) ? view : "auto";
 }
 
 /** @returns {boolean} Seiten untereinander scrollen statt seitlich blättern */
 const getScroll = () => localStorage.getItem(SCROLL_KEY) === "1";
 
-/** @param {"auto"|"pages"|"line"} view */
+/** @param {"auto"|"paper"|"line"} view */
 export function setView(view){
     localStorage.setItem(VIEW_KEY, view);
 }
 
-/** Auf dem Handy ist für ganze Seiten zu wenig Platz */
-function wantedView(){
-    const view = getView();
-    return view != "auto" ? view : Math.min(innerWidth, innerHeight) >= 600 ? "pages" : "line";
-}
+/**
+ * @typedef {{from:number, to:number, height:number, lines:{system:number, x:number, y:number}[], sheets:{x:number, y:number, page:number}[]}} Screen
+ *  Was auf einmal zu sehen ist: Takte als Index, dazu je Zeile und Papierseite der Platz in px
+ */
 
 /**
- * Zeigt die Noten bildschirmweise zum Blättern, beim Spielen im Vollbild. Dazu die Leiste mit der Stelle
- * im Stück. Gezählt wird in Takten und Papierseiten, denn ein Bildschirm ist auf jedem Gerät anders groß.
+ * Zeigt die Noten bildschirmweise zum Blättern, als Papierseiten oder in einer Zeile, beim Spielen im Vollbild.
+ * Dazu die Leiste mit der Stelle im Stück. Gezählt wird in Takten und Papierseiten, denn ein Bildschirm ist auf jedem Gerät anders groß.
  */
 export class PageView{
     #engine;
@@ -58,23 +75,44 @@ export class PageView{
     #player;
     #notes;
     #elm;
-    /** @type {{elm:SVGGElement, from:number, to:number, top:number, bottom:number}[]} Zeilen, Takte als Index */
+    /**
+     * Zeilen, Takte als Index. top und bottom in Noteneinheiten, shift = so weit nach unten schiebt sie music_sheet.js
+     * @type {{elm:SVGGElement, from:number, to:number, top:number, plainTop:number, bottom:number, shift:number, boxes:object[], placed:string|undefined}[]}
+     */
     #systems = [];
     #indexOf = new Map();
     /** Erster Takt jeder Papierseite */
     #pages = [0];
-    #paper = null;
     #current = 0;
     /** Zuletzt angesteuerter Takt beim Durchscrollen */
     #target = 0;
-    /** Erste und letzte Zeile auf dem Bildschirm */
-    #visible = [0, 0];
+    /** Erster und letzter Takt auf dem Bildschirm */
+    #shown = {from:0, to:0};
+    /** @type {Screen[]} */
+    #screens = [];
+    #screensKey = "";
+    /** Bildschirm, der gerade zu sehen ist (Index) */
+    #screen = 0;
+    /** Pixel je Noteneinheit und Platz der Noten im Rahmen */
+    #unit = 1;
+    #origin = {x:0, y:0};
+    /** Zählt mit, wie oft gezeichnet oder beschriftet wurde */
+    #drawn = 0;
+    /** Papierseiten hinter den Noten */
+    #sheets = null;
+    /** Platz der Zeilen (px) und Bildschirme beim Durchscrollen */
+    #lineTops = new Map();
+    #stack = [];
+    /** Taktnummern und Seitenzahlen in den Noten */
+    #marks = [];
+    /** Hervorgehobener Takt */
+    #now = null;
+    #rects = {drawn:-1, list:[]};
+    #fitting = 0;
     /** Bildschirm, der gerade zur Seite geschoben wird */
     #slide = null;
     #layer = null;
     #openTimer = null;
-    /** Erster Takt von jedem Bildschirm */
-    #screens = [];
     /** Abschnitt, der gerade ausgewählt wird */
     #draft = null;
 
@@ -106,6 +144,8 @@ export class PageView{
                 <button class="button play-where" data-play="overview" title="${t("play.show_all_pages")}"><strong></strong><small></small></button>
                 <div class="play-strip">
                     <div class="strip-pages"></div>
+                    <div class="strip-labels" aria-hidden="true"></div>
+                    <output class="strip-hint" hidden></output>
                     <div class="strip-view" hidden></div>
                     <div class="strip-handle" data-mark="from" role="slider" tabindex="0" aria-label="${t("play.start_mark")}"></div>
                     <div class="strip-handle" data-mark="to" role="slider" tabindex="0" aria-label="${t("play.end_mark")}"></div>
@@ -123,6 +163,7 @@ export class PageView{
                     <button class="button" data-play="pause" aria-label="${t("play.pause")}"><span class="msr">pause</span></button>
                     <button class="button" data-play="resume" aria-label="${t("play.resume")}"><span class="msr">play_arrow</span></button>
                     <button class="button" data-play="stop" aria-label="${t("play.stop")}"><span class="msr">stop</span></button>
+                    <button class="button" data-play="mixer" aria-label="${t("mixer.title")}"><span class="msr">instant_mix</span><span class="msr badge">volume_up</span></button>
                 </div>
             </div>
             <form class="play-section" hidden>
@@ -141,7 +182,7 @@ export class PageView{
         engine.addEventListener("cursor", ({detail}) => this.#onCursor(detail));
         // Beim Auftritt bleibt die Ansicht zwischen den Stücken groß
         engine.addEventListener("finished", () => {
-            if(engine.inConcert && engine.mode == "listen" && this.#isPaged) document.body.toggleAttribute("data-focus", true);
+            if(engine.inConcert && engine.mode == "listen") document.body.toggleAttribute("data-focus", true);
         });
         engine.addEventListener("count", ({detail}) => this.#showCount(detail));
         engine.addEventListener("view", () => this.#applyView());
@@ -163,9 +204,10 @@ export class PageView{
             const isOn = !getScroll();
             localStorage.setItem(SCROLL_KEY, isOn ? "1" : "0");
             scroll.setAttribute("aria-pressed", isOn);
+            this.#target = this.#current;
             this.#layout();
             if(isOn && this.#isScrolling){
-                this.#scrollTo(this.#systemOf(this.#current), "instant");
+                this.#scrollTo(this.#current, "instant");
                 this.#layout();
             }
             this.#showDraft();
@@ -175,57 +217,55 @@ export class PageView{
         controls.addEventListener("click", () => {if(this.#isPlaying) this.#open(true, this.#engine.options.state != "paused")});
         this.#initDoubleTap();
         this.#initNotes();
+        this.#initHold();
         this.#initStrip();
         const resize = new ResizeObserver(() => this.#layout());
         resize.observe(notes);
         resize.observe(elm.querySelector(".play-strip"));
-        window.addEventListener("resize", () => {if(!this.#isPlaying) this.#applyView()});
+        engine.ink.shiftAt = (x, y) => this.#shiftAt(x, y);
+        engine.ink.onDraw = () => this.#placeInk();
     }
 
     get #isPlaying(){
         return ["running", "waiting", "paused"].includes(this.#engine.options.state);
     }
 
-    /** Alle Zeilen untereinander zum Durchscrollen: nach dem Spielen immer, sonst auf Wunsch */
+    get #view(){
+        return this.#engine.options.view;
+    }
+
+    /** Alles untereinander zum Durchscrollen: nach dem Spielen immer, sonst auf Wunsch */
     get #isScrolling(){
         return this.#isPaged && !this.#isPlaying && (this.#engine.options.state == "review" || getScroll());
     }
 
+    /** Bildschirmweise, also nicht in einer langen Zeile */
     get #isPaged(){
-        return this.#engine.options.view == "pages";
+        return this.#view != "line";
     }
 
+    /** Neu gezeichnet wird danach von der Engine */
     #applyView(){
-        const view = wantedView();
-        const changed = this.#engine.options.view != view;
-        this.#engine.options.view = view;
-        document.body.dataset.view = view;
-        if(changed && this.#systems.length > 0){
-            this.#notes.scrollTop = 0;
-            this.#engine.refresh();
-        }
+        this.#engine.options.view = document.body.dataset.view = getView();
     }
 
     /* ===== Neues Stück, neu gezeichnete Noten ===== */
 
-    async #onSheet({paperPages}){
-        const sheetId = this.#engine.sheetData.sheetId;
-        this.#current = 0;
-        this.#paper = null;
+    async #onSheet(){
+        const {sheetId, paperPages} = this.#engine.sheetData;
+        this.#current = this.#target = 0;
         this.#pages = paperPages ?? [0];
         this.#markPages();
         this.#layout();
         if(paperPages) return;
         // Das Aufteilen dauert kurz und soll weder das Öffnen noch den Einsatz verzögern
-        await new Promise(resolve => setTimeout(resolve, 500));
-        while(this.#isPlaying) await new Promise(resolve => setTimeout(resolve, 1000));
+        const isBusy = () => this.#isPlaying || document.body.hasAttribute("data-loading");
+        do await new Promise(resolve => setTimeout(resolve, 1000)); while(isBusy());
         if(sheetId !== this.#engine.sheetData.sheetId) return;
         try{
-            const paper = await this.#openPaper();
-            const starts = await paper.starts();
-            await this.#db.updateSheet(sheetId, sheet => {sheet.paperPages = starts});
+            const {pages} = await this.#engine.paperLayout();
             if(sheetId !== this.#engine.sheetData.sheetId) return;
-            this.#pages = starts;
+            this.#pages = pages;
             this.#markPages();
             this.#layout();
         }catch(error){
@@ -233,21 +273,21 @@ export class PageView{
         }
     }
 
-    async #openPaper(){
-        this.#paper ??= new PaperPages((await this.#db.getSheetBuffer(this.#engine.sheetData.sheetId)).sheetBuffer);
-        return this.#paper;
-    }
-
     #onRender(){
-        this.#indexOf = new Map(this.#engine.measures.map(({id}, index) => [id, index]));
-        this.#systems = [...this.#notes.querySelectorAll("g.system")].map(elm => {
-            const measures = [...elm.querySelectorAll("g.measure")];
-            const {y, height} = elm.getBBox();
-            measures.forEach((measure, index) => this.#addBackground(measure, index == 0));
-            return {elm, from:this.#indexOf.get(measures[0]?.id) ?? 0, to:this.#indexOf.get(measures.at(-1)?.id) ?? 0, top:y-SYSTEM_GAP, plainTop:y-SYSTEM_GAP, bottom:y+height, boxes:null};
+        const {measures, musicSheet, sheetData} = this.#engine;
+        this.#indexOf = new Map(measures.map(({id}, index) => [id, index]));
+        this.#pages = sheetData.paperPages ?? this.#pages;
+        this.#systems = musicSheet.systems.map(({elm, measures:list, boxes, shift, parts}) => {
+            const {y, height} = union(boxes) ?? {y:0, height:0};
+            list.forEach((measure, index) => this.#addBackground(measure, index == 0));
+            const top = y + shift - SYSTEM_GAP;
+            return {elm, from:this.#indexOf.get(list[0]?.id) ?? 0, to:this.#indexOf.get(list.at(-1)?.id) ?? 0, top, plainTop:top, bottom:y + shift + height, shift, boxes, parts, measures:list, placed:undefined, move:null};
         });
         // Nach dem Drehen beim Spielen bleibt der aktuelle Takt markiert
-        if(this.#isPlaying) this.#notes.querySelector(`g.measure[id="${this.#engine.measures[this.#current]?.id}"]`)?.classList.add("now");
+        this.#markNow(this.#isPlaying ? this.#current : null);
+        this.#sheets = document.createElement("div");
+        this.#sheets.className = "paper-sheets";
+        this.#notes.prepend(this.#sheets);
         this.#layer = document.createElement("div");
         this.#layer.className = "page-layer";
         this.#notes.append(this.#layer);
@@ -256,9 +296,21 @@ export class PageView{
         this.#showDraft();
     }
 
+    /** @returns {SVGRectElement|undefined} */
+    #rectOf(id){
+        return this.#engine.musicSheet.byId(id)?.querySelector(":scope > .bg_measure");
+    }
+
+    /** Hebt den Takt hervor, bei dem der Zeiger steht, null = keinen */
+    #markNow(index){
+        this.#now?.classList.remove("now");
+        this.#now = index === null ? null : this.#engine.musicSheet.byId(this.#engine.measures[index]?.id);
+        this.#now?.classList.add("now");
+    }
+
     /** Fläche hinter einem Takt, zum Hervorheben und Antippen */
     #addBackground(measure, isFirst){
-        const boxes = [...measure.querySelectorAll(":scope > g.staff > path")].map(line => line.getBBox());
+        const boxes = [...measure.querySelectorAll(":scope > g.staff > path")].map(pathBox);
         if(boxes.length == 0) return;
         const top = Math.min(...boxes.map(({y}) => y));
         const bottom = Math.max(...boxes.map(({y}) => y));
@@ -273,7 +325,9 @@ export class PageView{
 
     /** Jeder fünfte Takt bekommt seine Nummer, dazu steht am Beginn jeder Papierseite „Seite 2“ */
     #markPages(){
-        this.#notes.querySelectorAll(".measure_mark").forEach(mark => mark.remove());
+        this.#drawn++;
+        for(const mark of this.#marks) mark.remove();
+        this.#marks = [];
         for(const system of this.#systems){
             system.top = system.plainTop;
             for(let index = system.from; index <= system.to; index++){
@@ -282,8 +336,8 @@ export class PageView{
                 const texts = [];
                 // Am Zeilenanfang steht die Nummer ohnehin
                 if(index > system.from && Number(n) % NUMBER_EVERY == 0) texts.push(["measure_number", n]);
-                if(page > 0) texts.push(["page_mark", t("play.page", {n:page+1})]);
-                const rect = texts.length > 0 && system.elm.querySelector(`g.measure[id="${id}"] > .bg_measure`);
+                if(page > 0 && this.#view != "paper") texts.push(["page_mark", t("play.page", {n:page+1})]);
+                const rect = texts.length > 0 && this.#rectOf(id);
                 if(rect) this.#addMark(system, rect, texts);
             }
         }
@@ -298,6 +352,7 @@ export class PageView{
     #addMark(system, rect, texts){
         const mark = document.createElementNS(SVG, "g");
         mark.classList.add("measure_mark");
+        this.#marks.push(mark);
         rect.after(mark);
         let x = Number(rect.dataset.mark);
         for(const [name, content] of texts){
@@ -307,47 +362,89 @@ export class PageView{
             text.setAttribute("y", Number(rect.getAttribute("y")) + 60);
             text.textContent = content;
             mark.append(text);
-            const box = text.getBBox();
-            x = box.x + box.width + 150;
+            x += content.length*NUMBER_SIZE*0.56 + 150;
         }
 
-        const {x:left, y, width, height} = mark.getBBox();
-        system.boxes ??= this.#boxes(system.elm);
+        const left = Number(rect.dataset.mark);
+        const width = x - 150 - left;
+        const height = NUMBER_SIZE;
+        const y = Number(rect.getAttribute("y")) + 60 - height*0.8;
         const inWay = system.boxes.filter(box => box.x < left + width + MARK_GAP && box.x + box.width > left - MARK_GAP);
         let top = y;
         for(let hit; hit = inWay.find(box => box.y < top + height + MARK_GAP && box.y + box.height > top - MARK_GAP);) top = hit.y - height - MARK_GAP - 1;
         if(top != y) mark.setAttribute("transform", `translate(0 ${top - y})`);
-        system.top = Math.min(system.top, top - MARK_GAP);
-    }
-
-    /** Umrisse von allem, was in einer Zeile gezeichnet ist */
-    #boxes(system){
-        return [...system.querySelectorAll("g:not(.measure_mark), g.beam > polygon")]
-            .filter(elm => !elm.querySelector("g"))
-            .map(elm => elm.getBBox())
-            .filter(({width, height}) => width > 0 || height > 0);
+        system.top = Math.min(system.top, top + system.shift - MARK_GAP);
     }
 
     /* ===== Aufteilen auf den Bildschirm ===== */
 
-    /** Pixel je Einheit in den Noten und Abstand der Noten vom oberen Rand */
-    #scale(){
-        const matrix = this.#notes.querySelector("g.page-margin").getScreenCTM();
-        return {unit:matrix.a, origin:matrix.f - this.#notes.getBoundingClientRect().top + this.#notes.scrollTop};
+    #layout(){
+        if(this.#systems.length == 0 || this.#notes.clientHeight == 0) return;
+        this.#finishSlide();
+        const paper = this.#measure();
+        if(this.#fit()) return;
+        this.#notes.toggleAttribute("data-scroll", this.#isScrolling);
+        const key = [this.#drawn, this.#view, this.#unit, this.#notes.clientWidth, this.#notes.clientHeight, this.#above].join();
+        if(key != this.#screensKey) this.#screens = this.#view == "paper" ? this.#paperScreens(paper) : this.#split(0, this.#systems.length-1);
+        this.#screensKey = key;
+
+        if(!this.#isPaged) this.#layoutLine();
+        else if(this.#isPlaying) this.#layoutPlaying(paper);
+        else if(this.#isScrolling) this.#layoutScrolling();
+        else this.#layoutReading();
+        this.#showBar();
     }
 
-    #layout(){
-        if(this.#systems.length == 0) return;
-        this.#finishSlide();
-        this.#screens = [];
-        this.#notes.toggleAttribute("data-scroll", this.#isScrolling);
-        if(this.#isPaged && this.#notes.clientHeight > 0){
-            this.#screens = this.#split(0, this.#systems.length-1).map(([first]) => this.#systems[first].from);
-            if(this.#isPlaying) this.#layoutPlaying();
-            else if(this.#isScrolling) this.#layoutScrolling();
-            else this.#layoutReading();
-        }
-        this.#showBar();
+    /**
+     * Legt fest, wie groß die Noten erscheinen
+     * @returns {{columns:number, width:number, height:number, left:number}|null} Papierseiten in px
+     */
+    #measure(){
+        const svg = this.#notes.querySelector(":scope > svg");
+        const inner = svg.querySelector("svg");
+        const {width, height} = inner.viewBox.baseVal;
+        const style = getComputedStyle(this.#notes);
+        const padding = parseFloat(style.paddingLeft);
+        const space = this.#notes.clientWidth - padding - parseFloat(style.paddingRight);
+        let paper = null;
+        if(this.#view == "paper"){
+            const full = this.#notes.clientHeight - 2*MARGIN;
+            const fit = (columns) => Math.min((space - (columns-1)*PAPER_GAP)/columns, full/PAPER_RATIO);
+            // Zwei Seiten nebeneinander, wenn sie dabei kaum kleiner werden
+            const columns = fit(2) > fit(1)*0.85 ? 2 : 1;
+            const page = Math.floor(fit(columns));
+            paper = {columns, width:page, height:page*PAPER_RATIO, left:(space - columns*page - (columns-1)*PAPER_GAP)/2};
+            // Ausgeblendete Tonnamen oder Notizen können eine Seite höher machen als das Papier
+            const tallest = Math.max(...this.#paperGroups().map(([first, last]) => this.#systems[last].bottom - this.#systems[first].top));
+            const room = width*PAPER_RATIO*(1 - 2*PAPER_MARGIN);
+            this.#unit = page/width*Math.min(1, room/tallest);
+        }else this.#unit = parseFloat(svg.getAttribute("width"))/width;
+        inner.setAttribute("width", width*this.#unit);
+        inner.setAttribute("height", height*this.#unit);
+        svg.style.width = this.#view == "line" ? `${width*this.#unit}px` : "100%";
+        const [x = 0, y = 0] = (svg.querySelector("g.page-margin").getAttribute("transform").match(/-?[\d.]+/g) ?? []).map(Number);
+        this.#origin = {x:x*this.#unit, y:y*this.#unit};
+        return paper;
+    }
+
+    /**
+     * Ist eine einzige Partiturzeile höher als der Bildschirm, werden die Noten kleiner, bis sie ganz zu sehen ist
+     * @returns {boolean} true = es wird neu gezeichnet
+     */
+    #fit(){
+        const {musicSheet, options} = this.#engine;
+        if(this.#view == "paper" || options.state != "idle") return false;
+        const zoom = getZoom()/100;
+        const tallest = Math.max(...this.#systems.map(({top, bottom}) => bottom - top))*this.#unit/zoom/musicSheet.shrink;
+        const wanted = Math.min(1, Math.max((this.#notes.clientHeight - this.#above - MARGIN)/tallest*0.98, MIN_SHRINK));
+        // Kleine Unterschiede lohnen kein neues Umbrechen, zu groß darf es aber nicht sein
+        if(wanted >= musicSheet.shrink*0.99 && wanted < musicSheet.shrink*1.06 || wanted == musicSheet.shrink) return false;
+        if(this.#fitting > 2) return false;
+        this.#fitting++;
+        musicSheet.shrink = wanted;
+        this.#engine.refresh();
+        this.#fitting--;
+        return true;
     }
 
     #systemOf(index){
@@ -355,42 +452,9 @@ export class PageView{
         return position == -1 ? this.#systems.length-1 : position;
     }
 
-    /** Durchscrollen: alle Zeilen untereinander, der Balken folgt der Stelle */
-    #layoutScrolling(){
-        this.#place(this.#systems.map(() => ""));
-        this.#notes.toggleAttribute("data-tall", true);
-        const {unit, origin} = this.#scale();
-        const top = this.#notes.scrollTop;
-        const bottom = top + this.#notes.clientHeight;
-        const middle = (system) => origin + (system.top + system.bottom)/2*unit;
-        const first = Math.max(0, this.#systems.findIndex(system => middle(system) >= top));
-        const last = Math.max(first, this.#systems.findLastIndex(system => middle(system) <= bottom));
-        this.#visible = [first, last];
-        // Nach einem Sprung zählt der angesteuerte Takt, auch wenn darüber noch die vorige Seite endet
-        this.#current = this.#systemOf(this.#target) == first ? this.#target : this.#systems[first].from;
-    }
-
-    /** Beim Durchscrollen an eine Zeile springen */
-    #scrollTo(system, behavior="smooth"){
-        const {unit, origin} = this.#scale();
-        this.#notes.scrollTo({top:origin + this.#systems[system].top*unit - MARGIN, behavior});
-    }
-
-    /**
-     * Lesen: Die Zeilen sind fest auf Bildschirme verteilt, wie beim Spielen. Beim Blättern kommt also keine doppelt vor,
-     * auf dem letzten steht nur noch der Rest.
-     */
-    #layoutReading(){
-        const {unit, origin} = this.#scale();
-        const active = this.#systemOf(this.#current);
-        const [first, last] = this.#split(0, this.#systems.length-1).find(([, last]) => active <= last);
-        this.#visible = [first, last];
-        this.#place(this.#systems.map((_, system) => system < first || system > last ? null : ""));
-        // Eine große Partitur kann höher sein als der Bildschirm, dann lässt sie sich schieben
-        const height = (this.#systems[last].bottom - this.#systems[first].top)*unit + this.#above + MARGIN;
-        this.#notes.toggleAttribute("data-tall", height > this.#notes.clientHeight + 1);
-        this.#notes.scrollTop = origin + this.#systems[first].top*unit - this.#above;
-        this.#showHandles();
+    #screenOf(index){
+        const position = this.#screens.findIndex(({to}) => index <= to);
+        return position == -1 ? this.#screens.length-1 : position;
     }
 
     /** Rand über der obersten Zeile in px */
@@ -399,99 +463,284 @@ export class PageView{
     }
 
     /**
-     * Verschiebt oder versteckt Zeilen samt der Handschrift darauf
-     * @param {(string|null)[]} transforms je Zeile, "" = an ihrem Platz, null = verstecken
-     */
-    #place(transforms){
-        const apply = (elm, transform) => {
-            elm.style.visibility = transform === null ? "hidden" : "";
-            if(transform) elm.setAttribute("transform", transform);
-            else elm.removeAttribute("transform");
-        };
-        this.#systems.forEach(({elm}, system) => apply(elm, transforms[system]));
-        for(const path of this.#notes.querySelectorAll("g.ink path")){
-            const {y, height} = path.getBBox();
-            const distance = this.#systems.map(({top, bottom}) => Math.abs((top + bottom)/2 - y - height/2));
-            apply(path, transforms[distance.indexOf(Math.min(...distance))]);
-        }
-    }
-
-    /**
      * Verteilt Zeilen auf Bildschirme, auf jeden so viele wie möglich
-     * @returns {[number, number][]} erste und letzte Zeile je Bildschirm
+     * @returns {Screen[]}
      */
     #split(begin, end){
-        const {unit} = this.#scale();
         const height = this.#notes.clientHeight;
         const screens = [];
         for(let first = begin; first <= end;){
+            const {top, from} = this.#systems[first];
+            const bottomOf = (system) => (this.#systems[system].bottom - top)*this.#unit + this.#above + MARGIN;
             let last = first;
-            while(last < end && (this.#systems[last+1].bottom - this.#systems[first].top)*unit + this.#above + MARGIN <= height) last++;
-            screens.push([first, last]);
+            while(last < end && bottomOf(last+1) <= height) last++;
+            const lines = [];
+            for(let system = first; system <= last; system++) lines.push({system, x:this.#origin.x, y:this.#above + (this.#systems[system].top - top)*this.#unit});
+            screens.push({from, to:this.#systems[last].to, height:bottomOf(last), lines, sheets:[]});
             first = last+1;
         }
         return screens;
     }
 
+    /** @returns {[number, number][]} erste und letzte Zeile von jeder Papierseite */
+    #paperGroups(){
+        const groups = this.#pages.map(() => []);
+        this.#systems.forEach(({from}, system) => groups[this.#pageOf(from)].push(system));
+        return groups.map(group => [group[0] ?? 0, group.at(-1) ?? 0]);
+    }
+
+    /** @returns {Screen[]} je Bildschirm eine oder zwei ganze Papierseiten */
+    #paperScreens({columns, width, height, left}){
+        const groups = this.#paperGroups();
+        const inset = (width - (this.#notes.querySelector(":scope > svg > svg").viewBox.baseVal.width)*this.#unit)/2;
+        const screens = [];
+        for(let first = 0; first < groups.length; first += columns){
+            const lines = [];
+            const sheets = [];
+            const end = Math.min(first + columns, groups.length);
+            for(let page = first; page < end; page++){
+                const x = left + (page - first)*(width + PAPER_GAP);
+                sheets.push({x, y:MARGIN, page});
+                const [begin, last] = groups[page];
+                for(let system = begin; system <= last; system++) lines.push({system, x:x + inset + this.#origin.x, y:MARGIN + height*PAPER_MARGIN + (this.#systems[system].top - this.#systems[begin].top)*this.#unit});
+            }
+            screens.push({from:this.#pages[first], to:(this.#pages[end] ?? this.#engine.measures.length) - 1, height:height + 2*MARGIN, lines, sheets, paper:{width, height}});
+        }
+        return screens;
+    }
+
+    /**
+     * Zeigt Zeilen an ihrem Platz, alle anderen sind ausgeblendet und kosten den Browser keine Zeit
+     * @param {{system:number, x:number, y:number}[]} lines
+     * @param {number} height
+     */
+    #place(lines, height){
+        const space = this.#notes.clientHeight;
+        const places = new Map(lines.map(line => [line.system, line]));
+        this.#systems.forEach((entry, system) => {
+            const line = places.get(system);
+            const [x, y] = line ? [(line.x - this.#origin.x)/this.#unit, (line.y - this.#origin.y)/this.#unit - entry.top] : [];
+            // In der langen Zeile kommen die Takte einzeln, siehe #layoutLine
+            if(this.#isPaged) this.#engine.musicSheet.show(entry.parts[0], Boolean(line));
+            const placed = line ? `${x} ${y}` : "";
+            if(placed === entry.placed) return;
+            entry.placed = placed;
+            entry.move = line ? [x, y] : null;
+            if(line) entry.elm.setAttribute("transform", `translate(${placed})`);
+        });
+        this.#notes.querySelector(":scope > svg").style.height = `${Math.max(height, space)}px`;
+        this.#placeInk();
+    }
+
+    /** Die Handschrift wandert mit ihrer Zeile */
+    #placeInk(){
+        for(const path of this.#notes.querySelectorAll("g.ink path")){
+            const index = this.#indexOf.get(path.dataset.measure);
+            const move = index === undefined ? null : this.#systems[this.#systemOf(index)]?.move;
+            path.style.display = move ? "" : "none";
+            if(move) path.setAttribute("transform", `translate(${move.join(" ")})`);
+        }
+    }
+
+    /** Um wie viel die Zeile an einer Stelle auf dem Bildschirm verschoben ist, in Noteneinheiten */
+    #shiftAt(clientX, clientY){
+        const {left, top} = this.#notes.querySelector(":scope > svg").getBoundingClientRect();
+        const [px, py] = [(clientX - left - this.#origin.x)/this.#unit, (clientY - top - this.#origin.y)/this.#unit];
+        const width = this.#notes.querySelector(":scope > svg > svg").viewBox.baseVal.width;
+        let best = [0, 0];
+        let distance = Infinity;
+        for(const {move, top, bottom} of this.#systems){
+            if(!move) continue;
+            const x = px - move[0];
+            const y = py - move[1];
+            // Zwei Seiten nebeneinander: Die Spalte zählt mehr als die Höhe
+            const current = Math.max(-x, 0, x - width)*10 + Math.max(top - y, 0, y - bottom);
+            if(current < distance){
+                distance = current;
+                best = move;
+            }
+        }
+        return best;
+    }
+
+    /** @param {{x:number, y:number, page:number}[]} sheets */
+    #showSheets(sheets){
+        const key = sheets.map(({x, y, page}) => [x, y, page].join()).join("|") + this.#screens[0]?.paper?.width;
+        if(this.#sheets.dataset.shown === key) return;
+        this.#sheets.dataset.shown = key;
+        const {width, height} = this.#screens[0]?.paper ?? {};
+        this.#sheets.innerHTML = sheets.map(({x, y, page}) => `<div style="left:${x}px; top:${y}px; width:${width}px; height:${height}px"><span>${page+1}</span></div>`).join("");
+    }
+
+    /** Eine lange Zeile, in der Höhe mittig. Beim Spielen schiebt die Engine sie weiter. */
+    #layoutLine(){
+        const {top, bottom} = this.#systems[0];
+        const height = (bottom - top)*this.#unit;
+        const space = this.#notes.clientHeight;
+        this.#notes.toggleAttribute("data-tall", height > space);
+        this.#place(this.#systems.map((_, system) => ({system, x:this.#origin.x, y:Math.max(MARGIN, (space - height)/2)})), height + 2*MARGIN);
+        const key = `line ${this.#drawn} ${this.#unit} ${space}`;
+        if(this.#layer.dataset.shown !== key){
+            this.#layer.dataset.shown = key;
+            this.#layer.innerHTML = "";
+            this.#showHandles();
+        }
+        const {scrollLeft, clientWidth} = this.#notes;
+        const rects = this.#measureRects();
+        const middle = ({x, width}) => (x + width/2)*this.#unit;
+        const from = Math.max(0, rects.findIndex(rect => middle(rect) >= scrollLeft));
+        const last = rects.findLastIndex(rect => middle(rect) <= scrollLeft + clientWidth);
+        // Auf der Seite liegen nur die Takte in der Nähe
+        this.#systems[0].parts.forEach((part, index) => {
+            const left = rects[index].x*this.#unit;
+            this.#engine.musicSheet.show(part, left + rects[index].width*this.#unit > scrollLeft - clientWidth && left < scrollLeft + 2*clientWidth);
+        });
+        this.#shown = {from, to:Math.max(from, last)};
+        if(!this.#isPlaying) this.#current = this.#target >= from && this.#target <= this.#shown.to ? this.#target : from;
+    }
+
+    /** Flächen der Takte in der langen Zeile, in Noteneinheiten */
+    #measureRects(){
+        if(this.#rects.drawn !== this.#drawn){
+            const list = this.#engine.musicSheet.all(".bg_measure").map(rect => ({x:Number(rect.getAttribute("x")), width:Number(rect.getAttribute("width"))}));
+            this.#rects = {drawn:this.#drawn, list};
+        }
+        return this.#rects.list;
+    }
+
+    /** Durchscrollen: alles untereinander, der Balken folgt der Stelle */
+    #layoutScrolling(){
+        const isPaper = this.#view == "paper";
+        const lines = [];
+        const sheets = [];
+        let down = 0;
+        this.#stack = this.#screens.map(screen => {
+            const start = down;
+            for(const line of screen.lines) lines.push({...line, y:line.y + start});
+            for(const sheet of screen.sheets) sheets.push({...sheet, y:sheet.y + start});
+            // Zeilen schließen direkt aneinander an, zwischen Papierseiten bleibt eine Lücke
+            down += screen.height - (isPaper ? 0 : this.#above + MARGIN);
+            return start;
+        });
+        this.#notes.toggleAttribute("data-tall", true);
+        this.#lineTops = new Map(lines.map(({system, y}) => [system, y]));
+        const space = this.#notes.clientHeight;
+        const top = Math.min(this.#notes.scrollTop, Math.max(down + 2*MARGIN - space, 0));
+        const bottom = top + space;
+        // Auf der Seite liegen nur die Zeilen in der Nähe
+        const near = lines.filter(({system, y}) => y < bottom + space && y + (this.#systems[system].bottom - this.#systems[system].top)*this.#unit > top - space);
+        this.#place(near, down + 2*MARGIN);
+        this.#showSheets(sheets);
+        const key = `scroll ${near[0]?.system} ${near.at(-1)?.system} ${this.#screensKey}`;
+        if(this.#layer.dataset.shown !== key){
+            this.#layer.dataset.shown = key;
+            this.#layer.innerHTML = "";
+            this.#showHandles();
+        }
+        const middle = (system) => this.#lineTops.get(system) + (this.#systems[system].bottom - this.#systems[system].top)/2*this.#unit;
+        const visible = this.#systems.map((_, system) => system).filter(system => middle(system) >= top && middle(system) <= bottom);
+        const first = visible[0] ?? 0;
+        const last = visible.at(-1) ?? first;
+        this.#shown = {from:this.#systems[first].from, to:this.#systems[last].to};
+        this.#screen = this.#screenOf(this.#shown.from);
+        // Nach einem Sprung zählt der angesteuerte Takt, auch wenn darüber noch die vorige Seite endet
+        this.#current = this.#target >= this.#shown.from && this.#target <= this.#shown.to ? this.#target : this.#shown.from;
+    }
+
+    /** Beim Durchscrollen an einen Takt springen, auf Papier an den Anfang seiner Seite */
+    #scrollTo(index, behavior="smooth"){
+        const top = this.#view == "paper" ? this.#stack[this.#screenOf(index)] : this.#lineTops.get(this.#systemOf(index)) - MARGIN;
+        this.#notes.scrollTo({top, behavior});
+    }
+
+    /**
+     * Lesen: Die Zeilen sind fest auf Bildschirme verteilt, wie beim Spielen. Beim Blättern kommt also keine doppelt vor,
+     * auf dem letzten steht nur noch der Rest.
+     */
+    #layoutReading(){
+        this.#screen = this.#screenOf(this.#current);
+        const {from, to, lines, sheets, height} = this.#screens[this.#screen];
+        this.#shown = {from, to};
+        // Nur wenn eine einzelne Zeile nicht ganz auf den Bildschirm passt
+        this.#notes.toggleAttribute("data-tall", height > this.#notes.clientHeight + 1);
+        this.#place(lines, height);
+        this.#showSheets(sheets);
+        this.#layer.querySelector(".page-ahead")?.remove();
+        this.#layer.dataset.shown = "";
+        if(!this.#notes.hasAttribute("data-tall")) this.#notes.scrollTop = 0;
+        this.#showHandles();
+    }
+
     /**
      * Spielen: Die Noten sind genauso groß wie beim Lesen. Sobald die untere Hälfte dran ist, stehen oben schon
-     * die nächsten Zeilen.
+     * die nächsten Zeilen. Bei zwei Papierseiten steht links die nächste, sobald rechts die untere Hälfte dran ist.
      */
-    #layoutPlaying(){
-        const height = this.#notes.clientHeight;
-        const {unit} = this.#scale();
+    #layoutPlaying(paper){
         const active = this.#systemOf(this.#current);
         const {section} = this.#engine;
-        const begin = section ? this.#systemOf(section.from) : 0;
-        const end = section ? this.#systemOf(section.to) : this.#systems.length-1;
-        const screens = this.#split(begin, end);
-        const index = Math.max(0, screens.findLastIndex(([first]) => first <= active));
-        const [first, last] = screens[index];
-        this.#visible = [first, last];
+        // Auf Papier bleiben die Seiten ganz, sonst beginnt der erste Bildschirm mit dem gewählten Abschnitt
+        const screens = !paper && section ? this.#split(this.#systemOf(section.from), this.#systemOf(section.to)) : this.#screens;
+        const index = Math.max(0, screens.findLastIndex(({from}) => from <= this.#current));
+        const {from, to, lines, sheets, height} = screens[index];
         const next = screens[index+1];
-        // Abstand einer Zeile zum oberen Rand ihres Bildschirms in px
-        const offset = (system, start) => MARGIN + (this.#systems[system].top - this.#systems[start].top)*unit;
+        this.#screen = index;
+        this.#shown = {from, to};
 
-        const place = new Map();
-        for(let system = first; system <= last; system++) place.set(system, offset(system, first));
-        let ahead = 0;
-        const half = first + Math.floor((last - first + 1)/2);
-        if(next && half > first && active >= half){
-            // Oben hin passt vom nächsten Bildschirm nur so viel, wie dort frei wird
-            const free = offset(half, first);
-            for(let system = next[0]; system <= next[1]; system++){
-                if(offset(system, next[0]) + (this.#systems[system].bottom - this.#systems[system].top)*unit > free) break;
-                place.set(system, offset(system, next[0]));
-                ahead = free;
+        let shownLines = lines;
+        let shownSheets = sheets;
+        let ahead = null;
+        const heightOf = (system) => (this.#systems[system].bottom - this.#systems[system].top)*this.#unit;
+        if(next && paper?.columns == 2){
+            const right = lines.filter(({x}) => x > lines[0].x);
+            if(right.length > 0 && active >= right[Math.floor(right.length/2)].system){
+                const newLines = next.lines.filter(({x}) => x == next.lines[0].x);
+                shownLines = [...right, ...newLines];
+                shownSheets = [next.sheets[0], sheets[1]];
+                ahead = {left:sheets[0].x, top:sheets[0].y, width:paper.width, height:paper.height, system:newLines[0].system};
             }
-            if(ahead > 0) for(let system = first; system < half; system++) place.delete(system);
+        }else if(next && lines.length > 1){
+            const half = lines[Math.floor(lines.length/2)];
+            if(active >= half.system){
+                // Oben hin passt vom nächsten Bildschirm nur so viel, wie dort frei wird
+                const newLines = [];
+                for(const line of next.lines){
+                    if(line.y + heightOf(line.system) > half.y) break;
+                    newLines.push(line);
+                }
+                if(newLines.length > 0){
+                    shownLines = [...lines.filter(({system}) => system >= half.system), ...newLines];
+                    const top = sheets[0]?.y ?? 0;
+                    ahead = {left:sheets[0]?.x ?? 0, top, width:paper?.width, height:half.y - top, system:newLines[0].system};
+                }
+            }
         }
 
-        // Eine große Partitur kann höher sein als der Bildschirm, dann lässt sie sich schieben
-        const tooTall = (this.#systems[last].bottom - this.#systems[first].top)*unit + 2*MARGIN > height + 1;
-        this.#notes.toggleAttribute("data-tall", tooTall);
-        const key = [...place, height, unit].join();
+        this.#notes.toggleAttribute("data-tall", height > this.#notes.clientHeight + 1);
+        const key = [...shownLines.map(({system, x, y}) => [system, x, y].join()), this.#unit, height, Boolean(ahead)].join("|");
         if(key === this.#layer.dataset.shown) return;
-        this.#layer.dataset.shown = key;
+        this.#place(shownLines, height);
+        this.#showSheets(shownSheets);
         this.#notes.scrollTop = 0;
-        const start = this.#scale().origin;
-        const transforms = this.#systems.map(({top}, system) => place.has(system) ? `translate(0 ${(place.get(system) - start)/unit - top})` : null);
-        this.#place(transforms);
-        this.#layer.innerHTML = ahead > 0 ? `<div class="page-ahead" style="height:${ahead}px"><span>${escapeHtml(t("play.continues", {n:this.#engine.measures[this.#systems[next[0]].from]?.n}))}</span></div>` : "";
+        this.#layer.dataset.shown = key;
+        this.#layer.innerHTML = ahead ? `<div class="page-ahead" style="left:${ahead.left}px; top:${ahead.top}px; width:${ahead.width ? `${ahead.width}px` : "100%"}; height:${ahead.height}px"><span>${escapeHtml(t("play.continues", {n:this.#engine.measures[this.#systems[ahead.system].from]?.n}))}</span></div>` : "";
     }
 
     /* ===== Stelle im Stück ===== */
 
     #follow(noteId){
-        const measure = this.#notes.querySelector(`[id="${noteId}"]`)?.closest("g.measure");
+        const note = this.#engine.musicSheet.byId(noteId);
+        const measure = note?.closest("g.measure");
         const index = this.#indexOf.get(measure?.id);
         if(index === undefined) return;
-        if(!measure.classList.contains("now")){
-            this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
-            measure.classList.add("now");
+        if(measure !== this.#now) this.#markNow(index);
+        if(!this.#isPaged){
+            // Die Note, die gerade dran ist, bleibt in der Mitte
+            const x = Number(note.querySelector(".bg_note")?.getAttribute("x") ?? this.#measureRects()[index].x);
+            this.#notes.scrollTo({left:this.#origin.x + x*this.#unit - this.#notes.clientWidth/2, behavior:"smooth"});
         }
+        const isSame = this.#current == index;
         this.#current = index;
-        this.#layout();
+        if(!isSame || !this.#layer.dataset.shown) this.#layout();
     }
 
     /**
@@ -500,28 +749,27 @@ export class PageView{
      */
     goTo(index){
         if(this.#isPlaying) return;
-        if(this.#isScrolling){
-            this.#target = index;
-            return this.#scrollTo(this.#systemOf(index));
-        }
-        this.#current = Math.min(Math.max(index, 0), this.#engine.measures.length-1);
+        index = Math.min(Math.max(index, 0), this.#engine.measures.length-1);
+        this.#target = index;
+        if(!this.#isPaged) return this.#notes.scrollTo({left:this.#measureRects()[index].x*this.#unit - 24, behavior:"smooth"});
+        if(this.#isScrolling) return this.#scrollTo(index);
+        this.#current = index;
         this.#layout();
-        if(!this.#isPaged) this.#systems[this.#systemOf(this.#current)]?.elm.scrollIntoView({behavior:"smooth", block:"center"});
         this.#showDraft();
     }
 
     #turn(direction){
-        if(!this.#isPaged || this.#isPlaying) return;
+        if(this.#isPlaying) return;
         this.#finishSlide();
-        const target = this.#systems[direction > 0 ? this.#visible[1]+1 : this.#visible[0]-1];
+        const {from, to} = this.#shown;
+        const target = direction > 0 ? to + 1 : from - 1;
         // Im Konzert geht es am Ende mit dem nächsten Stück weiter
-        if(!target) return this.#neighbour(direction)?.click();
-        if(this.#isScrolling && direction < 0){
-            // Eine Bildschirmhöhe nach oben, die bisher oberste Zeile steht dann unten
-            const {unit, origin} = this.#scale();
-            return this.#notes.scrollTo({top:origin + target.bottom*unit + MARGIN - this.#notes.clientHeight, behavior:"smooth"});
+        if(target < 0 || target >= this.#engine.measures.length) return this.#neighbour(direction)?.click();
+        if(!this.#isPaged || (this.#isScrolling && direction < 0 && this.#view != "paper")){
+            const {clientWidth, clientHeight} = this.#notes;
+            return this.#notes.scrollBy({[this.#isPaged ? "top" : "left"]:direction*0.85*(this.#isPaged ? clientHeight : clientWidth), behavior:"smooth"});
         }
-        if(this.#isScrolling) return this.goTo(target.from);
+        if(this.#isScrolling) return this.goTo(target);
         this.#beginSlide();
         this.#endSlide(direction);
     }
@@ -530,24 +778,21 @@ export class PageView{
 
     /** Legt die Bildschirme davor und danach links und rechts daneben */
     #beginSlide(){
-        const {unit, origin} = this.#scale();
         const width = this.#notes.clientWidth;
-        const screens = this.#split(0, this.#systems.length-1);
-        const index = screens.findIndex(([first]) => first == this.#visible[0]);
-        const transforms = this.#systems.map(() => null);
-        // Oberkante der Noten auf dem Bildschirm, damit die Nachbarn auf gleicher Höhe stehen
-        const top = (this.#notes.scrollTop + this.#above - origin)/unit;
-        for(const direction of [-1, 1]){
-            const [first, last] = screens[index + direction] ?? [0, -1];
-            for(let system = first; system <= last; system++) transforms[system] = `translate(${direction*width/unit} ${top - this.#systems[first].top})`;
+        const lines = [];
+        const sheets = [];
+        for(const direction of [-1, 0, 1]){
+            const screen = this.#screens[this.#screen + direction];
+            for(const line of screen?.lines ?? []) lines.push({...line, x:line.x + direction*width});
+            for(const sheet of screen?.sheets ?? []) sheets.push({...sheet, x:sheet.x + direction*width});
         }
-        for(let system = this.#visible[0]; system <= this.#visible[1]; system++) transforms[system] = "";
-        this.#place(transforms);
+        this.#place(lines, this.#notes.clientHeight);
+        this.#showSheets(sheets);
         this.#slide = {
             width,
-            elms:[this.#notes.querySelector(":scope > svg"), this.#layer],
+            elms:[this.#notes.querySelector(":scope > svg"), this.#layer, this.#sheets],
             // Wohin es in jede Richtung geht, undefined = dort ist Schluss
-            targets:{[-1]:screens[index-1], 1:screens[index+1]},
+            targets:{[-1]:this.#screens[this.#screen-1], 1:this.#screens[this.#screen+1]},
             x:0,
             animations:[],
             target:null
@@ -578,7 +823,7 @@ export class PageView{
         this.#slide = null;
         slide.animations.forEach(animation => animation.cancel());
         for(const elm of slide.elms) elm.style.translate = "";
-        if(slide.target) this.#current = this.#systems[slide.target[0]].from;
+        if(slide.target) this.#current = this.#target = slide.target.from;
         this.#layout();
         this.#showDraft();
     }
@@ -596,60 +841,78 @@ export class PageView{
         return Math.max(0, this.#pages.findLastIndex(start => start <= index));
     }
 
-    /** „Seite 2/5“ */
-    #pageText(page){
-        return t("play.page", {n:`${page+1}/${this.#pages.length}`});
-    }
-
     #showBar(){
         const {measures} = this.#engine;
         if(measures.length == 0) return;
         const playing = this.#isPlaying;
-        const reading = this.#isPaged && !playing;
-        const from = reading ? this.#systems[this.#visible[0]].from : this.#current;
-        const to = reading ? this.#systems[this.#visible[1]].to : this.#current;
-        // Der angesteuerte Takt zählt, auch wenn darüber noch das Ende der vorigen Seite steht
-        const page = this.#pageOf(Math.min(Math.max(this.#current, from), to));
-        const number = (index) => measures[index]?.n ?? "";
-        const where = this.#elm.querySelector(".play-where");
-        where.querySelector("strong").textContent = measureLabel(number(from), number(to));
-        where.querySelector("small").textContent = `${t("play.of_measures", {n:measures.at(-1).n})} · ${this.#pageText(page)}`;
-        where.disabled = playing;
+        // Vor dem Start der Takt, bei dem es losgeht
+        this.#showWhere(playing ? this.#current : this.#engine.position);
+        this.#elm.querySelector(".play-where").disabled = playing;
 
         const strip = this.#elm.querySelector(".strip-pages");
         const key = this.#pages.join();
         if(strip.dataset.pages !== key){
             strip.dataset.pages = key;
             strip.toggleAttribute("data-many", this.#pages.length > MANY_PAGES);
-            strip.toggleAttribute("data-crowded", this.#pages.length > CROWDED_PAGES);
+            this.#elm.querySelector(".play-strip").toggleAttribute("data-long", this.#isLong);
             strip.innerHTML = this.#pages.map((start, index) => `
-                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:number(start)}))}"><i></i><b>${index+1}</b></button>`).join("");
+                <button data-page="${index}" style="flex-grow:${(this.#pages[index+1] ?? measures.length) - start}" aria-label="${escapeHtml(t("play.page_from", {n:index+1, measure:measures[start]?.n ?? ""}))}"><i></i><b>${index+1}</b></button>`).join("");
         }
+        this.#showLabels(strip);
         this.#showScreens(strip);
         const view = this.#elm.querySelector(".strip-view");
-        view.hidden = !this.#isPaged || this.#systems.length == 0;
+        view.hidden = this.#systems.length == 0;
         if(!view.hidden){
-            const left = this.#stripX(this.#systems[this.#visible[0]].from);
+            const left = this.#stripX(this.#shown.from);
             view.style.left = `${left - 3}px`;
-            view.style.width = `${this.#stripX(this.#systems[this.#visible[1]].to, true) - left + 6}px`;
+            view.style.width = `${this.#stripX(this.#shown.to, true) - left + 6}px`;
         }
+        const page = this.#pageOf(this.#current);
         [...strip.children].forEach((button, index) => {
             button.toggleAttribute("data-current", index == page);
             button.disabled = playing;
         });
         this.#showMarks();
-        this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#visible[0] == 0 && !this.#neighbour(-1);
-        this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#visible[1] >= this.#systems.length-1 && !this.#neighbour(1);
+        this.#elm.querySelector(`[data-play="previous"]`).disabled = this.#shown.from == 0 && !this.#neighbour(-1);
+        this.#elm.querySelector(`[data-play="forward"]`).disabled = this.#shown.to >= measures.length-1 && !this.#neighbour(1);
+    }
+
+    /** „Takt 5“ und darunter „Seite 2“ */
+    #showWhere(index){
+        const where = this.#elm.querySelector(".play-where");
+        where.querySelector("strong").textContent = t("play.measure", {n:this.#engine.measures[index]?.n ?? ""});
+        where.querySelector("small").textContent = t("play.page", {n:this.#pageOf(index)+1});
+    }
+
+    /** Bei vielen Seiten ein durchgehender Balken statt einzelner Kästchen */
+    get #isLong(){
+        return this.#pages.length > LONG_PAGES;
+    }
+
+    /** Einzelne Seitenzahlen unter dem durchgehenden Balken: 1, 25, 50 … */
+    #showLabels(strip){
+        const labels = this.#elm.querySelector(".strip-labels");
+        const amount = this.#pages.length;
+        const key = this.#isLong ? `${strip.dataset.pages} ${strip.clientWidth}` : "";
+        if(labels.dataset.shown === key) return;
+        labels.dataset.shown = key;
+        if(!this.#isLong) return labels.replaceChildren();
+        const step = [5, 10, 20, 25, 50, 100, 200, 500].find(step => amount/step*LABEL_PX <= strip.clientWidth) ?? 1000;
+        const pages = [1];
+        for(let page = step; page <= amount; page += step) if(page > 1 + step/3) pages.push(page);
+        labels.innerHTML = pages.map(page => `<span style="left:${this.#stripX(this.#pages[page-1])}px">${page}</span>`).join("");
     }
 
     /** Gestrichelte Linien im Balken: hier fängt ein neuer Bildschirm an */
     #showScreens(strip){
         const {measures} = this.#engine;
-        const key = `${strip.dataset.pages}|${this.#screens.join()}`;
+        const starts = this.#view == "auto" ? this.#screens.map(({from}) => from) : [];
+        const key = `${strip.dataset.pages}|${starts.join()}`;
         if(strip.dataset.screens === key) return;
         strip.dataset.screens = key;
         strip.querySelectorAll("u").forEach(line => line.remove());
-        for(const start of this.#screens){
+        if(this.#pages.length > MANY_PAGES) return;
+        for(const start of starts){
             const page = this.#pageOf(start);
             const first = this.#pages[page];
             // Am Anfang einer Seite ist ohnehin eine Lücke
@@ -668,6 +931,10 @@ export class PageView{
 
     /** Waagerechte Stelle im Balken, wo ein Takt anfängt oder aufhört */
     #stripX(index, atEnd=false){
+        if(this.#isLong){
+            const strip = this.#elm.querySelector(".strip-pages");
+            return strip.offsetLeft + strip.clientWidth*(index + (atEnd ? 1 : 0))/this.#engine.measures.length;
+        }
         const page = this.#pageOf(index);
         const tile = this.#elm.querySelectorAll("[data-page]")[page];
         const amount = (this.#pages[page+1] ?? this.#engine.measures.length) - this.#pages[page];
@@ -676,6 +943,11 @@ export class PageView{
 
     /** Takt an einer Stelle vom Balken (Bildschirmkoordinate) */
     #stripMeasure(clientX){
+        if(this.#isLong){
+            const {left, width} = this.#elm.querySelector(".strip-pages").getBoundingClientRect();
+            const {length} = this.#engine.measures;
+            return Math.min(Math.max(Math.floor((clientX - left)/width*length), 0), length-1);
+        }
         const tiles = [...this.#elm.querySelectorAll("[data-page]")];
         const page = Math.max(0, tiles.findLastIndex(tile => tile.getBoundingClientRect().left <= clientX));
         const {left, width} = tiles[page].getBoundingClientRect();
@@ -718,6 +990,7 @@ export class PageView{
         };
         strip.addEventListener("pointerdown", (e) => {
             const name = e.target.closest("[data-mark]")?.dataset.mark;
+            if(!name && this.#isLong && !this.#isPlaying) return this.#browse(e);
             if(!name || !canMove(name)) return;
             e.preventDefault();
             const wasChoosing = Boolean(this.#draft);
@@ -763,25 +1036,50 @@ export class PageView{
         });
     }
 
-    /** Taktzahl groß anzeigen, solange etwas gezogen wird */
+    /** Im langen Balken lässt sich die Stelle ziehen, ein Tipp auf eine einzelne Seite wäre zu fummelig */
+    #browse(e){
+        e.preventDefault();
+        let target = this.#stripMeasure(e.clientX);
+        this.#showHint(target);
+        const move = ({clientX}) => {
+            target = this.#stripMeasure(clientX);
+            this.#showHint(target);
+        };
+        const end = ({type}) => {
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", end);
+            window.removeEventListener("pointercancel", end);
+            this.#showHint(null);
+            if(type == "pointerup") this.goTo(target);
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", end);
+        window.addEventListener("pointercancel", end);
+    }
+
+    /** Taktzahl anzeigen, solange etwas gezogen wird, im langen Balken direkt über dem Finger */
     #showHint(index){
+        const hint = this.#elm.querySelector(".strip-hint");
+        hint.hidden = index === null || !this.#isLong;
         if(index === null) return this.#showBar();
-        this.#elm.querySelector(".play-where strong").textContent = t("play.measure", {n:this.#engine.measures[index].n});
-        this.#elm.querySelector(".play-where small").textContent = this.#pageText(this.#pageOf(index));
+        this.#showWhere(index);
+        if(hint.hidden) return;
+        hint.textContent = `${t("play.page", {n:this.#pageOf(index)+1})}, ${t("play.measure", {n:this.#engine.measures[index].n})}`;
+        const half = hint.offsetWidth/2;
+        const {left} = this.#elm.querySelector(".play-strip").getBoundingClientRect();
+        hint.style.left = `${Math.min(Math.max(this.#stripX(index), half + 8 - left), innerWidth - left - half - 8)}px`;
     }
 
     #onCursor(index){
-        const id = this.#engine.measures[index]?.id;
-        this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
         // Am Anfang versteht sich der Zeiger von selbst
-        if(this.#isPlaying || index != this.#range.from) this.#notes.querySelector(`g.measure[id="${id}"]`)?.classList.add("now");
+        this.#markNow(this.#isPlaying || index != this.#range.from ? index : null);
         if(this.#isPlaying) this.#current = index;
         else if(!this.#isVisible(index)) return this.goTo(index);
         this.#layout();
     }
 
     #isVisible(index){
-        return this.#isPaged && this.#systems.length > 0 && index >= this.#systems[this.#visible[0]].from && index <= this.#systems[this.#visible[1]].to;
+        return index >= this.#shown.from && index <= this.#shown.to;
     }
 
     #onSection(section){
@@ -814,7 +1112,7 @@ export class PageView{
                     dialog.querySelector(".dialog_submit").click();
                 });
                 try{
-                    const paper = await this.#openPaper();
+                    const paper = await this.#engine.openPaper();
                     for(const [index, image] of [...dialog.querySelectorAll("img")].entries()){
                         if(closed) return;
                         images.push(await paper.image(index));
@@ -887,7 +1185,7 @@ export class PageView{
         const range = this.#draft;
         // Was gespielt wird, ist immer hinterlegt. Beim ganzen Stück wäre das alles, also nur beim Auswählen.
         const shown = range ?? section;
-        this.#notes.querySelectorAll("g.measure").forEach(measure => {
+        this.#systems.flatMap(({measures}) => measures).forEach(measure => {
             const index = this.#indexOf.get(measure.id);
             const inside = Boolean(shown) && index >= shown.from && index <= shown.to;
             measure.classList.toggle("chosen", inside);
@@ -906,8 +1204,9 @@ export class PageView{
 
     #addHandle(name){
         const id = this.#engine.measures[this.#range[name]]?.id;
-        const rect = this.#notes.querySelector(`g.measure[id="${id}"] > .bg_measure`)?.getBoundingClientRect();
-        if(!rect) return;
+        const area = this.#rectOf(id);
+        if(!area?.isConnected) return;
+        const rect = area.getBoundingClientRect();
         const box = this.#notes.getBoundingClientRect();
         const handle = document.createElement("div");
         handle.className = "section-handle";
@@ -916,36 +1215,126 @@ export class PageView{
         handle.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const wasChoosing = Boolean(this.#draft);
-            this.#draft = {...this.#range};
-            const move = ({clientX, clientY}) => {
-                const measure = document.elementsFromPoint(clientX, clientY).map(elm => elm.closest("g.measure")).find(Boolean);
-                const index = this.#indexOf.get(measure?.id);
-                if(index === undefined) return;
-                const other = name == "from" ? "to" : "from";
-                const {[name]:own, [other]:fixed} = this.#draft;
-                const next = name == "from" ? Math.min(index, fixed) : Math.max(index, fixed);
-                if(next === own) return;
-                this.#draft[name] = next;
-                this.#showDraft();
-                this.#showMarks();
-            };
-            // Der Punkt wird beim Ziehen neu gesetzt, deshalb hängt das Ziehen am Fenster
-            const end = () => {
-                window.removeEventListener("pointermove", move);
-                window.removeEventListener("pointerup", end);
-                window.removeEventListener("pointercancel", end);
-                const draft = this.#draft;
-                if(!wasChoosing) this.#draft = null;
-                this.#commit(draft, draft[name]);
-            };
-            window.addEventListener("pointermove", move);
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
+            this.#dragHandle(name, e);
         });
         // Der Tipp auf den Punkt soll nicht noch die Note darunter treffen
         handle.addEventListener("click", (e) => e.stopPropagation());
         this.#layer.append(handle);
+    }
+
+    /**
+     * Zieht den Punkt am Anfang oder Ende. Am Rand gehalten, blättert es von selbst weiter.
+     * @param {"from"|"to"} name
+     * @param {PointerEvent} start
+     */
+    #dragHandle(name, {clientX, clientY}){
+        const wasChoosing = Boolean(this.#draft);
+        this.#draft = {...this.#range};
+        const other = name == "from" ? "to" : "from";
+        let point = {clientX, clientY};
+        let edgeSince = null;
+        let timer = null;
+
+        const update = () => {
+            const measure = document.elementsFromPoint(point.clientX, point.clientY).map(elm => elm.closest("g.measure")).find(Boolean);
+            const index = this.#indexOf.get(measure?.id);
+            if(index === undefined) return;
+            const {[name]:own, [other]:fixed} = this.#draft;
+            const next = name == "from" ? Math.min(index, fixed) : Math.max(index, fixed);
+            if(next === own) return;
+            this.#draft[name] = next;
+            this.#showDraft();
+            this.#showMarks();
+        };
+        const edge = () => {
+            const {left, right, top, bottom} = this.#notes.getBoundingClientRect();
+            const down = point.clientY > bottom - EDGE_PX ? 1 : point.clientY < top + EDGE_PX/2 ? -1 : 0;
+            if(this.#isScrolling) return down;
+            return point.clientX > Math.min(right, innerWidth) - EDGE_PX ? 1 : point.clientX < Math.max(left, 0) + EDGE_PX/2 ? -1 : this.#isPaged ? down : 0;
+        };
+        const watch = () => {
+            const direction = edge();
+            if(!direction){
+                edgeSince = null;
+                return;
+            }
+            if(this.#isScrolling || !this.#isPaged){
+                this.#notes.scrollBy({[this.#isPaged ? "top" : "left"]:direction*12});
+                update();
+                return;
+            }
+            const now = performance.now();
+            edgeSince ??= now;
+            if(now - edgeSince < EDGE_MS || !this.#screens[this.#screen + direction]) return;
+            // Danach gleich noch einmal warten, so geht es Seite für Seite weiter
+            edgeSince = now + 200;
+            this.#turn(direction);
+            setTimeout(update, 320);
+        };
+        const move = (e) => {
+            point = {clientX:e.clientX, clientY:e.clientY};
+            update();
+        };
+        // Der Punkt wird beim Ziehen neu gesetzt, deshalb hängt das Ziehen am Fenster
+        const end = () => {
+            clearInterval(timer);
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", end);
+            window.removeEventListener("pointercancel", end);
+            this.#finishSlide();
+            const draft = this.#draft;
+            if(!wasChoosing) this.#draft = null;
+            this.#commit(draft, draft[name]);
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", end);
+        window.addEventListener("pointercancel", end);
+        timer = setInterval(watch, 30);
+    }
+
+    /** Lange auf einen Takt drücken, am Rechner die rechte Maustaste: Menü für Anfang und Ende */
+    #initHold(){
+        let timer = null;
+        let start = null;
+        // Das Loslassen nach dem Halten zählt nicht als Tipp
+        let isHeld = false;
+        const cancel = () => clearTimeout(timer);
+        const open = (target, x, y) => {
+            cancel();
+            const index = this.#indexOf.get(target.closest?.("g.measure")?.id);
+            if(index === undefined || this.#engine.options.state != "idle" || document.querySelector(".popup-menu")) return;
+            const {from, to} = this.#range;
+            const last = this.#engine.measures.length-1;
+            const anchor = {closest:() => null, getBoundingClientRect:() => new DOMRect(x, y, 0, 0)};
+            openMenu(anchor, [
+                {icon:"start", label:t("play.from_here"), action:() => this.#commit({from:index, to:to < index ? last : to}, index)},
+                {icon:"keyboard_tab", label:t("play.until_here"), action:() => this.#commit({from:from > index ? 0 : from, to:index}, index)},
+                {icon:"crop_free", label:t("play.only_here"), action:() => this.#commit({from:index, to:index}, index)}
+            ], {title:t("play.measure", {n:this.#engine.measures[index].n}), isHeld:true});
+        };
+        this.#notes.addEventListener("pointerdown", (e) => {
+            cancel();
+            isHeld = false;
+            if(!e.isPrimary || e.button !== 0 || this.#engine.options.state != "idle" || e.target.closest(".section-handle")) return;
+            start = {x:e.clientX, y:e.clientY};
+            timer = setTimeout(() => {
+                isHeld = true;
+                open(e.target, e.clientX, e.clientY);
+            }, HOLD_MS);
+        });
+        window.addEventListener("pointermove", (e) => {if(start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 10) cancel()});
+        window.addEventListener("pointerup", cancel);
+        window.addEventListener("pointercancel", cancel);
+        this.#notes.addEventListener("scroll", cancel);
+        this.#notes.addEventListener("contextmenu", (e) => {
+            if(this.#engine.options.state != "idle") return;
+            e.preventDefault();
+            open(e.target, e.clientX, e.clientY);
+        });
+        // Beim Loslassen soll nicht noch die Note darunter angespielt werden
+        document.addEventListener("click", (e) => {
+            if(isHeld && this.#notes.contains(e.target)) e.stopPropagation();
+        }, {capture:true});
     }
 
     /* ===== Bedienen ===== */
@@ -959,9 +1348,9 @@ export class PageView{
         if(wasRunning && ["running", "waiting"].includes(state)) return;
         if(state != "idle") this.#endSection();
         if(!this.#isPlaying){
-            this.#notes.querySelectorAll("g.measure.now").forEach(elm => elm.classList.remove("now"));
+            this.#markNow(null);
             // Stopp springt zurück an den Anfang
-            if(wasOpen) this.#current = this.#engine.position;
+            if(wasOpen) this.#current = this.#target = this.#engine.position;
         }
         if(state != "running") this.#showCount(null);
         document.body.toggleAttribute("data-playing", this.#isPlaying);
@@ -990,7 +1379,8 @@ export class PageView{
         const session = window.musicTrackSession?.info();
         const next = document.querySelector(`#concertBar:not([hidden]) [data-step="1"]`);
         this.#elm.querySelector(".play-top strong").textContent = document.querySelector(".sheet_title").textContent;
-        this.#elm.querySelector(".play-top small").textContent = session ? `${session.title} · ${session.count} dabei` : document.querySelector(".sheet_composer").textContent;
+        // Der Titel bleibt einzeilig, darunter steht nur in der Probe etwas
+        this.#elm.querySelector(".play-top small").textContent = session ? t("play.session_with", {title:session.title, n:session.count}) : "";
         this.#elm.querySelector(`[data-play="session"]`).hidden = !session;
         this.#elm.querySelector(`[data-play="next"]`).hidden = !next || next.disabled;
     }
@@ -1005,7 +1395,7 @@ export class PageView{
 
     async #click(e){
         const page = e.target.closest("[data-page]")?.dataset.page;
-        if(page) return this.goTo(this.#pages[page]);
+        if(page && !this.#isLong) return this.goTo(this.#pages[page]);
         const press = (selector) => document.querySelector(selector).click();
         const player = this.#player();
         switch(e.target.closest("[data-play]")?.dataset.play){
@@ -1040,7 +1430,7 @@ export class PageView{
             if(!isDouble) return;
             e.stopPropagation();
             if(this.#isPlaying) this.#open(!this.#elm.hasAttribute("data-open"), state != "paused");
-            else if(this.#isPaged) document.body.toggleAttribute("data-focus");
+            else document.body.toggleAttribute("data-focus");
         }, {capture:true});
     }
 
@@ -1109,11 +1499,11 @@ export class PageView{
 
         let isWaiting = false;
         this.#notes.addEventListener("scroll", () => {
-            if(!this.#isScrolling || isWaiting) return;
+            if((!this.#isScrolling && this.#isPaged) || isWaiting) return;
             isWaiting = true;
             requestAnimationFrame(() => {
                 isWaiting = false;
-                if(this.#isScrolling) this.#layout();
+                if(this.#isScrolling || !this.#isPaged) this.#layout();
             });
         });
 
@@ -1130,7 +1520,7 @@ export class PageView{
         document.addEventListener("keydown", (e) => {
             if(e.target.closest?.("input, select, textarea, dialog, #inkTools, [data-mark]") || document.querySelector("dialog[open]")) return;
             const direction = {ArrowRight:1, ArrowDown:1, PageDown:1, ArrowLeft:-1, ArrowUp:-1, PageUp:-1}[e.key];
-            if(!direction || !this.#isPaged || this.#isPlaying) return;
+            if(!direction || this.#isPlaying) return;
             e.preventDefault();
             this.#turn(direction);
         });

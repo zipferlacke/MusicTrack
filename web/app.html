@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="shortcut icon" href="favicon.svg" type="image/svg">
     <link rel="apple-touch-icon" href="./appdata/mTrack-maskable-512.png">
     <script src="./js/theme.js"></script>
@@ -23,7 +23,7 @@
             <a href="./index.html"><button class="button" data-shape="nobackground square" data-i18n-aria-label="common.back"><span class="msr">arrow_back_ios_new</span></button></a>
             <h1 class="heading-1 sheet_title"></h1>
         </div>
-        <p class="sheet_composer"></p>
+        <p class="sheet_composer" hidden></p>
         <div class="sheet_score"></div>
 
     </header>
@@ -43,14 +43,20 @@
 
             <button type="button" class="info" data-info="mode"></button>
             <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm"><span data-i18n="play.bpm">BPM</span></label>            
-            <button class="playVolume button" data-shape="square" data-active="mute" data-i18n-aria-label="play.sound_toggle" data-i18n-title="play.sound_toggle"><span class="msr"></span></button>
+            <button class="button" data-shape="square" id="sheet_mixer" data-i18n-aria-label="mixer.title" data-i18n-title="mixer.title"><span class="msr">instant_mix</span><span class="msr badge">volume_up</span></button>
             <button class="button" data-shape="square" id="sheet_restart" data-i18n-aria-label="play.restart" data-i18n-title="play.restart"><span class="msr">replay</span></button>
+            <div class="tempo" role="group" data-i18n-aria-label="play.tempo">
+                <button class="button" data-tempo="-5" data-i18n-aria-label="play.slower" data-i18n-title="play.slower"><span class="msr">remove</span></button>
+                <output></output>
+                <button class="button" data-tempo="5" data-i18n-aria-label="play.faster" data-i18n-title="play.faster"><span class="msr">add</span></button>
+            </div>
             <div class="zoom" role="group" data-i18n-aria-label="play.zoom">
                 <button class="button" data-zoom="-1" data-i18n-aria-label="play.zoom_out" data-i18n-title="play.zoom_out"><span class="msr">remove</span></button>
                 <button class="button" data-zoom="0" data-i18n-title="play.zoom_reset"><output></output></button>
                 <button class="button" data-zoom="1" data-i18n-aria-label="play.zoom_in" data-i18n-title="play.zoom_in"><span class="msr">add</span></button>
             </div>
             <button class="button" data-shape="square" id="sheet_scroll" data-i18n-aria-label="play.scroll" data-i18n-title="play.scroll"><span class="msr">swap_vert</span></button>
+            <button class="button" data-shape="square" id="sheet_fullscreen" hidden><span class="msr">fullscreen</span></button>
             <button class="button" data-shape="square" id="sheet_settings" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></button>
             <button class="button" data-shape="square" id="sheet_edit" data-i18n-aria-label="play.edit" data-i18n-title="play.edit"><span class="msr">edit</span></button>
         </div>

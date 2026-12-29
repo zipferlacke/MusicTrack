@@ -4,6 +4,19 @@
 
     "changelog":[
         {
+            "version":"2.1.0",
+            "date":"2026-12-29",
+            "news":true,
+            "changes":[
+                "<b>Das Wichtigste:</b>",
+                "- Stücke öffnen schneller",
+                "- Neue Ansichten",
+                "- Mischpult für alle Stimmen",
+                "",
+                "Alles Weitere, auch mit Bildern, siehst du gleich nach dem Aktualisieren."
+            ]
+        },
+        {
             "version":"2.0.0",
             "changes":[
                 "MusicTrack wurde mit Hilfe von KI weiterentwickelt. An deinen Daten ändert das nichts: Noten, Töne und Punkte werden nach wie vor offline auf deinem Gerät gespeichert und ausgewertet. Übers Netz geht nur etwas, wenn du es selbst nutzt, also bei deiner Cloud oder einer gemeinsamen Probe.",

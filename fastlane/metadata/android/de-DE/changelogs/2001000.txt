@@ -1,0 +1,8 @@
+• Stücke öffnen schneller, die Klänge laden danach
+• Neue Ansichten: Automatisch, Papierseite oder einzeilig
+• Mischpult: jede Stimme lauter, leiser oder stumm
+• Lange auf einen Takt drücken: ab hier, bis hier oder nur diesen spielen
+• Tempo beim Spielen ändern
+• Auftritt und Probe ohne Ton, bis man ihn einschaltet
+• Fix: Ton reißt nicht mehr ab, Tempo und Vorzählen stimmen
+• Fix: Obere Leiste liegt nicht mehr unter der Uhr

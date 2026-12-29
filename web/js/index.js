@@ -56,7 +56,6 @@ async function init(){
         const firstTime = await db_helper.isFirstTime();
         await initialServiceWorker({
             firstTime,
-            currentVersion:await db_helper.getAppVersion(),
             funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
         });
         // Beim ersten Mal kurz zeigen, wie es geht. Wer über eine Einladung oder mit geteilten Noten kommt, will gleich los.

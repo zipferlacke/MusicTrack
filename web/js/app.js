@@ -3,7 +3,10 @@ import {t} from "./i18n.js";
 import {MusicEngine} from "./music_engine.js";
 import {PageView} from "./page_view.js";
 import {initMode} from "./mode.js";
+import {initMixer} from "./mixer.js";
 import {initZoom} from "./zoom.js";
+import {initTempo} from "./tempo.js";
+import {initFullscreen} from "./fullscreen.js";
 import {initInkTools} from "./ink_tools.js";
 import {initPractice} from "./practice.js";
 import {Jam} from "./jam/jam.js";
@@ -22,7 +25,7 @@ async function start(){
         const db_helper = new MusicDB();
         await initialServiceWorker({
             firstTime:await db_helper.isFirstTime(), 
-            currentVersion:await db_helper.getAppVersion(),
+            showNews:false,
             funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
         });
 
@@ -34,16 +37,15 @@ async function start(){
         /** @type {Jam|null} */
         let jam = null;
 
-        document.querySelector(".playVolume").addEventListener("click", (e)=>{
-            musicEngine.toogleVolume();
-            e.currentTarget.dataset.active = e.currentTarget.dataset.active == "mute"?"unmute":"mute";
-        })
-
+        
         // In einer Session gelten Start, Pause, Stopp und Zeiger für alle
         new PageView(musicEngine, db_helper, () => jam ?? musicEngine, document.querySelector(".notes"), document.querySelector("#playView"));
 
+        initMixer(musicEngine, document.querySelectorAll("#sheet_mixer, [data-play=mixer]"));
         initMode(musicEngine, document.querySelector(".mode-switch"));
         initZoom(musicEngine, document.querySelector(".zoom"));
+        initTempo(musicEngine, () => jam ?? musicEngine, document.querySelector(".tempo"));
+        initFullscreen(document.querySelector("#sheet_fullscreen"));
         const inkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
         for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, inkTools.show);
         musicEngine.addEventListener("state", ({detail}) => {if(detail == "edit") inkTools.open()});
