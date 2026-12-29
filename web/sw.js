@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.1.1';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'aa37c1b2c5';
+const APP_BUILD = 'b342a8b0e7';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -22,6 +22,9 @@ const urlsToCache = [
     "settings.html",
     "tuner.html",
     "favicon.svg",
+    "fonts/noten-text-bold.woff2",
+    "fonts/noten-text-italic.woff2",
+    "fonts/noten-text-regular.woff2",
     "css/app.css",
     "css/colors.css",
     "css/concert.css",
@@ -67,6 +70,8 @@ const urlsToCache = [
     "js/mixer.js",
     "js/background_voices.js",
     "js/voice_parts.js",
+    "js/lyrics.js",
+    "js/number_picks.js",
     "js/voice_dialog.js",
     "js/music_db.js",
     "js/music_digramms.js",
@@ -174,6 +179,8 @@ let running = null;
 function runningVersion() {
     running ??= (async () => {
         const stored = await (await (await caches.open(STATE)).match("running"))?.text();
+        // Korrektur mit gleicher Nummer: braucht keine Bestätigung
+        if (stored?.startsWith(`${APP_VERSION}-`)) return CACHE;
         return stored && await caches.has(stored) ? stored : CACHE;
     })();
     return running;

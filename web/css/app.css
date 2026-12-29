@@ -98,6 +98,11 @@
                 div{gap:0.5rem}
                 #sheet_bpm{box-sizing: border-box; width: 4.25rem; padding-inline: 0.5rem; text-align: center;}
 
+                input[type="number"]{
+                    appearance: textfield;
+                    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button{appearance: none; margin: 0;}
+                }
+
                 .mode-switch{
                     gap: 0.25rem;
                     padding: 0.1875rem;
@@ -129,7 +134,11 @@
                 }
                 /* Von vorn gibt es nur beim Spielen, sonst reicht der Zeiger im Balken */
                 body:not([data-playing]) & #sheet_restart{display: none;}
-                #sheet_scroll[aria-pressed="true"]{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
+                /* Der Pfeil zeigt, wohin man wischt: hoch und runter oder zur Seite */
+                #sheet_scroll .msr{rotate: 90deg; transition: rotate 0.2s;}
+                #sheet_scroll[aria-pressed="true"] .msr{rotate: 0deg;}
+                /* .button setzt display, das ginge sonst vor */
+                #sheet_fullscreen[hidden]{display: none;}
                 /* In der einfachen Ansicht (Handy) scrollt ohnehin alles untereinander */
                 body[data-view="line"] & #sheet_scroll{display: none;}
                 /* Auf Papier ist immer die ganze Seite zu sehen */
@@ -145,7 +154,35 @@
                         &:last-child{border-start-end-radius: 1rem; border-end-end-radius: 1rem;}
                         &:disabled{opacity: 0.35; pointer-events: none;}
                     }
-                    output{min-width: 3.25rem; white-space: nowrap; text-align: center; font-size: var(--fs-200); font-variant-numeric: tabular-nums;}
+                    .value{
+                        display: flex;
+                        align-items: center;
+                        gap: 0.125rem;
+                        box-sizing: border-box;
+                        height: var(--input-height);
+                        padding-inline: 0.375rem;
+                        background-color: var(--clr-primary-200);
+                        font-size: var(--fs-200);
+                        cursor: text;
+                        &:focus-within{outline: 2px solid var(--clr-primary-700); outline-offset: -2px;}
+                        input{
+                            box-sizing: border-box;
+                            flex: none;
+                            width: 2.25rem !important;
+                            min-width: 0;
+                            height: 100%;
+                            padding: 0;
+                            border: none;
+                            border-radius: 0;
+                            outline: none !important;
+                            box-shadow: none !important;
+                            background: none !important;
+                            font: inherit;
+                            color: inherit;
+                            text-align: right;
+                            font-variant-numeric: tabular-nums;
+                        }
+                    }
                 }
                 @media screen and (max-width: 700px){
                     .mode-switch button:not([aria-checked="true"]) span:not(.msr){display: none;}

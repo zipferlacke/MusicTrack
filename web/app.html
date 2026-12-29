@@ -42,17 +42,17 @@
             </div>
 
             <button type="button" class="info" data-info="mode"></button>
-            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm"><span data-i18n="play.bpm">BPM</span></label>            
+            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm" inputmode="numeric"><span data-i18n="play.bpm">BPM</span></label>            
             <button class="button" data-shape="square" id="sheet_mixer" data-i18n-aria-label="mixer.title" data-i18n-title="mixer.title"><span class="msr">instant_mix</span><span class="msr badge">volume_up</span></button>
             <button class="button" data-shape="square" id="sheet_restart" data-i18n-aria-label="play.restart" data-i18n-title="play.restart"><span class="msr">replay</span></button>
             <div class="tempo" role="group" data-i18n-aria-label="play.tempo">
                 <button class="button" data-tempo="-5" data-i18n-aria-label="play.slower" data-i18n-title="play.slower"><span class="msr">remove</span></button>
-                <output></output>
+                <span class="value"><input type="number" inputmode="numeric" data-i18n-aria-label="play.tempo"><span data-i18n="play.bpm">BPM</span></span>
                 <button class="button" data-tempo="5" data-i18n-aria-label="play.faster" data-i18n-title="play.faster"><span class="msr">add</span></button>
             </div>
             <div class="zoom" role="group" data-i18n-aria-label="play.zoom">
                 <button class="button" data-zoom="-1" data-i18n-aria-label="play.zoom_out" data-i18n-title="play.zoom_out"><span class="msr">remove</span></button>
-                <button class="button" data-zoom="0" data-i18n-title="play.zoom_reset"><output></output></button>
+                <span class="value"><input type="number" inputmode="numeric" data-i18n-aria-label="play.zoom"><span>%</span></span>
                 <button class="button" data-zoom="1" data-i18n-aria-label="play.zoom_in" data-i18n-title="play.zoom_in"><span class="msr">add</span></button>
             </div>
             <button class="button" data-shape="square" id="sheet_scroll" data-i18n-aria-label="play.scroll" data-i18n-title="play.scroll"><span class="msr">swap_vert</span></button>

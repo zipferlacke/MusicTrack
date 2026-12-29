@@ -5,7 +5,7 @@ import {PageView} from "./page_view.js";
 import {initMode} from "./mode.js";
 import {initMixer} from "./mixer.js";
 import {initZoom} from "./zoom.js";
-import {initTempo} from "./tempo.js";
+import {initTempo, initTempoField} from "./tempo.js";
 import {initFullscreen} from "./fullscreen.js";
 import {initInkTools} from "./ink_tools.js";
 import {initPractice} from "./practice.js";
@@ -45,6 +45,7 @@ async function start(){
         initMode(musicEngine, document.querySelector(".mode-switch"));
         initZoom(musicEngine, document.querySelector(".zoom"));
         initTempo(musicEngine, () => jam ?? musicEngine, document.querySelector(".tempo"));
+        initTempoField(musicEngine, document.querySelector("#sheet_bpm"));
         initFullscreen(document.querySelector("#sheet_fullscreen"));
         const inkTools = initInkTools(musicEngine.ink, document.querySelector("#inkTools"));
         for(const event of ["ink", "state", "sheet"]) musicEngine.addEventListener(event, inkTools.show);

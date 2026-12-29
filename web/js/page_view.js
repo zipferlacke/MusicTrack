@@ -214,7 +214,8 @@ export class PageView{
         });
         controls.querySelector("#sheet_restart").addEventListener("click", () => this.#restart());
         // Solange jemand die Leiste benutzt, bleibt sie beim Spielen stehen
-        controls.addEventListener("click", () => {if(this.#isPlaying) this.#open(true, this.#engine.options.state != "paused")});
+        const keepOpen = () => {if(this.#isPlaying) this.#open(true, this.#engine.options.state != "paused" && !controls.querySelector("input:focus"))};
+        for(const event of ["click", "focusin", "focusout"]) controls.addEventListener(event, () => setTimeout(keepOpen));
         this.#initDoubleTap();
         this.#initNotes();
         this.#initHold();

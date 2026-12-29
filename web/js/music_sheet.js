@@ -1,6 +1,7 @@
 import createVerovioModule from './libs/node_modules/verovio/dist/verovio-module.mjs';
 import { VerovioToolkit } from './libs/node_modules/verovio/dist/verovio.mjs';
 import {createBoxes, union} from "./svg_boxes.js";
+import {fitLyrics, loadLyricFont} from "./lyrics.js";
 import {getZoom} from "./zoom.js";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -62,6 +63,7 @@ export class MusicSheet{
              * @type {VerovioToolkit}
              */
             this.verovioToolkit ??= new VerovioToolkit(await createVerovioModule());
+            if(layout) await loadLyricFont();
             this.#drawn = null;
             this.#timemap = null;
             // Vor dem Einlesen gesetzt, sonst bricht Verovio die Noten zweimal um
@@ -200,6 +202,7 @@ export class MusicSheet{
         draft.innerHTML = this.verovioToolkit.renderToSVG(1);
         const svg = draft.querySelector("svg");
         this.#appendPages(svg);
+        fitLyrics(svg);
         // Die alten Noten müssen vorher weg, sonst ordnet der Browser sie zum Messen noch einmal an
         sheetElm.replaceChildren();
         const boxesOf = createBoxes(svg);
