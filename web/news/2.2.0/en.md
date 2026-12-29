@@ -20,6 +20,14 @@ Under “Cloud”, choose the provider “Share link” and paste the link. If a
 
 ![Get sheet music from share links](freigabe.webp)
 
+### Cloud folders always with you
+
+Keep single folders or the whole cloud on your device at all times. New sheet music is added automatically, and you can play it without a connection.
+
+The cloud now shows all folders at a glance. “online” means that a piece is not on the device yet. If someone changes a piece you already have, MusicTrack gets the new version. If it is deleted in the cloud, you keep it.
+
+![Cloud folders always with you](ordner.webp)
+
 ### Mixer: practise, show, emphasise
 
 In the mixer you now also choose for each voice whether you practise it and whether it is shown in the notes.
@@ -73,3 +81,5 @@ While playing, you always see the whole page there. You can also type in size an
 - **Fix 5:** Vocal parts such as soprano and alto sounded like a piano. Now they sound like singing.
 - **Fix 6:** The full screen button showed in the installed app, where it is of no use. Now it only appears in the browser.
 - **Fix 7:** On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.
+- **Fix 8:** On a computer, two fingers on the trackpad often did not turn the page. Now it works in every view, up and down as well as sideways.
+- **Fix 9:** Tapping “BPM” or “%” now opens the suggestions too. On phones, the keyboard only appears when you want to type something yourself.

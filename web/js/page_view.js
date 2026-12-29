@@ -826,6 +826,35 @@ export class PageView{
         this.#endSlide(direction);
     }
 
+    /** Mausrad und zwei Finger auf dem Trackpad, egal ob hoch und runter oder zur Seite */
+    #initWheel(){
+        /** Strecke der laufenden Bewegung. Nach dem Blättern rollt das Trackpad noch nach, das zählt nicht noch einmal */
+        const gesture = {last:0, way:0, turnedAt:-Infinity, isDone:false};
+        this.#notes.addEventListener("wheel", (e) => {
+            if(this.#isMoving || e.ctrlKey) return;
+            const isSideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+            const delta = (isSideways ? e.deltaX : e.deltaY)*(e.deltaMode == 1 ? 16 : 1);
+            if(!this.#isPaged){
+                // Eine lange Zeile: zur Seite scrollt der Browser selbst
+                if(isSideways) return;
+                e.preventDefault();
+                this.#notes.scrollLeft += delta;
+                return;
+            }
+            if(this.#notes.hasAttribute("data-wide") || (this.#notes.hasAttribute("data-tall") && (!isSideways || this.#isScrolling))) return;
+            e.preventDefault();
+            // Ein Mausrad rastet in festen Stufen ein und rollt nicht nach
+            const isWheel = !isSideways && Math.abs(e.deltaY) >= 40 && e.wheelDeltaY % 120 == 0;
+            if(e.timeStamp - gesture.last > 150 || (isWheel && gesture.isDone && e.timeStamp - gesture.turnedAt > 350)) Object.assign(gesture, {way:0, isDone:false});
+            gesture.last = e.timeStamp;
+            if(gesture.isDone) return;
+            gesture.way += delta;
+            if(Math.abs(gesture.way) < 40) return;
+            Object.assign(gesture, {isDone:true, turnedAt:e.timeStamp});
+            this.#turn(Math.sign(gesture.way));
+        }, {passive:false});
+    }
+
     /** Beim Spielen stehen oben oft schon die nächsten Zeilen, zum Blättern liegen sie wieder wie beim Lesen */
     #browseWhilePaused(){
         if(!this.#isPlaying || this.#isBrowsing) return;
@@ -1598,14 +1627,7 @@ export class PageView{
                 this.#engine.dispatchEvent(new CustomEvent("zoom"));
             }
         });
-        let wheelAt = 0;
-        this.#notes.addEventListener("wheel", (e) => {
-            if(!this.#isPaged || this.#isMoving || e.ctrlKey || this.#notes.hasAttribute("data-tall")) return;
-            e.preventDefault();
-            if(Math.abs(e.deltaY) < 10 || e.timeStamp - wheelAt < 350) return;
-            wheelAt = e.timeStamp;
-            this.#turn(Math.sign(e.deltaY));
-        }, {passive:false});
+        this.#initWheel();
         // Auch Fußpedale zum Blättern melden sich als Tastatur
         document.addEventListener("keydown", (e) => {
             if(e.target.closest?.("input, select, textarea, dialog, #inkTools, [data-mark]") || document.querySelector("dialog[open]:not(#notification_wrapper)")) return;

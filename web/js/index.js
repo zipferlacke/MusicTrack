@@ -7,6 +7,7 @@ import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
 import {openClouds, usePairing} from "./cloud_dialog.js";
+import {keepLocal} from "./cloud_local.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import "./info.js";
 import {openJam} from "./jam/join.js";
@@ -133,11 +134,14 @@ let runner;
 function initCloud(){
     const button = document.querySelector(".openCloud");
     const icons = {off:"cloud_download", running:"cloud_sync", ok:"cloud_done", offline:"cloud_off", ask:"sync_problem", error:"sync_problem"};
+    const isBusy = () => document.querySelector("dialog.userDialog[open], [data-dragging], .popup-menu") !== null;
     runner = new SyncRunner(db_helper, {
         // Andere Sprache: Die Texte werden beim Laden der Seite gesetzt
         onChanged:({language}) => language ? location.reload() : refresh(),
-        isBusy:() => document.querySelector("dialog.userDialog[open], [data-dragging], .popup-menu") !== null
+        isBusy
     });
+    keepLocal(db_helper, {onChanged:refresh, isBusy});
+    window.addEventListener("musictrack-library", () => refresh());
     const show = () => {
         const {state, text} = runner.status;
         button.querySelector(".msr").textContent = icons[state];

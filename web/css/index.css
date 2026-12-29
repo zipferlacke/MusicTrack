@@ -533,21 +533,45 @@
             background-color: var(--clr-neutral-100);
         }
         &[data-state="known"] {
-            color: var(--clr-neutral-600);
             &>.msr {
                 padding: 0 0.25rem;
             }
         }
-        &:is([data-state="new"], [data-state="changed"]) {
-            background-color: hsl(from var(--clr-primary-500) h s l / 0.12);
+        &[data-folder] {
             &>button:first-child>span:not(.msr) {
                 font-weight: 600;
             }
             small {
                 font-weight: 400;
             }
-            &:hover {
-                background-color: hsl(from var(--clr-primary-500) h s l / 0.2);
+            .fold {
+                transition: rotate 0.15s;
+            }
+            [aria-expanded="true"] .fold {
+                rotate: 90deg;
+            }
+        }
+        /* Auf dem Gerät und aktuell */
+        .here {
+            color: light-dark(#1f8f3f, #4cc46c);
+        }
+        /* Ordner immer auf dem Gerät. Ohne Rand ist er über einen Ordner darüber eingeschaltet */
+        .pin {
+            flex: none;
+            justify-content: center;
+            width: 2rem;
+            min-height: 2rem;
+            padding: 0;
+            border: 1px solid var(--clr-neutral-400);
+            border-radius: 0.625rem;
+            &[aria-pressed="true"] {
+                border-color: light-dark(#1f8f3f, #4cc46c);
+                background-color: light-dark(rgb(31 143 63 / 0.1), rgb(76 196 108 / 0.15));
+            }
+            &[data-from="above"] {
+                border-color: transparent;
+                background: none;
+                cursor: default;
             }
         }
         .spinning {
@@ -568,6 +592,31 @@
         white-space: nowrap;
         &[hidden] {
             display: none;
+        }
+    }
+    .cloud-whole {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.75rem;
+        background-color: var(--clr-neutral-100);
+        cursor: pointer;
+        &>span:not(.msr) {
+            flex: 1;
+            min-width: 0;
+            font-weight: 600;
+        }
+        .msr {
+            font-size: 1.25rem;
+        }
+        small {
+            display: block;
+            color: var(--clr-neutral-700);
+            font-weight: 400;
+        }
+        input {
+            flex: none;
         }
     }
     .cloud-actions {
@@ -629,6 +678,13 @@
         .cloud-entries {
             height: min(24rem, 50dvh);
             overflow-y: auto;
+            .cloud-row, p {
+                padding-left: calc(0.25rem + var(--level, 0)*1.5rem);
+            }
+            /* Unter das Ordnersymbol, vor dem noch der Pfeil steht */
+            .cloud-row[data-leaf] {
+                padding-left: calc(2.125rem + var(--level, 0)*1.5rem);
+            }
         }
         .cloud-hint {
             font-size: var(--fs-200);

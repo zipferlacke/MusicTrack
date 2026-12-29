@@ -5,12 +5,13 @@
     "changelog":[
         {
             "version":"2.2.0",
-            "build":"b5a7c742d4",
+            "build":"f12a3d8737",
             "date":"2026-12-29",
             "news":true,
             "changes":[
                 "- Zwei Stimmen in einer Zeile verwalten",
                 "- Noten aus Freigabe-Links holen",
+                "- Ordner aus der Cloud immer auf dem Gerät",
                 "- Mischpult: üben, zeigen, hervorheben",
                 "- Modus direkt neben Start",
                 "- Feedback Takt für Takt",

@@ -147,8 +147,10 @@ function googleList(string $folder, string $key): array {
         if (!$isFolder && !preg_match('~^https://drive\.google\.com/file/d/([\w-]{10,})~', $link->getAttribute('href'), $match)) continue;
         $title = $xpath->query('.//*[contains(concat(" ", @class, " "), " flip-entry-title ")]', $link)->item(0) ?? $link;
         $name = trim($title->textContent);
-        // Größe und Uhrzeit stehen dort nicht. Eine ersetzte Datei behält ihre Id, das bleibt unbemerkt
-        if ($name !== '') $entries[$match[1]] = ['id' => $match[1], 'name' => $name, 'isFolder' => $isFolder, 'size' => 0, 'modified' => 0, 'etag' => $match[1]];
+        // Die Größe steht dort nicht, nur ein ungefähres Datum (heute die Uhrzeit). Ändert es sich, vergleicht die App den Inhalt
+        $box = $xpath->query('ancestor::*[contains(concat(" ", @class, " "), " flip-entry ")][1]', $link)->item(0) ?? $link;
+        $date = trim(str_replace($title->textContent, '', $box->textContent));
+        if ($name !== '') $entries[$match[1]] = ['id' => $match[1], 'name' => $name, 'isFolder' => $isFolder, 'size' => 0, 'modified' => 0, 'etag' => $match[1] . ' ' . mb_substr(preg_replace('/\s+/u', ' ', $date), 0, 40)];
     }
     return array_values($entries);
 }

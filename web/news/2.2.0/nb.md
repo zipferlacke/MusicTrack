@@ -20,6 +20,14 @@ Velg leverandøren «Delingslenke» under «Sky», og lim inn lenken. Er delinge
 
 ![Hent noter fra delingslenker](freigabe.webp)
 
+### Mapper fra skyen alltid med
+
+Ha enkelte mapper eller hele skyen på enheten hele tiden. Nye noter kommer til av seg selv, og du kan spille dem uten nett.
+
+Skyen viser nå alle mappene på én gang. «på nett» betyr at et stykke ennå ikke er på enheten. Endrer noen et stykke du allerede har, henter MusicTrack den nye versjonen. Slettes det i skyen, beholder du det.
+
+![Mapper fra skyen alltid med](ordner.webp)
+
 ### Mikser: øv, vis, fremhev
 
 I mikseren velger du nå også for hver stemme om du øver på den, og om den vises i notene.
@@ -73,3 +81,5 @@ Mens du spiller, ser du alltid hele siden der. Størrelse og tempo kan du også 
 - **Fix 5:** Sangstemmer som sopran og alt hørtes ut som piano. Nå høres de ut som sang.
 - **Fix 6:** Knappen for fullskjerm var synlig i den installerte appen, der den ikke er til nytte. Nå finnes den bare i nettleseren.
 - **Fix 7:** På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.
+- **Fix 8:** På datamaskinen bladde to fingre på styreflaten ofte ikke. Nå virker det i alle visninger, både opp og ned og til siden.
+- **Fix 9:** Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.

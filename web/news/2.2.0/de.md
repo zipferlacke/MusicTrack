@@ -20,6 +20,14 @@ Wähl unter „Cloud“ den Anbieter „Freigabe-Link“ und füg den Link ein. 
 
 ![Noten aus Freigabe-Links holen](freigabe.webp)
 
+### Ordner aus der Cloud immer dabei
+
+Halte einzelne Ordner oder die ganze Cloud immer auf deinem Gerät. Neue Noten kommen von selbst dazu, und du kannst sie auch ohne Netz spielen.
+
+Die Cloud zeigt dafür jetzt alle Ordner auf einen Blick. „online“ heißt, dass ein Stück noch nicht auf dem Gerät ist. Ändert jemand ein Stück, das du schon hast, holt MusicTrack die neue Fassung. Wird es in der Cloud gelöscht, bleibt es bei dir.
+
+![Ordner aus der Cloud immer dabei](ordner.webp)
+
 ### Mischpult: üben, zeigen, hervorheben
 
 Im Mischpult wählst du jetzt für jede Stimme auch, ob du sie übst und ob sie in den Noten steht.
@@ -73,3 +81,5 @@ Beim Spielen siehst du dort immer die ganze Seite. Größe und Tempo kannst du a
 - **Fix 5:** Gesangsstimmen wie Sopran und Alt klangen nach Klavier. Jetzt klingen sie nach Gesang.
 - **Fix 6:** In der installierten App war der Knopf für das Vollbild zu sehen, obwohl er dort nichts nützt. Jetzt gibt es ihn nur noch im Browser.
 - **Fix 7:** Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.
+- **Fix 8:** Am Rechner blätterten zwei Finger auf dem Trackpad oft nicht um. Jetzt geht es in jeder Ansicht, hoch und runter wie zur Seite.
+- **Fix 9:** Ein Tipp auf „BPM“ oder „%“ öffnet jetzt auch die Vorschläge. Am Handy kommt die Tastatur erst, wenn du selbst etwas eintippen willst.

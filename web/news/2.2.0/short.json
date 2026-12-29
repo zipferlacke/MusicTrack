@@ -42,6 +42,26 @@
   },
   {
    "title": {
+    "da": "Mapper fra clouden altid med",
+    "de": "Ordner aus der Cloud immer dabei",
+    "en": "Cloud folders always with you",
+    "fr": "Les dossiers du cloud toujours avec toi",
+    "nb": "Mapper fra skyen alltid med",
+    "pl": "Foldery z chmury zawsze pod ręką",
+    "sv": "Mappar från molnet alltid med"
+   },
+   "text": {
+    "da": "Hav enkelte mapper eller hele clouden på din enhed hele tiden. Nye noder kommer til af sig selv, og du kan spille dem uden net.",
+    "de": "Halte einzelne Ordner oder die ganze Cloud immer auf deinem Gerät. Neue Noten kommen von selbst dazu, und du kannst sie auch ohne Netz spielen.",
+    "en": "Keep single folders or the whole cloud on your device at all times. New sheet music is added automatically, and you can play it without a connection.",
+    "fr": "Garde certains dossiers ou tout le cloud en permanence sur ton appareil. Les nouvelles partitions s’ajoutent toutes seules et se jouent aussi sans connexion.",
+    "nb": "Ha enkelte mapper eller hele skyen på enheten hele tiden. Nye noter kommer til av seg selv, og du kan spille dem uten nett.",
+    "pl": "Miej wybrane foldery lub całą chmurę stale na swoim urządzeniu. Nowe nuty dochodzą same i zagrasz je także bez internetu.",
+    "sv": "Ha enskilda mappar eller hela molnet på din enhet hela tiden. Nya noter tillkommer av sig själva och går att spela utan nät."
+   }
+  },
+  {
+   "title": {
     "da": "Mixer: øv, vis, fremhæv",
     "de": "Mischpult: üben, zeigen, hervorheben",
     "en": "Mixer: practise, show, emphasise",
@@ -224,6 +244,24 @@
    "nb": "På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.",
    "pl": "Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.",
    "sv": "På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp."
+  },
+  {
+   "da": "På computeren bladrede to fingre på pegefeltet ofte ikke. Nu virker det i alle visninger, både op og ned og til siden.",
+   "de": "Am Rechner blätterten zwei Finger auf dem Trackpad oft nicht um. Jetzt geht es in jeder Ansicht, hoch und runter wie zur Seite.",
+   "en": "On a computer, two fingers on the trackpad often did not turn the page. Now it works in every view, up and down as well as sideways.",
+   "fr": "Sur ordinateur, deux doigts sur le pavé tactile ne tournaient souvent pas la page. Cela marche maintenant dans toutes les vues, de haut en bas comme sur le côté.",
+   "nb": "På datamaskinen bladde to fingre på styreflaten ofte ikke. Nå virker det i alle visninger, både opp og ned og til siden.",
+   "pl": "Na komputerze dwa palce na gładziku często nie przewracały strony. Teraz działa to w każdym widoku, w górę i w dół oraz na boki.",
+   "sv": "På datorn bläddrade två fingrar på styrplattan ofta inte. Nu fungerar det i alla vyer, både upp och ner och åt sidan."
+  },
+  {
+   "da": "Et tryk på ”BPM” eller ”%” åbner nu også forslagene. På telefonen kommer tastaturet først, når du selv vil skrive noget.",
+   "de": "Ein Tipp auf „BPM“ oder „%“ öffnet jetzt auch die Vorschläge. Am Handy kommt die Tastatur erst, wenn du selbst etwas eintippen willst.",
+   "en": "Tapping “BPM” or “%” now opens the suggestions too. On phones, the keyboard only appears when you want to type something yourself.",
+   "fr": "Toucher « BPM » ou « % » ouvre maintenant aussi les suggestions. Sur téléphone, le clavier n’apparaît que si tu veux saisir toi-même une valeur.",
+   "nb": "Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.",
+   "pl": "Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.",
+   "sv": "Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något."
   }
  ],
  "files": [
@@ -236,6 +274,7 @@
   "sv.md",
   "stimmen.webp",
   "freigabe.webp",
+  "ordner.webp",
   "mischpult.webp",
   "modus.webp",
   "feedback.webp",

@@ -20,6 +20,14 @@ Sous « Cloud », choisis « Lien de partage » et colle le lien. Si un partage 
 
 ![Prendre des partitions depuis un lien de partage](freigabe.webp)
 
+### Les dossiers du cloud toujours avec toi
+
+Garde certains dossiers ou tout le cloud en permanence sur ton appareil. Les nouvelles partitions s’ajoutent toutes seules et se jouent aussi sans connexion.
+
+Le cloud montre maintenant tous les dossiers d’un coup d’œil. « en ligne » signifie qu’un morceau n’est pas encore sur l’appareil. Si quelqu’un modifie un morceau que tu as déjà, MusicTrack prend la nouvelle version. S’il est supprimé dans le cloud, tu le gardes.
+
+![Les dossiers du cloud toujours avec toi](ordner.webp)
+
 ### Table de mixage : travailler, afficher, mettre en avant
 
 Dans la table de mixage, tu choisis aussi pour chaque voix si tu la travailles et si elle s’affiche dans la partition.
@@ -73,3 +81,5 @@ Pendant le jeu, tu y vois toujours la page entière. Tu peux aussi saisir la tai
 - **Fix 5:** Les voix chantées comme soprano et alto sonnaient comme un piano. Elles ont maintenant un son de voix.
 - **Fix 6:** Le bouton plein écran s’affichait dans l’application installée, où il ne sert à rien. Il n’apparaît plus que dans le navigateur.
 - **Fix 7:** Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.
+- **Fix 8:** Sur ordinateur, deux doigts sur le pavé tactile ne tournaient souvent pas la page. Cela marche maintenant dans toutes les vues, de haut en bas comme sur le côté.
+- **Fix 9:** Toucher « BPM » ou « % » ouvre maintenant aussi les suggestions. Sur téléphone, le clavier n’apparaît que si tu veux saisir toi-même une valeur.

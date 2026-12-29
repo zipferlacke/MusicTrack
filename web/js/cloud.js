@@ -19,7 +19,8 @@ export const CLOUD_TYPES = {
 };
 
 /**
- * @typedef {{id?:number, name:string, type:string, root?:string, base:string, user:string, password:string, mode?:"read"|"sync"}} Cloud
+ * @typedef {{id?:number, offline?:string[], offlineGot?:string[], name:string, type:string, root?:string, base:string, user:string, password:string, mode?:"read"|"sync"}} Cloud
+ *      offline, offlineGot: siehe cloud_local.js, nur auf diesem Gerät
  *      root: ganz oben in der Cloud, base: der gewählte Ordner darin. mode sync = MusicTrack gleicht den Ordner ab und schreibt hinein
  * @typedef {{path:string, name:string, folders:string[], etag:string, size:number}} CloudFile
  * @typedef {{path:string, name:string, isFolder:boolean, etag:string, fileId:string, modified:number, size:number}} CloudEntry

@@ -20,6 +20,14 @@ Vælg udbyderen ”Delingslink” under ”Cloud”, og indsæt linket. Er delin
 
 ![Hent noder fra delingslinks](freigabe.webp)
 
+### Mapper fra clouden altid med
+
+Hav enkelte mapper eller hele clouden på din enhed hele tiden. Nye noder kommer til af sig selv, og du kan spille dem uden net.
+
+Clouden viser nu alle mapper på én gang. ”online” betyder, at et stykke endnu ikke er på enheden. Ændrer nogen et stykke, du allerede har, henter MusicTrack den nye version. Slettes det i clouden, beholder du det.
+
+![Mapper fra clouden altid med](ordner.webp)
+
 ### Mixer: øv, vis, fremhæv
 
 I mixeren vælger du nu også for hver stemme, om du øver den, og om den vises i noderne.
@@ -73,3 +81,5 @@ Mens du spiller, ser du altid hele siden der. Størrelse og tempo kan du også s
 - **Fix 5:** Sangstemmer som sopran og alt lød som klaver. Nu lyder de som sang.
 - **Fix 6:** Knappen til fuld skærm var synlig i den installerede app, hvor den ikke gør nytte. Nu findes den kun i browseren.
 - **Fix 7:** På iPhone og iPad var appens øverste kant sløret. Nu er der mere plads foroven.
+- **Fix 8:** På computeren bladrede to fingre på pegefeltet ofte ikke. Nu virker det i alle visninger, både op og ned og til siden.
+- **Fix 9:** Et tryk på ”BPM” eller ”%” åbner nu også forslagene. På telefonen kommer tastaturet først, når du selv vil skrive noget.

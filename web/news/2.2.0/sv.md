@@ -20,6 +20,14 @@ Välj leverantören ”Delningslänk” under ”Moln” och klistra in länken.
 
 ![Hämta noter från delningslänkar](freigabe.webp)
 
+### Mappar från molnet alltid med
+
+Ha enskilda mappar eller hela molnet på din enhet hela tiden. Nya noter tillkommer av sig själva och går att spela utan nät.
+
+Molnet visar nu alla mappar på en gång. ”online” betyder att ett stycke ännu inte finns på enheten. Ändrar någon ett stycke som du redan har hämtar MusicTrack den nya versionen. Tas det bort i molnet behåller du det.
+
+![Mappar från molnet alltid med](ordner.webp)
+
 ### Mixer: öva, visa, framhäv
 
 I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna.
@@ -73,3 +81,5 @@ När du spelar ser du alltid hela sidan där. Storlek och tempo kan du också sk
 - **Fix 5:** Sångstämmor som sopran och alt lät som piano. Nu låter de som sång.
 - **Fix 6:** Knappen för helskärm syntes i den installerade appen, där den inte gör någon nytta. Nu finns den bara i webbläsaren.
 - **Fix 7:** På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp.
+- **Fix 8:** På datorn bläddrade två fingrar på styrplattan ofta inte. Nu fungerar det i alla vyer, både upp och ner och åt sidan.
+- **Fix 9:** Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något.

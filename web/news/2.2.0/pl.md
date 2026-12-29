@@ -20,6 +20,14 @@ W sekcji „Chmura” wybierz dostawcę „Link udostępniania” i wklej link. 
 
 ![Nuty z linków udostępniania](freigabe.webp)
 
+### Foldery z chmury zawsze pod ręką
+
+Miej wybrane foldery lub całą chmurę stale na swoim urządzeniu. Nowe nuty dochodzą same i zagrasz je także bez internetu.
+
+Chmura pokazuje teraz wszystkie foldery naraz. „online” oznacza, że utworu nie ma jeszcze na urządzeniu. Gdy ktoś zmieni utwór, który już masz, MusicTrack pobierze nową wersję. Jeśli zniknie z chmury, u ciebie zostanie.
+
+![Foldery z chmury zawsze pod ręką](ordner.webp)
+
 ### Mikser: ćwicz, pokaż, wyróżnij
 
 W mikserze wybierasz teraz dla każdego głosu także to, czy go ćwiczysz i czy widać go w nutach.
@@ -73,3 +81,5 @@ Podczas grania widać tam zawsze całą stronę. Rozmiar i tempo możesz też wp
 - **Fix 5:** Głosy wokalne, takie jak sopran i alt, brzmiały jak fortepian. Teraz brzmią jak śpiew.
 - **Fix 6:** Przycisk pełnego ekranu był widoczny w zainstalowanej aplikacji, gdzie nie jest potrzebny. Teraz jest tylko w przeglądarce.
 - **Fix 7:** Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.
+- **Fix 8:** Na komputerze dwa palce na gładziku często nie przewracały strony. Teraz działa to w każdym widoku, w górę i w dół oraz na boki.
+- **Fix 9:** Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.
