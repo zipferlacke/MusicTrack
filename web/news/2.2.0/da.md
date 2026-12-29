@@ -83,4 +83,4 @@ Mens du spiller, ser du altid hele siden der. Størrelse og tempo kan du også s
 - **Fix 7:** På iPhone og iPad var appens øverste kant sløret. Nu er der mere plads foroven.
 - **Fix 8:** På computeren bladrede to fingre på pegefeltet ofte ikke. Nu virker det i alle visninger, både op og ned og til siden.
 - **Fix 9:** Et tryk på ”BPM” eller ”%” åbner nu også forslagene. På telefonen kommer tastaturet først, når du selv vil skrive noget.
-- **Fix 10:** ”Tilføj noder” åbner nu filvælgeren med det samme uden et ekstra vindue. Du får besked om filer, der ikke kan læses.
+- **Fix 10:** ”Tilføj noder” åbner nu filvælgeren med det samme. Derefter ser du tydeligt, hvad der bliver tilføjet, og kan vælge flere filer.

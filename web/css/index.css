@@ -349,6 +349,52 @@
         }
     }
 
+    /* Noten hinzufügen (js/add_files.js), die Zeilen sehen aus wie in der Cloud */
+    .add-files {
+        .cloud-row>.msr {
+            padding: 0 0.25rem;
+        }
+        [data-remove] {
+            flex: none;
+            justify-content: center;
+            width: 2.25rem;
+            padding: 0;
+            border-radius: 50%;
+            color: var(--clr-neutral-700);
+            &:hover {
+                background-color: var(--clr-neutral-200);
+            }
+        }
+        [data-unusable]>.msr, [data-unusable] small {
+            color: var(--clr-danger-600);
+        }
+    }
+    .add-more {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        min-height: 2.75rem;
+        margin-top: 0.5rem;
+        border: 1.5px dashed var(--clr-neutral-400);
+        border-radius: 0.75rem;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        .msr {
+            font-size: 1.25rem;
+        }
+        &:hover {
+            border-color: var(--clr-primary-600);
+            background-color: hsl(from var(--clr-primary-500) h s l / 0.12);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--clr-primary-700);
+        }
+    }
+
     .cloud-list, .cloud-form {
         display: grid;
         gap: 0.5rem;

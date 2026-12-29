@@ -1,10 +1,11 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
+import {chooseFiles} from "./add_files.js";
 import {userDialog} from "./dialog.js";
 import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
-import {importFiles, isMusicFile, validExtensions, validMimeTypes} from "./import_files.js";
+import {importFiles, isMusicFile} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
 import {openClouds, usePairing} from "./cloud_dialog.js";
 import {keepLocal} from "./cloud_local.js";
@@ -448,17 +449,11 @@ async function openSheet(id){
     window.location.href = "app.html";
 }
 
-/** Öffnet gleich die Dateiauswahl vom Gerät, was gewählt ist, wird sofort hinzugefügt */
 function addFiles(){
-    const input = document.createElement("input");
-    input.type = "file";
-    input.multiple = true;
-    input.accept = [...[...validExtensions, "mtrack"].map(extension => `.${extension}`), ...validMimeTypes].join(",");
-    input.addEventListener("change", async () => {
-        await saveFiles(input.files, currentFolderId());
+    chooseFiles(async (files) => {
+        await saveFiles(files, currentFolderId());
         await refresh();
     });
-    input.click();
 }
 
 /**

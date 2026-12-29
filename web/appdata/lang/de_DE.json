@@ -87,6 +87,10 @@
     "new_concert": "Neues Konzert",
     "add": "Hinzufügen",
     "added_to_concert": "„{sheet}“ steht jetzt in „{concert}“.",
+    "upload": {
+      "more": "Weitere auswählen",
+      "unsupported": "Geht nicht, nur MusicXML und MEI"
+    },
     "help": "Hilfe",
     "roles": {
       "arranger": "Satz",

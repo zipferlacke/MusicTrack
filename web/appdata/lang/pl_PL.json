@@ -91,6 +91,10 @@
     "new_concert": "Nowy koncert",
     "add": "Dodaj",
     "added_to_concert": "„{sheet}” jest teraz w „{concert}”.",
+    "upload": {
+      "more": "Wybierz więcej",
+      "unsupported": "Nieobsługiwany format, tylko MusicXML i MEI"
+    },
     "help": "Pomoc",
     "roles": {
       "arranger": "Aranżacja",

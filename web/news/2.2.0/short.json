@@ -264,13 +264,13 @@
    "sv": "Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något."
   },
   {
-   "da": "”Tilføj noder” åbner nu filvælgeren med det samme uden et ekstra vindue. Du får besked om filer, der ikke kan læses.",
-   "de": "„Noten hinzufügen“ öffnet gleich die Dateiauswahl, ohne Fenster dazwischen. Dateien, die nicht lesbar sind, werden gemeldet.",
-   "en": "“Add sheet music” now opens the file picker right away, with no extra window. Files that cannot be read are reported.",
-   "fr": "« Ajouter des partitions » ouvre maintenant directement le choix des fichiers, sans fenêtre intermédiaire. Les fichiers illisibles sont signalés.",
-   "nb": "«Legg til noter» åpner nå filvelgeren med en gang, uten et ekstra vindu. Du får beskjed om filer som ikke kan leses.",
-   "pl": "„Dodaj nuty” od razu otwiera wybór plików, bez dodatkowego okna. Pliki, których nie da się odczytać, są zgłaszane.",
-   "sv": "”Lägg till noter” öppnar nu filväljaren direkt, utan ett extra fönster. Du får veta vilka filer som inte går att läsa."
+   "da": "”Tilføj noder” åbner nu filvælgeren med det samme. Derefter ser du tydeligt, hvad der bliver tilføjet, og kan vælge flere filer.",
+   "de": "„Noten hinzufügen“ öffnet gleich die Dateiauswahl. Danach siehst du übersichtlich, was dazukommt, und kannst weitere Dateien auswählen.",
+   "en": "“Add sheet music” now opens the file picker right away. Then you see clearly what will be added and can choose more files.",
+   "fr": "« Ajouter des partitions » ouvre maintenant directement le choix des fichiers. Tu vois ensuite clairement ce qui sera ajouté et tu peux choisir d’autres fichiers.",
+   "nb": "«Legg til noter» åpner nå filvelgeren med en gang. Etterpå ser du tydelig hva som blir lagt til, og kan velge flere filer.",
+   "pl": "„Dodaj nuty” od razu otwiera wybór plików. Potem widzisz przejrzyście, co zostanie dodane, i możesz wybrać kolejne pliki.",
+   "sv": "”Lägg till noter” öppnar nu filväljaren direkt. Sedan ser du tydligt vad som läggs till och kan välja fler filer."
   }
  ],
  "files": [

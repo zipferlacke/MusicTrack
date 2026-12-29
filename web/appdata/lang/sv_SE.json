@@ -87,6 +87,10 @@
     "new_concert": "Ny konsert",
     "add": "Lägg till",
     "added_to_concert": "”{sheet}” finns nu i ”{concert}”.",
+    "upload": {
+      "more": "Välj fler",
+      "unsupported": "Stöds inte, bara MusicXML och MEI"
+    },
     "help": "Hjälp",
     "roles": {
       "arranger": "Arrangemang",
