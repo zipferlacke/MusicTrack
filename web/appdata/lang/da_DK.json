@@ -274,7 +274,11 @@
     "rests": "Pauser",
     "view_paper": "Papirside",
     "stage_notes": "Markér noder ved optræden",
-    "all_voices": "alle {n}"
+    "all_voices": "alle {n}",
+    "voice_upper": "{name} (øverste)",
+    "voice_lower": "{name} (nederste)",
+    "two_voices": "To stemmer på én linje",
+    "two_voices_none": "ikke delt"
   },
   "ink": {
     "open": "Fold værktøjslinjen ud",
@@ -560,7 +564,8 @@
     "cloud_password": "Helst en app-adgangskode, der kun gælder for MusicTrack. I Nextcloud finder du den i indstillingerne under „Sikkerhed“.\nDer kan du altid slette den igen uden at ændre din rigtige adgangskode.",
     "cloud_path": "**Synkroniser:** Denne mappe og appen holdes ens. Tryk på mappen til højre for at vælge den.\n**Kun læse:** Her begynder du, når du vælger noder.",
     "pair": "Så får en enhed dine clouds med adgangskode, uden at du skal skrive noget. Det er lige meget, hvilken enhed der viser koden, og hvilken der scanner den.\nKoden indeholder ingen adgangskode. Adgangene sendes krypteret fra enhed til enhed.\nTilslutter du senere endnu en cloud, så tilknyt bare igen. Kun det, der mangler, overføres.",
-    "stage_notes": "Ved optræden fremhæves kun den aktuelle takt, det distraherer mindre. Slået til lyser hver node også op."
+    "stage_notes": "Ved optræden fremhæves kun den aktuelle takt, det distraherer mindre. Slået til lyser hver node også op.",
+    "two_voices": "Disse linjer deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Så kan du vise, øve og skrue ned for dem hver for sig.\nStår der kun én node, hører den til begge. Af to noder på samme hals hører den øverste til den øvre stemme og den nederste til den nedre.\nSpiller én person det hele, for eksempel dobbeltgreb på violin, så slå linjen fra."
   },
   "help": {
     "title": "Hjælp",
@@ -675,5 +680,10 @@
     "available_text": "MusicTrack {version} er klar. Opdater nu?",
     "forced_title": "Opdatering nødvendig",
     "forced_text": "Denne version af MusicTrack ({version}) fungerer ikke længere. Opdater venligst, det tager kun et øjeblik."
+  },
+  "voices": {
+    "title": "To stemmer på én linje?",
+    "text": "Disse instrumenter har muligvis to stemmer på én linje. Passer det? Slå hver linje til eller fra. Den nedre stemme vises så i farve.",
+    "next": "{name}: vis næste sted"
   }
 }

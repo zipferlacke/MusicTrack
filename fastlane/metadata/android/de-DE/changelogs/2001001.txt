@@ -1,0 +1,2 @@
+• Zwei Stimmen in einer Notenzeile einzeln anzeigen, üben und leiser stellen
+• Fix: Seite und Meldungen liegen nicht mehr unter Uhr und Kamera

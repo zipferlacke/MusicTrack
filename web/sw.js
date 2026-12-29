@@ -1,4 +1,4 @@
-const APP_VERSION = 'v2.1.0';
+const APP_VERSION = 'v2.1.1';
 /** Beim Entwickeln immer die neuen Dateien, der Cache dient nur noch ohne Netz */
 const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json", "/news/"];
@@ -61,6 +61,8 @@ const urlsToCache = [
     "js/mode.js",
     "js/mixer.js",
     "js/background_voices.js",
+    "js/voice_parts.js",
+    "js/voice_dialog.js",
     "js/music_db.js",
     "js/music_digramms.js",
     "js/wrong_note.js",
@@ -174,6 +176,34 @@ async function cacheNews(cache) {
     }
 }
 
+/**
+ * Sind alle Fenster zu, aktiviert der Browser einen wartenden Service Worker von selbst. Bestätigt hat das niemand, deshalb
+ * liefert er dann weiter die Dateien der bisherigen Version, bis jemand auf „Aktualisieren“ tippt (js/sw-functions.js).
+ * Welche Version läuft, steht in einem eigenen Cache. Bis 2.1.0 fehlt der Eintrag, da gilt sofort die neue.
+ */
+const STATE = "musictrack-state";
+let running = null;
+
+function runningVersion() {
+    running ??= (async () => {
+        const stored = await (await (await caches.open(STATE)).match("running"))?.text();
+        return stored && await caches.has(stored) ? stored : APP_VERSION;
+    })();
+    return running;
+}
+
+async function setRunning(version) {
+    await (await caches.open(STATE)).put("running", new Response(version));
+    running = Promise.resolve(version);
+}
+
+/** Löscht alles, was zu keiner gebrauchten Version gehört */
+async function cleanCaches() {
+    const used = [STATE, APP_VERSION, await runningVersion()];
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => !used.includes(name)).map(name => caches.delete(name)));
+}
+
 /** Läuft gerade eine Version, die selbst fragt, ob sie aktualisieren soll? */
 async function isAsking() {
     const versions = (await caches.keys()).filter(name => /^v\d+\./.test(name) && name !== APP_VERSION).map(name => name.slice(1).split(".").map(Number));
@@ -185,7 +215,12 @@ async function isAsking() {
 
 self.addEventListener('message', event => {
     if (event.data?.type === "VERSION") event.ports[0].postMessage(APP_VERSION);
-    if (event.data?.type === "ACTIVATE") self.skipWaiting();
+    if (event.data?.type === "ACTIVATE") event.waitUntil((async () => {
+        await setRunning(APP_VERSION);
+        await self.skipWaiting();
+        await cleanCaches();
+        event.ports[0]?.postMessage("done");
+    })());
 });
 
 async function saveToInboxClassic(file) {
@@ -261,7 +296,7 @@ self.addEventListener('fetch', (event) => {
 	event.respondWith((async () => {
         let cachedResponse;
         try {
-            const cache = await caches.open(APP_VERSION);
+            const cache = await caches.open(await runningVersion());
             // app.html?probe=… und concert.html?id=… sind dieselbe Datei
             cachedResponse = await cache.match(event.request, {ignoreSearch:event.request.mode === 'navigate'});
             
@@ -287,24 +322,13 @@ self.addEventListener('fetch', (event) => {
 
 // 3. Activate-Event: Alte Caches aufräumen
 self.addEventListener('activate', event => {
-    console.log('[Service Worker] Aktiviert. Lösche alte Caches.');
     // Stellt sicher, dass der neue Worker sofort die Kontrolle über alle Clients übernimmt
     event.waitUntil(
         Promise.all([
             self.clients.claim(),
 
 
-            caches.keys().then(cacheNames => {
-                return Promise.all(
-                    cacheNames.map(cacheName => {
-                        // Vergleiche jeden vorhandenen Cache-Namen mit dem aktuellen APP_VERSION
-                        if (cacheName !== APP_VERSION) {
-                            console.log('[Service Worker] Lösche alten Cache:', cacheName);
-                            return caches.delete(cacheName);
-                        }
-                    })
-                );
-            }),
+            runningVersion().then(setRunning).then(cleanCaches),
 
   
         // Alle Clients finden, die dieser Worker kontrolliert

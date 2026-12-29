@@ -274,7 +274,11 @@
     "rests": "Pauser",
     "view_paper": "Papperssida",
     "stage_notes": "Markera noter vid framträdande",
-    "all_voices": "alla {n}"
+    "all_voices": "alla {n}",
+    "voice_upper": "{name} (övre)",
+    "voice_lower": "{name} (undre)",
+    "two_voices": "Två stämmor på en rad",
+    "two_voices_none": "inte delad"
   },
   "ink": {
     "open": "Öppna verktygsfältet",
@@ -560,7 +564,8 @@
     "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
     "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter.",
     "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs.",
-    "stage_notes": "Vid framträdanden markeras bara den aktuella takten, det stör mindre. Påslaget lyser även varje not upp."
+    "stage_notes": "Vid framträdanden markeras bara den aktuella takten, det stör mindre. Påslaget lyser även varje not upp.",
+    "two_voices": "De här raderna delas i en övre och en undre stämma, till exempel 1:a och 2:a trumpet. Då kan du visa, öva och sänka dem var för sig.\nFinns det bara en not hör den till båda. Av två noter på samma skaft hör den övre till den övre stämman och den undre till den undre.\nSpelar en person allt, till exempel dubbelgrepp på fiol, slår du av raden."
   },
   "help": {
     "title": "Hjälp",
@@ -675,5 +680,10 @@
     "available_text": "MusicTrack {version} är här. Uppdatera nu?",
     "forced_title": "Uppdatering krävs",
     "forced_text": "Den här versionen av MusicTrack ({version}) fungerar inte längre. Uppdatera, det tar bara ett ögonblick."
+  },
+  "voices": {
+    "title": "Två stämmor på en rad?",
+    "text": "De här instrumenten har kanske två stämmor på en rad. Stämmer det? Slå på eller av varje rad. Den undre stämman visas då i färg.",
+    "next": "{name}: visa nästa ställe"
   }
 }

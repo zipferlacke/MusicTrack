@@ -6,4 +6,5 @@ permissions = [
     "allow-webdav",
     "allow-share-file",
     "allow-take-shared",
+    "allow-set-bars",
 ]

@@ -2,6 +2,7 @@ const COMMANDS: &[&str] = &[
     "webdav",
     "share_file",
     "take_shared",
+    "set_bars",
 ];
 
 fn main() {

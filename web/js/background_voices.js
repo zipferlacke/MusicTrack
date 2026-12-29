@@ -8,7 +8,7 @@ import { VerovioToolkit } from './libs/node_modules/verovio/dist/verovio.mjs';
 export class BackgroundVoices{
     /** Noten, zu denen die Töne gehören */
     #mei = null;
-    /** @type {{staff:number, pitch:number, from:number, to:number}[]} nach Beginn sortiert */
+    /** @type {{id:string, staff:number, pitch:number, from:number, to:number}[]} nach Beginn sortiert */
     #notes = [];
     /** @type {Promise<void>} Erledigt, sobald die Töne bereitliegen */
     ready = Promise.resolve();
@@ -51,7 +51,7 @@ export class BackgroundVoices{
                 // Bei Wiederholungen hängt Verovio etwas an die Id an
                 const staff = staffs.get(id) ?? staffs.get(id.replace(/-rend\d+$/, ""));
                 if(staff === undefined) continue;
-                const note = {staff, pitch:toolkit.getMIDIValuesForElement(id).pitch, from:qstamp, to:qstamp};
+                const note = {id, staff, pitch:toolkit.getMIDIValuesForElement(id).pitch, from:qstamp, to:qstamp};
                 started.set(id, note);
                 notes.push(note);
             }

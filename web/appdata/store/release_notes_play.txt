@@ -1,76 +1,34 @@
 <de-DE>
-• Stücke öffnen schneller, die Klänge laden danach
-• Neue Ansichten: Automatisch, Papierseite oder einzeilig
-• Mischpult: jede Stimme lauter, leiser oder stumm
-• Lange auf einen Takt drücken: ab hier, bis hier oder nur diesen spielen
-• Tempo beim Spielen ändern
-• Auftritt und Probe ohne Ton, bis man ihn einschaltet
-• Fix: Ton reißt nicht mehr ab, Tempo und Vorzählen stimmen
-• Fix: Obere Leiste liegt nicht mehr unter der Uhr
+• Zwei Stimmen in einer Notenzeile einzeln anzeigen, üben und leiser stellen
+• Fix: Seite und Meldungen liegen nicht mehr unter Uhr und Kamera
 </de-DE>
 
 <en-GB>
-• Pieces open faster, the sounds load afterwards
-• New views: automatic, paper page or single line
-• Mixer: make each part louder, quieter or silent
-• Long press a bar: play from here, up to here or just this bar
-• Change the tempo while playing
-• Performances and rehearsals stay silent until you turn the sound on
-• Fix: sound no longer cuts out, tempo and count-in are correct
-• Fix: the top bar no longer sits under the clock
+• Show, practise and turn down two voices on one line separately
+• Fix: the page and messages no longer sit under the clock and camera
 </en-GB>
 
 <da-DK>
-• Stykker åbner hurtigere, lydene hentes bagefter
-• Nye visninger: automatisk, papirside eller én linje
-• Mixer: gør hver stemme højere, lavere eller lydløs
-• Hold på en takt: spil herfra, hertil eller kun denne
-• Skift tempo, mens du spiller
-• Optræden og prøve uden lyd, til du slår den til
-• Rettet: lyden falder ikke ud, tempo og optælling passer
-• Rettet: øverste linje ligger ikke længere under uret
+• To stemmer på samme linje kan vises, øves og skrues ned hver for sig
+• Rettet: siden og beskeder ligger ikke længere under ur og kamera
 </da-DK>
 
 <fr-FR>
-• Les morceaux s’ouvrent plus vite, les sons se chargent ensuite
-• Nouveaux affichages : automatique, page papier ou une ligne
-• Table de mixage : chaque voix plus forte, plus douce ou muette
-• Appui long sur une mesure : jouer d’ici, jusqu’ici ou elle seule
-• Changer le tempo en jouant
-• Concerts et répétitions sans son jusqu’à ce que tu l’actives
-• Correctif : le son ne coupe plus, tempo et décompte justes
-• Correctif : la barre du haut n’est plus sous l’heure
+• Deux voix sur une portée : les afficher, travailler et baisser séparément
+• Correctif : la page et les messages ne sont plus sous l’heure et la caméra
 </fr-FR>
 
 <no-NO>
-• Stykker åpnes raskere, lydene lastes etterpå
-• Nye visninger: automatisk, papirside eller én linje
-• Mikser: gjør hver stemme høyere, lavere eller stum
-• Hold på en takt: spill herfra, hit eller bare denne
-• Endre tempo mens du spiller
-• Opptreden og øving uten lyd til du slår den på
-• Rettet: lyden faller ikke ut, tempo og opptelling stemmer
-• Rettet: øverste linje ligger ikke lenger under klokken
+• To stemmer på samme linje kan vises, øves og skrus ned hver for seg
+• Rettet: siden og meldinger ligger ikke lenger under klokke og kamera
 </no-NO>
 
 <pl-PL>
-• Utwory otwierają się szybciej, dźwięki wczytują się potem
-• Nowe widoki: automatyczny, strona papierowa lub jedna linia
-• Mikser: każdy głos głośniej, ciszej lub wyciszony
-• Przytrzymaj takt: graj odtąd, dotąd lub tylko ten takt
-• Zmiana tempa podczas grania
-• Występ i próba bez dźwięku, dopóki go nie włączysz
-• Poprawka: dźwięk się nie urywa, tempo i odliczanie się zgadzają
-• Poprawka: górny pasek nie leży już pod zegarem
+• Dwa głosy na jednej pięciolinii: osobno pokazuj, ćwicz i ściszaj
+• Poprawka: strona i komunikaty nie są już pod zegarem i kamerą
 </pl-PL>
 
 <sv-SE>
-• Stycken öppnas snabbare, ljuden laddas efteråt
-• Nya vyer: automatisk, papperssida eller en rad
-• Mixer: gör varje stämma starkare, svagare eller tyst
-• Håll på en takt: spela härifrån, hit eller bara den
-• Ändra tempo medan du spelar
-• Framträdande och repetition utan ljud tills du slår på det
-• Åtgärdat: ljudet bryts inte längre, tempo och inräkning stämmer
-• Åtgärdat: övre raden ligger inte längre under klockan
+• Två stämmor på en rad: visa, öva och sänk dem var för sig
+• Rättat: sidan och meddelanden ligger inte längre under klocka och kamera
 </sv-SE>

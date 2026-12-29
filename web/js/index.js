@@ -457,11 +457,30 @@ async function addFiles(){
  */
 async function saveFiles(files, folderId){
     files = [...files];
-    const {ids, failed} = await importFiles(db_helper, files.filter(({name}) => !isConcertFile(name)), {folderId});
+    const {ids, failed, unsure} = await importFiles(db_helper, files.filter(({name}) => !isConcertFile(name)), {folderId});
     // Erst die Noten, dann findet das Konzert sie gleich
     for(const file of files.filter(({name}) => isConcertFile(name))) await openConcertFile(file);
     if(failed.length > 0) showBanner(t("home.unreadable", {names:failed.map(escapeHtml).join(", ")}), "error", 6000);
+    if(unsure.length > 0) await askTwoVoices(unsure);
     return ids;
+}
+
+/**
+ * Bei Streichern können zwei Noten übereinander Doppelgriffe sein oder zwei Spieler
+ * @param {number[]} ids Stücke
+ */
+async function askTwoVoices(ids){
+    const {askVoices} = await import("./voice_dialog.js");
+    for(const [index, id] of ids.entries()){
+        const {title, instruments} = await db_helper.getSheetMetaData(id);
+        const {sheetBuffer} = await db_helper.getSheetBuffer(id);
+        const chosen = await askVoices({title, instruments, mei:sheetBuffer, step:ids.length > 1 ? `${index+1} / ${ids.length}` : "", cancelText:t("start.update_later")});
+        // „Später“ gilt auch für die übrigen, dann bleibt es beim Vorschlag
+        if(!chosen) return;
+        await db_helper.updateSheet(id, sheet => {
+            for(const instrument of sheet.instruments) if(chosen.has(instrument.staffNumbers[0])) instrument.split = chosen.get(instrument.staffNumbers[0]);
+        });
+    }
 }
 
 /** Konzert-Datei einlesen und das Konzert öffnen */
