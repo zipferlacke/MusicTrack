@@ -1,0 +1,8 @@
+• Utwory otwierają się szybciej, dźwięki wczytują się potem
+• Nowe widoki: automatyczny, strona papierowa lub jedna linia
+• Mikser: każdy głos głośniej, ciszej lub wyciszony
+• Przytrzymaj takt: graj odtąd, dotąd lub tylko ten takt
+• Zmiana tempa podczas grania
+• Występ i próba bez dźwięku, dopóki go nie włączysz
+• Poprawka: dźwięk się nie urywa, tempo i odliczanie się zgadzają
+• Poprawka: górny pasek nie leży już pod zegarem

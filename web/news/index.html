@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+    Eine Version von MusicTrack ausführlich, mit Bildern: news/index.html?v=2.1.0&lang=de zeigt news/2.1.0/de.md (Markdown).
+    Ohne `v` die neueste. Sprache: ?lang=, sonst die der App, sonst die des Geräts; fehlt der Text darin, Englisch, dann Deutsch.
+    Ohne Netz kommt, was der Service Worker abgelegt hat (sw.js cacheNews: die laufende Version).
+    Bindet nichts von der App ein: Die Seite wird auch aus einer älteren Fassung geöffnet und kommt dann allein vom Server.
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>MusicTrack</title>
+    <link rel="icon" href="../favicon.svg">
+    <style>
+        :root { color-scheme: light dark; --text: light-dark(#1b1b1f, #ececf0); --muted: light-dark(#5f6368, #a5a8ae); --line: light-dark(#e2e3e6, #3a3b40); --accent: light-dark(#9a5b00, #ffb84d); --bg: light-dark(#fff, #17181b); }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 1.05rem/1.6 Inter, system-ui, sans-serif; }
+        a { color: var(--accent); }
+        header {
+            position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem;
+            padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; border-bottom: 1px solid var(--line); background: var(--bg);
+            a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -.5rem; border-radius: 50%; color: inherit; text-decoration: none; }
+            a:hover { background: var(--line); }
+            svg { width: 1.5rem; height: 1.5rem; }
+            strong { font-size: 1.15rem; }
+        }
+        main {
+            max-width: 42rem; margin: 0 auto; padding: 1.4rem 1rem 3rem; overflow-wrap: anywhere;
+            h1 { margin: 0; font-size: 1.8rem; line-height: 1.25; }
+            time { color: var(--muted); font-size: .95rem; }
+            h2 { margin: 2.2rem 0 .4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 1.4rem; line-height: 1.3; }
+            h3 { margin: 1.8rem 0 .3rem; font-size: 1.15rem; line-height: 1.35; }
+            p { margin: 0 0 .7rem; }
+            ul, ol { margin: 0 0 .7rem; padding-left: 1.3rem; }
+            li { margin-bottom: .4rem; }
+            img { display: block; width: min(100%, 26rem); height: auto; margin: .9rem auto 1.2rem; border: 1px solid var(--line); border-radius: .9rem; }
+            .table { overflow-x: auto; }
+            table { border-collapse: collapse; font-size: .95rem; }
+            th, td { padding: .35rem .6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+        }
+        nav { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 42rem; margin: 0 auto; padding: 0 1rem calc(3rem + env(safe-area-inset-bottom));
+            a { padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 2rem; text-decoration: none; }
+            a[aria-current] { border-color: var(--accent); font-weight: 600; } }
+        .wait { color: var(--muted); }
+        h2, h3, li { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top)); }
+        /* Inhalt der Version: nur in breiten Fenstern, ganz links am Rand; der Text bleibt in der Mitte */
+        aside { display: none; }
+        @media (min-width: 72rem) {
+            .page { display: grid; grid-template-columns: minmax(0, 1fr) 42rem minmax(0, 1fr); }
+            main { grid-column: 2; width: 100%; }
+            nav { grid-column: 2; width: 100%; }
+            aside:not(:empty) {
+                display: block; grid-area: 1 / 1 / span 2; width: min(100%, 19rem); position: sticky; top: 3.8rem; align-self: start; max-height: calc(100vh - 3.8rem); overflow-y: auto;
+                padding: 1.8rem 1rem 2rem; font-size: .92rem; line-height: 1.4;
+                strong { display: block; margin: 1.2rem 0 .3rem; padding-left: .8rem; }
+                strong:first-child { margin-top: 0; }
+                a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: .3rem .5rem .3rem .8rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+                a:hover { color: var(--text); }
+                a[aria-current] { border-color: var(--accent); color: var(--accent); }
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="../index.html" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a>
+        <strong></strong>
+    </header>
+    <div class="page">
+        <aside></aside>
+        <main><p class="wait">…</p></main>
+        <nav></nav>
+    </div>
+    <script type="module">
+        const WORDS = {
+            de: ['Neues in MusicTrack', 'Zurück', 'Keine Verbindung. Bitte prüfe dein Internet.', 'Der ausführliche Text zu dieser Version fehlt auf dem Server.', 'Versionen', 'Inhalt'],
+            en: ['What’s new in MusicTrack', 'Back', 'No connection. Please check your internet.', 'The detailed text for this version is missing on the server.', 'Versions', 'Contents'],
+            fr: ['Nouveautés de MusicTrack', 'Retour', 'Pas de connexion. Vérifie ton accès à Internet.', 'Le texte détaillé de cette version manque sur le serveur.', 'Versions', 'Sommaire'],
+            da: ['Nyt i MusicTrack', 'Tilbage', 'Ingen forbindelse. Tjek dit internet.', 'Den udførlige tekst til denne version mangler på serveren.', 'Versioner', 'Indhold'],
+            nb: ['Nytt i MusicTrack', 'Tilbake', 'Ingen forbindelse. Sjekk internettet.', 'Den utførlige teksten til denne versjonen mangler på serveren.', 'Versjoner', 'Innhold'],
+            pl: ['Nowości w MusicTrack', 'Wstecz', 'Brak połączenia. Sprawdź internet.', 'Na serwerze brakuje szczegółowego tekstu do tej wersji.', 'Wersje', 'Spis treści'],
+            sv: ['Nytt i MusicTrack', 'Tillbaka', 'Ingen anslutning. Kontrollera internet.', 'Den utförliga texten till den här versionen saknas på servern.', 'Versioner', 'Innehåll'],
+        };
+        const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+        /** Markdown → HTML: Überschriften, Absätze, Listen, Tabellen, Bilder, Links, fett, kursiv, Code. `base`: Ordner der Bilder */
+        function markdown(text, base) {
+            const href = (u, dir = '') => (/^https?:/.test(u) ? u : /^[a-z][a-z\d+.-]*:/i.test(u) ? '#' : dir + u);
+            const inline = (s) => esc(s)
+                .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, u) => `<img src="${href(u, base)}" alt="${alt}" loading="lazy">`)
+                .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, u) => `<a href="${href(u)}">${label}</a>`)
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/(^|[\s(])\*(\S(?:.*?\S)?)\*/g, '$1<em>$2</em>');
+            const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((x) => inline(x.trim()));
+            return text.replace(/<!--[\s\S]*?-->/g, '').replace(/\r/g, '').split(/\n{2,}|\n(?=#)|(?<=^#[^\n]*)\n/m).map((b) => b.trim()).filter(Boolean).map((block) => {
+                const lines = block.split('\n'), head = /^(#{1,4}) (.+)$/.exec(block);
+                if (head) return `<h${head[1].length}>${inline(head[2])}</h${head[1].length}>`;
+                if (lines.length > 1 && /^\|?[\s:|-]+$/.test(lines[1]) && lines[1].includes('-') && lines[0].includes('|')) {
+                    return `<div class="table"><table><tr>${cells(lines[0]).map((c) => `<th>${c}</th>`).join('')}</tr>${lines.slice(2).map((l) => `<tr>${cells(l).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+                }
+                const mark = /^[-*] /.test(block) ? 'ul' : /^\d+\. /.test(block) ? 'ol' : null;
+                if (mark) return `<${mark}>${block.split(/\n(?=(?:[-*]|\d+\.) )/).map((l) => `<li>${inline(l.replace(/^(?:[-*]|\d+\.) /, '').replace(/\s*\n\s*/g, ' '))}</li>`).join('')}</${mark}>`;
+                return /^!\[[^\]]*\]\([^)]+\)$/.test(block) ? inline(block) : `<p>${inline(lines.join(' '))}</p>`;
+            }).join('\n');
+        }
+
+        let own = null, theme = null;
+        try { own = localStorage.getItem('musictrack-lang'); theme = localStorage.getItem('musictrack-scheme'); } catch { /* gesperrt */ }
+        if (/dark|light/.test(theme ?? '')) document.documentElement.style.colorScheme = theme.replaceAll('"', '');
+        const query = new URLSearchParams(location.search);
+        const lang = [query.get('lang'), own, ...navigator.languages].filter(Boolean)
+            .map((x) => x.replaceAll('"', '').slice(0, 2).toLowerCase().replace(/^n[no]$/, 'nb')).find((x) => Object.hasOwn(WORDS, x)) ?? 'en';
+        const [title, back, offline, missing, versions, contents] = WORDS[lang];
+        document.documentElement.lang = lang;
+        document.querySelector('header strong').textContent = title;
+        document.querySelector('nav').setAttribute('aria-label', versions);
+        const arrow = document.querySelector('.back');
+        arrow.setAttribute('aria-label', back);
+        // Aus der App heraus: dorthin zurück, wo man war
+        arrow.addEventListener('click', (e) => { if (history.length > 1 && document.referrer.startsWith(location.origin)) { e.preventDefault(); history.back(); } });
+
+        let gone = false;   // Server nicht erreicht – etwas anderes als „gibt es dort nicht“
+        const get = (url, as) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r[as]() : null)).catch(() => { gone = true; return null; });
+        const log = ((await get('../appdata/messages.json', 'json'))?.changelog ?? []).filter((v) => v.news);
+        const wanted = query.get('v')?.replace(/^v/, '');
+        const version = /^\d+\.\d+\.\d+$/.test(wanted ?? '') ? wanted : log[0]?.version;
+        let text = null;
+        for (const l of version ? new Set([lang, 'en', 'de']) : []) if ((text = await get(`./${version}/${l}.md`, 'text'))) break;
+        document.title = version ? `${title} – ${version}` : title;
+        const main = document.querySelector('main');
+        main.innerHTML = text ? markdown(text, `./${version}/`) : `<p class="wait">${gone ? offline : missing}</p>`;
+        const date = log.find((v) => v.version === version)?.date;
+        if (text && date) main.querySelector('h1')?.insertAdjacentHTML('afterend', `<time datetime="${esc(date)}">${new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(date))}</time>`);
+        // Inhalt am Rand: Neuerungen und Fixes der Version. Die Sprungmarke ersetzt die Adresse, damit der Pfeil weiter in die App führt
+        const aside = document.querySelector('aside');
+        aside.setAttribute('aria-label', contents);
+        const marks = [];
+        let n = 0;
+        for (const el of text ? main.querySelectorAll('h2, h3, li') : []) {
+            if (el.matches('h2')) { aside.append(Object.assign(document.createElement('strong'), { textContent: el.textContent })); continue; }
+            if (el.matches('li') && !/^Fix \d+:/.test(el.textContent)) continue;
+            el.id = el.matches('li') ? /^Fix (\d+)/.exec(el.textContent)[0].toLowerCase().replace(' ', '-') : `neu-${++n}`;
+            const a = Object.assign(document.createElement('a'), { href: `#${el.id}`, textContent: el.textContent, title: el.textContent });
+            aside.append(a);
+            marks.push({ el, a });
+        }
+        const jump = (el) => el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        aside.addEventListener('click', (e) => {
+            const a = e.target.closest('a');
+            if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            history.replaceState(history.state, '', a.hash);
+            jump(document.getElementById(a.hash.slice(1)));
+        });
+        // Mit Übersicht alle Bilder gleich laden: Kommen sie erst beim Vorbeiscrollen, verschiebt sich das Ziel eines Sprungs
+        const images = [...main.querySelectorAll('img')];
+        if (location.hash || matchMedia('(min-width: 72rem)').matches) for (const i of images) i.loading = 'eager';
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) Promise.all(images.map((i) => i.decode().catch(() => null))).then(() => target.scrollIntoView());
+        // Hervorgehoben ist, was gerade oben steht; am Ende der Seite das Letzte
+        const follow = () => {
+            const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;
+            const now = end ? marks.at(-1) : marks.findLast(({ el }) => el.getBoundingClientRect().top < 120);
+            for (const m of marks) if (m === now) m.a.setAttribute('aria-current', 'true'); else m.a.removeAttribute('aria-current');
+        };
+        addEventListener('scroll', follow, { passive: true });
+        follow();
+        // Andere Version: ersetzt diese im Verlauf, damit der Pfeil weiter in die App führt
+        const nav = document.querySelector('nav');
+        nav.innerHTML = log.map((v) => `<a href="?v=${esc(v.version)}&amp;lang=${lang}"${v.version === version ? ' aria-current="page"' : ''}>${esc(v.version)}</a>`).join('');
+        nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); location.replace(a.href); } });
+    </script>
+</body>
+</html>

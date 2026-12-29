@@ -2,8 +2,8 @@
 #
 # Nur nötig, wenn sich unter native/ etwas ändert. Neue Fassungen der Webseite kommen von selbst in die App.
 #
-# Start: von Hand unter "Actions" oder durch einen Tag wie app-v2.0.0 (`git-release --app`), dann hängen die
-# Dateien am Release – Titel und Text aus der Tag-Beschreibung.
+# Start: von Hand unter "Actions" oder durch einen Tag wie app-v2.0.0 (`git-release --app`). Beim Tag kommen die
+# Dateien an das Release der Version (v2.0.0) und ersetzen dort die übernommenen; das Release selbst legt release.yml an.
 #
 # Android: AAB (Play Store) und APKs je Prozessortyp, signiert über Gradle (tools/android-einbinden.py).
 # Secrets ANDROID_KEYSTORE (Datei als base64), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS und – falls
@@ -240,7 +240,8 @@ jobs:
           git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:body)' \
             | sed '/^-----BEGIN PGP SIGNATURE-----/,$d' \
             | sed '/^[[:space:]]*$/d; s/^[-*][[:space:]]*//; s/^/- /' > release-notes.md
-          echo "TITLE=MusicTrack App ${TITLE:-$GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          echo "TITLE=${TITLE:-Version ${GITHUB_REF_NAME#app-v}}" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=${GITHUB_REF_NAME#app-}" >> "$GITHUB_ENV"
           cat release-notes.md
 
       - uses: actions/download-artifact@v4
@@ -249,6 +250,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           name: ${{ env.TITLE }}
           body_path: release-notes.md
           files: dist/**/*

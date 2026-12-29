@@ -4,7 +4,7 @@
         grid-template-rows: auto 1fr;
         justify-items: center;
         gap: 1rem;
-        height: 100dvh;
+        height: calc(100dvh - var(--safe-top));
         min-height: 34rem;
         padding: 1rem;
         background-color: var(--bg-default);

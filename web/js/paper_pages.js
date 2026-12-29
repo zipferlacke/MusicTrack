@@ -49,12 +49,20 @@ export class PaperPages{
         return this.#toolkit;
     }
 
-    /** @returns {Promise<number[]>} Index vom ersten Takt jeder Seite */
-    async starts(){
-        if(this.#fromFile) return this.#encoded;
+    /** @returns {Promise<{pages:number[], lines:number[]}>} Index vom ersten Takt jeder Seite und jeder Zeile */
+    async layout(){
+        // Nur Seiten, aber keine Zeilen in der Datei: umgebrochen wird erst beim Anzeigen
+        if(this.#fromFile && !this.#hasLines) return {pages:this.#encoded, lines:this.#encoded};
         const toolkit = await this.#load();
+        const lines = [];
+        let measure = 0;
+        for(const [, name] of toolkit.getMEI({scoreBased:false}).matchAll(/<(system|measure)[ >]/g)){
+            if(name == "measure") measure++;
+            else lines.push(measure);
+        }
+        if(this.#fromFile) return {pages:this.#encoded, lines};
         const pages = this.ids.map(id => toolkit.getPageWithElement(id));
-        return pages.flatMap((page, index) => page !== pages[index-1] ? [index] : []);
+        return {pages:pages.flatMap((page, index) => page !== pages[index-1] ? [index] : []), lines};
     }
 
     /**

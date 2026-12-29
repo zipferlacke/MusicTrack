@@ -17,12 +17,15 @@
  * @property {{measure:string, points:number[][]}[]} [parts] Marker und Linie: je Takt [x im Takt, y]
  */
 
+import {pathBox} from "./svg_boxes.js";
+
 const SVG = "http://www.w3.org/2000/svg";
 /** Voreingestellte Strichbreite in Linienabständen */
 export const DEFAULT_WIDTH = {pen:0.28, marker:3.2, eraser:1};
 
 export class InkLayer{
     #container;
+    #systems;
     #toInternalStaff;
     #onChange;
     #frames = [];
@@ -46,15 +49,21 @@ export class InkLayer{
     eraserMode = "stroke";
     #ring = null;
     active = false;
+    /** @type {(clientX:number, clientY:number)=>number[]} Um wie viel die Zeile an dieser Stelle verschoben ist, in Noteneinheiten */
+    shiftAt = () => [0, 0];
+    /** @type {Function|null} Wird nach dem Zeichnen aufgerufen, dann liegen alle Striche an ihrem unverschobenen Platz */
+    onDraw = null;
 
     /**
      * @param {HTMLElement} container Element, in das die Noten gerendert werden
      * @param {object} param1
+     * @param {()=>{measures:Element[], shift:number}[]} param1.measures Zeilen mit ihren Takten, auch die gerade nicht sichtbaren
      * @param {()=>Object<number, number>} param1.staffMap sichtbare Notenzeile => Zeile im Original
      * @param {(strokes:Stroke[])=>void} param1.onChange Striche wurden geändert
      */
-    constructor(container, {staffMap, onChange}){
+    constructor(container, {measures, staffMap, onChange}){
         this.#container = container;
+        this.#systems = measures;
         this.#toInternalStaff = staffMap;
         this.#onChange = onChange;
 
@@ -78,6 +87,7 @@ export class InkLayer{
 
     setActive(active){
         this.active = active;
+        if(active && this.#frames.length == 0) this.#measureFrames();
         this.#updateMode();
     }
 
@@ -122,19 +132,19 @@ export class InkLayer{
     #measureFrames(){
         const map = this.#toInternalStaff();
         this.#frames = [];
-        for(const measure of this.#container.querySelectorAll("g.measure")){
+        for(const {measure, down} of this.#systems().flatMap(({measures, shift}) => measures.map(measure => ({measure, down:shift})))){
             for(const staff of measure.querySelectorAll(":scope > g.staff")){
                 const lines = staff.querySelectorAll(":scope > path");
                 if(lines.length == 0) continue;
-                const first = lines[0].getBBox();
-                const last = lines[lines.length-1].getBBox();
+                const first = pathBox(lines[0]);
+                const last = pathBox(lines[lines.length-1]);
                 this.#frames.push({
                     measure:measure.id,
                     staff:map[staff.getAttribute("data-n")],
                     x:first.x,
                     width:first.width,
-                    top:first.y,
-                    bottom:last.y,
+                    top:first.y + down,
+                    bottom:last.y + down,
                     unit:lines.length > 1 ? (last.y - first.y)/(lines.length-1) : 180
                 });
             }
@@ -166,7 +176,9 @@ export class InkLayer{
     #toSheet(e){
         const matrix = this.#layer.getScreenCTM().inverse();
         const {x, y} = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix);
-        return [x, y, e.pointerType == "pen" ? e.pressure : 0.5];
+        // Ein Strich gehört ganz zu der Zeile, auf der er begonnen hat
+        const [right, down] = this.#current?.shift ?? this.shiftAt(e.clientX, e.clientY);
+        return [x - right, y - down, e.pointerType == "pen" ? e.pressure : 0.5];
     }
 
     /* ===== Zeichnen ===== */
@@ -181,8 +193,11 @@ export class InkLayer{
         this.#layer.classList.add("ink");
         page.append(this.#layer);
         this.#showRing(null);
-        this.#measureFrames();
+        // Die Lage der Takte wird nur für Handschrift gebraucht
+        this.#frames = [];
+        if(this.strokes.length > 0 || this.active) this.#measureFrames();
         for(const stroke of this.strokes) this.#drawStroke(stroke);
+        this.onDraw?.();
     }
 
     /** Nur die Striche neu zeichnen, die Noten liegen noch an derselben Stelle */
@@ -190,6 +205,7 @@ export class InkLayer{
         this.#drawn.clear();
         this.#layer.replaceChildren();
         for(const stroke of strokes) this.#drawStroke(stroke);
+        this.onDraw?.();
     }
 
     #drawStroke(stroke){
@@ -198,9 +214,10 @@ export class InkLayer{
         const unit = lines[0].unit;
         const paths = [];
         // Je Notenzeile ein Pfad, weil sich die Zeilen beim Blättern einzeln verschieben
-        for(const {points} of lines){
+        for(const {points, measure} of lines){
             const path = document.createElementNS(SVG, "path");
             path.classList.add(`ink-${stroke.tool}`);
+            path.dataset.measure = measure;
             this.#style(path, stroke.tool, stroke.color, stroke.width*unit);
             path.setAttribute("d", stroke.tool == "pen" ? penOutline(points, stroke.width*unit) : polyline(points));
             this.#layer.append(path);
@@ -226,7 +243,7 @@ export class InkLayer{
             const frame = this.#frame(stroke.measure, stroke.staff);
             if(!frame) return [];
             const x = frame.x + stroke.x*frame.width;
-            return [{unit:frame.unit, points:stroke.points.map(([dx, dy, pressure]) => [x + dx*frame.unit, frame.top + dy*frame.unit, pressure])}];
+            return [{unit:frame.unit, measure:stroke.measure, points:stroke.points.map(([dx, dy, pressure]) => [x + dx*frame.unit, frame.top + dy*frame.unit, pressure])}];
         }
         const lines = [];
         for(const {measure, points} of stroke.parts){
@@ -236,7 +253,7 @@ export class InkLayer{
             // Neue Zeile: Strich unterbrechen statt quer über die Seite ziehen
             const last = lines.at(-1);
             if(last && Math.abs(last.top - frame.top) < frame.unit) last.points.push(...mapped);
-            else lines.push({unit:frame.unit, top:frame.top, points:mapped});
+            else lines.push({unit:frame.unit, measure, top:frame.top, points:mapped});
         }
         return lines;
     }
@@ -346,7 +363,8 @@ export class InkLayer{
 
         // Radierer-Ende bzw. Seitentaste vom Stift
         const tool = e.button === 5 || (e.buttons & 32) || (e.pointerType == "pen" && e.button === 2) ? "eraser" : this.tool;
-        this.#current = {pointerId:e.pointerId, tool, points:[this.#toSheet(e)], strokes:this.strokes};
+        const shift = this.shiftAt(e.clientX, e.clientY);
+        this.#current = {pointerId:e.pointerId, tool, points:[this.#toSheet(e)], strokes:this.strokes, shift};
         if(tool == "eraser"){
             this.#showRing(e);
             this.#erase(this.#current.points);
@@ -358,6 +376,7 @@ export class InkLayer{
         this.#current.path = document.createElementNS(SVG, "path");
         this.#current.path.classList.add(`ink-${tool}`);
         this.#style(this.#current.path, tool, this.color, this.#current.width);
+        this.#current.path.setAttribute("transform", `translate(${shift.join(" ")})`);
         this.#layer.append(this.#current.path);
         this.#preview();
     }

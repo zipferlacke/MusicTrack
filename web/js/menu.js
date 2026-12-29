@@ -2,13 +2,20 @@
  * Öffnet ein kleines Menü an einem Knopf
  * @param {HTMLElement} button
  * @param {{icon:string, label:string, action:Function, danger?:boolean}[]} entries
+ * @param {{title?:string, isHeld?:boolean}} [param2] isHeld = der Finger liegt noch auf, erst der nächste Tipp daneben schließt
  */
-export function openMenu(button, entries){
+export function openMenu(button, entries, {title="", isHeld=false}={}){
     document.querySelector(".popup-menu")?.remove();
 
     const menu = document.createElement("div");
     menu.className = "popup-menu";
-    menu.popover = "auto";
+    // Bei „auto“ würde der Browser das Menü schon beim Loslassen wieder schließen
+    menu.popover = isHeld ? "manual" : "auto";
+    if(title){
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        menu.append(heading);
+    }
     for(const {icon, label, action, danger} of entries){
         const entry = document.createElement("button");
         entry.className = "button";
@@ -25,7 +32,15 @@ export function openMenu(button, entries){
     // Rechtsbündig unter dem Knopf, bei wenig Platz darüber
     const anchor = button.getBoundingClientRect();
     const {width, height} = menu.getBoundingClientRect();
-    menu.style.left = `${Math.max(8, Math.min(anchor.right - width, innerWidth - width - 8))}px`;
+    menu.style.left = `${Math.max(8, Math.min(isHeld ? anchor.left - width/2 : anchor.right - width, innerWidth - width - 8))}px`;
     menu.style.top = `${anchor.bottom + height + 8 > innerHeight ? Math.max(8, anchor.top - height - 4) : anchor.bottom + 4}px`;
-    menu.addEventListener("toggle", (e) => {if(e.newState == "closed") menu.remove()});
+    const listeners = new AbortController();
+    menu.addEventListener("toggle", (e) => {
+        if(e.newState != "closed") return;
+        listeners.abort();
+        menu.remove();
+    });
+    if(!isHeld) return;
+    document.addEventListener("pointerdown", (e) => {if(!menu.contains(e.target)) menu.hidePopover()}, {capture:true, signal:listeners.signal});
+    document.addEventListener("keydown", (e) => {if(e.key == "Escape") menu.hidePopover()}, {signal:listeners.signal});
 }

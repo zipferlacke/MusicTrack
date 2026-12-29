@@ -1,0 +1,8 @@
+• Les morceaux s’ouvrent plus vite, les sons se chargent ensuite
+• Nouveaux affichages : automatique, page papier ou une ligne
+• Table de mixage : chaque voix plus forte, plus douce ou muette
+• Appui long sur une mesure : jouer d’ici, jusqu’ici ou elle seule
+• Changer le tempo en jouant
+• Concerts et répétitions sans son jusqu’à ce que tu l’actives
+• Correctif : le son ne coupe plus, tempo et décompte justes
+• Correctif : la barre du haut n’est plus sous l’heure

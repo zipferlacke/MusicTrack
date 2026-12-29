@@ -142,7 +142,6 @@
   "play": {
     "measure": "Takt {n}",
     "measures": "Takt {from}–{to}",
-    "of_measures": "von {n}",
     "continues": "Weiter ab Takt {n}",
     "everything": "Alles",
     "page": "Seite {n}",
@@ -179,7 +178,6 @@
     "zoom_reset": "Normale Größe",
     "scroll": "Seiten untereinander scrollen",
     "bpm": "BPM",
-    "sound_toggle": "Vorspielen an oder aus",
     "edit": "Notizen",
     "edit_on": "Modus: Bearbeiten",
     "edit_off": "Modus: normal",
@@ -197,7 +195,25 @@
     "diagram": "Ton-Diagramm",
     "annotation": "Text an der Note",
     "higher": "höher",
-    "lower": "tiefer"
+    "lower": "tiefer",
+    "from_here": "Ab hier spielen",
+    "until_here": "Bis hier spielen",
+    "only_here": "Nur diesen Takt",
+    "tempo": "Tempo",
+    "slower": "Langsamer",
+    "faster": "Schneller",
+    "fullscreen": "Vollbild",
+    "fullscreen_off": "Vollbild beenden",
+    "session_with": "{title} · {n} dabei"
+  },
+  "mixer": {
+    "title": "Mischpult",
+    "all": "Alles",
+    "mute": "{name} stummschalten",
+    "volume": "Lautstärke {name}",
+    "muted": "stumm",
+    "hidden": "In den Noten ausgeblendet",
+    "emphasize": "Übestimme hervorheben"
   },
   "tuner": {
     "title": "Stimmen",
@@ -240,23 +256,25 @@
     "diagrams": "Ton-Diagramme",
     "while_practising": "Beim Üben",
     "on_tap": "Beim Tippen auf eine Note",
-    "show_feedback": "Feedback anzeigen",
+    "show_feedback": "Feedback nach dem Spielen",
     "view": "Ansicht",
     "view_auto": "automatisch",
-    "view_pages": "Seiten zum Blättern",
-    "view_line": "Durchlaufende Zeile",
-    "more": "Weiteres",
-    "skip_rests": "Pausen überspringen",
+    "view_line": "Einzeilig",
     "skip_auto": "automatisch",
     "skip_ask": "nachfragen",
     "skip_never": "nie",
     "note_names": "Notennamen",
-    "transpose": "Instrumente transponieren",
+    "transpose": "Transponieren",
     "tone": "Toncharakteristik",
     "tone_holding": "gleichmäßig",
     "tone_declining": "abfallend",
     "pick_visible": "Instrumente anzeigen",
-    "pick_practise": "Instrumente üben"
+    "pick_practise": "Instrumente üben",
+    "display": "Anzeige",
+    "rests": "Pausen",
+    "view_paper": "Papierseite",
+    "stage_notes": "Beim Auftritt Noten markieren",
+    "all_voices": "alle {n}"
   },
   "ink": {
     "open": "Werkzeugleiste aufklappen",
@@ -486,7 +504,6 @@
     "welcome_privacy": "Nichts geht nach draußen, außer du startest eine gemeinsame Probe oder verbindest eine Cloud.",
     "welcome_go": "Eine kurze Einführung zeigt dir jetzt, wie es geht.",
     "begin": "Start",
-    "update": "Update",
     "update_confirm": "Aktualisieren",
     "update_later": "Später"
   },
@@ -533,7 +550,7 @@
     "diagram_practise": "Zeigt beim Spielen zu jedem Ton eine Kurve. Daran siehst du, ob du zu hoch oder zu tief warst. Liegst du weit daneben, zeigt ein Pfeil, ob du höher oder tiefer spielen musst. Darüber steht der Ton, der gerade klingt.",
     "diagram_tap": "Tippst du vor dem Spielen auf eine Note, hörst du sie, und ein Diagramm zeigt live, ob du sie zu hoch, zu tief oder genau triffst. Gut für einzelne schwierige Töne.",
     "feedback": "Am Ende siehst du in den Noten, wie genau du jeden Ton getroffen hast: grün, gelb oder rot.\nAusgeschaltet geht es ohne diese Auswertung zurück zu den Noten.",
-    "view": "Gilt für alle Stücke.\n**Automatisch:** Seiten auf Tablet und PC, eine Zeile auf dem Handy.\n**Seiten zum Blättern:** Wie auf Papier. Beim Spielen wird von selbst geblättert.\n**Durchlaufende Zeile:** Die Noten ziehen in einer langen Zeile vorbei.",
+    "view": "Gilt für alle Stücke.\n**Automatisch:** So viele Zeilen, wie auf den Bildschirm passen. Mit − und + bestimmst du die Größe.\n**Papierseite:** Immer die ganze Seite wie auf Papier, auf breiten Bildschirmen zwei nebeneinander.\n**Einzeilig:** Die Noten ziehen in einer langen Zeile vorbei.",
     "skip_rests": "Was bei langen Pausen passiert:\n**Automatisch:** Springt von selbst kurz vor den nächsten Einsatz.\n**Nachfragen:** Zeigt einen Knopf, und du entscheidest.\n**Nie:** Jede Pause läuft ganz durch.\nIn einem Abschnitt und in der gemeinsamen Probe wird nie gesprungen.",
     "note_names": "Schreibt bei diesen Stimmen den Namen an jede Note.",
     "transpose": "Für Instrumente, die anders klingen, als es in den Noten steht. Angabe in Halbtönen.\nBeispiel: Eine Klarinette in B klingt zwei Halbtöne tiefer, also −2. Steht es schon in der Datei, ist der Wert bereits eingetragen.",
@@ -542,7 +559,8 @@
     "cloud_server": "Die Adresse, die du auch im Browser für deine Cloud benutzt.\nBei anderen Clouds die WebDAV-Adresse. Sie steht meist in der Hilfe des Anbieters.",
     "cloud_password": "Am besten ein App-Passwort, das nur für MusicTrack gilt. In Nextcloud findest du es in den Einstellungen unter „Sicherheit“.\nDort kannst du es jederzeit wieder löschen, ohne dein richtiges Passwort zu ändern.",
     "cloud_path": "**Synchronisieren:** Dieser Ordner und die App bleiben gleich. Tippe rechts auf den Ordner, um ihn auszusuchen.\n**Nur lesen:** Hier beginnst du beim Aussuchen der Noten.",
-    "pair": "So bekommt ein Gerät deine Clouds samt Passwort, ohne dass du etwas eintippst. Welches Gerät den Code zeigt und welches ihn scannt, ist egal.\nIm Code steht kein Passwort. Die Zugänge gehen verschlüsselt von Gerät zu Gerät.\nHast du später eine weitere Cloud verbunden, kopple einfach noch einmal. Übertragen wird nur, was fehlt."
+    "pair": "So bekommt ein Gerät deine Clouds samt Passwort, ohne dass du etwas eintippst. Welches Gerät den Code zeigt und welches ihn scannt, ist egal.\nIm Code steht kein Passwort. Die Zugänge gehen verschlüsselt von Gerät zu Gerät.\nHast du später eine weitere Cloud verbunden, kopple einfach noch einmal. Übertragen wird nur, was fehlt.",
+    "stage_notes": "Beim Auftritt wird nur der aktuelle Takt hinterlegt, das lenkt weniger ab. Eingeschaltet leuchtet zusätzlich jede Note auf."
   },
   "help": {
     "title": "Hilfe",
@@ -568,7 +586,7 @@
       "modes": {
         "title": "Die drei Arten zu üben",
         "short": "Im Rhythmus, im eigenen Tempo oder nur zuhören",
-        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein."
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Üben (eigenes Tempo):** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Nur hören:** Das Stück spielt dir vor, ohne Mikrofon und ohne Punkte.\nUmschalten kannst du oben über den Noten. Daneben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen."
       },
       "section": {
         "title": "Nur eine Stelle üben",
@@ -644,5 +662,18 @@
     "nothing": "Beide Geräte haben schon alle Zugänge.",
     "expired": "Der Code gilt nicht mehr. Zeig auf dem anderen Gerät einen neuen an.",
     "cancelled": "Das Koppeln wurde abgebrochen."
+  },
+  "news": {
+    "title": "Neu in MusicTrack {version}",
+    "since": "Neu seit Version {version}",
+    "new": "Neuerungen",
+    "fixed": "Behobene Fehler",
+    "page": "Ausführlich mit Bildern",
+    "details": "Ausführlich mit Bildern nach dem Aktualisieren",
+    "more": "und {n} weitere",
+    "available": "Neue Version verfügbar",
+    "available_text": "MusicTrack {version} ist da. Jetzt aktualisieren?",
+    "forced_title": "Update nötig",
+    "forced_text": "Diese Version von MusicTrack ({version}) funktioniert so nicht mehr. Bitte aktualisiere, das dauert nur einen Moment."
   }
 }
