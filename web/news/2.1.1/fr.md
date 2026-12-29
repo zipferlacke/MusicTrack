@@ -18,3 +18,6 @@ Tu choisis ce qui est séparé dans les réglages du morceau, sous « Deux voix 
 
 - **Fix 1:** Dans l’application Android, les messages et le bord supérieur se trouvaient sous l’heure et la caméra. Il faut pour cela la nouvelle version de l’application.
 - **Fix 2:** Une mise à jour s’appliquait à l’ouverture suivante, même sans confirmation. Désormais, la version actuelle reste jusqu’à ce que tu confirmes la mise à jour.
+- **Fix 3:** Sur téléphone, la page avec les notes était plus large que l’écran.
+- **Fix 4:** Le passage entre clair et sombre fonctionne mieux sur téléphone.
+- **Fix 5:** Si une mise à jour n’arrive pas en entier, la version actuelle reste en place.

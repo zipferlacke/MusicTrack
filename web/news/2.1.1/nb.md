@@ -18,3 +18,6 @@ Hva som deles, velger du i innstillingene for stykket under «To stemmer på én
 
 - **Fix 1:** I Android-appen lå meldinger og den øvre kanten under klokke og kamera. Det krever den nye versjonen av appen.
 - **Fix 2:** En oppdatering ble tatt i bruk neste gang appen ble åpnet, også uten bekreftelse. Nå beholder du den nåværende versjonen til du bekrefter oppdateringen.
+- **Fix 3:** På telefonen var siden med notene bredere enn skjermen.
+- **Fix 4:** Bytte mellom lyst og mørkt virker mer pålitelig på telefonen.
+- **Fix 5:** Kommer en oppdatering ikke helt fram, beholdes den nåværende versjonen.

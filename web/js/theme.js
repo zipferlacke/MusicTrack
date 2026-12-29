@@ -43,8 +43,10 @@
         const isDefault = theme.color == "orange";
         set("--clr-primary", isDefault ? null : value);
         set("--clr-primary-500", soft && `hsl(from ${value} h s ${soft}%)`);
-        set("color-scheme", theme.scheme == "auto" ? null : theme.scheme);
-        root.toggleAttribute("data-dark", theme.scheme == "auto" ? isDark.matches : theme.scheme == "dark");
+        // Immer fest setzen, damit CSS und data-dark auch bei „auto“ nie auseinanderlaufen
+        const dark = theme.scheme == "auto" ? isDark.matches : theme.scheme == "dark";
+        set("color-scheme", dark ? "dark" : "light");
+        root.toggleAttribute("data-dark", dark);
         // Leiste der installierten App oder vom Browser
         let meta = document.querySelector('meta[name="theme-color"]');
         if(!meta){
@@ -91,5 +93,8 @@
     isDark.addEventListener("change", apply);
     // In einem anderen Fenster geändert, oder in der Übersicht über einer laufenden Session
     window.addEventListener("storage", apply);
+    // Wechselt das Handy die Farben, während die App im Hintergrund ist, kommt die Meldung oben nicht immer an
+    window.addEventListener("pageshow", apply);
+    document.addEventListener("visibilitychange", () => {if(!document.hidden) apply()});
     window.musicTrackTheme = theme;
 })();

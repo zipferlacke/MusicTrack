@@ -1,6 +1,8 @@
 @layer custom {
     body {    
         display: grid;
+        /* Nie breiter als der Bildschirm, auch bei langen Titeln */
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 2;
         justify-items: center;
         background-color: var(--bg-default);

@@ -18,3 +18,6 @@ Was geteilt wird, stellst du in den Einstellungen des Stücks unter „Zwei Stim
 
 - **Fix 1:** In der Android-App lagen Meldungen und der obere Rand unter Uhr und Kamera. Dafür brauchst du die neue Version der App.
 - **Fix 2:** Ein Update wurde beim nächsten Öffnen auch ohne Bestätigung übernommen. Jetzt bleibt die bisherige Version, bis du auf „Aktualisieren“ tippst.
+- **Fix 3:** Auf dem Handy war die Seite mit den Noten breiter als der Bildschirm.
+- **Fix 4:** Der Wechsel zwischen heller und dunkler Darstellung klappt auf dem Handy zuverlässiger.
+- **Fix 5:** Kommt ein Update nicht vollständig an, bleibt die bisherige Version.

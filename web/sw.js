@@ -1,4 +1,9 @@
 const APP_VERSION = 'v2.1.1';
+/** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
+const APP_BUILD = 'aa37c1b2c5';
+/** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
+const CACHE = `${APP_VERSION}-${APP_BUILD}`;
+const LIST = "appdata/sw-files.json";
 /** Beim Entwickeln immer die neuen Dateien, der Cache dient nur noch ohne Netz */
 const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json", "/news/"];
@@ -133,8 +138,8 @@ const librariesToCache = [
     "https://cdn.jsdelivr.net/npm/@progress/jszip-esm@1.0.4/+esm"
 ];
 
-async function cacheLibraries(cache) {
-    const queue = librariesToCache.map(url => new URL(url, self.location.href).href);
+async function cacheLibraries(cache, libraries) {
+    const queue = libraries.map(url => new URL(url, self.location.href).href);
     const seen = new Set();
     while (queue.length > 0 && seen.size < 150) {
         const url = queue.shift();
@@ -158,28 +163,10 @@ async function cacheLibraries(cache) {
     }
 }
 
-/** Neuigkeiten zu dieser Version samt Bildern, damit sie auch ohne Netz zu lesen sind */
-async function cacheNews(cache) {
-    const folder = `news/${APP_VERSION.slice(1)}`;
-    const load = async (url) => {
-        const response = await fetch(url, { cache: "reload" });
-        if (!response.ok) throw new Error(url);
-        await cache.put(url, response.clone());
-        return response;
-    };
-    try {
-        await load("news/index.html");
-        const { files } = await (await load(`${folder}/short.json`)).json();
-        await Promise.all(files.map(file => load(`${folder}/${file}`)));
-    } catch (error) {
-        console.warn("[Service Worker] Neuigkeiten nicht für offline gespeichert:", error);
-    }
-}
-
 /**
  * Sind alle Fenster zu, aktiviert der Browser einen wartenden Service Worker von selbst. Bestätigt hat das niemand, deshalb
  * liefert er dann weiter die Dateien der bisherigen Version, bis jemand auf „Aktualisieren“ tippt (js/sw-functions.js).
- * Welche Version läuft, steht in einem eigenen Cache. Bis 2.1.0 fehlt der Eintrag, da gilt sofort die neue.
+ * Welcher Speicher gerade gilt, steht in einem eigenen Cache. Bis 2.1.0 fehlt der Eintrag, da gilt sofort die neue.
  */
 const STATE = "musictrack-state";
 let running = null;
@@ -187,26 +174,26 @@ let running = null;
 function runningVersion() {
     running ??= (async () => {
         const stored = await (await (await caches.open(STATE)).match("running"))?.text();
-        return stored && await caches.has(stored) ? stored : APP_VERSION;
+        return stored && await caches.has(stored) ? stored : CACHE;
     })();
     return running;
 }
 
-async function setRunning(version) {
-    await (await caches.open(STATE)).put("running", new Response(version));
-    running = Promise.resolve(version);
+async function setRunning(name) {
+    await (await caches.open(STATE)).put("running", new Response(name));
+    running = Promise.resolve(name);
 }
 
 /** Löscht alles, was zu keiner gebrauchten Version gehört */
 async function cleanCaches() {
-    const used = [STATE, APP_VERSION, await runningVersion()];
+    const used = [STATE, CACHE, await runningVersion()];
     const names = await caches.keys();
     await Promise.all(names.filter(name => !used.includes(name)).map(name => caches.delete(name)));
 }
 
 /** Läuft gerade eine Version, die selbst fragt, ob sie aktualisieren soll? */
 async function isAsking() {
-    const versions = (await caches.keys()).filter(name => /^v\d+\./.test(name) && name !== APP_VERSION).map(name => name.slice(1).split(".").map(Number));
+    const versions = (await caches.keys()).filter(name => name !== CACHE).map(name => name.match(/^v(\d+)\.(\d+)\.(\d+)/)?.slice(1).map(Number)).filter(Boolean);
     return versions.some(version => {
         const index = version.findIndex((number, position) => number !== ASKS_SINCE[position]);
         return index === -1 || version[index] > ASKS_SINCE[index];
@@ -216,7 +203,7 @@ async function isAsking() {
 self.addEventListener('message', event => {
     if (event.data?.type === "VERSION") event.ports[0].postMessage(APP_VERSION);
     if (event.data?.type === "ACTIVATE") event.waitUntil((async () => {
-        await setRunning(APP_VERSION);
+        await setRunning(CACHE);
         await self.skipWaiting();
         await cleanCaches();
         event.ports[0]?.postMessage("done");
@@ -236,40 +223,60 @@ async function saveToInboxClassic(file) {
     });
 }
 
+async function sha(response) {
+    const digest = await crypto.subtle.digest("SHA-256", await response.clone().arrayBuffer());
+    return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 12);
+}
+
 /**
- * Bricht das Hochladen auf den Server ab, liegt dort eine halbe Datei. Am ehesten trifft es das große Notenmodul (8 MB).
- * Ohne das geht weder Einlesen noch Anzeigen, deshalb bleibt dann lieber die bisherige Version.
+ * Lädt alle Dateien dieser Version und vergleicht jede mit ihrem Prüfwert (appdata/sw-files.json). Läuft das Hochladen auf den
+ * Server noch oder brach es ab, passt etwas nicht: Dann bleibt die bisherige Version, beim nächsten Öffnen kommt ein neuer Versuch.
+ * Was schon da ist und passt, wird nicht noch einmal geladen.
  */
-const ENGINE = "js/libs/node_modules/verovio/dist/verovio-module.mjs";
-async function loadEngine() {
-    const response = await fetch(ENGINE, { cache: "reload" });
-    const text = await response.clone().text();
-    if (!response.ok || !/export default \w+;?\s*$/.test(text.slice(-200))) throw new Error(`${ENGINE} ist auf dem Server unvollständig`);
-    return response;
+async function loadVersion(cache) {
+    const [list, messages] = await Promise.all([LIST, "appdata/messages.json"].map(async url => {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) throw new Error(`${url} fehlt auf dem Server`);
+        return response.json();
+    }));
+    const latest = messages.changelog[0];
+    for (const [name, { version, build }] of Object.entries({ [LIST]: list, "messages.json": latest })) {
+        if (`v${version}` !== APP_VERSION || build !== APP_BUILD) throw new Error(`${name} gehört zu ${version} (${build}), sw.js zu ${APP_VERSION} (${APP_BUILD})`);
+    }
+
+    const stored = await Promise.all((await caches.keys()).map(name => caches.open(name)));
+    const load = async (url, hash) => {
+        if (hash) for (const old of stored) {
+            const hit = await old.match(url);
+            if (hit && await sha(hit) === hash) return cache.put(url, hit);
+        }
+        const response = await fetch(url, { cache: "reload" });
+        if (!response.ok) throw new Error(`${url} fehlt auf dem Server (${response.status})`);
+        if (hash && await sha(response) !== hash) throw new Error(`${url} ist auf dem Server unvollständig oder von einer anderen Version`);
+        await cache.put(url, response);
+    };
+    const queue = Object.entries(list.files);
+    await Promise.all(Array.from({ length: 6 }, async () => {
+        while (queue.length > 0) await load(...queue.shift());
+    }));
 }
 
 // 1. Install-Event: Caching der statischen Assets
 self.addEventListener('install', event => {
-    console.log('[Service Worker] Installiere und cache statische Assets...', APP_VERSION);
-    event.waitUntil(
-        isAsking()
-            .then(async asks => {
-                const engine = await loadEngine();
-                if (!asks) self.skipWaiting();
-                const cache = await caches.open(APP_VERSION);
-                await cacheLibraries(cache);
-                await cacheNews(cache);
-                // Fügt alle in urlsToCache definierten Dateien dem Cache hinzu. "reload" umgeht den
-                // Browser-Cache, damit nach einem Update keine alten Dateien hineingeraten.
-                await cache.addAll(urlsToCache.filter(url => url !== ENGINE).map(url => new Request(url, {cache:"reload"})));
-                await cache.put(ENGINE, engine);
-            })
-            .catch(error => {
-                console.error('[Service Worker] Caching der URLs fehlgeschlagen:', error);
-                // Weitergeben, sonst gilt die Installation als gelungen und die bisherige Version ist weg
-                throw error;
-            })
-    );
+    event.waitUntil((async () => {
+        const asks = await isAsking();
+        const cache = await caches.open(CACHE);
+        // Beim Entwickeln ändern sich die Dateien ständig, da wird nichts verglichen
+        if (IS_LOCAL) await cache.addAll(urlsToCache.map(url => new Request(url, { cache: "reload" })));
+        else await loadVersion(cache);
+        await cacheLibraries(cache, IS_LOCAL ? librariesToCache : librariesToCache.filter(url => url.startsWith("https:")));
+        // Erst jetzt, vorher ist nicht sicher, dass alles da ist
+        if (!asks) self.skipWaiting();
+    })().catch(error => {
+        console.error('[Service Worker] Bisherige Version bleibt:', error.message);
+        // Weitergeben, sonst gilt die Installation als gelungen und die bisherige Version ist weg
+        throw error;
+    }));
 });
 
 // 2. Fetch-Event: Cache-First Strategie
@@ -305,7 +312,8 @@ self.addEventListener('fetch', (event) => {
             const networkResponse = await fetch(event.request, { cache: 'no-cache' });
 
             if (networkResponse.ok) cache.put(event.request, networkResponse.clone());
-            return networkResponse?networkResponse:cachedResponse;
+            // Fehlt die Datei auf dem Server gerade, etwa beim Hochladen, lieber die gespeicherte
+            return networkResponse.ok ? networkResponse : cachedResponse ?? networkResponse;
 
         } catch (error) {
             // Falls das Internet weg ist, geben wir eine Fehlermeldung

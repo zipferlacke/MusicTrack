@@ -18,3 +18,6 @@ Vad som delas väljer du i styckets inställningar under ”Två stämmor på en
 
 - **Fix 1:** I Android-appen låg meddelanden och den övre kanten under klocka och kamera. För det behövs den nya versionen av appen.
 - **Fix 2:** En uppdatering togs i bruk nästa gång appen öppnades, även utan bekräftelse. Nu behåller du den nuvarande versionen tills du bekräftar uppdateringen.
+- **Fix 3:** På mobilen var sidan med noterna bredare än skärmen.
+- **Fix 4:** Bytet mellan ljust och mörkt fungerar mer tillförlitligt på mobilen.
+- **Fix 5:** Om en uppdatering inte kommer fram helt behålls den nuvarande versionen.

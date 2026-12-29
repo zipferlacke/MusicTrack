@@ -39,6 +39,33 @@
    "nb": "En oppdatering ble tatt i bruk neste gang appen ble åpnet, også uten bekreftelse. Nå beholder du den nåværende versjonen til du bekrefter oppdateringen.",
    "pl": "Aktualizacja była stosowana przy następnym otwarciu, nawet bez potwierdzenia. Teraz dotychczasowa wersja zostaje, dopóki nie potwierdzisz aktualizacji.",
    "sv": "En uppdatering togs i bruk nästa gång appen öppnades, även utan bekräftelse. Nu behåller du den nuvarande versionen tills du bekräftar uppdateringen."
+  },
+  {
+   "da": "På telefonen var siden med noderne bredere end skærmen.",
+   "de": "Auf dem Handy war die Seite mit den Noten breiter als der Bildschirm.",
+   "en": "On phones, the page with the notes was wider than the screen.",
+   "fr": "Sur téléphone, la page avec les notes était plus large que l’écran.",
+   "nb": "På telefonen var siden med notene bredere enn skjermen.",
+   "pl": "Na telefonie strona z nutami była szersza niż ekran.",
+   "sv": "På mobilen var sidan med noterna bredare än skärmen."
+  },
+  {
+   "da": "Skift mellem lyst og mørkt virker mere pålideligt på telefonen.",
+   "de": "Der Wechsel zwischen heller und dunkler Darstellung klappt auf dem Handy zuverlässiger.",
+   "en": "Switching between light and dark now works more reliably on phones.",
+   "fr": "Le passage entre clair et sombre fonctionne mieux sur téléphone.",
+   "nb": "Bytte mellom lyst og mørkt virker mer pålitelig på telefonen.",
+   "pl": "Przełączanie między jasnym a ciemnym wyglądem działa na telefonie pewniej.",
+   "sv": "Bytet mellan ljust och mörkt fungerar mer tillförlitligt på mobilen."
+  },
+  {
+   "da": "Hvis en opdatering ikke kommer helt frem, bliver den nuværende version.",
+   "de": "Kommt ein Update nicht vollständig an, bleibt die bisherige Version.",
+   "en": "If an update does not arrive completely, the current version stays.",
+   "fr": "Si une mise à jour n’arrive pas en entier, la version actuelle reste en place.",
+   "nb": "Kommer en oppdatering ikke helt fram, beholdes den nåværende versjonen.",
+   "pl": "Jeśli aktualizacja nie dotrze w całości, zostaje dotychczasowa wersja.",
+   "sv": "Om en uppdatering inte kommer fram helt behålls den nuvarande versionen."
   }
  ],
  "files": [

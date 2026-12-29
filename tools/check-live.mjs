@@ -1,13 +1,12 @@
 // Nach dem Hochladen: node tools/check-live.mjs [Adresse]
-// Vergleicht alle Dateien, die die App braucht (Liste in web/sw.js, dazu news/), mit dem Server.
+// Vergleicht alle Dateien, die die App braucht (web/appdata/sw-files.json von tools/version.mjs), mit dem Server.
 // Bricht ein Upload ab, bleibt dort sonst unbemerkt eine halbe Datei liegen.
-import {readdirSync, readFileSync, statSync} from "node:fs";
+import {readFileSync} from "node:fs";
 
 const root = new URL("../web", import.meta.url).pathname;
 const server = (process.argv[2] ?? "https://app.wuefl.de/musicTrack").replace(/\/$/, "");
-const list = readFileSync(`${root}/sw.js`, "utf8").match(/urlsToCache = \[([\s\S]*?)\];/)[1];
-const news = readdirSync(`${root}/news`, {recursive:true}).map(file => `news/${file}`);
-const files = [...new Set(["sw.js", ...[...list.matchAll(/"([^"]+)"/g)].map(match => match[1]), ...news])].filter(file => statSync(`${root}/${file}`, {throwIfNoEntry:false})?.isFile());
+const {files:hashes} = JSON.parse(readFileSync(`${root}/appdata/sw-files.json`, "utf8"));
+const files = ["sw.js", "appdata/sw-files.json", ...Object.keys(hashes).filter(file => file != "./")];
 
 // Git unter Windows ändert Zeilenenden, das ist kein Fehler
 const same = (a, b) => a.equals(b) || a.toString("utf8").replace(/\r/g, "") === b.toString("utf8").replace(/\r/g, "");

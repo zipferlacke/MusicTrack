@@ -1,2 +1,3 @@
 • Deux voix sur une portée : les afficher, travailler et baisser séparément
 • Correctif : la page et les messages ne sont plus sous l’heure et la caméra
+• Correctif : la page des notes tient à nouveau sur l’écran du téléphone

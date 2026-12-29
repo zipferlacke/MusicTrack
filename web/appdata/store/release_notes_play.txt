@@ -1,34 +1,41 @@
 <de-DE>
 • Zwei Stimmen in einer Notenzeile einzeln anzeigen, üben und leiser stellen
 • Fix: Seite und Meldungen liegen nicht mehr unter Uhr und Kamera
+• Fix: Die Notenansicht passt auf dem Handy wieder auf den Bildschirm
 </de-DE>
 
 <en-GB>
 • Show, practise and turn down two voices on one line separately
 • Fix: the page and messages no longer sit under the clock and camera
+• Fix: the notes page fits the phone screen again
 </en-GB>
 
 <da-DK>
 • To stemmer på samme linje kan vises, øves og skrues ned hver for sig
 • Rettet: siden og beskeder ligger ikke længere under ur og kamera
+• Rettet: nodesiden passer igen til telefonens skærm
 </da-DK>
 
 <fr-FR>
 • Deux voix sur une portée : les afficher, travailler et baisser séparément
 • Correctif : la page et les messages ne sont plus sous l’heure et la caméra
+• Correctif : la page des notes tient à nouveau sur l’écran du téléphone
 </fr-FR>
 
 <no-NO>
 • To stemmer på samme linje kan vises, øves og skrus ned hver for seg
 • Rettet: siden og meldinger ligger ikke lenger under klokke og kamera
+• Rettet: notesiden passer igjen på telefonskjermen
 </no-NO>
 
 <pl-PL>
 • Dwa głosy na jednej pięciolinii: osobno pokazuj, ćwicz i ściszaj
 • Poprawka: strona i komunikaty nie są już pod zegarem i kamerą
+• Poprawka: strona z nutami znów mieści się na ekranie telefonu
 </pl-PL>
 
 <sv-SE>
 • Två stämmor på en rad: visa, öva och sänk dem var för sig
 • Rättat: sidan och meddelanden ligger inte längre under klocka och kamera
+• Rättat: notsidan får plats på mobilskärmen igen
 </sv-SE>

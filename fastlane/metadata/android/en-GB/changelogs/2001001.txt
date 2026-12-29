@@ -1,2 +1,3 @@
 • Show, practise and turn down two voices on one line separately
 • Fix: the page and messages no longer sit under the clock and camera
+• Fix: the notes page fits the phone screen again

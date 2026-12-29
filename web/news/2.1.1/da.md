@@ -18,3 +18,6 @@ Hvad der deles, vælger du i stykkets indstillinger under ”To stemmer på én 
 
 - **Fix 1:** I Android-appen lå beskeder og den øverste kant under ur og kamera. Det kræver den nye version af appen.
 - **Fix 2:** En opdatering blev taget i brug, næste gang appen blev åbnet, også uden bekræftelse. Nu beholder du den nuværende version, indtil du bekræfter opdateringen.
+- **Fix 3:** På telefonen var siden med noderne bredere end skærmen.
+- **Fix 4:** Skift mellem lyst og mørkt virker mere pålideligt på telefonen.
+- **Fix 5:** Hvis en opdatering ikke kommer helt frem, bliver den nuværende version.

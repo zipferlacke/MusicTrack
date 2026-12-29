@@ -18,3 +18,6 @@ Co jest dzielone, wybierasz w ustawieniach utworu w polu „Dwa głosy na jednej
 
 - **Fix 1:** W aplikacji na Androida komunikaty i górna krawędź były pod zegarem i kamerą. Potrzebna jest do tego nowa wersja aplikacji.
 - **Fix 2:** Aktualizacja była stosowana przy następnym otwarciu, nawet bez potwierdzenia. Teraz dotychczasowa wersja zostaje, dopóki nie potwierdzisz aktualizacji.
+- **Fix 3:** Na telefonie strona z nutami była szersza niż ekran.
+- **Fix 4:** Przełączanie między jasnym a ciemnym wyglądem działa na telefonie pewniej.
+- **Fix 5:** Jeśli aktualizacja nie dotrze w całości, zostaje dotychczasowa wersja.
