@@ -12,6 +12,14 @@ Du ändrar det i mixern under ”Hantera stämmor på en rad”. Där visas den 
 
 ![Hantera två stämmor på en rad](stimmen.webp)
 
+### Hämta noter från delningslänkar
+
+Har någon skickat dig länken till en mapp hämtar du noterna direkt därifrån. Det fungerar med Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive, utan konto.
+
+Välj leverantören ”Delningslänk” under ”Moln” och klistra in länken. Är delningen hos Nextcloud eller HiDrive skyddad med lösenord skriver du in det nedanför.
+
+![Hämta noter från delningslänkar](freigabe.webp)
+
 ### Mixer: öva, visa, framhäv
 
 I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna.

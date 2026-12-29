@@ -12,6 +12,14 @@ Zmienisz to w mikserze pod „Zarządzaj głosami na pięciolinii”. Górny gł
 
 ![Zarządzanie dwoma głosami na pięciolinii](stimmen.webp)
 
+### Nuty z linków udostępniania
+
+Jeśli ktoś wysłał ci link do folderu, pobierzesz nuty prosto z niego. Działa to z Nextcloud, Google Drive, HiDrive (Strato, IONOS) i OneDrive, bez konta.
+
+W sekcji „Chmura” wybierz dostawcę „Link udostępniania” i wklej link. Jeśli udostępnienie w Nextcloud lub HiDrive jest chronione hasłem, wpisz je poniżej.
+
+![Nuty z linków udostępniania](freigabe.webp)
+
 ### Mikser: ćwicz, pokaż, wyróżnij
 
 W mikserze wybierasz teraz dla każdego głosu także to, czy go ćwiczysz i czy widać go w nutach.

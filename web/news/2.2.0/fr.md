@@ -12,6 +12,14 @@ Tu peux le changer dans la table de mixage, sous « Gérer les voix sur une port
 
 ![Gérer deux voix sur une portée](stimmen.webp)
 
+### Prendre des partitions depuis un lien de partage
+
+Si quelqu’un t’a envoyé le lien vers un dossier, tu prends les partitions directement là. Cela marche avec Nextcloud, Google Drive, HiDrive (Strato, IONOS) et OneDrive, sans compte.
+
+Sous « Cloud », choisis « Lien de partage » et colle le lien. Si un partage Nextcloud ou HiDrive est protégé par un mot de passe, saisis-le en dessous.
+
+![Prendre des partitions depuis un lien de partage](freigabe.webp)
+
 ### Table de mixage : travailler, afficher, mettre en avant
 
 Dans la table de mixage, tu choisis aussi pour chaque voix si tu la travailles et si elle s’affiche dans la partition.

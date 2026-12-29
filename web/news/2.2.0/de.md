@@ -12,6 +12,14 @@ Stehen zwei Stimmen in einer Notenzeile, übst, zeigst und hörst du jede für s
 
 ![Zwei Stimmen in einer Zeile verwalten](stimmen.webp)
 
+### Noten aus Freigabe-Links holen
+
+Hat dir jemand den Link zu einem Ordner geschickt, holst du die Noten direkt daraus. Das geht mit Nextcloud, Google Drive, HiDrive (Strato, IONOS) und OneDrive, ohne Konto.
+
+Wähl unter „Cloud“ den Anbieter „Freigabe-Link“ und füg den Link ein. Ist die Freigabe bei Nextcloud oder HiDrive mit einem Passwort geschützt, trägst du es darunter ein.
+
+![Noten aus Freigabe-Links holen](freigabe.webp)
+
 ### Mischpult: üben, zeigen, hervorheben
 
 Im Mischpult wählst du jetzt für jede Stimme auch, ob du sie übst und ob sie in den Noten steht.

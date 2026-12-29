@@ -12,6 +12,14 @@ You can change this in the mixer under “Manage voices on one line”. The uppe
 
 ![Manage two voices on one line](stimmen.webp)
 
+### Get sheet music from share links
+
+If someone has sent you the link to a folder, you can get the sheet music straight from it. This works with Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive, without an account.
+
+Under “Cloud”, choose the provider “Share link” and paste the link. If a Nextcloud or HiDrive share is protected with a password, enter it below.
+
+![Get sheet music from share links](freigabe.webp)
+
 ### Mixer: practise, show, emphasise
 
 In the mixer you now also choose for each voice whether you practise it and whether it is shown in the notes.

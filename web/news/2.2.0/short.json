@@ -22,6 +22,26 @@
   },
   {
    "title": {
+    "da": "Hent noder fra delingslinks",
+    "de": "Noten aus Freigabe-Links holen",
+    "en": "Get sheet music from share links",
+    "fr": "Prendre des partitions depuis un lien de partage",
+    "nb": "Hent noter fra delingslenker",
+    "pl": "Nuty z linków udostępniania",
+    "sv": "Hämta noter från delningslänkar"
+   },
+   "text": {
+    "da": "Har nogen sendt dig linket til en mappe, henter du noderne direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uden konto.",
+    "de": "Hat dir jemand den Link zu einem Ordner geschickt, holst du die Noten direkt daraus. Das geht mit Nextcloud, Google Drive, HiDrive (Strato, IONOS) und OneDrive, ohne Konto.",
+    "en": "If someone has sent you the link to a folder, you can get the sheet music straight from it. This works with Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive, without an account.",
+    "fr": "Si quelqu’un t’a envoyé le lien vers un dossier, tu prends les partitions directement là. Cela marche avec Nextcloud, Google Drive, HiDrive (Strato, IONOS) et OneDrive, sans compte.",
+    "nb": "Har noen sendt deg lenken til en mappe, henter du notene direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uten konto.",
+    "pl": "Jeśli ktoś wysłał ci link do folderu, pobierzesz nuty prosto z niego. Działa to z Nextcloud, Google Drive, HiDrive (Strato, IONOS) i OneDrive, bez konta.",
+    "sv": "Har någon skickat dig länken till en mapp hämtar du noterna direkt därifrån. Det fungerar med Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive, utan konto."
+   }
+  },
+  {
+   "title": {
     "da": "Mixer: øv, vis, fremhæv",
     "de": "Mischpult: üben, zeigen, hervorheben",
     "en": "Mixer: practise, show, emphasise",
@@ -215,6 +235,7 @@
   "pl.md",
   "sv.md",
   "stimmen.webp",
+  "freigabe.webp",
   "mischpult.webp",
   "modus.webp",
   "feedback.webp",

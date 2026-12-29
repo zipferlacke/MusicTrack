@@ -12,6 +12,14 @@ Du kan endre det i mikseren under «Administrer stemmer på én linje». Der vis
 
 ![Administrer to stemmer på én linje](stimmen.webp)
 
+### Hent noter fra delingslenker
+
+Har noen sendt deg lenken til en mappe, henter du notene direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uten konto.
+
+Velg leverandøren «Delingslenke» under «Sky», og lim inn lenken. Er delingen hos Nextcloud eller HiDrive beskyttet med passord, skriver du det inn under.
+
+![Hent noter fra delingslenker](freigabe.webp)
+
 ### Mikser: øv, vis, fremhev
 
 I mikseren velger du nå også for hver stemme om du øver på den, og om den vises i notene.

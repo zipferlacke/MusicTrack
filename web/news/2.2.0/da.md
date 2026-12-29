@@ -12,6 +12,14 @@ Du kan ændre det i mixeren under ”Administrer stemmer på én linje”. Der s
 
 ![Administrer to stemmer på én linje](stimmen.webp)
 
+### Hent noder fra delingslinks
+
+Har nogen sendt dig linket til en mappe, henter du noderne direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uden konto.
+
+Vælg udbyderen ”Delingslink” under ”Cloud”, og indsæt linket. Er delingen hos Nextcloud eller HiDrive beskyttet med adgangskode, skriver du den nedenunder.
+
+![Hent noder fra delingslinks](freigabe.webp)
+
 ### Mixer: øv, vis, fremhæv
 
 I mixeren vælger du nu også for hver stemme, om du øver den, og om den vises i noderne.
