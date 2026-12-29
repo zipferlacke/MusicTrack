@@ -371,7 +371,15 @@
     "online_count": "{n} en ligne",
     "pin_whole": "Tout le cloud toujours sur cet appareil",
     "pin_whole_text": "Les nouvelles partitions s’ajoutent toutes seules.",
-    "pin_folder": "{name} toujours sur cet appareil",
+    "pin_choose": "{name} : télécharger une fois ou toujours sur cet appareil",
+    "pin_once": "Télécharger une seule fois",
+    "pin_always": "Toujours sur cet appareil",
+    "got_once": "Téléchargé une fois",
+    "got_some": "{x} sur {n} sur cet appareil",
+    "piece_count": {
+      "one": "{n} morceau",
+      "other": "{n} morceaux"
+    },
     "pinned_above": "Activé par le dossier au-dessus",
     "local_added": "nouveaux : {n}",
     "local_updated": "mis à jour : {n}",

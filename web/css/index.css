@@ -564,7 +564,7 @@
             padding: 0;
             border: 1px solid var(--clr-neutral-400);
             border-radius: 0.625rem;
-            &[aria-pressed="true"] {
+            &[data-on="true"] {
                 border-color: light-dark(#1f8f3f, #4cc46c);
                 background-color: light-dark(rgb(31 143 63 / 0.1), rgb(76 196 108 / 0.15));
             }

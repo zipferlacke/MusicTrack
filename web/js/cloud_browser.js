@@ -1,8 +1,9 @@
 import {closeDialog, userDialog} from "./dialog.js";
 import {cloudPath, createFolder, downloadFile, fileState, isOwnFolder, isSynced, listCloud, listFolder, toFile, wholeCloud} from "./cloud.js";
 import {fetchPiece, isWanted, likeCloud, pinState, setPinned} from "./cloud_local.js";
-import {compareNames, t} from "./i18n.js";
+import {compareNames, formatSize, t} from "./i18n.js";
 import {isMusicFile, readFile} from "./import_files.js";
+import {openMenu} from "./menu.js";
 import {previewPages} from "./piece.js";
 import {escapeHtml, searchable} from "./utils.js";
 
@@ -339,18 +340,33 @@ export async function browseCloud(db_helper, cloud){
     /** Kleine Clouds stehen gleich ganz offen da */
     const isOpen = (folder) => toggled.get(folder) ?? (Boolean(list.index?.done) && list.index.files.length <= OPEN_FILES);
 
+    /** @returns {string} z.B. „1,4 MB“. Google nennt keine Größen, dort steht sie erst da, wenn alles auf dem Gerät ist */
+    const sizeOf = (files) => {
+        let sum = 0;
+        for(const file of files){
+            const size = file.size || sheets.find(({id}) => id === stateOf(file).sheetId)?.fileSize;
+            if(!size) return "";
+            sum += size;
+        }
+        return sum > 0 ? formatSize(sum) : "";
+    };
     const folderHtml = (folder, level) => {
-        const online = filesIn(folder).filter(isNew).length;
+        const files = filesIn(folder);
+        const online = files.filter(isNew).length;
         const isShown = isOpen(folder);
         const isLoading = [...loading].some(path => path.startsWith(`${folder}/`));
         const pin = pinState(cloud, pinPath(folder));
         const name = folder.split("/").at(-1);
-        const label = pin == "above" ? t("cloud.pinned_above") : t("cloud.pin_folder", {name});
+        const label = pin == "above" ? t("cloud.pinned_above") : t("cloud.pin_choose", {name});
+        const isHere = !pin && online == 0 && files.length > 0 && Boolean(list.index?.done);
+        const place = folder === synced ? t("cloud.is_synced") : isSynced(cloud) ? "" : pin ? t("cloud.pin_always")
+            : isHere ? t("cloud.got_once") : online < files.length ? t("cloud.got_some", {x:files.length - online, n:files.length}) : "";
+        const info = [place, list.index?.done ? sizeOf(files) : ""].filter(Boolean).join(" · ");
         return `
             <div class="cloud-row" data-folder style="--level:${level}">
-                <button type="button" data-open="${escapeHtml(folder)}" aria-expanded="${isShown}"><span class="msr fold">chevron_right</span><span class="msr">${isShown ? "folder_open" : "folder"}</span><span>${escapeHtml(name)}${folder === synced ? `<small>${t("cloud.is_synced")}</small>` : ""}</span></button>
+                <button type="button" data-open="${escapeHtml(folder)}" aria-expanded="${isShown}"><span class="msr fold">chevron_right</span><span class="msr">${isShown ? "folder_open" : "folder"}</span><span>${escapeHtml(name)}${info ? `<small>${escapeHtml(info)}</small>` : ""}</span></button>
                 ${online > 0 ? `<span class="cloud-badge">${t("cloud.online_count", {n:online})}</span>` : ""}
-                ${isSynced(cloud) ? "" : `<button type="button" class="pin" data-pin="${escapeHtml(folder)}" data-from="${pin}" aria-pressed="${pin != ""}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" ${pin == "above" ? "disabled" : ""}><span class="msr ${isLoading ? "spinning" : pin ? "here" : ""}">${isLoading ? "progress_activity" : pin ? "check_circle" : "download_for_offline"}</span></button>`}
+                ${isSynced(cloud) ? "" : `<button type="button" class="pin" data-pin="${escapeHtml(folder)}" data-from="${pin}" aria-haspopup="menu" data-on="${pin != ""}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" ${pin == "above" ? "disabled" : ""}><span class="msr ${isLoading ? "spinning" : pin ? "here" : ""}">${isLoading ? "progress_activity" : pin ? "check_circle" : isHere ? "download_done" : "download_for_offline"}</span></button>`}
             </div>${isShown ? treeHtml(folder, level + 1) : ""}`;
     };
     const treeHtml = (folder, level=0) => {
@@ -387,6 +403,8 @@ export async function browseCloud(db_helper, cloud){
             const pin = pinState(cloud, pinPath(""));
             whole.hidden = words.length > 0;
             whole.querySelector("input").checked = pin != "";
+            const files = index?.files ?? [];
+            whole.querySelector("small").textContent = index?.done ? [t("cloud.piece_count", {n:files.length}), sizeOf(files)].filter(Boolean).join(" · ") : t("cloud.pin_whole_text");
             whole.querySelector("input").disabled = pin == "above";
         }
         dialog.querySelector(".cloud-hint").textContent = words.length > 0 || index?.done || list.failed ? hint : "";
@@ -417,6 +435,20 @@ export async function browseCloud(db_helper, cloud){
         if(isOn) failed.clear();
         show();
         getWanted();
+    };
+    /** Einmal holen oder immer aktuell halten */
+    const choosePin = (button) => {
+        const folder = button.dataset.pin;
+        const isAlways = pinState(cloud, pinPath(folder)) == "own";
+        openMenu(button, [
+            {icon:"download", label:t("cloud.pin_once"), checked:!isAlways && filesIn(folder).length > 0 && !filesIn(folder).some(isNew), action:async () => {
+                if(isAlways) await pin(folder, false);
+                const files = filesIn(folder).filter(file => isNew(file) && !loading.has(file.path));
+                if(files.length > 0) get(files, {like:true});
+                else show();
+            }},
+            {icon:"check_circle", label:t("cloud.pin_always"), checked:isAlways, action:() => {if(!isAlways) pin(folder, true)}}
+        ]);
     };
     const fileAt = (path) => [...(list.index?.files ?? []), ...[...opened.values()].flatMap(({files=[]}) => files)].find(file => file.path === path);
 
@@ -452,7 +484,7 @@ export async function browseCloud(db_helper, cloud){
                     if(isOpen(folder)) load(folder);
                     return;
                 }
-                if(button.dataset.pin !== undefined) return pin(button.dataset.pin, button.getAttribute("aria-pressed") != "true");
+                if(button.dataset.pin !== undefined) return choosePin(button);
                 if(button.hasAttribute("data-all")) return askAndGet(visible.filter(file => isNew(file) && !loading.has(file.path)));
                 const file = fileAt(button.dataset.get ?? button.dataset.preview);
                 if(!file) return;

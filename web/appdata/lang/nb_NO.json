@@ -371,7 +371,15 @@
     "online_count": "{n} på nett",
     "pin_whole": "Hele skyen alltid på denne enheten",
     "pin_whole_text": "Nye noter kommer til av seg selv.",
-    "pin_folder": "{name} alltid på denne enheten",
+    "pin_choose": "{name}: last ned én gang eller alltid på denne enheten",
+    "pin_once": "Last ned bare én gang",
+    "pin_always": "Alltid på denne enheten",
+    "got_once": "Lastet ned én gang",
+    "got_some": "{x} av {n} på denne enheten",
+    "piece_count": {
+      "one": "{n} stykke",
+      "other": "{n} stykker"
+    },
     "pinned_above": "Slått på via mappen over",
     "local_added": "{n} nye",
     "local_updated": "{n} oppdatert",

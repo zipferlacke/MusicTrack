@@ -371,7 +371,15 @@
     "online_count": "{n} online",
     "pin_whole": "Hele clouden altid på denne enhed",
     "pin_whole_text": "Nye noder kommer til af sig selv.",
-    "pin_folder": "{name} altid på denne enhed",
+    "pin_choose": "{name}: download én gang eller altid på denne enhed",
+    "pin_once": "Download kun én gang",
+    "pin_always": "Altid på denne enhed",
+    "got_once": "Downloadet én gang",
+    "got_some": "{x} af {n} på denne enhed",
+    "piece_count": {
+      "one": "{n} stykke",
+      "other": "{n} stykker"
+    },
     "pinned_above": "Slået til via mappen ovenover",
     "local_added": "{n} nye",
     "local_updated": "{n} opdateret",

@@ -371,7 +371,15 @@
     "online_count": "{n} online",
     "pin_whole": "Hela molnet alltid på den här enheten",
     "pin_whole_text": "Nya noter tillkommer av sig själva.",
-    "pin_folder": "{name} alltid på den här enheten",
+    "pin_choose": "{name}: ladda ner en gång eller alltid på den här enheten",
+    "pin_once": "Ladda ner bara en gång",
+    "pin_always": "Alltid på den här enheten",
+    "got_once": "Nedladdat en gång",
+    "got_some": "{x} av {n} på den här enheten",
+    "piece_count": {
+      "one": "{n} stycke",
+      "other": "{n} stycken"
+    },
     "pinned_above": "Påslaget via mappen ovanför",
     "local_added": "{n} nya",
     "local_updated": "{n} uppdaterade",

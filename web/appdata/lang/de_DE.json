@@ -371,7 +371,15 @@
     "online_count": "{n} online",
     "pin_whole": "Ganze Cloud immer auf diesem Gerät",
     "pin_whole_text": "Neue Noten kommen von selbst dazu.",
-    "pin_folder": "{name} immer auf diesem Gerät",
+    "pin_choose": "{name}: einmal herunterladen oder immer auf diesem Gerät",
+    "pin_once": "Nur einmal herunterladen",
+    "pin_always": "Immer auf diesem Gerät",
+    "got_once": "Einmal heruntergeladen",
+    "got_some": "{x} von {n} auf diesem Gerät",
+    "piece_count": {
+      "one": "{n} Stück",
+      "other": "{n} Stücke"
+    },
     "pinned_above": "Über den Ordner darüber eingeschaltet",
     "local_added": "{n} neu",
     "local_updated": "{n} aktualisiert",

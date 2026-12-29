@@ -379,7 +379,17 @@
     "online_count": "online: {n}",
     "pin_whole": "Cała chmura zawsze na tym urządzeniu",
     "pin_whole_text": "Nowe nuty dochodzą same.",
-    "pin_folder": "{name} zawsze na tym urządzeniu",
+    "pin_choose": "{name}: pobierz raz lub zawsze na tym urządzeniu",
+    "pin_once": "Pobierz tylko raz",
+    "pin_always": "Zawsze na tym urządzeniu",
+    "got_once": "Pobrano jednorazowo",
+    "got_some": "{x} z {n} na tym urządzeniu",
+    "piece_count": {
+      "one": "{n} utwór",
+      "few": "{n} utwory",
+      "many": "{n} utworów",
+      "other": "{n} utworu"
+    },
     "pinned_above": "Włączone przez folder powyżej",
     "local_added": "nowe: {n}",
     "local_updated": "zaktualizowane: {n}",

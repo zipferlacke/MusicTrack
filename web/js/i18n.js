@@ -105,6 +105,12 @@ export function translateError(message){
     return message;
 }
 
+/** @param {number} bytes @returns {string} z.B. „1,4 MB“ */
+export function formatSize(bytes){
+    const [value, unit] = bytes < 1e6 ? [Math.max(1, Math.round(bytes/1e3)), "kilobyte"] : bytes < 1e9 ? [bytes/1e6, "megabyte"] : [bytes/1e9, "gigabyte"];
+    return new Intl.NumberFormat(locale, {style:"unit", unit, maximumFractionDigits:value < 10 && unit != "kilobyte" ? 1 : 0}).format(value);
+}
+
 /** Vergleich für die Sortierung von Namen */
 export const compareNames = (a, b) => a.localeCompare(b, locale, {numeric:true});
 

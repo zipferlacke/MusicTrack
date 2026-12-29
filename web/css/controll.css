@@ -550,6 +550,9 @@
             &[data-danger] {
                 color: var(--clr-danger-600);
             }
+            &[aria-pressed="true"] {
+                background-color: hsl(from var(--clr-primary-500) h s l / 0.25);
+            }
         }
     }
 }

@@ -1,7 +1,7 @@
 /**
  * Öffnet ein kleines Menü an einem Knopf
  * @param {HTMLElement} button
- * @param {{icon:string, label:string, action:Function, danger?:boolean}[]} entries
+ * @param {{icon:string, label:string, action:Function, danger?:boolean, checked?:boolean}[]} entries checked = Auswahl, von der eins gilt
  * @param {{title?:string, isHeld?:boolean}} [param2] isHeld = der Finger liegt noch auf, erst der nächste Tipp daneben schließt
  */
 export function openMenu(button, entries, {title="", isHeld=false}={}){
@@ -16,12 +16,13 @@ export function openMenu(button, entries, {title="", isHeld=false}={}){
         heading.textContent = title;
         menu.append(heading);
     }
-    for(const {icon, label, action, danger} of entries){
+    for(const {icon, label, action, danger, checked} of entries){
         const entry = document.createElement("button");
         entry.className = "button";
         entry.toggleAttribute("data-danger", Boolean(danger));
         entry.innerHTML = `<span class="msr">${icon}</span><span></span>`;
         entry.lastElementChild.textContent = label;
+        if(checked !== undefined) entry.setAttribute("aria-pressed", checked);
         entry.addEventListener("click", () => {menu.hidePopover(); action();});
         menu.append(entry);
     }

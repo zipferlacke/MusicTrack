@@ -371,7 +371,15 @@
     "online_count": "{n} online",
     "pin_whole": "Whole cloud always on this device",
     "pin_whole_text": "New sheet music is added automatically.",
-    "pin_folder": "{name} always on this device",
+    "pin_choose": "{name}: download once or always on this device",
+    "pin_once": "Download once only",
+    "pin_always": "Always on this device",
+    "got_once": "Downloaded once",
+    "got_some": "{x} of {n} on this device",
+    "piece_count": {
+      "one": "{n} piece",
+      "other": "{n} pieces"
+    },
     "pinned_above": "Switched on by the folder above",
     "local_added": "{n} new",
     "local_updated": "{n} updated",
