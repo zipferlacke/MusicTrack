@@ -1,0 +1,29 @@
+# Legt zu jedem Tag wie `v2.1.0` (von `git-release`) ein Release an, ohne Apps zu bauen: Titel und Text kommen aus der
+# Tag-Beschreibung, die App-Dateien aus dem letzten Release, das welche hat. So zeigt releases/latest/download/…
+# auf der Webseite immer auf vorhandene Dateien.
+#
+# Neue Apps baut native.yml (`git-release --app`, Tag `app-v2.1.0`) und ersetzt damit die Dateien in diesem Release.
+# Erst mit allen Dateien wird das Release sichtbar, bis dahin ist es ein Entwurf. Wird ein Tag neu gesetzt, macht GitHub
+# aus dem Release einen Entwurf; der wird wieder veröffentlicht und behält seine Dateien.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Release mit den bisherigen App-Dateien
+        run: bash .github/release.sh
