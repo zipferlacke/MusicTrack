@@ -11,7 +11,10 @@ const BARS = 10;
  */
 export function initMixer(engine, buttons){
     for(const button of buttons){
-        const show = () => button.toggleAttribute("data-silent", !engine.options.sound);
+        const show = () => {
+            button.toggleAttribute("data-silent", !engine.options.sound);
+            button.querySelector(".badge").textContent = engine.options.sound ? "volume_up" : "volume_off";
+        };
         engine.addEventListener("sound", show);
         show();
         button.addEventListener("click", () => openMixer(engine));

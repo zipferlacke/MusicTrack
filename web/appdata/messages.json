@@ -4,19 +4,16 @@
 
     "changelog":[
         {
-            "version":"2.0.1",
+            "version":"2.1.0",
+            "date":"2026-12-29",
+            "news":true,
             "changes":[
-                "- Mischpult: Lautstärke für jede Stimme einzeln, auch beim Spielen. Ausgeblendete Stimmen sind auf Wunsch trotzdem zu hören.",
-                "- Stücke öffnen schneller. Die Noten sind zuerst da, die Klänge laden danach.",
-                "- Neue Ansichten: „Automatisch“ zeigt auch am Handy so viele Zeilen, wie passen. „Papierseite“ zeigt immer die ganze Seite, auf breiten Bildschirmen zwei. „Einzeilig“ gibt es weiterhin.",
-                "- Lange auf einen Takt drücken: ab hier, bis hier oder nur diesen Takt spielen. Beim Ziehen von Anfang und Ende blättert es am Rand von selbst weiter.",
-                "- Lange Stücke haben unten einen durchgehenden Balken, in dem man die Stelle zieht.",
-                "- Tempo beim Spielen ändern: doppelt tippen, dann − oder +.",
-                "- Beim Auftritt und in der gemeinsamen Probe bleibt jedes Gerät stumm, auch beim Vorzählen, bis man den Ton dort einschaltet. Beim Auftritt ist nur der Takt markiert.",
-                "- Mischpult: Übestimme mit einem Tipp hervorheben. Mehrere Stimmen zusammen knistern nicht mehr.",
-                "- Der Ton reißt beim Vorspielen nicht mehr ab. Nach Pause oder Stopp klingt nichts mehr in den nächsten Start hinein.",
-                "- Tempo: Das angezeigte Tempo stimmt jetzt mit den Noten überein. Vorzählen und Spielen sind gleich schnell.",
-                "- Einstellungen vom Stück übersichtlicher, Vollbild im Browser, Abstand zur Uhr am oberen Rand."
+                "<b>Das Wichtigste:</b>",
+                "- Stücke öffnen schneller",
+                "- Neue Ansichten",
+                "- Mischpult für alle Stimmen",
+                "",
+                "Alles Weitere, auch mit Bildern, siehst du gleich nach dem Aktualisieren."
             ]
         },
         {

@@ -1,7 +1,9 @@
-const APP_VERSION = 'v2.0.1';
+const APP_VERSION = 'v2.1.0';
 /** Beim Entwickeln immer die neuen Dateien, der Cache dient nur noch ohne Netz */
 const IS_LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
-const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json"];
+const networkFirst = ["/sw.js", "/appdata/messages.json", "/appdata/manifest.json", "/news/"];
+/** Ab dieser Version fragt die Seite, bevor es weitergeht (js/sw-functions.js). Ältere kennen das noch nicht. */
+const ASKS_SINCE = [2, 1, 0];
 
 // Alles, was die App ohne Netz braucht (Probe ohne Internet, native App).
 // Neue Dateien hier eintragen, tools/check-offline.mjs prüft die Liste.
@@ -109,6 +111,7 @@ const urlsToCache = [
     "js/folder_drag.js",
     "js/backup.js",
     "js/changelog.js",
+    "js/version.js",
     "appdata/mTrack-192.png",
     "appdata/mTrack-512.png"
 ];
@@ -153,6 +156,38 @@ async function cacheLibraries(cache) {
     }
 }
 
+/** Neuigkeiten zu dieser Version samt Bildern, damit sie auch ohne Netz zu lesen sind */
+async function cacheNews(cache) {
+    const folder = `news/${APP_VERSION.slice(1)}`;
+    const load = async (url) => {
+        const response = await fetch(url, { cache: "reload" });
+        if (!response.ok) throw new Error(url);
+        await cache.put(url, response.clone());
+        return response;
+    };
+    try {
+        await load("news/index.html");
+        const { files } = await (await load(`${folder}/short.json`)).json();
+        await Promise.all(files.map(file => load(`${folder}/${file}`)));
+    } catch (error) {
+        console.warn("[Service Worker] Neuigkeiten nicht für offline gespeichert:", error);
+    }
+}
+
+/** Läuft gerade eine Version, die selbst fragt, ob sie aktualisieren soll? */
+async function isAsking() {
+    const versions = (await caches.keys()).filter(name => /^v\d+\./.test(name) && name !== APP_VERSION).map(name => name.slice(1).split(".").map(Number));
+    return versions.some(version => {
+        const index = version.findIndex((number, position) => number !== ASKS_SINCE[position]);
+        return index === -1 || version[index] > ASKS_SINCE[index];
+    });
+}
+
+self.addEventListener('message', event => {
+    if (event.data?.type === "VERSION") event.ports[0].postMessage(APP_VERSION);
+    if (event.data?.type === "ACTIVATE") self.skipWaiting();
+});
+
 async function saveToInboxClassic(file) {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open('MusicAppDB'); // Ohne Version: nimmt die vorhandene aus MusicDB
@@ -169,11 +204,13 @@ async function saveToInboxClassic(file) {
 // 1. Install-Event: Caching der statischen Assets
 self.addEventListener('install', event => {
     console.log('[Service Worker] Installiere und cache statische Assets...', APP_VERSION);
-    self.skipWaiting();
     event.waitUntil(
-        caches.open(APP_VERSION)
+        isAsking()
+            .then(asks => asks || self.skipWaiting())
+            .then(() => caches.open(APP_VERSION))
             .then(async cache => {
                 await cacheLibraries(cache);
+                await cacheNews(cache);
                 // Fügt alle in urlsToCache definierten Dateien dem Cache hinzu. "reload" umgeht den
                 // Browser-Cache, damit nach einem Update keine alten Dateien hineingeraten.
                 return cache.addAll(urlsToCache.map(url => new Request(url, {cache:"reload"})));
@@ -259,7 +296,7 @@ self.addEventListener('activate', event => {
         // Alle Clients finden, die dieser Worker kontrolliert
             self.clients.matchAll().then(clients => {
                 clients.forEach(client => {
-                    // Sende die Versionsnummer als Nachricht
+                    // Versionen bis 2.0.0 zeigen darauf ihr Update-Fenster
                     client.postMessage({
                         type: 'APP_VERSION',
                         data: APP_VERSION

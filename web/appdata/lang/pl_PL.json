@@ -211,7 +211,8 @@
     "slower": "Wolniej",
     "faster": "Szybciej",
     "fullscreen": "Pełny ekran",
-    "fullscreen_off": "Zamknij pełny ekran"
+    "fullscreen_off": "Zamknij pełny ekran",
+    "session_with": "{title} · obecni: {n}"
   },
   "mixer": {
     "title": "Mikser",
@@ -515,7 +516,6 @@
     "welcome_privacy": "Nic nie jest wysyłane, chyba że rozpoczniesz wspólną próbę lub połączysz chmurę.",
     "welcome_go": "Krótkie wprowadzenie pokaże ci teraz, jak to działa.",
     "begin": "Start",
-    "update": "Aktualizacja",
     "update_confirm": "Zaktualizuj",
     "update_later": "Później"
   },
@@ -674,5 +674,18 @@
     "nothing": "Oba urządzenia mają już wszystkie dane dostępu.",
     "expired": "Kod stracił ważność. Wyświetl nowy na drugim urządzeniu.",
     "cancelled": "Łączenie zostało przerwane."
+  },
+  "news": {
+    "title": "Nowości w MusicTrack {version}",
+    "since": "Nowości od wersji {version}",
+    "new": "Nowości",
+    "fixed": "Poprawki",
+    "page": "Szczegóły ze zdjęciami",
+    "details": "Szczegóły ze zdjęciami po aktualizacji",
+    "more": "i jeszcze {n}",
+    "available": "Dostępna nowa wersja",
+    "available_text": "MusicTrack {version} jest dostępny. Zaktualizować teraz?",
+    "forced_title": "Wymagana aktualizacja",
+    "forced_text": "Ta wersja MusicTrack ({version}) już tak nie działa. Zaktualizuj ją, to potrwa tylko chwilę."
   }
 }

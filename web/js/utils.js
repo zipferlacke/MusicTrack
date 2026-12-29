@@ -32,3 +32,17 @@ export async function hashText(text){
  * @returns {string}
  */
 export const composerName = (composer) => composer == "Unbekannt" ? "" : composer ?? "";
+
+/**
+ * @param {string} a z. B. "2.1.0"
+ * @param {string} b
+ * @returns {number} > 0 wenn a neuer ist
+ */
+export function compareVersions(a, b){
+    const [first, second] = [a, b].map(version => version.split(".").map(Number));
+    for(let index = 0; index < Math.max(first.length, second.length); index++){
+        const difference = (first[index] ?? 0) - (second[index] ?? 0);
+        if(difference) return difference;
+    }
+    return 0;
+}

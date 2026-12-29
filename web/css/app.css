@@ -94,6 +94,7 @@
                     #sheet_edit{background-color: var(--clr-primary-500); color: var(--clr-on-primary);}
                 }
                 div{gap:0.5rem}
+                #sheet_bpm{box-sizing: border-box; width: 4.25rem; padding-inline: 0.5rem; text-align: center;}
 
                 .mode-switch{
                     gap: 0.25rem;
@@ -359,7 +360,23 @@
     }
 
     /* Vorspielen ist aus */
-    :is(#sheet_mixer, [data-play="mixer"])[data-silent] .msr{opacity: 0.4;}
+    /* Regler mit kleinem Lautsprecher, durchgestrichen ohne Ton */
+    :is(#sheet_mixer, [data-play="mixer"]){
+        position: relative;
+        /* Der kleine Lautsprecher bekommt den Grund vom Knopf, damit er sich von den Reglern abhebt */
+        .msr:not(.badge){translate: -0.25rem -0.125rem;}
+        .badge{
+            position: absolute;
+            right: calc(50% - 1.0625rem);
+            bottom: calc(50% - 0.875rem);
+            padding: 0.0625rem;
+            border-radius: 50%;
+            background-color: inherit;
+            font-size: 1rem !important;
+            line-height: 1;
+        }
+        &[data-silent] .msr:not(.badge){opacity: 0.45;}
+    }
     @media screen and (min-width: 700px){
         .userDialog:has(.mixer){width: min(34rem, 94vw) !important; max-width: none;}
     }

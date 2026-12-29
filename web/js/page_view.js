@@ -163,7 +163,7 @@ export class PageView{
                     <button class="button" data-play="pause" aria-label="${t("play.pause")}"><span class="msr">pause</span></button>
                     <button class="button" data-play="resume" aria-label="${t("play.resume")}"><span class="msr">play_arrow</span></button>
                     <button class="button" data-play="stop" aria-label="${t("play.stop")}"><span class="msr">stop</span></button>
-                    <button class="button" data-play="mixer" aria-label="${t("mixer.title")}"><span class="msr">instant_mix</span></button>
+                    <button class="button" data-play="mixer" aria-label="${t("mixer.title")}"><span class="msr">instant_mix</span><span class="msr badge">volume_up</span></button>
                 </div>
             </div>
             <form class="play-section" hidden>
@@ -1379,7 +1379,8 @@ export class PageView{
         const session = window.musicTrackSession?.info();
         const next = document.querySelector(`#concertBar:not([hidden]) [data-step="1"]`);
         this.#elm.querySelector(".play-top strong").textContent = document.querySelector(".sheet_title").textContent;
-        this.#elm.querySelector(".play-top small").textContent = session ? `${session.title} · ${session.count} dabei` : document.querySelector(".sheet_composer").textContent;
+        // Der Titel bleibt einzeilig, darunter steht nur in der Probe etwas
+        this.#elm.querySelector(".play-top small").textContent = session ? t("play.session_with", {title:session.title, n:session.count}) : "";
         this.#elm.querySelector(`[data-play="session"]`).hidden = !session;
         this.#elm.querySelector(`[data-play="next"]`).hidden = !next || next.disabled;
     }

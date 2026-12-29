@@ -1,0 +1,207 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "Stykker åbner hurtigere",
+    "de": "Stücke öffnen schneller",
+    "en": "Pieces open faster",
+    "fr": "Les morceaux s’ouvrent plus vite",
+    "nb": "Stykker åpnes raskere",
+    "pl": "Utwory otwierają się szybciej",
+    "sv": "Stycken öppnas snabbare"
+   },
+   "text": {
+    "da": "Noderne kommer først, og lydene indlæses bagefter. Startsiden åbner også hurtigere.",
+    "de": "Die Noten sind zuerst da, die Klänge laden danach. Auch die Hauptseite startet schneller.",
+    "en": "The notes appear first and the sounds load afterwards. The home page starts faster too.",
+    "fr": "Les notes apparaissent d’abord, les sons se chargent ensuite. La page d’accueil démarre aussi plus vite.",
+    "nb": "Notene kommer først, og lydene lastes etterpå. Startsiden åpnes også raskere.",
+    "pl": "Najpierw pojawiają się nuty, dźwięki wczytują się potem. Strona główna też startuje szybciej.",
+    "sv": "Noterna kommer först och ljuden laddas efteråt. Startsidan öppnas också snabbare."
+   }
+  },
+  {
+   "title": {
+    "da": "Nye visninger",
+    "de": "Neue Ansichten",
+    "en": "New views",
+    "fr": "Nouveaux affichages",
+    "nb": "Nye visninger",
+    "pl": "Nowe widoki",
+    "sv": "Nya vyer"
+   },
+   "text": {
+    "da": "”automatisk” viser så mange linjer, som der er plads til på skærmen, ”Papirside” altid hele siden. ”Én linje” findes stadig.",
+    "de": "„Automatisch“ zeigt so viele Zeilen, wie auf den Bildschirm passen, „Papierseite“ immer die ganze Seite. „Einzeilig“ gibt es weiterhin.",
+    "en": "“automatic” shows as many lines as fit on the screen, “Paper page” always the whole page. “Single line” is still there.",
+    "fr": "« automatique » montre autant de lignes que l’écran peut en contenir, « Page papier » toujours la page entière. « Une seule ligne » existe toujours.",
+    "nb": "«automatisk» viser så mange linjer som det er plass til på skjermen, «Papirside» alltid hele siden. «Én linje» finnes fortsatt.",
+    "pl": "„automatycznie” pokazuje tyle linii, ile mieści się na ekranie, a „Strona papierowa” zawsze całą stronę. „Jedna linia” nadal jest dostępna.",
+    "sv": "”automatiskt” visar så många rader som ryms på skärmen, ”Papperssida” alltid hela sidan. ”En rad” finns kvar."
+   }
+  },
+  {
+   "title": {
+    "da": "Mixer til alle stemmer",
+    "de": "Mischpult für alle Stimmen",
+    "en": "Mixer for all parts",
+    "fr": "Table de mixage pour toutes les voix",
+    "nb": "Mikser for alle stemmene",
+    "pl": "Mikser dla wszystkich głosów",
+    "sv": "Mixer för alla stämmor"
+   },
+   "text": {
+    "da": "Skru op eller ned for hver stemme, eller slå den fra, også mens du spiller. Skjulte stemmer kan stadig høres.",
+    "de": "Stell jede Stimme einzeln lauter, leiser oder stumm, auch beim Spielen. Ausgeblendete Stimmen kannst du trotzdem hören.",
+    "en": "Make each part louder, quieter or silent, even while playing. You can still hear parts that are hidden.",
+    "fr": "Règle le volume de chaque voix ou coupe-la, même en jouant. Les voix masquées peuvent rester audibles.",
+    "nb": "Skru opp, ned eller av hver stemme, også mens du spiller. Skjulte stemmer kan fortsatt høres.",
+    "pl": "Pogłośnij, przycisz lub wycisz każdy głos osobno, także podczas grania. Ukryte głosy nadal mogą być słyszalne.",
+    "sv": "Höj, sänk eller tysta varje stämma, även medan du spelar. Dolda stämmor kan fortfarande höras."
+   }
+  },
+  {
+   "title": {
+    "da": "Start og slut direkte ved takten",
+    "de": "Start und Ende direkt am Takt",
+    "en": "Start and end right on the bar",
+    "fr": "Début et fin directement sur la mesure",
+    "nb": "Start og slutt rett på takten",
+    "pl": "Początek i koniec prosto w takcie",
+    "sv": "Start och slut direkt vid takten"
+   },
+   "text": {
+    "da": "Hold fingeren på en takt, og spil herfra, hertil eller kun denne takt.",
+    "de": "Drück lange auf einen Takt und spiel ab hier, bis hier oder nur diesen Takt.",
+    "en": "Press and hold a bar to play from here, up to here or only this bar.",
+    "fr": "Appuie longuement sur une mesure pour jouer à partir d’ici, jusqu’ici ou seulement cette mesure.",
+    "nb": "Hold fingeren på en takt og spill herfra, hit eller bare denne takten.",
+    "pl": "Przytrzymaj takt i graj odtąd, dotąd albo tylko ten takt.",
+    "sv": "Håll fingret på en takt och spela härifrån, hit eller bara den här takten."
+   }
+  },
+  {
+   "title": {
+    "da": "Skift tempo, mens du spiller",
+    "de": "Tempo beim Spielen ändern",
+    "en": "Change the tempo while playing",
+    "fr": "Changer le tempo en jouant",
+    "nb": "Endre tempo mens du spiller",
+    "pl": "Zmiana tempa podczas grania",
+    "sv": "Ändra tempo medan du spelar"
+   },
+   "text": {
+    "da": "Dobbelttryk på noderne, mens du spiller, og skift tempoet øverst med − og +.",
+    "de": "Tippe beim Spielen doppelt auf die Noten, dann änderst du oben mit − und + das Tempo.",
+    "en": "Double-tap the notes while playing, then change the tempo at the top with − and +.",
+    "fr": "Touche deux fois les notes pendant le jeu, puis change le tempo en haut avec − et +.",
+    "nb": "Dobbelttrykk på notene mens du spiller, og endre tempoet øverst med − og +.",
+    "pl": "Podczas grania stuknij nuty dwa razy i zmień tempo u góry przyciskami − i +.",
+    "sv": "Dubbeltryck på noterna medan du spelar och ändra tempot högst upp med − och +."
+   }
+  },
+  {
+   "title": {
+    "da": "Optræden og prøve uden lyd",
+    "de": "Auftritt und Probe ohne Ton",
+    "en": "Performances and rehearsals without sound",
+    "fr": "Concerts et répétitions sans son",
+    "nb": "Opptreden og øving uten lyd",
+    "pl": "Występ i próba bez dźwięku",
+    "sv": "Framträdande och repetition utan ljud"
+   },
+   "text": {
+    "da": "Ved optræden og i en fælles prøve er hver enhed lydløs, også når der tælles for, til du slår lyden til på den.",
+    "de": "Beim Auftritt und in der gemeinsamen Probe bleibt jedes Gerät stumm, auch beim Vorzählen, bis du den Ton dort einschaltest.",
+    "en": "When performing and in a shared rehearsal, every device stays silent, including the count-in, until you switch the sound on there.",
+    "fr": "En concert et dans une répétition commune, chaque appareil reste muet, décompte compris, jusqu’à ce que tu y actives le son.",
+    "nb": "Ved opptreden og i en felles øving er hver enhet stille, også under opptellingen, til du slår på lyden der.",
+    "pl": "Podczas występu i wspólnej próby każde urządzenie milczy, także przy odliczaniu, dopóki nie włączysz na nim dźwięku.",
+    "sv": "Vid framträdanden och i en gemensam repetition är varje enhet tyst, även vid inräkningen, tills du slår på ljudet där."
+   }
+  },
+  {
+   "title": {
+    "da": "Overblik over lange stykker",
+    "de": "Lange Stücke im Überblick",
+    "en": "Long pieces at a glance",
+    "fr": "Longs morceaux en un coup d’œil",
+    "nb": "Oversikt over lange stykker",
+    "pl": "Długie utwory w skrócie",
+    "sv": "Överblick över långa stycken"
+   },
+   "text": {
+    "da": "Fra 16 sider viser MusicTrack én sammenhængende bjælke nederst. Træk i den for at springe til et sted.",
+    "de": "Ab 16 Seiten zeigt MusicTrack unten einen durchgehenden Balken. Zieh darauf, um zu einer Stelle zu springen.",
+    "en": "From 16 pages on, MusicTrack shows one continuous bar at the bottom. Drag along it to jump to a place.",
+    "fr": "À partir de 16 pages, MusicTrack montre une barre continue en bas. Fais-la glisser pour aller à un endroit.",
+    "nb": "Fra 16 sider viser MusicTrack én sammenhengende linje nederst. Dra i den for å hoppe til et sted.",
+    "pl": "Od 16 stron MusicTrack pokazuje na dole jeden ciągły pasek. Przeciągnij po nim, aby przejść do wybranego miejsca.",
+    "sv": "Från 16 sidor visar MusicTrack en sammanhängande rad längst ner. Dra i den för att hoppa till ett ställe."
+   }
+  },
+  {
+   "title": {
+    "da": "Kompakte indstillinger og fuld skærm",
+    "de": "Einstellungen kompakter und Vollbild",
+    "en": "Compact settings and full screen",
+    "fr": "Réglages compacts et plein écran",
+    "nb": "Kompakte innstillinger og fullskjerm",
+    "pl": "Zwarte ustawienia i pełny ekran",
+    "sv": "Kompakta inställningar och helskärm"
+   },
+   "text": {
+    "da": "Et stykkes indstillinger kan som regel ses på skærmen uden at rulle. I browseren er der en knap til fuld skærm.",
+    "de": "Die Einstellungen eines Stücks passen meist ohne Scrollen auf den Bildschirm. Im Browser gibt es einen Knopf für das Vollbild.",
+    "en": "The settings of a piece usually fit on the screen without scrolling. In the browser there is a button for full screen.",
+    "fr": "Les réglages d’un morceau tiennent en général à l’écran sans défiler. Dans le navigateur, un bouton active le plein écran.",
+    "nb": "Innstillingene for et stykke får som regel plass på skjermen uten å rulle. I nettleseren er det en knapp for fullskjerm.",
+    "pl": "Ustawienia utworu zwykle mieszczą się na ekranie bez przewijania. W przeglądarce jest przycisk pełnego ekranu.",
+    "sv": "Ett styckes inställningar ryms oftast på skärmen utan att rulla. I webbläsaren finns en knapp för helskärm."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "Under afspilning faldt lyden ud eller knitrede, og efter pause eller stop klang toner ind i næste start.",
+   "de": "Beim Vorspielen riss der Ton ab oder knisterte, und nach Pause oder Stopp klangen Töne in den nächsten Start hinein.",
+   "en": "During playback the sound broke off or crackled, and after pause or stop, notes kept ringing into the next start.",
+   "fr": "À la lecture, le son se coupait ou grésillait, et après une pause ou un arrêt, des notes débordaient sur le départ suivant.",
+   "nb": "Under avspilling falt lyden ut eller knitret, og etter pause eller stopp klang toner inn i neste start.",
+   "pl": "Podczas odtwarzania dźwięk się urywał lub trzeszczał, a po pauzie lub zatrzymaniu nuty brzmiały jeszcze przy następnym starcie.",
+   "sv": "Vid uppspelning bröts ljudet eller sprakade, och efter paus eller stopp klang toner in i nästa start."
+  },
+  {
+   "da": "Det viste tempo passede ofte ikke, så der blev talt hurtigere eller langsommere for end stykket.",
+   "de": "Das angezeigte Tempo stimmte oft nicht, deshalb war das Vorzählen schneller oder langsamer als das Stück.",
+   "en": "The tempo shown was often wrong, so the count-in was faster or slower than the piece.",
+   "fr": "Le tempo affiché était souvent faux, le décompte était donc plus rapide ou plus lent que le morceau.",
+   "nb": "Tempoet som ble vist, stemte ofte ikke, så opptellingen var raskere eller saktere enn stykket.",
+   "pl": "Pokazywane tempo często się nie zgadzało, więc odliczanie było szybsze lub wolniejsze niż utwór.",
+   "sv": "Tempot som visades stämde ofta inte, så inräkningen gick snabbare eller långsammare än stycket."
+  },
+  {
+   "da": "I Android-appen lå den øverste bjælke under uret og wi-fi-symbolet.",
+   "de": "In der Android-App lag die obere Leiste unter Uhr und WLAN-Anzeige.",
+   "en": "In the Android app the top bar was underneath the clock and Wi-Fi symbol.",
+   "fr": "Dans l’application Android, la barre du haut se trouvait sous l’heure et le symbole Wi-Fi.",
+   "nb": "I Android-appen lå den øverste linjen under klokken og wifi-symbolet.",
+   "pl": "W aplikacji na Androida górny pasek był pod zegarem i symbolem Wi-Fi.",
+   "sv": "I Android-appen låg den övre raden under klockan och wifi-symbolen."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md",
+  "ansichten.webp",
+  "mischpult.webp",
+  "takt.webp",
+  "tempo.webp",
+  "balken.webp"
+ ]
+}

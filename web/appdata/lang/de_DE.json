@@ -203,7 +203,8 @@
     "slower": "Langsamer",
     "faster": "Schneller",
     "fullscreen": "Vollbild",
-    "fullscreen_off": "Vollbild beenden"
+    "fullscreen_off": "Vollbild beenden",
+    "session_with": "{title} · {n} dabei"
   },
   "mixer": {
     "title": "Mischpult",
@@ -503,7 +504,6 @@
     "welcome_privacy": "Nichts geht nach draußen, außer du startest eine gemeinsame Probe oder verbindest eine Cloud.",
     "welcome_go": "Eine kurze Einführung zeigt dir jetzt, wie es geht.",
     "begin": "Start",
-    "update": "Update",
     "update_confirm": "Aktualisieren",
     "update_later": "Später"
   },
@@ -662,5 +662,18 @@
     "nothing": "Beide Geräte haben schon alle Zugänge.",
     "expired": "Der Code gilt nicht mehr. Zeig auf dem anderen Gerät einen neuen an.",
     "cancelled": "Das Koppeln wurde abgebrochen."
+  },
+  "news": {
+    "title": "Neu in MusicTrack {version}",
+    "since": "Neu seit Version {version}",
+    "new": "Neuerungen",
+    "fixed": "Behobene Fehler",
+    "page": "Ausführlich mit Bildern",
+    "details": "Ausführlich mit Bildern nach dem Aktualisieren",
+    "more": "und {n} weitere",
+    "available": "Neue Version verfügbar",
+    "available_text": "MusicTrack {version} ist da. Jetzt aktualisieren?",
+    "forced_title": "Update nötig",
+    "forced_text": "Diese Version von MusicTrack ({version}) funktioniert so nicht mehr. Bitte aktualisiere, das dauert nur einen Moment."
   }
 }

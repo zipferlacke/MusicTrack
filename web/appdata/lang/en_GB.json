@@ -203,7 +203,8 @@
     "slower": "Slower",
     "faster": "Faster",
     "fullscreen": "Full screen",
-    "fullscreen_off": "Exit full screen"
+    "fullscreen_off": "Exit full screen",
+    "session_with": "{title} · {n} here"
   },
   "mixer": {
     "title": "Mixer",
@@ -503,7 +504,6 @@
     "welcome_privacy": "Nothing leaves your device unless you start a group rehearsal or connect a cloud.",
     "welcome_go": "A short introduction will now show you how it works.",
     "begin": "Start",
-    "update": "Update",
     "update_confirm": "Update",
     "update_later": "Later"
   },
@@ -662,5 +662,18 @@
     "nothing": "Both devices already have all logins.",
     "expired": "The code is no longer valid. Show a new one on the other device.",
     "cancelled": "Pairing was cancelled."
+  },
+  "news": {
+    "title": "New in MusicTrack {version}",
+    "since": "New since version {version}",
+    "new": "New",
+    "fixed": "Fixes",
+    "page": "In detail with pictures",
+    "details": "In detail with pictures after updating",
+    "more": "and {n} more",
+    "available": "New version available",
+    "available_text": "MusicTrack {version} is here. Update now?",
+    "forced_title": "Update required",
+    "forced_text": "This version of MusicTrack ({version}) no longer works as it is. Please update, it only takes a moment."
   }
 }

@@ -289,6 +289,44 @@
             padding-left: 1.25rem;
             list-style: disc;
         }
+        h3 {
+            margin: 0.375rem 0 0;
+            font-size: var(--fs-300);
+            font-weight: 700;
+        }
+        .news-page {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            justify-self: start;
+            color: var(--clr-primary-700);
+            font-weight: 600;
+        }
+        summary {
+            cursor: pointer;
+            color: var(--clr-neutral-700);
+        }
+        .news-later {
+            font-size: var(--fs-200);
+            color: var(--clr-neutral-700);
+        }
+    }
+    /* Links breit „Aktualisieren“, rechts schmal „Später“ */
+    .update-dialog footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        margin-right: 0;
+        .dialog_submit {
+            order: -1;
+            flex: 1;
+            max-width: none;
+        }
+        .dialog_close {
+            flex: none;
+            width: auto;
+        }
     }
 
     /* Abstand zu Uhr, WLAN-Anzeige und runden Ecken */

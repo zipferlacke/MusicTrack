@@ -203,7 +203,8 @@
     "slower": "Langsommere",
     "faster": "Hurtigere",
     "fullscreen": "Fuld skærm",
-    "fullscreen_off": "Afslut fuld skærm"
+    "fullscreen_off": "Afslut fuld skærm",
+    "session_with": "{title} · {n} med"
   },
   "mixer": {
     "title": "Mixer",
@@ -503,7 +504,6 @@
     "welcome_privacy": "Intet forlader enheden, medmindre du starter en fælles prøve eller forbinder en cloud.",
     "welcome_go": "Nu får du en kort introduktion til, hvordan det fungerer.",
     "begin": "Start",
-    "update": "Opdatering",
     "update_confirm": "Opdater",
     "update_later": "Senere"
   },
@@ -662,5 +662,18 @@
     "nothing": "Begge enheder har allerede alle adgange.",
     "expired": "Koden gælder ikke længere. Vis en ny på den anden enhed.",
     "cancelled": "Tilknytningen blev afbrudt."
+  },
+  "news": {
+    "title": "Nyt i MusicTrack {version}",
+    "since": "Nyt siden version {version}",
+    "new": "Nyheder",
+    "fixed": "Fejlrettelser",
+    "page": "Udførligt med billeder",
+    "details": "Udførligt med billeder efter opdateringen",
+    "more": "og {n} mere",
+    "available": "Ny version tilgængelig",
+    "available_text": "MusicTrack {version} er klar. Opdater nu?",
+    "forced_title": "Opdatering nødvendig",
+    "forced_text": "Denne version af MusicTrack ({version}) fungerer ikke længere. Opdater venligst, det tager kun et øjeblik."
   }
 }

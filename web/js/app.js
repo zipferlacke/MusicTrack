@@ -25,7 +25,7 @@ async function start(){
         const db_helper = new MusicDB();
         await initialServiceWorker({
             firstTime:await db_helper.isFirstTime(), 
-            currentVersion:await db_helper.getAppVersion(),
+            showNews:false,
             funcUpdateVersion:async (version)=>{await db_helper.setAppVersion(version);}
         });
 
