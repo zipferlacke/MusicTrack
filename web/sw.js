@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.2.0';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'faae476454';
+const APP_BUILD = '257d7f5bc6';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -139,8 +139,6 @@ const librariesToCache = [
     "libs/wuefl-libs/css/import.css",
     "libs/wuefl-libs/userDialog/userDialog.js",
     "libs/wuefl-libs/userDialog/userDialog.css",
-    "libs/wuefl-libs/userDialog/userDialogUpload.js",
-    "libs/wuefl-libs/userDialog/userDialogUpload_addon.css",
     "libs/wuefl-libs/banner/banner.js",
     "libs/wuefl-libs/banner/banner.css",
     "libs/wuefl-libs/selectpicker/selectpicker.js",

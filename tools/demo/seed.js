@@ -56,7 +56,8 @@ export async function seed(){
             if(s.titel) sheet.title = s.titel;
             if(s.untertitel) sheet.subtitle = s.untertitel;
             sheet.lastUsed = Date.now() - s.vor * STUNDE;
-            sheet.options = {...sheet.options, firstOpen:false};
+            // Auch ohne die Frage, ob in einer Zeile zwei Stimmen stehen
+            sheet.options = {...sheet.options, firstOpen:false, askedVoices:true};
         });
     }
 
@@ -99,12 +100,61 @@ async function anmerkungen(db, id){
 
 /**
  * Feste Notengröße für eine Aufnahme. Die App merkt sich die Größe im Browser – darum setzen
- * und neu laden, statt auf + zu tippen (sonst wächst sie von Bild zu Bild).
+ * und neu laden, statt auf + zu tippen (sonst wächst sie von Bild zu Bild). Mit scrollen=true stehen die
+ * Zeilen untereinander, dann lässt sich zu einem Takt rollen.
  *   ["until", "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120))) && window.__zoomOk"]
  */
-export function zoom(prozent){
-    if(localStorage.getItem('musictrack-zoom') == String(prozent)) return true;
-    localStorage.setItem('musictrack-zoom', String(prozent));
+export function zoom(prozent, scrollen=false){
+    const werte = {'musictrack-zoom':String(prozent), 'musictrack-scroll':scrollen ? '1' : '0'};
+    if(Object.entries(werte).every(([name, wert]) => localStorage.getItem(name) == wert)) return true;
+    for(const [name, wert] of Object.entries(werte)) localStorage.setItem(name, wert);
     location.reload();
     return false;
+}
+
+/**
+ * Rollt zu einem Takt, seine Zeile steht dann oben. Nur mit zoom(…, true). Auf der Seite liegen bloß die Zeilen in der Nähe,
+ * darum in Schritten.
+ *   ["until", "(window.__takt ??= import('/tools/demo/seed.js').then(m => m.takt(11)).then(() => window.__taktOk = true)) && window.__taktOk"]
+ */
+export async function takt(nummer){
+    const db = new MusicDB();
+    const {sheetBuffer} = await db.getSheetBuffer(await db.getActiveFileId());
+    const id = new DOMParser().parseFromString(sheetBuffer, 'application/xml').getElementsByTagName('measure')[nummer - 1].getAttribute('xml:id');
+    const noten = document.querySelector('.notes');
+    const warten = () => new Promise(fertig => setTimeout(fertig, 150));
+    for(let oben = 0; oben <= noten.scrollHeight; oben += 200){
+        noten.scrollTo({top:oben, behavior:'instant'});
+        await warten();
+        const ziel = document.querySelector(`g[id="${id}"], g[data-id="${id}"]`);
+        if(!ziel) continue;
+        noten.scrollBy({top:ziel.getBoundingClientRect().top - noten.getBoundingClientRect().top, behavior:'instant'});
+        return warten();
+    }
+    throw new Error(`Takt ${nummer} nicht gefunden`);
+}
+
+/**
+ * Öffnet eine Beispiel-Cloud, ohne Netz: Die Ordnerliste kommt von hier. In den Einstellungen gespeichert wird nichts.
+ *   ["until", "(window.__cloud ??= import('/tools/demo/seed.js').then(m => m.cloud())) && document.querySelector('dialog[open] [data-get]')"]
+ */
+export async function cloud(){
+    const ordner = {
+        '':['Orchester/', 'Unterricht/', 'Programm Sommer.musicxml'],
+        'Orchester':['Bläser/', 'Streicher/', 'Ode an die Freude.musicxml'],
+        'Orchester/Bläser':['Trompete 1.musicxml', 'Trompete 2.musicxml', 'Posaune.musicxml'],
+        'Orchester/Streicher':['Violine.musicxml', 'Cello.musicxml'],
+        'Unterricht':['Bruder Jakob.musicxml', 'Menuett.mxl'],
+    };
+    const wurzel = 'https://cloud.example/';
+    const holen = window.fetch;
+    window.fetch = async (adresse, optionen) => {
+        if(!String(adresse).endsWith('api/webdav.php')) return holen(adresse, optionen);
+        const pfad = decodeURIComponent(optionen.headers['X-Dav-Url'].slice(wurzel.length)).replace(/\/$/, '');
+        const eintrag = (name, i) => `<d:response><d:href>${encodeURI(`/${name}`)}</d:href><d:propstat><d:prop><d:resourcetype>${name.endsWith('/') || !name ? '<d:collection/>' : ''}</d:resourcetype><d:getetag>"${name}"</d:getetag><d:getcontentlength>${name.endsWith('/') ? 0 : 180000 + 70000 * i}</d:getcontentlength></d:prop></d:propstat></d:response>`;
+        const oben = pfad ? `${pfad}/` : '';
+        return new Response(`<?xml version="1.0"?><d:multistatus xmlns:d="DAV:">${eintrag(oben)}${(ordner[pfad] ?? []).map((name, i) => eintrag(oben + name, i)).join('')}</d:multistatus>`);
+    };
+    const {browseCloud} = await import('/web/js/cloud_browser.js');
+    browseCloud(new MusicDB(), {id:1, name:'Orchester-Noten', type:'webdav', root:wurzel, base:wurzel, user:'', password:'', mode:'read'});
 }

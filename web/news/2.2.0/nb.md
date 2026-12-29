@@ -83,3 +83,4 @@ Mens du spiller, ser du alltid hele siden der. Størrelse og tempo kan du også 
 - **Fix 7:** På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.
 - **Fix 8:** På datamaskinen bladde to fingre på styreflaten ofte ikke. Nå virker det i alle visninger, både opp og ned og til siden.
 - **Fix 9:** Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.
+- **Fix 10:** «Legg til noter» åpner nå filvelgeren med en gang, uten et ekstra vindu. Du får beskjed om filer som ikke kan leses.

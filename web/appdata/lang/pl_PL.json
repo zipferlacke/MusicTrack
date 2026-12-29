@@ -91,11 +91,6 @@
     "new_concert": "Nowy koncert",
     "add": "Dodaj",
     "added_to_concert": "„{sheet}” jest teraz w „{concert}”.",
-    "upload": {
-      "title": "Dodaj nuty",
-      "text": "Wybierz pliki z urządzenia",
-      "confirm": "Dodaj"
-    },
     "help": "Pomoc",
     "roles": {
       "arranger": "Aranżacja",

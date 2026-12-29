@@ -83,3 +83,4 @@ Pendant le jeu, tu y vois toujours la page entière. Tu peux aussi saisir la tai
 - **Fix 7:** Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.
 - **Fix 8:** Sur ordinateur, deux doigts sur le pavé tactile ne tournaient souvent pas la page. Cela marche maintenant dans toutes les vues, de haut en bas comme sur le côté.
 - **Fix 9:** Toucher « BPM » ou « % » ouvre maintenant aussi les suggestions. Sur téléphone, le clavier n’apparaît que si tu veux saisir toi-même une valeur.
+- **Fix 10:** « Ajouter des partitions » ouvre maintenant directement le choix des fichiers, sans fenêtre intermédiaire. Les fichiers illisibles sont signalés.

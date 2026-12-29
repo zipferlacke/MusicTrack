@@ -87,11 +87,6 @@
     "new_concert": "Nouveau concert",
     "add": "Ajouter",
     "added_to_concert": "« {sheet} » est maintenant dans « {concert} ».",
-    "upload": {
-      "title": "Ajouter des partitions",
-      "text": "Choisir des fichiers sur l’appareil",
-      "confirm": "Ajouter"
-    },
     "help": "Aide",
     "roles": {
       "arranger": "Arrangement",

@@ -1,10 +1,10 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
-import {uploadDialog, userDialog} from "./dialog.js";
+import {userDialog} from "./dialog.js";
 import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
-import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
+import {importFiles, isMusicFile, validExtensions, validMimeTypes} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
 import {openClouds, usePairing} from "./cloud_dialog.js";
 import {keepLocal} from "./cloud_local.js";
@@ -448,11 +448,17 @@ async function openSheet(id){
     window.location.href = "app.html";
 }
 
-async function addFiles(){
-    const formData = await uploadDialog([...validExtensions, "mtrack"], validMimeTypes);
-    if(!formData.files) return;
-    await saveFiles(formData.files, currentFolderId());
-    await refresh();
+/** Öffnet gleich die Dateiauswahl vom Gerät, was gewählt ist, wird sofort hinzugefügt */
+function addFiles(){
+    const input = document.createElement("input");
+    input.type = "file";
+    input.multiple = true;
+    input.accept = [...[...validExtensions, "mtrack"].map(extension => `.${extension}`), ...validMimeTypes].join(",");
+    input.addEventListener("change", async () => {
+        await saveFiles(input.files, currentFolderId());
+        await refresh();
+    });
+    input.click();
 }
 
 /**
@@ -462,6 +468,7 @@ async function addFiles(){
 async function saveFiles(files, folderId){
     files = [...files];
     const {ids, failed, unsure} = await importFiles(db_helper, files.filter(({name}) => !isConcertFile(name)), {folderId});
+    failed.push(...files.map(({name}) => name).filter(name => !isMusicFile(name) && !isConcertFile(name)));
     // Erst die Noten, dann findet das Konzert sie gleich
     for(const file of files.filter(({name}) => isConcertFile(name))) await openConcertFile(file);
     if(failed.length > 0) showBanner(t("home.unreadable", {names:failed.map(escapeHtml).join(", ")}), "error", 6000);

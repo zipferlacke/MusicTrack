@@ -87,11 +87,6 @@
     "new_concert": "Ny konsert",
     "add": "Legg til",
     "added_to_concert": "«{sheet}» er nå med i «{concert}».",
-    "upload": {
-      "title": "Legg til noter",
-      "text": "Velg filer fra enheten",
-      "confirm": "Legg til"
-    },
     "help": "Hjelp",
     "roles": {
       "arranger": "Arrangement",

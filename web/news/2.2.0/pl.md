@@ -83,3 +83,4 @@ Podczas grania widać tam zawsze całą stronę. Rozmiar i tempo możesz też wp
 - **Fix 7:** Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.
 - **Fix 8:** Na komputerze dwa palce na gładziku często nie przewracały strony. Teraz działa to w każdym widoku, w górę i w dół oraz na boki.
 - **Fix 9:** Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.
+- **Fix 10:** „Dodaj nuty” od razu otwiera wybór plików, bez dodatkowego okna. Pliki, których nie da się odczytać, są zgłaszane.

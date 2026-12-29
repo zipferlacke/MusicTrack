@@ -87,11 +87,6 @@
     "new_concert": "New concert",
     "add": "Add",
     "added_to_concert": "“{sheet}” is now in “{concert}”.",
-    "upload": {
-      "title": "Add sheet music",
-      "text": "Choose files from your device",
-      "confirm": "Add"
-    },
     "help": "Help",
     "roles": {
       "arranger": "Arrangement",

@@ -262,6 +262,15 @@
    "nb": "Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.",
    "pl": "Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.",
    "sv": "Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något."
+  },
+  {
+   "da": "”Tilføj noder” åbner nu filvælgeren med det samme uden et ekstra vindue. Du får besked om filer, der ikke kan læses.",
+   "de": "„Noten hinzufügen“ öffnet gleich die Dateiauswahl, ohne Fenster dazwischen. Dateien, die nicht lesbar sind, werden gemeldet.",
+   "en": "“Add sheet music” now opens the file picker right away, with no extra window. Files that cannot be read are reported.",
+   "fr": "« Ajouter des partitions » ouvre maintenant directement le choix des fichiers, sans fenêtre intermédiaire. Les fichiers illisibles sont signalés.",
+   "nb": "«Legg til noter» åpner nå filvelgeren med en gang, uten et ekstra vindu. Du får beskjed om filer som ikke kan leses.",
+   "pl": "„Dodaj nuty” od razu otwiera wybór plików, bez dodatkowego okna. Pliki, których nie da się odczytać, są zgłaszane.",
+   "sv": "”Lägg till noter” öppnar nu filväljaren direkt, utan ett extra fönster. Du får veta vilka filer som inte går att läsa."
   }
  ],
  "files": [

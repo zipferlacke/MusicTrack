@@ -87,11 +87,6 @@
     "new_concert": "Neues Konzert",
     "add": "Hinzufügen",
     "added_to_concert": "„{sheet}“ steht jetzt in „{concert}“.",
-    "upload": {
-      "title": "Noten hinzufügen",
-      "text": "Dateien vom Gerät auswählen",
-      "confirm": "Hinzufügen"
-    },
     "help": "Hilfe",
     "roles": {
       "arranger": "Satz",

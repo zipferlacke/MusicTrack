@@ -83,3 +83,4 @@ While playing, you always see the whole page there. You can also type in size an
 - **Fix 7:** On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.
 - **Fix 8:** On a computer, two fingers on the trackpad often did not turn the page. Now it works in every view, up and down as well as sideways.
 - **Fix 9:** Tapping “BPM” or “%” now opens the suggestions too. On phones, the keyboard only appears when you want to type something yourself.
+- **Fix 10:** “Add sheet music” now opens the file picker right away, with no extra window. Files that cannot be read are reported.

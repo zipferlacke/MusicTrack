@@ -83,3 +83,4 @@ Beim Spielen siehst du dort immer die ganze Seite. Größe und Tempo kannst du a
 - **Fix 7:** Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.
 - **Fix 8:** Am Rechner blätterten zwei Finger auf dem Trackpad oft nicht um. Jetzt geht es in jeder Ansicht, hoch und runter wie zur Seite.
 - **Fix 9:** Ein Tipp auf „BPM“ oder „%“ öffnet jetzt auch die Vorschläge. Am Handy kommt die Tastatur erst, wenn du selbst etwas eintippen willst.
+- **Fix 10:** „Noten hinzufügen“ öffnet gleich die Dateiauswahl, ohne Fenster dazwischen. Dateien, die nicht lesbar sind, werden gemeldet.
