@@ -4,6 +4,12 @@
 
     "changelog":[
         {
+            "version":"2.0.1",
+            "changes":[
+                "- Mischpult: Lautstärke für jede Stimme einzeln, auch beim Spielen. Ausgeblendete Stimmen sind auf Wunsch trotzdem zu hören."
+            ]
+        },
+        {
             "version":"2.0.0",
             "changes":[
                 "MusicTrack wurde mit Hilfe von KI weiterentwickelt. An deinen Daten ändert das nichts: Noten, Töne und Punkte werden nach wie vor offline auf deinem Gerät gespeichert und ausgewertet. Übers Netz geht nur etwas, wenn du es selbst nutzt, also bei deiner Cloud oder einer gemeinsamen Probe.",
@@ -25,7 +31,6 @@
                 "- Direkt umschalten zwischen „Im Rhythmus“ und „Üben (eigenes Tempo)“. Vorgezählt wird ein ganzer Takt.",
                 "- Falsche Töne stehen blass in den Noten, dort wo du gespielt hast. Im Diagramm zeigt ein Pfeil, ob es höher oder tiefer sein muss.",
                 "- Stimmgerät für Gitarre, Bass, Ukulele, Geige, Cello und mehr: Saite spielen, die App erkennt sie und zeigt, ob sie höher oder tiefer muss.",
-                "- Mischpult: Lautstärke für jede Stimme einzeln, auch beim Spielen. Ausgeblendete Stimmen sind auf Wunsch trotzdem zu hören.",
                 "- Nur hören: Stück vorspielen lassen, ohne Mikrofon und Punkte.",
                 "- Noten größer und kleiner stellen, mit mehr Platz auf dem Bildschirm.",
                 "- Noten aus Nextcloud, HiDrive und anderen Clouds holen und Stücke an andere Geräte teilen.",
