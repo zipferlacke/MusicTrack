@@ -20,4 +20,4 @@ tools/demo/*.mxl
 
 # Bilder von takeshots: nicht eingecheckt, `takeshots MusicTrack` erzeugt sie
 web/appdata/store/*/images/
-tools/bilder/??-??/
+web/appdata/images/

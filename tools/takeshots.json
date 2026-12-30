@@ -22,12 +22,12 @@
       500,
       1
     ],
-    "app-narrow": [
+    "narrow": [
       412,
       915,
       2.625
     ],
-    "app-wide": [
+    "wide": [
       1366,
       1024,
       2
@@ -46,9 +46,9 @@
   "shots": [
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-narrow-1.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-1{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -90,9 +90,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-narrow-2.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-2{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -138,9 +138,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-narrow-3.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-3{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -162,9 +162,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-narrow-4.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-4{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -194,9 +194,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/narrow-hoeren.png",
+      "out": "../web/appdata/images/{lang}/{format}-hoeren{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -258,9 +258,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/narrow-laden.png",
+      "out": "../web/appdata/images/{lang}/{format}-laden{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -290,9 +290,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-wide-1.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-1{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -326,9 +326,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-wide-2.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-2{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -366,9 +366,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-wide-3.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-3{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -390,9 +390,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-wide-4.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-4{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -422,9 +422,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/wide-hoeren.png",
+      "out": "../web/appdata/images/{lang}/{format}-hoeren{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -486,9 +486,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/wide-laden.png",
+      "out": "../web/appdata/images/{lang}/{format}-laden{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -578,6 +578,9 @@
       "formats": [
         "promo-narrow"
       ],
+      "themes": [
+        "dark"
+      ],
       "elements": [
         {
           "type": "stack",
@@ -635,7 +638,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-1{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -706,7 +709,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-2{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -719,6 +722,9 @@
       "out": "../web/appdata/store/{lang}/images/phoneScreenshots/4-vorspielen-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -777,7 +783,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-hoeren.png",
+          "screen": "../web/appdata/images/{lang}/narrow-hoeren{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -848,7 +854,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-4.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-4{theme}.png",
           "top": 33,
           "bottom": 3
         }
@@ -859,6 +865,9 @@
       "out": "../web/appdata/store/{lang}/images/phoneScreenshots/6-bibliothek-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -917,7 +926,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-3{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -980,7 +989,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-laden.png",
+          "screen": "../web/appdata/images/{lang}/narrow-laden{theme}.png",
           "top": 33,
           "bottom": 3
         }
@@ -1021,7 +1030,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 52,
           "right": 3,
           "top": 14,
@@ -1029,7 +1038,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-2{theme}.png",
           "left": 46,
           "top": 22,
           "height": 72
@@ -1041,6 +1050,9 @@
       "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/2-noten-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1094,7 +1106,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1160,7 +1172,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-2{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1173,6 +1185,9 @@
       "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/4-vorspielen-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1226,7 +1241,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/wide-hoeren.png",
+          "screen": "../web/appdata/images/{lang}/wide-hoeren{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1292,7 +1307,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-4.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-4{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1305,6 +1320,9 @@
       "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/6-bibliothek-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1358,7 +1376,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-3{theme}.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -1366,7 +1384,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-3{theme}.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -1423,7 +1441,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/wide-laden.png",
+          "screen": "../web/appdata/images/{lang}/wide-laden{theme}.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -1431,7 +1449,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-laden.png",
+          "screen": "../web/appdata/images/{lang}/narrow-laden{theme}.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -1481,7 +1499,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 52,
           "right": -8,
           "top": 12,
@@ -1553,6 +1571,7 @@
     }
   ],
   "themes": {
-    "light": ""
+    "light": "_light",
+    "dark": ""
   }
 }
