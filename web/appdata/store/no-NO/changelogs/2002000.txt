@@ -1,3 +1,5 @@
+MusicTrack
+
 • Mikser: øv, vis og fremhev hver stemme
 • Modus ved siden av Start, tilbakemelding takt for takt
 • Bla i pausen, forstørr notene med to fingre

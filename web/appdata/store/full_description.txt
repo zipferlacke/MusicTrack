@@ -1,4 +1,6 @@
 <de-DE>
+MusicTrack
+
 MusicTrack ist eine moderne App für deine Noten – gemacht für das Tablet am Notenständer, genauso auf Handy und Rechner. Sie zeigt deine Stücke klar an, hilft dir beim Lernen und spielt dir vor, wie es klingen soll. Und mit anderen probst du zusammen: Alle sehen dasselbe Stück und starten gleichzeitig.
 
 Beim Üben hört MusicTrack über das Mikrofon mit. Jede Note färbt sich, sobald du sie spielst: grün für getroffen, gelb für knapp daneben. So siehst du sofort, was sitzt und wo du noch üben willst.
@@ -35,6 +37,8 @@ Noten und Fortschritt liegen nur auf deinem Gerät, ohne Konto und ohne Werbung.
 </de-DE>
 
 <en-GB>
+MusicTrack
+
 MusicTrack is your practice partner for instruments and singing. Open your sheet music, start playing – and MusicTrack listens through the microphone. Each note changes colour as soon as you play it: green for spot on, yellow for just off. You see straight away what works and where you want to practise more.
 
 Live feedback
@@ -69,6 +73,8 @@ Sheet music and progress are stored only on your device, without an account and 
 </en-GB>
 
 <da-DK>
+MusicTrack
+
 MusicTrack er din øvepartner til instrument og sang. Du åbner dine noder, begynder at spille – og MusicTrack lytter med via mikrofonen. Hver node skifter farve, så snart du spiller den: grøn for ramt, gul for lige ved siden af. Så ser du med det samme, hvad der sidder, og hvor du vil øve mere.
 
 Vurdering live
@@ -103,6 +109,8 @@ Noder og fremskridt ligger kun på din enhed, uden konto og uden reklamer. Mikro
 </da-DK>
 
 <fr-FR>
+MusicTrack
+
 MusicTrack t’accompagne quand tu travailles ton instrument ou ta voix. Ouvre ta partition, commence à jouer – et MusicTrack t’écoute avec le micro. Chaque note se colore dès que tu la joues : vert si elle est juste, jaune si tu es tout près. Tu vois tout de suite ce qui est acquis et ce que tu veux encore travailler.
 
 Évaluation en direct
@@ -137,6 +145,8 @@ Tes partitions et tes progrès sont enregistrés uniquement sur ton appareil, sa
 </fr-FR>
 
 <no-NO>
+MusicTrack
+
 MusicTrack er øvepartneren din for instrument og sang. Du åpner notene, begynner å spille – og MusicTrack lytter gjennom mikrofonen. Hver note får farge så snart du spiller den: grønn for truffet, gul for rett ved siden av. Slik ser du med en gang hva som sitter, og hvor du vil øve mer.
 
 Vurdering mens du spiller
@@ -171,6 +181,8 @@ Noter og fremgang ligger bare på enheten din, uten konto og uten reklame. Mikro
 </no-NO>
 
 <pl-PL>
+MusicTrack
+
 MusicTrack pomaga ćwiczyć grę na instrumencie i śpiew. Otwierasz nuty, zaczynasz grać – a MusicTrack słucha przez mikrofon. Każda nuta zmienia kolor, gdy tylko ją zagrasz: zielony oznacza trafioną, żółty – prawie trafioną. Od razu widzisz, co już wychodzi, a co chcesz jeszcze poćwiczyć.
 
 Ocena na żywo
@@ -205,6 +217,8 @@ Nuty i postępy są tylko na twoim urządzeniu, bez konta i bez reklam. Dźwięk
 </pl-PL>
 
 <sv-SE>
+MusicTrack
+
 MusicTrack är din övningspartner för instrument och sång. Du öppnar dina noter, börjar spela – och MusicTrack lyssnar via mikrofonen. Varje not får färg så fort du spelar den: grönt för träff, gult för nästan rätt. Då ser du direkt vad som sitter och var du vill öva mer.
 
 Bedömning direkt

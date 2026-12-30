@@ -1,4 +1,6 @@
 <de-DE>
+MusicTrack
+
 • Mischpult: je Stimme üben, anzeigen und hervorheben
 • Modus direkt neben Start, Feedback Takt für Takt
 • In der Pause blättern, Noten mit zwei Fingern vergrößern
@@ -7,6 +9,8 @@
 </de-DE>
 
 <en-GB>
+MusicTrack
+
 • Mixer: practise, show and emphasise each voice
 • Mode right next to Start, feedback bar by bar
 • Turn pages while paused, zoom with two fingers
@@ -15,6 +19,8 @@
 </en-GB>
 
 <da-DK>
+MusicTrack
+
 • Mixer: øv, vis og fremhæv hver stemme
 • Tilstand ved siden af Start, feedback takt for takt
 • Bladr i pausen, forstør noderne med to fingre
@@ -23,6 +29,8 @@
 </da-DK>
 
 <fr-FR>
+MusicTrack
+
 • Table de mixage : travailler, afficher et mettre en avant chaque voix
 • Mode à côté de Démarrer, retour mesure par mesure
 • Tourner les pages en pause, agrandir avec deux doigts
@@ -31,6 +39,8 @@
 </fr-FR>
 
 <no-NO>
+MusicTrack
+
 • Mikser: øv, vis og fremhev hver stemme
 • Modus ved siden av Start, tilbakemelding takt for takt
 • Bla i pausen, forstørr notene med to fingre
@@ -39,6 +49,8 @@
 </no-NO>
 
 <pl-PL>
+MusicTrack
+
 • Mikser: ćwicz, pokaż i wyróżnij każdy głos
 • Tryb obok przycisku Start, ocena takt po takcie
 • Przewracanie stron podczas pauzy, powiększanie dwoma palcami
@@ -47,6 +59,8 @@
 </pl-PL>
 
 <sv-SE>
+MusicTrack
+
 • Mixer: öva, visa och framhäv varje stämma
 • Läget bredvid Start, återkoppling takt för takt
 • Bläddra i pausen, förstora med två fingrar

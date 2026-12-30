@@ -1,27 +1,27 @@
 <de-DE>
-Moderne Notenansicht zum Üben: Live-Bewertung, Vorspielen, gemeinsame Probe
+MusicTrack: Noten live üben – lokal, ohne Konto
 </de-DE>
 
 <en-GB>
-Play from sheet music and see live which notes are right – local, no account
+MusicTrack: Play sheet music live – local, no account
 </en-GB>
 
 <da-DK>
-Spil efter noder, og se live, hvilke toner der sidder – lokalt, uden konto
+MusicTrack: Spil noder live – lokalt, uden konto
 </da-DK>
 
 <fr-FR>
-Joue tes partitions et vois en direct les notes justes – en local, sans compte
+MusicTrack : Joue tes partitions en direct – en local, sans compte
 </fr-FR>
 
 <no-NO>
-Spill etter noter og se live hvilke toner som sitter – lokalt, uten konto
+MusicTrack: Spill noter live – lokalt, uten konto
 </no-NO>
 
 <pl-PL>
-Graj z nut i od razu zobacz, które dźwięki są czyste – lokalnie, bez konta
+MusicTrack: Graj z nutami na żywo – lokalnie, bez konta
 </pl-PL>
 
 <sv-SE>
-Spela efter noter och se direkt vilka toner som sitter – lokalt, utan konto
+MusicTrack: Spela noter live – lokalt, utan konto
 </sv-SE>

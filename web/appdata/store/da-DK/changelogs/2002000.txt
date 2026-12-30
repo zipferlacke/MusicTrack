@@ -1,3 +1,5 @@
+MusicTrack
+
 • Mixer: øv, vis og fremhæv hver stemme
 • Tilstand ved siden af Start, feedback takt for takt
 • Bladr i pausen, forstør noderne med to fingre
