@@ -31,30 +31,32 @@
         <div id="jamPanel" hidden></div>
         <div id="concertBar" hidden></div>
         <div class="review">
-            <h1 class="heading-2"><span class="msr">leaderboard</span><span data-i18n="play.feedback">Feedback</span></h1> <button class="button" id="sheet_close_review" data-i18n="play.close_feedback">Feedback schließen</button>
+            <h1 class="heading-2"><span class="msr">leaderboard</span><span data-i18n="play.feedback">Feedback</span></h1>
+            <ul id="legend"></ul>
+            <div>
+                <button class="button" id="sheet_again"><span class="msr">replay</span><span data-i18n="play.again">Nochmal</span></button>
+                <button class="button" id="sheet_close_review" data-i18n-aria-label="play.close_feedback" data-i18n-title="play.close_feedback"><span class="msr">close</span><span data-i18n="play.close">Schließen</span></button>
+            </div>
         </div>
         <div class="controll"> 
             
-            <div class="mode-switch" role="radiogroup" data-i18n-aria-label="play.way">
-                <button role="radio" data-mode="normal" data-i18n-title="play.in_rhythm_hint"><span class="msr">timer</span><span data-i18n="play.in_rhythm">Im Rhythmus</span></button>
-                <button role="radio" data-mode="learn" data-i18n-title="play.waits_hint"><span class="msr">hourglass_top</span><span data-i18n="play.waits">Üben (eigenes Tempo)</span></button>
-                <button role="radio" data-mode="listen" data-i18n-title="play.listen_hint"><span class="msr solo">headphones</span><span class="solo" data-i18n="play.listen">Nur hören</span><span class="msr stage">mic_external_on</span><span class="stage" data-i18n="play.perform">Auftritt</span></button>
-            </div>
-
-            <button type="button" class="info" data-info="mode"></button>
-            <label for="sheet_bpm"><input type="number" name="" id="sheet_bpm"><span data-i18n="play.bpm">BPM</span></label>            
-            <button class="button" data-shape="square" id="sheet_mixer" data-i18n-aria-label="mixer.title" data-i18n-title="mixer.title"><span class="msr">instant_mix</span><span class="msr badge">volume_up</span></button>
-            <button class="button" data-shape="square" id="sheet_restart" data-i18n-aria-label="play.restart" data-i18n-title="play.restart"><span class="msr">replay</span></button>
-            <div class="tempo" role="group" data-i18n-aria-label="play.tempo">
+            <div class="tempo idle" role="group" data-i18n-aria-label="play.tempo">
                 <button class="button" data-tempo="-5" data-i18n-aria-label="play.slower" data-i18n-title="play.slower"><span class="msr">remove</span></button>
-                <output></output>
+                <span class="value"><input type="number" name="" id="sheet_bpm" inputmode="numeric" data-i18n-aria-label="play.tempo"><span data-i18n="play.bpm">BPM</span></span>
+                <button class="button" data-tempo="5" data-i18n-aria-label="play.faster" data-i18n-title="play.faster"><span class="msr">add</span></button>
+            </div>
+            <button class="button" data-shape="square" id="sheet_restart" data-i18n-aria-label="play.restart" data-i18n-title="play.restart"><span class="msr">skip_previous</span></button>
+            <div class="tempo playing" role="group" data-i18n-aria-label="play.tempo">
+                <button class="button" data-tempo="-5" data-i18n-aria-label="play.slower" data-i18n-title="play.slower"><span class="msr">remove</span></button>
+                <span class="value"><input type="number" inputmode="numeric" data-i18n-aria-label="play.tempo"><span data-i18n="play.bpm">BPM</span></span>
                 <button class="button" data-tempo="5" data-i18n-aria-label="play.faster" data-i18n-title="play.faster"><span class="msr">add</span></button>
             </div>
             <div class="zoom" role="group" data-i18n-aria-label="play.zoom">
                 <button class="button" data-zoom="-1" data-i18n-aria-label="play.zoom_out" data-i18n-title="play.zoom_out"><span class="msr">remove</span></button>
-                <button class="button" data-zoom="0" data-i18n-title="play.zoom_reset"><output></output></button>
+                <span class="value"><input type="number" inputmode="numeric" data-i18n-aria-label="play.zoom"><span>%</span></span>
                 <button class="button" data-zoom="1" data-i18n-aria-label="play.zoom_in" data-i18n-title="play.zoom_in"><span class="msr">add</span></button>
             </div>
+            <button class="button" data-shape="square" id="sheet_view_next"><span class="msr"></span></button>
             <button class="button" data-shape="square" id="sheet_scroll" data-i18n-aria-label="play.scroll" data-i18n-title="play.scroll"><span class="msr">swap_vert</span></button>
             <button class="button" data-shape="square" id="sheet_fullscreen" hidden><span class="msr">fullscreen</span></button>
             <button class="button" data-shape="square" id="sheet_settings" data-i18n-aria-label="common.settings" data-i18n-title="common.settings"><span class="msr">settings</span></button>
@@ -64,9 +66,6 @@
         <div class="notes"></div>
         <div id="inkTools"></div>
         <div id="noteDiagrams"></div>
-        <ul id="legend">
-            
-        </ul>
     </main>
     <div id="playView"></div>
 </body>

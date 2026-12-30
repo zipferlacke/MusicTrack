@@ -1,7 +1,41 @@
 const ATTACK = 0.008;
 /** So schnell klingt ein Ton am Ende aus, in Sekunden */
 const RELEASE = 0.07;
-const LEVEL = 0.8;
+/** Darauf wird jeder Ton gebracht (Effektivwert). Die Aufnahmen sind sehr leise und je Ton verschieden laut. */
+const LOUDNESS = 0.16;
+/** Einzelne Spitzen bleiben darunter */
+const MAX_PEAK = 0.9;
+/** Mehr wird nicht verstärkt, sonst hört man Rauschen */
+const MAX_BOOST = 30;
+
+/** @type {WeakMap<AudioBuffer, number>} */
+const boosts = new WeakMap();
+
+/**
+ * Wie stark ein Ton verstärkt werden muss. Gemessen wird an der lautesten Stelle, bei Klavier und Gitarre also am Anschlag.
+ * @param {AudioBuffer} buffer
+ */
+function boostOf(buffer){
+    if(boosts.has(buffer)) return boosts.get(buffer);
+    const samples = buffer.getChannelData(0);
+    const size = Math.round(buffer.sampleRate*0.05);
+    const length = Math.min(samples.length, buffer.sampleRate*2);
+    let peak = 0;
+    let loudest = 0;
+    for(let from = 0; from < length; from += size){
+        const to = Math.min(from + size, length);
+        let sum = 0;
+        for(let index = from; index < to; index++){
+            const value = Math.abs(samples[index]);
+            sum += value*value;
+            if(value > peak) peak = value;
+        }
+        loudest = Math.max(loudest, sum/size);
+    }
+    const boost = loudest > 0 ? Math.min(LOUDNESS/Math.sqrt(loudest), MAX_PEAK/peak, MAX_BOOST) : 1;
+    boosts.set(buffer, boost);
+    return boost;
+}
 
 /**
  * Spielt Töne zu einem festen Zeitpunkt auf der Uhr vom Audiosystem. Damit kommen sie auch dann pünktlich,
@@ -16,18 +50,22 @@ export class Speaker{
     constructor(context){
         this.#context = context;
         // Viele Stimmen zusammen wären lauter, als das Gerät ausgeben kann, und das knistert.
-        // Deshalb etwas Luft nach oben, und Spitzen werden abgefangen.
+        // Deshalb werden laute Stellen heruntergeregelt und einzelne Spitzen abgerundet.
         this.input = context.createGain();
-        this.input.gain.value = 0.5;
         const limiter = context.createDynamicsCompressor();
-        limiter.threshold.value = -12;
+        limiter.threshold.value = -8;
         limiter.knee.value = 6;
         limiter.ratio.value = 20;
         limiter.attack.value = 0.002;
         limiter.release.value = 0.2;
-        const end = context.createGain();
-        end.gain.value = 0.7;
-        this.input.connect(limiter).connect(end).connect(context.destination);
+        // Bis 0.7 unverändert, darüber immer flacher bis knapp unter 1
+        const round = context.createWaveShaper();
+        round.curve = Float32Array.from({length:2049}, (_, index) => {
+            const value = index/1024 - 1;
+            const size = Math.abs(value);
+            return size <= 0.7 ? value : Math.sign(value)*(0.7 + 0.28*Math.tanh((size - 0.7)/0.28));
+        });
+        this.input.connect(limiter).connect(round).connect(context.destination);
     }
 
     /**
@@ -42,7 +80,7 @@ export class Speaker{
         source.playbackRate.value = 2**(cents/1200);
         const gain = this.#context.createGain();
         gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(LEVEL, start + ATTACK);
+        gain.gain.linearRampToValueAtTime(boostOf(buffer), start + ATTACK);
         gain.gain.setTargetAtTime(0, end, RELEASE);
         source.connect(gain).connect(output);
         source.start(start);

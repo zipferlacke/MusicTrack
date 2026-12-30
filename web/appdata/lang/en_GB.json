@@ -88,9 +88,8 @@
     "add": "Add",
     "added_to_concert": "“{sheet}” is now in “{concert}”.",
     "upload": {
-      "title": "Add sheet music",
-      "text": "Choose files from your device",
-      "confirm": "Add"
+      "more": "Choose more",
+      "unsupported": "Not supported, only MusicXML and MEI"
     },
     "help": "Help",
     "roles": {
@@ -164,18 +163,15 @@
     "to": "to",
     "tap_hint": "or drag the dots in the music",
     "no_measure": "There is no bar {n}.",
-    "way": "Practice mode",
+    "way": "Mode",
+    "type_number": "Type",
     "in_rhythm": "In time",
-    "in_rhythm_hint": "The clock is running: one bar count-in, then play along in time",
-    "waits": "Practise (own tempo)",
-    "waits_hint": "It only moves on when you hit the right note",
-    "listen": "Just listen",
-    "listen_hint": "The piece plays for you, without microphone or score",
+    "waits": "Own tempo",
+    "listen": "Listen",
     "perform": "Perform",
     "zoom": "Size of the music",
     "zoom_out": "Smaller",
     "zoom_in": "Larger",
-    "zoom_reset": "Normal size",
     "scroll": "Scroll pages vertically",
     "bpm": "BPM",
     "edit": "Annotate",
@@ -183,8 +179,6 @@
     "edit_off": "Mode: normal",
     "feedback": "Feedback",
     "close_feedback": "Close feedback",
-    "legend": "Colour key (100 cents is the distance between two semitones)",
-    "legend_cents": "up to {n} cents off",
     "apple_sound": "No sound on your iPhone or iPad? Silent mode may be switched on in Control Centre.",
     "no_data": "There is no music to display in this file. Please check the file.",
     "no_instruments": "The instrument sounds couldn’t be loaded. Playback and count-in will be silent.",
@@ -204,7 +198,14 @@
     "faster": "Faster",
     "fullscreen": "Full screen",
     "fullscreen_off": "Exit full screen",
-    "session_with": "{title} · {n} here"
+    "session_with": "{title} · {n} here",
+    "practise": "Practise",
+    "not_scored": "Not scored",
+    "score_good": "spot on",
+    "score_okay": "close",
+    "score_bad": "off",
+    "again": "Again",
+    "close": "Close"
   },
   "mixer": {
     "title": "Mixer",
@@ -212,8 +213,9 @@
     "mute": "Mute {name}",
     "volume": "Volume {name}",
     "muted": "muted",
-    "hidden": "Hidden in the score",
-    "emphasize": "Emphasise my part"
+    "emphasize": "Emphasise my part",
+    "practise": "Practise {name}",
+    "show": "Show {name} in the music"
   },
   "tuner": {
     "title": "Tuner",
@@ -251,8 +253,6 @@
   },
   "sheet": {
     "instruments": "Instruments",
-    "visible": "Visible",
-    "practise": "Practise",
     "diagrams": "Pitch charts",
     "while_practising": "While practising",
     "on_tap": "When tapping a note",
@@ -268,17 +268,13 @@
     "tone": "Tone character",
     "tone_holding": "sustained",
     "tone_declining": "decaying",
-    "pick_visible": "Show instruments",
-    "pick_practise": "Practise instruments",
     "display": "Display",
     "rests": "Rests",
     "view_paper": "Paper page",
     "stage_notes": "Mark notes when performing",
     "all_voices": "all {n}",
     "voice_upper": "{name} (upper)",
-    "voice_lower": "{name} (lower)",
-    "two_voices": "Two voices on one line",
-    "two_voices_none": "not split"
+    "voice_lower": "{name} (lower)"
   },
   "ink": {
     "open": "Expand toolbar",
@@ -317,7 +313,7 @@
     "provider": "Provider",
     "types": {
       "nextcloud": "Nextcloud (sign-in)",
-      "share": "Nextcloud (share link)",
+      "share": "Share link",
       "webdav": "Other cloud (WebDAV)"
     },
     "address": "Address",
@@ -332,10 +328,17 @@
     "privacy": "Your login is stored on this device.",
     "privacy_web": "In the web version, requests go through the MusicTrack server, which stores none of it.",
     "checking": "Checking connection …",
-    "state_changed": "new version",
+    "state_changed": "changed",
     "state_known": "already here",
     "needs_https": "The address must start with https.",
-    "no_share_link": "This is not a Nextcloud share link (…/s/…).",
+    "no_share_link": "This link does not work. You can use share links to a folder on Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive.",
+    "share_found": "Recognised: {name}",
+    "share_server": "Requests go through the MusicTrack server, which stores none of it.",
+    "share_only_file": "This is a link to a single file. You need the link to the folder.",
+    "share_business": "Links from OneDrive for business and schools do not work, you have to sign in there.",
+    "share_short_link": "Please use the link from “Share” → “Copy link”. It starts with https://1drv.ms.",
+    "share_private": "The folder is not shared with everyone who has the link.",
+    "share_password_wrong": "The password is missing or wrong.",
     "bad_answer": "Unexpected response from the cloud.",
     "show_password": "Show password",
     "skipped": "These folders are not responding right now and are missing from the list: {folders}",
@@ -354,16 +357,31 @@
     "mode_sync": "Sync",
     "mode_read": "Read only",
     "mode_sync_text": "The same on all your devices. MusicTrack reads and writes in one folder. If you delete a piece, it is deleted there too, for good after {n} days.",
-    "mode_read_text": "Get individual sheets. Nothing in the cloud is ever changed.",
+    "mode_read_text": "View and get sheet music, one by one or whole folders always on the device. Nothing in the cloud is ever changed.",
     "choose_folder": "Choose folder",
     "no_subfolders": "There are no more folders here.",
     "target": "Into which folder?",
     "target_like": "Same as in the cloud: {name}",
     "download": "Download",
     "get_update": "Get new version",
-    "fetch_new": "Download all new ones ({n})",
+    "fetch_new": "Download all ({n})",
     "preview": "Preview",
-    "new_count": "{n} new",
+    "state_online": "online",
+    "online_count": "{n} online",
+    "pin_whole": "Whole cloud always on this device",
+    "pin_whole_text": "New sheet music is added automatically.",
+    "pin_choose": "{name}: download once or always on this device",
+    "pin_once": "Download once only",
+    "pin_always": "Always on this device",
+    "got_once": "Downloaded once",
+    "got_some": "{x} of {n} on this device",
+    "piece_count": {
+      "one": "{n} piece",
+      "other": "{n} pieces"
+    },
+    "pinned_above": "Switched on by the folder above",
+    "local_added": "{n} new",
+    "local_updated": "{n} updated",
     "reading": "Still reading folders, {n} pieces so far …",
     "search_failed": "The cloud could not be searched.",
     "search": "Search for a piece in this cloud",
@@ -488,6 +506,9 @@
     "name_hint": "This is how others see you in a session",
     "tuning": "Concert pitch (A4 in Hz)",
     "tuning_hint": "Applies to all pieces. 440 to 443 is usual.",
+    "emphasis_own": "My part",
+    "emphasis_others": "Others",
+    "emphasis_hint": "How loud the voices become when you tap it in the mixer.",
     "tuning_range": "Possible values are {min} to {max} Hz.",
     "version": "Version",
     "current": "current",
@@ -547,25 +568,24 @@
     "sheets": "All your pieces are kept here. Use folders to sort them, for example by orchestra or year.\nTap the three dots to move, share or delete a piece.",
     "programme": "Drag the pieces into the right order. Once you start, they come up one after another.\nThe duration is based on the tempo set for each piece, without breaks between pieces.",
     "jam": "Everyone sees the same music and starts at the same time.\n**Join:** Enter the code or scan it with the camera.\n**Start:** You get a code for the others. Anyone missing a piece is sent it automatically.",
-    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Practise (own tempo):** It only moves on when you hit the right note. Good for learning new music at your own pace.\n**Just listen:** The piece plays for you, without microphone or score.\n**Perform** (concerts only): Without microphone or score. After the last bar, the next piece is ready straight away.",
+    "mode": "**In time:** You get a one-bar count-in, then the clock is running and you play along.\n**Own tempo:** It only moves on when you hit the right note. Good for learning new music at your own pace.\n**Listen:** The piece is played to you.\n**Perform:** Just the music, with the current bar marked. In a concert, the next piece is ready straight afterwards.",
     "tuning": "This is the pitch A4 (a′) is tuned to. Feedback and playback both follow it.\n440 Hz is usual, many orchestras tune to 442 or 443 Hz.",
-    "visible": "These parts are shown in the music.",
-    "practise": "You get feedback on these parts. Choose your own instrument here.",
     "diagram_practise": "Shows a curve for each note as you play, so you can see whether you were sharp or flat. If you are far off, an arrow shows whether to play higher or lower. The note you are playing is shown above it.",
     "diagram_tap": "Tap a note before you start playing to hear it. A chart then shows live whether you are sharp, flat or spot on. Good for single tricky notes.",
     "feedback": "At the end, the music shows how accurately you hit each note: green, yellow or red.\nWhen switched off, you go straight back to the music without this feedback.",
-    "view": "Applies to all pieces.\n**Automatic:** As many lines as fit on the screen. Use − and + to set the size.\n**Paper page:** Always the whole page as on paper, two side by side on wide screens.\n**Single line:** The notes pass by in one long line.",
+    "view": "Applies to all pieces.\n**Automatic:** As many lines as fit on the screen. Use − and + to set the size.\n**Paper page:** Always the whole page as on paper, two side by side on wide screens. Spread two fingers to zoom in.\n**Single line:** The notes pass by in one long line.",
     "skip_rests": "What happens at long rests:\n**Automatic:** Jumps to just before your next entry by itself.\n**Ask:** Shows a button and you decide.\n**Never:** Every rest runs its full length.\nRests are never skipped when you play a section or in a group rehearsal.",
     "note_names": "Writes the name next to every note in these parts.",
     "transpose": "For instruments that sound different from what is written. Given in semitones.\nExample: a B-flat clarinet sounds two semitones lower, so −2. If the file already says so, the value is filled in for you.",
     "tone": "How a note behaves on your instrument. The feedback takes this into account.\n**Sustained:** The note stays equally loud, for example on the flute or violin. Its whole length counts equally.\n**Decaying:** The note gets quieter once struck, for example on the piano or guitar. The beginning counts more.",
-    "cloud_type": "**Nextcloud (sign-in):** Your own account.\n**Nextcloud (share link):** Someone has shared a folder with you. You don’t need an account.\n**Other cloud (WebDAV):** Any other cloud that offers WebDAV.",
+    "cloud_type": "**Nextcloud (sign-in):** Your own account.\n**Share link:** Someone has sent you the link to a folder, with or without a password. This works with Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive. You don’t need an account.\n**Other cloud (WebDAV):** Any other cloud that offers WebDAV.",
     "cloud_server": "The address you also use for your cloud in the browser.\nFor other clouds, the WebDAV address. You can usually find it in the provider’s help pages.",
     "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
     "cloud_path": "**Sync:** This folder and the app stay the same. Tap the folder on the right to choose it.\n**Read only:** This is where you start when choosing sheets.",
     "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred.",
     "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well.",
-    "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off."
+    "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off.",
+    "legend": "The colours show how closely you hit the note:\n**spot on:** up to 10 cents off\n**close:** up to 25 cents\n**off:** further away or not played at all\n100 cents are the distance between two semitones. In the bar at the bottom every measure has its colour, grey means not played."
   },
   "help": {
     "title": "Help",
@@ -586,12 +606,12 @@
       "play": {
         "title": "Press play and play along",
         "short": "Choose your instrument, let the app listen, score points",
-        "steps": "Open a piece. Tap the **cog** and choose your instrument under **Practise**.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music.\nSwipe left or right to turn pages, even without starting the piece. The frame in the bar at the bottom shows which part you are looking at. Would you rather scroll through everything from top to bottom? Use the button with the two arrows at the top."
+        "steps": "Open a piece. Tap the **mixer** at the bottom and choose **Practise** for your instrument.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music.\nSwipe left or right to turn pages, even without starting the piece. The frame in the bar at the bottom shows which part you are looking at. Would you rather scroll through everything from top to bottom? Use the button with the two arrows at the top."
       },
       "modes": {
-        "title": "The three ways to practise",
-        "short": "In time, at your own pace or just listening",
-        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Practise (own tempo):** It only moves on when the note is right. This is how you learn new music.\n**Just listen:** The piece plays for you, without microphone or score.\nYou can switch modes above the music. Next to it, set the tempo with **BPM**.\n**Mixer:** The button with the three sliders sets how loudly each part is played to you, even while the piece is running. You can switch on hidden parts there too, so you hear them without seeing their notes."
+        "title": "Practise, listen, perform",
+        "short": "In time, at your own tempo, to listen or for a performance",
+        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Own tempo:** It only moves on when the note is right. This is how you learn new music.\n**Listen:** The piece is played to you.\n**Perform:** Just the music, with the current bar marked. In a concert, the next piece is ready straight afterwards.\nYou can switch modes at the bottom: tap **All** next to the play button. At the top, set the tempo with **BPM**.\n**Mixer:** The button with the three sliders sets how loudly each part is played to you, even while the piece is running. You can switch on hidden parts there too, so you hear them without seeing their notes. With **Practise** and the eye you also decide there what is scored and what is shown in the music."
       },
       "section": {
         "title": "Practise just one spot",
@@ -616,7 +636,7 @@
       "concerts": {
         "title": "Concerts",
         "short": "Several pieces in a set order",
-        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nIn a concert, **Perform** is selected by default: no microphone, no score, and after each piece the next one is ready. If you want to practise, choose **In time** at the top.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Concert** → **Import concert** under Concerts and has everything in the right order.\nIn a synced cloud every concert is a file in **Konzerte-mtrack**, and the file name is the name of the concert. You can also write such a file (**Name.mtrack**) yourself: one line per piece with a number and the title or the file, for example **1. March.mxl**. MusicTrack adds the rest."
+        "steps": "Tap **Concert** and enter a name.\nDrag the pieces into the programme or tap the plus. At the top you can see how long the concert lasts.\nTap **Start** to begin. While playing, one tap takes you to the next piece.\nIn a concert, **Perform** is selected by default: no microphone, no score, and after each piece the next one is ready. If you want to practise, tap **All** at the bottom and choose **In time**.\nUse **Share** to pass the concert on as a file. Anyone with the same sheet music taps **Concert** → **Import concert** under Concerts and has everything in the right order.\nIn a synced cloud every concert is a file in **Konzerte-mtrack**, and the file name is the name of the concert. You can also write such a file (**Name.mtrack**) yourself: one line per piece with a number and the title or the file, for example **1. March.mxl**. MusicTrack adds the rest."
       },
       "pen": {
         "title": "Annotating with the pen",
@@ -631,7 +651,7 @@
       "cloud": {
         "title": "Sheet music from the cloud",
         "short": "Get from Nextcloud and other clouds, or sync",
-        "steps": "Tap **Cloud** on the main page and enter the address and login.\n**Read only:** Search for a name or click through the folders. You already have the pieces with a tick, new ones are highlighted. Tap the name for a preview or the arrow to download, then choose the folder. Nothing in the cloud is changed.\n**Sync:** Choose the folder with your collection. Sheets, folders, concerts, notes and scores are then the same on all devices. On your computer you can simply put files into the folder or move them.\nWhat you delete stays in the cloud for 30 days, in the hidden folder **.mtrack** under **Papierkorb** (bin), and is then deleted for good.\nLanguage and cloud connections are synced too, but not the passwords. Get them on the other device with **Pair device** and a QR code."
+        "steps": "Tap **Cloud** on the main page and enter the address and login.\n**Read only:** Search for a name or click through the folders. You already have the pieces with a tick, new ones are highlighted. Tap the name for a preview or the arrow to download, then choose the folder. Nothing in the cloud is changed. The icon to the right of a folder keeps it on the device at all times, and new pieces are then added automatically. Pieces you have got stay up to date, and they stay here even if they are deleted in the cloud.\n**Sync:** Choose the folder with your collection. Sheets, folders, concerts, notes and scores are then the same on all devices. On your computer you can simply put files into the folder or move them.\nWhat you delete stays in the cloud for 30 days, in the hidden folder **.mtrack** under **Papierkorb** (bin), and is then deleted for good.\nLanguage and cloud connections are synced too, but not the passwords. Get them on the other device with **Pair device** and a QR code."
       }
     }
   },
@@ -683,7 +703,12 @@
   },
   "voices": {
     "title": "Two voices on one line?",
-    "text": "These instruments may have two voices on one line. Is that right? Switch each line on or off. The lower voice is then shown in colour.",
-    "next": "{name}: show next place"
+    "text": "These instruments may have two voices on one line. Is that right? Switch each line on or off. The voices are then shown in colour.",
+    "next": "{name}: show next place",
+    "manage": "Manage voices on one line",
+    "check": "please check",
+    "upper": "upper",
+    "lower": "lower",
+    "both": "both"
   }
 }

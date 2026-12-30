@@ -13,8 +13,13 @@ import {t} from "./i18n.js";
  *  Sie klingt mit ihrer Stimme, wird aber nur bewertet, wenn man beide übt.
  */
 
-/** Hier spielt eine Person mehrere Töne: Tasten, Stabspiele, Orgel, Akkordeon, Gitarren, Harfe, Schlagwerk (Midi-Nummern) */
-const CHORD_INSTRUMENTS = [[0, 31], [46, 47], [104, 108], [112, 127]];
+/** Hier spielt eine Person mehrere Töne: Tasten, Stabspiele, Orgel, Akkordeon, Gitarren, Bass, Harfe, Schlagwerk (Midi-Nummern) */
+const CHORD_INSTRUMENTS = [[0, 39], [46, 47], [104, 108], [112, 127]];
+/** Dasselbe am Namen, denn viele Dateien nennen keinen Klang */
+const CHORD_NAMES = /e-? ?bass|bass ?git|bass ?guit|elektrobass|electric bass|git|guit|kitar|ukul|klav|piano|fortepian|keyb|orgel|organ|orgue|harf|harp|akk|accord/i;
+/** Kann nur einen Ton auf einmal. Mehrere Noten an einem Hals sind also mehrere Spieler */
+const WINDS = [[56, 79], [109, 109], [111, 111]];
+const WIND_NAMES = /tromp|trump|horn|cor(?!d|o)|posaun|tromb|puzon|basun|tub|euph|bariton|kornett|cornet|flöt|flut|flût|fløjt|fløyt|flöjt|flet|obo|hautb|klar|clar|sax|fag|basson|bassoon/i;
 /** Bei Streichern geht beides: Doppelgriffe oder zwei Spieler */
 const STRINGS = [[40, 45], [48, 51], [110, 110]];
 const OTHER = "other-voice";
@@ -78,14 +83,17 @@ const overlaps = (a, b) => a.from < b.to - 0.001 && b.from < a.to - 0.001 || Mat
 
 /**
  * Zeilen, in denen mehrere Noten gleichzeitig stehen. Die lassen sich in zwei Stimmen teilen.
- * Klavier und alles andere mit zwei Zeilen gehört nicht dazu.
+ * Klavier und alles andere mit zwei Zeilen gehört nicht dazu. Von selbst geteilt wird nur, was klar ist: zwei getrennt notierte
+ * Stimmen, oder Akkorde bei Bläsern. Akkorde auf dem Bass oder bei einem unbekannten Instrument spielt meist eine Person.
  * @param {Document} xml Noten (MEI)
  * @returns {Map<number, {split:boolean, isUnsure:boolean}>} split = Vorschlag, isUnsure = lieber nachfragen
  */
 export function findDoubleStaffs(xml){
     const programs = new Map();
+    const names = new Map();
     for(const staffDef of xml.querySelectorAll("scoreDef staffDef")){
         if(staffDef.closest("staffGrp:has(> grpSym[symbol='brace'])")) continue;
+        names.set(numberOf(staffDef), staffDef.querySelector("label")?.textContent ?? "");
         programs.set(numberOf(staffDef), staffDef.querySelector("instrDef")?.getAttribute("midi.instrnum") ?? null);
     }
     const [withLayers, withChords] = [new Set(), new Set()];
@@ -100,7 +108,9 @@ export function findDoubleStaffs(xml){
         const program = programs.get(n);
         const isIn = (ranges) => program !== null && ranges.some(([from, to]) => program >= from && program <= to);
         const isUnsure = isIn(STRINGS);
-        found.set(n, {split:isUnsure ? withLayers.has(n) : !isIn(CHORD_INSTRUMENTS), isUnsure});
+        const isWind = isIn(WINDS) || (program === null && WIND_NAMES.test(names.get(n)));
+        const isChordal = isIn(CHORD_INSTRUMENTS) || (program === null && CHORD_NAMES.test(names.get(n)));
+        found.set(n, {split:!isChordal && (withLayers.has(n) || (isWind && !isUnsure)), isUnsure});
     }
     return found;
 }
@@ -108,15 +118,16 @@ export function findDoubleStaffs(xml){
 /**
  * @param {Document} xml Noten (MEI)
  * @param {Map<number, boolean>} choices was je Zeile eingestellt ist, sonst gilt der Vorschlag
- * @returns {{lines:number[], staffs:Set<number>, parts:Map<string, Part>}} lines = Zeilen, die sich teilen lassen,
- *  staffs = davon geteilt, parts = zu wem dort jede Note und Pause gehört
+ * @returns {{lines:number[], unsure:Set<number>, staffs:Set<number>, parts:Map<string, Part>}} lines = Zeilen, die sich teilen lassen,
+ *  unsure = davon noch zu prüfen, staffs = davon geteilt, parts = zu wem dort jede Note und Pause gehört
  */
 export function readParts(xml, choices){
     const found = findDoubleStaffs(xml);
     const lines = [...found.keys()];
     const staffs = new Set(lines.filter(n => choices.get(n) ?? found.get(n).split));
     const parts = new Map();
-    if(staffs.size == 0) return {lines, staffs, parts};
+    const unsure = new Set(lines.filter(n => found.get(n).isUnsure && !choices.has(n)));
+    if(staffs.size == 0) return {lines, unsure, staffs, parts};
     for(const staff of xml.querySelectorAll("measure > staff")){
         if(!staffs.has(numberOf(staff))) continue;
         const layers = [...staff.children].filter(({localName}) => localName == "layer").sort((a, b) => numberOf(a) - numberOf(b)).map(readLayer).filter(events => events.length > 0);
@@ -136,7 +147,7 @@ export function readParts(xml, choices){
             }
         });
     }
-    return {lines, staffs, parts};
+    return {lines, unsure, staffs, parts};
 }
 
 /**
@@ -272,22 +283,24 @@ export function markOthers(xml, parts, staffs, isOther){
 }
 
 /**
- * Gibt der unteren Stimme jeder Zeile eine eigene Klasse (lower-voice-<Zeile>), damit man sie farbig zeigen kann
+ * Gibt beiden Stimmen jeder Zeile eine eigene Klasse (upper-voice-<Zeile>, lower-voice-<Zeile>), damit man sie farbig zeigen kann
  * @param {Document} xml wird geändert
  * @param {Map<string, Part>} parts
  * @param {number[]} staffs
  * @returns {Map<number, string[]>} je Zeile die Takte, in denen mehrere Noten gleichzeitig stehen
  */
-export function markLower(xml, parts, staffs){
+export function markVoices(xml, parts, staffs){
     const places = new Map(staffs.map(staff => [staff, []]));
     for(const staff of xml.querySelectorAll("measure > staff")){
         const n = numberOf(staff);
         if(!places.has(n)) continue;
-        const isLower = (elm) => parts.get(idOf(elm))?.voices == "lower";
-        const lower = [...staff.querySelectorAll("note, rest, mRest")].filter(isLower);
-        if(lower.some(({localName}) => localName == "note")) places.get(n).push(idOf(staff.closest("measure")));
-        const groups = [...staff.querySelectorAll("chord, beam, tuplet")].filter(group => group.querySelector("note") && [...group.querySelectorAll("note")].every(isLower));
-        for(const elm of [...lower, ...groups]) addType(elm, `lower-voice-${n}`);
+        for(const voice of ["upper", "lower"]){
+            const isIn = (elm) => parts.get(idOf(elm))?.voices == voice;
+            const own = [...staff.querySelectorAll("note, rest, mRest")].filter(isIn);
+            if(voice == "lower" && own.some(({localName}) => localName == "note")) places.get(n).push(idOf(staff.closest("measure")));
+            const groups = [...staff.querySelectorAll("chord, beam, tuplet")].filter(group => group.querySelector("note") && [...group.querySelectorAll("note")].every(isIn));
+            for(const elm of [...own, ...groups]) addType(elm, `${voice}-voice-${n}`);
+        }
     }
     return places;
 }

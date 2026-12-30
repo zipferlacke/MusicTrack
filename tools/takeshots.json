@@ -22,12 +22,12 @@
       500,
       1
     ],
-    "app-narrow": [
+    "narrow": [
       412,
       915,
       2.625
     ],
-    "app-wide": [
+    "wide": [
       1366,
       1024,
       2
@@ -46,9 +46,9 @@
   "shots": [
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-narrow-1.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-1{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -61,11 +61,11 @@
         ],
         [
           "until",
-          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120))) && window.__zoomOk"
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120, true))) && window.__zoomOk"
         ],
         [
           "until",
-          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120))) && window.__zoomOk"
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(120, true))) && window.__zoomOk"
         ],
         [
           "until",
@@ -77,7 +77,7 @@
         ],
         [
           "until",
-          "(document.querySelectorAll('g.measure')[11]?.scrollIntoView({block: 'center'}), true)"
+          "(window.__takt ??= import('/tools/demo/seed.js').then(m => m.takt(11)).catch(e => window.__taktFehler = String(e)).then(() => window.__taktOk = true)) && window.__taktOk"
         ],
         [
           "wait",
@@ -90,9 +90,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-narrow-2.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-2{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -105,11 +105,11 @@
         ],
         [
           "until",
-          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100, true))) && window.__zoomOk"
         ],
         [
           "until",
-          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100))) && window.__zoomOk"
+          "(window.__zoom ??= import('/tools/demo/seed.js').then(m => window.__zoomOk = m.zoom(100, true))) && window.__zoomOk"
         ],
         [
           "until",
@@ -121,11 +121,11 @@
         ],
         [
           "until",
-          "(() => { let i = 0; for (const m of [...document.querySelectorAll('g.measure')].slice(0, 15)) { const st = m.querySelector('g.staff'); if (!st) continue; for (const n of st.querySelectorAll('g.note')) { i++; n.style.setProperty('--note-color', i % 13 == 7 ? 'red' : i % 5 == 3 ? 'yellow' : 'green'); } } return i > 0; })()"
+          "(window.__takt ??= import('/tools/demo/seed.js').then(m => m.takt(11)).catch(e => window.__taktFehler = String(e)).then(() => window.__taktOk = true)) && window.__taktOk"
         ],
         [
           "until",
-          "(document.querySelectorAll('g.measure')[12]?.scrollIntoView({block: 'center'}), true)"
+          "(() => { let i = 0; for (const m of [...document.querySelectorAll('g.measure')]) { const st = m.querySelector('g.staff'); if (!st) continue; for (const n of st.querySelectorAll('g.note')) { i++; n.style.setProperty('--note-color', i % 13 == 7 ? 'red' : i % 5 == 3 ? 'yellow' : 'green'); } } return i > 0; })()"
         ],
         [
           "wait",
@@ -138,9 +138,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-narrow-3.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-3{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -162,9 +162,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-narrow-4.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-4{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -194,9 +194,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/narrow-hoeren.png",
+      "out": "../web/appdata/images/{lang}/{format}-hoeren{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -225,11 +225,31 @@
         ],
         [
           "click",
+          "[data-play=\"section\"]"
+        ],
+        [
+          "wait",
+          400
+        ],
+        [
+          "click",
           "[data-mode=\"listen\"]"
+        ],
+        [
+          "click",
+          "[data-play=\"section\"]"
         ],
         [
           "wait",
           1500
+        ],
+        [
+          "click",
+          "[data-play=\"mixer\"]"
+        ],
+        [
+          "wait",
+          900
         ],
         [
           "shot"
@@ -238,9 +258,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/narrow-laden.png",
+      "out": "../web/appdata/images/{lang}/{format}-laden{theme}.png",
       "formats": [
-        "app-narrow"
+        "narrow"
       ],
       "steps": [
         [
@@ -256,16 +276,8 @@
           800
         ],
         [
-          "click",
-          ".addFiles"
-        ],
-        [
-          "wait",
-          800
-        ],
-        [
           "until",
-          "(window.__dateien ??= (async () => { const inp = document.querySelector('input[type=file]'); const dt = new DataTransfer(); for (const [n, d] of [['Stubs, der kleine Osterhase.musicxml', 'osterhase.musicxml'], ['Bruder Jakob.musicxml', 'bruder-jakob.musicxml'], ['SchwerstArbeit (Bass).musicxml', 'schwerstarbeit-bass.musicxml']]) { dt.items.add(new File([await (await fetch('/tools/demo/' + d)).blob()], n)); } inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles: true})); return true; })()) && true"
+          "(window.__cloud ??= import('/tools/demo/seed.js').then(m => m.cloud())) && document.querySelector('dialog[open] [data-get]')"
         ],
         [
           "wait",
@@ -278,9 +290,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-wide-1.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-1{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -314,9 +326,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/screenshot-wide-2.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-2{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -354,9 +366,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-wide-3.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-3{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -378,9 +390,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/screenshot-wide-4.png",
+      "out": "../web/appdata/images/{lang}/screenshot-{format}-4{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -410,9 +422,9 @@
     },
     {
       "url": "http://localhost:8765/web/app.html",
-      "out": "bilder/wide-hoeren.png",
+      "out": "../web/appdata/images/{lang}/{format}-hoeren{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -441,7 +453,19 @@
         ],
         [
           "click",
+          "[data-play=\"section\"]"
+        ],
+        [
+          "wait",
+          400
+        ],
+        [
+          "click",
           "[data-mode=\"listen\"]"
+        ],
+        [
+          "click",
+          "[data-play=\"section\"]"
         ],
         [
           "wait",
@@ -462,9 +486,9 @@
     },
     {
       "url": "http://localhost:8765/web/index.html",
-      "out": "bilder/wide-laden.png",
+      "out": "../web/appdata/images/{lang}/{format}-laden{theme}.png",
       "formats": [
-        "app-wide"
+        "wide"
       ],
       "steps": [
         [
@@ -480,16 +504,8 @@
           800
         ],
         [
-          "click",
-          ".addFiles"
-        ],
-        [
-          "wait",
-          800
-        ],
-        [
           "until",
-          "(window.__dateien ??= (async () => { const inp = document.querySelector('input[type=file]'); const dt = new DataTransfer(); for (const [n, d] of [['Stubs, der kleine Osterhase.musicxml', 'osterhase.musicxml'], ['Bruder Jakob.musicxml', 'bruder-jakob.musicxml'], ['SchwerstArbeit (Bass).musicxml', 'schwerstarbeit-bass.musicxml']]) { dt.items.add(new File([await (await fetch('/tools/demo/' + d)).blob()], n)); } inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles: true})); return true; })()) && true"
+          "(window.__cloud ??= import('/tools/demo/seed.js').then(m => m.cloud())) && document.querySelector('dialog[open] [data-get]')"
         ],
         [
           "wait",
@@ -522,7 +538,7 @@
   },
   "compose": [
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/1-titel.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/1-titel-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -558,9 +574,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/2-noten.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/2-noten-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -619,7 +638,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-1{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -629,7 +648,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/3-lernen.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/3-lernen-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -690,7 +709,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-2{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -700,9 +719,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/4-vorspielen.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/4-vorspielen-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -761,7 +783,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-hoeren.png",
+          "screen": "../web/appdata/images/{lang}/narrow-hoeren{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -771,7 +793,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/5-probe.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/5-probe-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -832,7 +854,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-4.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-4{theme}.png",
           "top": 33,
           "bottom": 3
         }
@@ -840,9 +862,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/6-bibliothek.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/6-bibliothek-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -901,7 +926,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-3{theme}.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -911,7 +936,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/7-laden.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/7-laden-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -950,13 +975,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
-                "en-GB": "Load pieces as MusicXML (.mxl, .musicxml, .xml) – for example from MuseScore. Everything stays on your device.",
-                "da-DK": "Indlæs stykker som MusicXML (.mxl, .musicxml, .xml) – f.eks. fra MuseScore. Alt bliver på din enhed.",
-                "fr-FR": "Charge des morceaux en MusicXML (.mxl, .musicxml, .xml) – par exemple depuis MuseScore. Tout reste sur ton appareil.",
-                "no-NO": "Last inn stykker som MusicXML (.mxl, .musicxml, .xml) – for eksempel fra MuseScore. Alt blir på enheten din.",
-                "pl-PL": "Wczytuj utwory w formacie MusicXML (.mxl, .musicxml, .xml) – np. z MuseScore. Wszystko zostaje na Twoim urządzeniu.",
-                "sv-SE": "Läs in stycken som MusicXML (.mxl, .musicxml, .xml) – till exempel från MuseScore. Allt stannar på din enhet."
+                "de-DE": "Stücke als MusicXML vom Gerät laden, etwa aus MuseScore – oder direkt aus der Cloud, auch per Freigabe-Link.",
+                "en-GB": "Load pieces as MusicXML from your device, for example from MuseScore – or straight from the cloud, even with a shared link.",
+                "da-DK": "Indlæs stykker som MusicXML fra enheden, f.eks. fra MuseScore – eller direkte fra skyen, også via et delingslink.",
+                "fr-FR": "Charge des morceaux en MusicXML depuis ton appareil, par exemple de MuseScore – ou directement du cloud, même avec un lien de partage.",
+                "no-NO": "Last inn stykker som MusicXML fra enheten, for eksempel fra MuseScore – eller rett fra skyen, også med en delingslenke.",
+                "pl-PL": "Wczytuj utwory MusicXML z urządzenia, np. z MuseScore – albo prosto z chmury, także przez link do udostępnionego folderu.",
+                "sv-SE": "Läs in stycken som MusicXML från enheten, till exempel från MuseScore – eller direkt från molnet, även via en delningslänk."
               },
               "size": 3.8
             }
@@ -964,7 +989,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-laden.png",
+          "screen": "../web/appdata/images/{lang}/narrow-laden{theme}.png",
           "top": 33,
           "bottom": 3
         }
@@ -972,7 +997,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/1-titel.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/1-titel-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1005,7 +1030,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 52,
           "right": 3,
           "top": 14,
@@ -1013,7 +1038,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-2{theme}.png",
           "left": 46,
           "top": 22,
           "height": 72
@@ -1022,9 +1047,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/2-noten.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/2-noten-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1078,7 +1106,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1088,7 +1116,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/3-lernen.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/3-lernen-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1144,7 +1172,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-2.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-2{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1154,9 +1182,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/4-vorspielen.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/4-vorspielen-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1210,7 +1241,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/wide-hoeren.png",
+          "screen": "../web/appdata/images/{lang}/wide-hoeren{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1220,7 +1251,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/5-probe.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/5-probe-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1276,7 +1307,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-4.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-4{theme}.png",
           "left": 42,
           "right": 3,
           "top": 10,
@@ -1286,9 +1317,12 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/6-bibliothek.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/6-bibliothek-wide-{lang}.png",
       "formats": [
         "promo-wide"
+      ],
+      "themes": [
+        "dark"
       ],
       "elements": [
         {
@@ -1342,7 +1376,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-3{theme}.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -1350,7 +1384,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/screenshot-narrow-3.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-narrow-3{theme}.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -1359,7 +1393,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/7-laden.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/7-laden-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1393,13 +1427,13 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Stücke als MusicXML (.mxl, .musicxml, .xml) laden – etwa aus MuseScore. Alles bleibt auf deinem Gerät.",
-                "en-GB": "Load pieces as MusicXML (.mxl, .musicxml, .xml) – for example from MuseScore. Everything stays on your device.",
-                "da-DK": "Indlæs stykker som MusicXML (.mxl, .musicxml, .xml) – f.eks. fra MuseScore. Alt bliver på din enhed.",
-                "fr-FR": "Charge des morceaux en MusicXML (.mxl, .musicxml, .xml) – par exemple depuis MuseScore. Tout reste sur ton appareil.",
-                "no-NO": "Last inn stykker som MusicXML (.mxl, .musicxml, .xml) – for eksempel fra MuseScore. Alt blir på enheten din.",
-                "pl-PL": "Wczytuj utwory w formacie MusicXML (.mxl, .musicxml, .xml) – np. z MuseScore. Wszystko zostaje na Twoim urządzeniu.",
-                "sv-SE": "Läs in stycken som MusicXML (.mxl, .musicxml, .xml) – till exempel från MuseScore. Allt stannar på din enhet."
+                "de-DE": "Stücke als MusicXML vom Gerät laden, etwa aus MuseScore – oder direkt aus der Cloud, auch per Freigabe-Link.",
+                "en-GB": "Load pieces as MusicXML from your device, for example from MuseScore – or straight from the cloud, even with a shared link.",
+                "da-DK": "Indlæs stykker som MusicXML fra enheden, f.eks. fra MuseScore – eller direkte fra skyen, også via et delingslink.",
+                "fr-FR": "Charge des morceaux en MusicXML depuis ton appareil, par exemple de MuseScore – ou directement du cloud, même avec un lien de partage.",
+                "no-NO": "Last inn stykker som MusicXML fra enheten, for eksempel fra MuseScore – eller rett fra skyen, også med en delingslenke.",
+                "pl-PL": "Wczytuj utwory MusicXML z urządzenia, np. z MuseScore – albo prosto z chmury, także przez link do udostępnionego folderu.",
+                "sv-SE": "Läs in stycken som MusicXML från enheten, till exempel från MuseScore – eller direkt från molnet, även via en delningslänk."
               },
               "size": 2.8
             }
@@ -1407,7 +1441,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/wide-laden.png",
+          "screen": "../web/appdata/images/{lang}/wide-laden{theme}.png",
           "left": 46,
           "right": 3,
           "top": 14,
@@ -1415,7 +1449,7 @@
         },
         {
           "type": "phone",
-          "screen": "bilder/narrow-laden.png",
+          "screen": "../web/appdata/images/{lang}/narrow-laden{theme}.png",
           "left": 39,
           "top": 20,
           "height": 74
@@ -1465,7 +1499,7 @@
         },
         {
           "type": "tablet",
-          "screen": "bilder/screenshot-wide-1.png",
+          "screen": "../web/appdata/images/{lang}/screenshot-wide-1{theme}.png",
           "left": 52,
           "right": -8,
           "top": 12,
@@ -1475,7 +1509,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/featureGraphic.png",
+      "out": "../web/appdata/store/{lang}/images/featureGraphic-{lang}.png",
       "formats": [
         "feature"
       ],
@@ -1533,10 +1567,11 @@
     },
     {
       "copy": "../web/appdata/mTrack-maskable-512.png",
-      "out": "../fastlane/metadata/android/{lang}/images/icon.png"
+      "out": "../web/appdata/store/{lang}/images/icon-{lang}.png"
     }
   ],
   "themes": {
-    "light": ""
+    "light": "_light",
+    "dark": ""
   }
 }

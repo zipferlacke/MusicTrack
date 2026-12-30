@@ -1,6 +1,6 @@
-const APP_VERSION = 'v2.1.1';
+const APP_VERSION = 'v2.2.0';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'aa37c1b2c5';
+const APP_BUILD = 'c4d9b2ea60';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -22,6 +22,9 @@ const urlsToCache = [
     "settings.html",
     "tuner.html",
     "favicon.svg",
+    "fonts/noten-text-bold.woff2",
+    "fonts/noten-text-italic.woff2",
+    "fonts/noten-text-regular.woff2",
     "css/app.css",
     "css/colors.css",
     "css/concert.css",
@@ -34,6 +37,7 @@ const urlsToCache = [
     "css/help.css",
     "css/settings.css",
     "css/tuner.css",
+    "js/add_files.js",
     "js/app.js",
     "js/busy.js",
     "js/cloud.js",
@@ -44,6 +48,10 @@ const urlsToCache = [
     "js/concert_file.js",
     "js/dialog.js",
     "js/drag_sort.js",
+    "js/emphasis.js",
+    "js/singing.js",
+    "js/cloud_share.js",
+    "js/cloud_local.js",
     "js/help.js",
     "js/i18n.js",
     "js/import_files.js",
@@ -67,6 +75,9 @@ const urlsToCache = [
     "js/mixer.js",
     "js/background_voices.js",
     "js/voice_parts.js",
+    "js/lyrics.js",
+    "js/number_picks.js",
+    "js/pinch.js",
     "js/voice_dialog.js",
     "js/music_db.js",
     "js/music_digramms.js",
@@ -129,8 +140,6 @@ const librariesToCache = [
     "libs/wuefl-libs/css/import.css",
     "libs/wuefl-libs/userDialog/userDialog.js",
     "libs/wuefl-libs/userDialog/userDialog.css",
-    "libs/wuefl-libs/userDialog/userDialogUpload.js",
-    "libs/wuefl-libs/userDialog/userDialogUpload_addon.css",
     "libs/wuefl-libs/banner/banner.js",
     "libs/wuefl-libs/banner/banner.css",
     "libs/wuefl-libs/selectpicker/selectpicker.js",
@@ -174,6 +183,8 @@ let running = null;
 function runningVersion() {
     running ??= (async () => {
         const stored = await (await (await caches.open(STATE)).match("running"))?.text();
+        // Korrektur mit gleicher Nummer: braucht keine Bestätigung
+        if (stored?.startsWith(`${APP_VERSION}-`)) return CACHE;
         return stored && await caches.has(stored) ? stored : CACHE;
     })();
     return running;

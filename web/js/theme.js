@@ -88,6 +88,9 @@
         }
     }
 
+    // iPhone und iPad zeichnen den oberen Rand verschwommen, und zwar weiter hinunter, als sie als Abstand angeben. iPads melden sich als Mac.
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) root.style.setProperty("--extra-top", "0.5rem");
+
     apply();
     window.addEventListener("load", colorBars);
     isDark.addEventListener("change", apply);

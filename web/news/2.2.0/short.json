@@ -1,0 +1,310 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "Administrer to stemmer på én linje",
+    "de": "Zwei Stimmen in einer Zeile verwalten",
+    "en": "Manage two voices on one line",
+    "fr": "Gérer deux voix sur une portée",
+    "nb": "Administrer to stemmer på én linje",
+    "pl": "Zarządzanie dwoma głosami na pięciolinii",
+    "sv": "Hantera två stämmor på en rad"
+   },
+   "text": {
+    "da": "Står to stemmer på samme linje, øver, viser og hører du dem hver for sig. Er det uklart, om der er to, spørger MusicTrack nu også, første gang du åbner et stykke.",
+    "de": "Stehen zwei Stimmen in einer Notenzeile, übst, zeigst und hörst du jede für sich. Ist unklar, ob es zwei sind, fragt MusicTrack jetzt auch beim ersten Öffnen eines Stücks.",
+    "en": "If two voices share a line, you practise, show and hear each one separately. When it is unclear whether there are two, MusicTrack now also asks the first time you open a piece.",
+    "fr": "Si deux voix partagent une portée, tu travailles, affiches et écoutes chacune séparément. Quand on ne sait pas s’il y en a deux, MusicTrack demande maintenant aussi à la première ouverture d’un morceau.",
+    "nb": "Står to stemmer på samme linje, øver, viser og hører du dem hver for seg. Er det uklart om det er to, spør MusicTrack nå også første gang du åpner et stykke.",
+    "pl": "Gdy dwa głosy są na jednej pięciolinii, każdy z nich ćwiczysz, pokazujesz i słyszysz osobno. Jeśli nie wiadomo, czy są dwa, MusicTrack pyta teraz także przy pierwszym otwarciu utworu.",
+    "sv": "Står två stämmor på samma rad övar, visar och hör du dem var för sig. Är det oklart om det är två frågar MusicTrack nu också första gången du öppnar ett stycke."
+   }
+  },
+  {
+   "title": {
+    "da": "Hent noder fra delingslinks",
+    "de": "Noten aus Freigabe-Links holen",
+    "en": "Get sheet music from share links",
+    "fr": "Prendre des partitions depuis un lien de partage",
+    "nb": "Hent noter fra delingslenker",
+    "pl": "Nuty z linków udostępniania",
+    "sv": "Hämta noter från delningslänkar"
+   },
+   "text": {
+    "da": "Har nogen sendt dig linket til en mappe, henter du noderne direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uden konto.",
+    "de": "Hat dir jemand den Link zu einem Ordner geschickt, holst du die Noten direkt daraus. Das geht mit Nextcloud, Google Drive, HiDrive (Strato, IONOS) und OneDrive, ohne Konto.",
+    "en": "If someone has sent you the link to a folder, you can get the sheet music straight from it. This works with Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive, without an account.",
+    "fr": "Si quelqu’un t’a envoyé le lien vers un dossier, tu prends les partitions directement là. Cela marche avec Nextcloud, Google Drive, HiDrive (Strato, IONOS) et OneDrive, sans compte.",
+    "nb": "Har noen sendt deg lenken til en mappe, henter du notene direkte derfra. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive, uten konto.",
+    "pl": "Jeśli ktoś wysłał ci link do folderu, pobierzesz nuty prosto z niego. Działa to z Nextcloud, Google Drive, HiDrive (Strato, IONOS) i OneDrive, bez konta.",
+    "sv": "Har någon skickat dig länken till en mapp hämtar du noterna direkt därifrån. Det fungerar med Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive, utan konto."
+   }
+  },
+  {
+   "title": {
+    "da": "Mapper fra clouden altid med",
+    "de": "Ordner aus der Cloud immer dabei",
+    "en": "Cloud folders always with you",
+    "fr": "Les dossiers du cloud toujours avec toi",
+    "nb": "Mapper fra skyen alltid med",
+    "pl": "Foldery z chmury zawsze pod ręką",
+    "sv": "Mappar från molnet alltid med"
+   },
+   "text": {
+    "da": "Hav enkelte mapper eller hele clouden på din enhed hele tiden. Nye noder kommer til af sig selv, og du kan spille dem uden net.",
+    "de": "Halte einzelne Ordner oder die ganze Cloud immer auf deinem Gerät. Neue Noten kommen von selbst dazu, und du kannst sie auch ohne Netz spielen.",
+    "en": "Keep single folders or the whole cloud on your device at all times. New sheet music is added automatically, and you can play it without a connection.",
+    "fr": "Garde certains dossiers ou tout le cloud en permanence sur ton appareil. Les nouvelles partitions s’ajoutent toutes seules et se jouent aussi sans connexion.",
+    "nb": "Ha enkelte mapper eller hele skyen på enheten hele tiden. Nye noter kommer til av seg selv, og du kan spille dem uten nett.",
+    "pl": "Miej wybrane foldery lub całą chmurę stale na swoim urządzeniu. Nowe nuty dochodzą same i zagrasz je także bez internetu.",
+    "sv": "Ha enskilda mappar eller hela molnet på din enhet hela tiden. Nya noter tillkommer av sig själva och går att spela utan nät."
+   }
+  },
+  {
+   "title": {
+    "da": "Mixer: øv, vis, fremhæv",
+    "de": "Mischpult: üben, zeigen, hervorheben",
+    "en": "Mixer: practise, show, emphasise",
+    "fr": "Table de mixage : travailler, afficher, mettre en avant",
+    "nb": "Mikser: øv, vis, fremhev",
+    "pl": "Mikser: ćwicz, pokaż, wyróżnij",
+    "sv": "Mixer: öva, visa, framhäv"
+   },
+   "text": {
+    "da": "I mixeren vælger du nu også for hver stemme, om du øver den, og om den vises i noderne.",
+    "de": "Im Mischpult wählst du jetzt für jede Stimme auch, ob du sie übst und ob sie in den Noten steht.",
+    "en": "In the mixer you now also choose for each voice whether you practise it and whether it is shown in the notes.",
+    "fr": "Dans la table de mixage, tu choisis aussi pour chaque voix si tu la travailles et si elle s’affiche dans la partition.",
+    "nb": "I mikseren velger du nå også for hver stemme om du øver på den, og om den vises i notene.",
+    "pl": "W mikserze wybierasz teraz dla każdego głosu także to, czy go ćwiczysz i czy widać go w nutach.",
+    "sv": "I mixern väljer du nu också för varje stämma om du övar den och om den visas i noterna."
+   }
+  },
+  {
+   "title": {
+    "da": "Tilstand lige ved siden af Start",
+    "de": "Modus direkt neben Start",
+    "en": "Mode right next to Start",
+    "fr": "Le mode juste à côté de Démarrer",
+    "nb": "Modus rett ved siden av Start",
+    "pl": "Tryb tuż obok przycisku Start",
+    "sv": "Läget precis bredvid Start"
+   },
+   "text": {
+    "da": "Tryk på ”Alt” nederst, og vælg, hvordan du spiller: ”I tempo”, ”Eget tempo”, ”Lyt” eller ”Optræden”.",
+    "de": "Tippe unten auf „Alles“ und wähl, wie du spielst: „Im Rhythmus“, „Eigenes Tempo“, „Anhören“ oder „Auftritt“.",
+    "en": "Tap “All” at the bottom and choose how you play: “In time”, “Own tempo”, “Listen” or “Perform”.",
+    "fr": "Touche « Tout » en bas et choisis comment tu joues : « En rythme », « À ton tempo », « Écouter » ou « Sur scène ».",
+    "nb": "Trykk på «Alt» nederst og velg hvordan du spiller: «I rytmen», «Eget tempo», «Lytt» eller «Opptreden».",
+    "pl": "Dotknij na dole „Całość” i wybierz, jak grasz: „W rytmie”, „Własne tempo”, „Słuchaj” lub „Występ”.",
+    "sv": "Tryck på ”Allt” längst ner och välj hur du spelar: ”I rytmen”, ”Eget tempo”, ”Lyssna” eller ”Uppträdande”."
+   }
+  },
+  {
+   "title": {
+    "da": "Feedback takt for takt",
+    "de": "Feedback Takt für Takt",
+    "en": "Feedback bar by bar",
+    "fr": "Retour mesure par mesure",
+    "nb": "Tilbakemelding takt for takt",
+    "pl": "Ocena takt po takcie",
+    "sv": "Återkoppling takt för takt"
+   },
+   "text": {
+    "da": "Efter du har spillet, viser bjælken nederst, hvor godt hver takt gik. Tryk på et sted for at springe dertil.",
+    "de": "Nach dem Spielen zeigt der Balken unten für jeden Takt, wie gut er war. Tippe auf eine Stelle, um dorthin zu springen.",
+    "en": "After playing, the strip at the bottom shows how well each bar went. Tap a spot to jump there.",
+    "fr": "Après avoir joué, la barre du bas montre si chaque mesure était réussie. Touche un endroit pour y aller.",
+    "nb": "Etter at du har spilt, viser linjen nederst hvor bra hver takt gikk. Trykk på et sted for å hoppe dit.",
+    "pl": "Po zagraniu pasek na dole pokazuje, jak poszedł każdy takt. Dotknij miejsca, aby do niego przejść.",
+    "sv": "När du har spelat visar fältet längst ner hur bra varje takt gick. Tryck på ett ställe för att hoppa dit."
+   }
+  },
+  {
+   "title": {
+    "da": "Bladr i pausen",
+    "de": "In der Pause blättern",
+    "en": "Turn pages while paused",
+    "fr": "Tourner les pages pendant la pause",
+    "nb": "Bla i pausen",
+    "pl": "Przewracanie stron podczas pauzy",
+    "sv": "Bläddra i pausen"
+   },
+   "text": {
+    "da": "Når du holder pause, kan du bladre og trykke på en node for at vælge, hvor du fortsætter.",
+    "de": "Drückst du auf Pause, kannst du blättern und mit einem Tipp auf eine Note wählen, wo es weitergeht.",
+    "en": "When you pause, you can turn pages and tap a note to choose where to continue.",
+    "fr": "En pause, tu peux tourner les pages et toucher une note pour choisir où reprendre.",
+    "nb": "Når du tar pause, kan du bla og trykke på en note for å velge hvor du fortsetter.",
+    "pl": "Podczas pauzy możesz przewracać strony i dotknąć nuty, aby wybrać, skąd grać dalej.",
+    "sv": "När du pausar kan du bläddra och trycka på en not för att välja var du fortsätter."
+   }
+  },
+  {
+   "title": {
+    "da": "Skift visning lige over noderne",
+    "de": "Ansicht direkt über den Noten wechseln",
+    "en": "Switch the view right above the notes",
+    "fr": "Changer de vue juste au-dessus des notes",
+    "nb": "Bytt visning rett over notene",
+    "pl": "Zmiana widoku tuż nad nutami",
+    "sv": "Byt vy direkt ovanför noterna"
+   },
+   "text": {
+    "da": "En knap over noderne skifter mellem ”Automatisk”, ”Papirside” og ”Én linje”.",
+    "de": "Über den Noten wechselst du mit einem Knopf zwischen „Automatisch“, „Papierseite“ und „Einzeilig“.",
+    "en": "A button above the notes switches between “Automatic”, “Paper page” and “Single line”.",
+    "fr": "Un bouton au-dessus des notes passe de « Automatique » à « Page papier » puis « Une seule ligne ».",
+    "nb": "En knapp over notene bytter mellom «Automatisk», «Papirside» og «Én linje».",
+    "pl": "Przycisk nad nutami przełącza między „Automatycznie”, „Strona papierowa” i „Jedna linia”.",
+    "sv": "En knapp ovanför noterna växlar mellan ”Automatiskt”, ”Papperssida” och ”En rad”."
+   }
+  },
+  {
+   "title": {
+    "da": "Forstør noderne med to fingre",
+    "de": "Noten mit zwei Fingern vergrößern",
+    "en": "Zoom the notes with two fingers",
+    "fr": "Agrandir les notes avec deux doigts",
+    "nb": "Forstørr notene med to fingre",
+    "pl": "Powiększanie nut dwoma palcami",
+    "sv": "Förstora noterna med två fingrar"
+   },
+   "text": {
+    "da": "Spred to fingre for at gøre noderne større, nu også på papirsiden.",
+    "de": "Zieh zwei Finger auseinander, um die Noten zu vergrößern, jetzt auch auf der Papierseite.",
+    "en": "Spread two fingers to enlarge the notes, now on the paper page too.",
+    "fr": "Écarte deux doigts pour agrandir les notes, maintenant aussi sur la page papier.",
+    "nb": "Spre to fingre for å gjøre notene større, nå også på papirsiden.",
+    "pl": "Rozsuń dwa palce, aby powiększyć nuty, teraz także na stronie papierowej.",
+    "sv": "Dra isär två fingrar för att göra noterna större, nu även på papperssidan."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "Lydene var svage selv ved fuld styrke, og tonerne var ikke lige høje. Nu er de meget højere og mere ens.",
+   "de": "Die Klänge waren auch bei voller Lautstärke leise und je Ton verschieden laut. Jetzt sind sie deutlich lauter und gleichmäßiger.",
+   "en": "Sounds were quiet even at full volume, and some notes were louder than others. They are now much louder and more even.",
+   "fr": "Les sons étaient faibles même à plein volume, et inégaux d’une note à l’autre. Ils sont maintenant nettement plus forts et plus réguliers.",
+   "nb": "Lydene var svake selv på full styrke, og tonene var ulikt høye. Nå er de mye høyere og jevnere.",
+   "pl": "Dźwięki były ciche nawet przy pełnej głośności i nierówne. Teraz są znacznie głośniejsze i bardziej wyrównane.",
+   "sv": "Ljuden var svaga även på full volym, och tonerna var olika starka. Nu är de mycket starkare och jämnare."
+  },
+  {
+   "da": "På papirsiden var noderne i nogle stykker kun en smal stribe i midten.",
+   "de": "Auf der Papierseite waren die Noten bei manchen Stücken nur ein schmaler Streifen in der Mitte.",
+   "en": "On the paper page, some pieces showed the notes only as a narrow strip in the middle.",
+   "fr": "Sur la page papier, certains morceaux n’affichaient qu’une bande étroite de notes au milieu.",
+   "nb": "På papirsiden var notene i noen stykker bare en smal stripe i midten.",
+   "pl": "Na stronie papierowej nuty niektórych utworów były tylko wąskim paskiem pośrodku.",
+   "sv": "På papperssidan var noterna i vissa stycken bara en smal remsa i mitten."
+  },
+  {
+   "da": "I mørk visning var den aktuelle takt svær at se.",
+   "de": "In der dunklen Darstellung war der aktuelle Takt kaum zu erkennen.",
+   "en": "In dark mode, the current bar was hard to see.",
+   "fr": "En affichage sombre, la mesure en cours se voyait à peine.",
+   "nb": "I mørk visning var den aktuelle takten vanskelig å se.",
+   "pl": "W ciemnym wyglądzie bieżący takt był słabo widoczny.",
+   "sv": "I mörkt läge var den aktuella takten svår att se."
+  },
+  {
+   "da": "Sangteksten løb sammen.",
+   "de": "Liedtext lief ineinander.",
+   "en": "Lyrics ran into each other.",
+   "fr": "Les paroles se chevauchaient.",
+   "nb": "Sangteksten fløt sammen.",
+   "pl": "Tekst piosenki nachodził na siebie.",
+   "sv": "Sångtexten gick ihop."
+  },
+  {
+   "da": "Sangstemmer som sopran og alt lød som klaver. Nu lyder de som sang.",
+   "de": "Gesangsstimmen wie Sopran und Alt klangen nach Klavier. Jetzt klingen sie nach Gesang.",
+   "en": "Vocal parts such as soprano and alto sounded like a piano. Now they sound like singing.",
+   "fr": "Les voix chantées comme soprano et alto sonnaient comme un piano. Elles ont maintenant un son de voix.",
+   "nb": "Sangstemmer som sopran og alt hørtes ut som piano. Nå høres de ut som sang.",
+   "pl": "Głosy wokalne, takie jak sopran i alt, brzmiały jak fortepian. Teraz brzmią jak śpiew.",
+   "sv": "Sångstämmor som sopran och alt lät som piano. Nu låter de som sång."
+  },
+  {
+   "da": "Knappen til fuld skærm var synlig i den installerede app, hvor den ikke gør nytte. Nu findes den kun i browseren.",
+   "de": "In der installierten App war der Knopf für das Vollbild zu sehen, obwohl er dort nichts nützt. Jetzt gibt es ihn nur noch im Browser.",
+   "en": "The full screen button showed in the installed app, where it is of no use. Now it only appears in the browser.",
+   "fr": "Le bouton plein écran s’affichait dans l’application installée, où il ne sert à rien. Il n’apparaît plus que dans le navigateur.",
+   "nb": "Knappen for fullskjerm var synlig i den installerte appen, der den ikke er til nytte. Nå finnes den bare i nettleseren.",
+   "pl": "Przycisk pełnego ekranu był widoczny w zainstalowanej aplikacji, gdzie nie jest potrzebny. Teraz jest tylko w przeglądarce.",
+   "sv": "Knappen för helskärm syntes i den installerade appen, där den inte gör någon nytta. Nu finns den bara i webbläsaren."
+  },
+  {
+   "da": "På iPhone og iPad var appens øverste kant sløret. Nu er der mere plads foroven.",
+   "de": "Auf iPhone und iPad war der oberste Rand der App verschwommen. Jetzt ist oben mehr Abstand.",
+   "en": "On iPhone and iPad, the very top of the app was blurred. There is now more space at the top.",
+   "fr": "Sur iPhone et iPad, le bord supérieur de l’application était flou. Il y a maintenant plus d’espace en haut.",
+   "nb": "På iPhone og iPad var den øverste kanten av appen uskarp. Nå er det mer plass øverst.",
+   "pl": "Na iPhonie i iPadzie górna krawędź aplikacji była rozmyta. Teraz u góry jest więcej miejsca.",
+   "sv": "På iPhone och iPad var appens översta kant suddig. Nu finns det mer utrymme högst upp."
+  },
+  {
+   "da": "På computeren bladrede to fingre på pegefeltet ofte ikke. Nu virker det i alle visninger, både op og ned og til siden.",
+   "de": "Am Rechner blätterten zwei Finger auf dem Trackpad oft nicht um. Jetzt geht es in jeder Ansicht, hoch und runter wie zur Seite.",
+   "en": "On a computer, two fingers on the trackpad often did not turn the page. Now it works in every view, up and down as well as sideways.",
+   "fr": "Sur ordinateur, deux doigts sur le pavé tactile ne tournaient souvent pas la page. Cela marche maintenant dans toutes les vues, de haut en bas comme sur le côté.",
+   "nb": "På datamaskinen bladde to fingre på styreflaten ofte ikke. Nå virker det i alle visninger, både opp og ned og til siden.",
+   "pl": "Na komputerze dwa palce na gładziku często nie przewracały strony. Teraz działa to w każdym widoku, w górę i w dół oraz na boki.",
+   "sv": "På datorn bläddrade två fingrar på styrplattan ofta inte. Nu fungerar det i alla vyer, både upp och ner och åt sidan."
+  },
+  {
+   "da": "Et tryk på ”BPM” eller ”%” åbner nu også forslagene. På telefonen kommer tastaturet først, når du selv vil skrive noget.",
+   "de": "Ein Tipp auf „BPM“ oder „%“ öffnet jetzt auch die Vorschläge. Am Handy kommt die Tastatur erst, wenn du selbst etwas eintippen willst.",
+   "en": "Tapping “BPM” or “%” now opens the suggestions too. On phones, the keyboard only appears when you want to type something yourself.",
+   "fr": "Toucher « BPM » ou « % » ouvre maintenant aussi les suggestions. Sur téléphone, le clavier n’apparaît que si tu veux saisir toi-même une valeur.",
+   "nb": "Et trykk på «BPM» eller «%» åpner nå også forslagene. På telefonen kommer tastaturet først når du selv vil skrive noe.",
+   "pl": "Dotknięcie „BPM” lub „%” otwiera teraz także podpowiedzi. Na telefonie klawiatura pojawia się dopiero, gdy chcesz coś wpisać.",
+   "sv": "Ett tryck på ”BPM” eller ”%” öppnar nu också förslagen. På mobilen kommer tangentbordet först när du själv vill skriva något."
+  },
+  {
+   "da": "Akkorder i en basstemme blev opfattet som to stemmer. Nu deles kun det automatisk, som tydeligt er to stemmer. Du kan stadig indstille det selv.",
+   "de": "Akkorde beim Bass wurden für zwei Stimmen gehalten. Von selbst geteilt wird jetzt nur noch, was klar zwei Stimmen sind. Einstellen kannst du es weiterhin.",
+   "en": "Chords in a bass part were taken for two voices. Now only lines that clearly hold two voices are split automatically. You can still set it yourself.",
+   "fr": "Les accords d’une partie de basse étaient pris pour deux voix. Seul ce qui contient clairement deux voix est maintenant séparé automatiquement. Tu peux toujours le régler toi-même.",
+   "nb": "Akkorder i en basstemme ble oppfattet som to stemmer. Nå deles bare det som tydelig er to stemmer automatisk. Du kan fortsatt stille det inn selv.",
+   "pl": "Akordy w partii basu były brane za dwa głosy. Teraz automatycznie dzielone jest tylko to, co wyraźnie zawiera dwa głosy. Nadal możesz ustawić to samodzielnie.",
+   "sv": "Ackord i en basstämma togs för två stämmor. Nu delas bara det som tydligt är två stämmor automatiskt. Du kan fortfarande ställa in det själv."
+  },
+  {
+   "da": "Menuen ved ”Alt” lukker nu også, når du trykker ved siden af.",
+   "de": "Das Menü bei „Alles“ schließt sich jetzt auch, wenn du daneben tippst.",
+   "en": "The menu at “All” now also closes when you tap next to it.",
+   "fr": "Le menu « Tout » se ferme maintenant aussi quand tu touches à côté.",
+   "nb": "Menyen ved «Alt» lukkes nå også når du trykker ved siden av.",
+   "pl": "Menu przy „Całość” zamyka się teraz także po dotknięciu obok.",
+   "sv": "Menyn vid ”Allt” stängs nu också när du trycker bredvid."
+  },
+  {
+   "da": "”Tilføj noder” åbner nu filvælgeren med det samme. Derefter ser du tydeligt, hvad der bliver tilføjet, og kan vælge flere filer.",
+   "de": "„Noten hinzufügen“ öffnet gleich die Dateiauswahl. Danach siehst du übersichtlich, was dazukommt, und kannst weitere Dateien auswählen.",
+   "en": "“Add sheet music” now opens the file picker right away. Then you see clearly what will be added and can choose more files.",
+   "fr": "« Ajouter des partitions » ouvre maintenant directement le choix des fichiers. Tu vois ensuite clairement ce qui sera ajouté et tu peux choisir d’autres fichiers.",
+   "nb": "«Legg til noter» åpner nå filvelgeren med en gang. Etterpå ser du tydelig hva som blir lagt til, og kan velge flere filer.",
+   "pl": "„Dodaj nuty” od razu otwiera wybór plików. Potem widzisz przejrzyście, co zostanie dodane, i możesz wybrać kolejne pliki.",
+   "sv": "”Lägg till noter” öppnar nu filväljaren direkt. Sedan ser du tydligt vad som läggs till och kan välja fler filer."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md",
+  "stimmen.webp",
+  "freigabe.webp",
+  "ordner.webp",
+  "mischpult.webp",
+  "modus.webp",
+  "feedback.webp",
+  "papier.webp"
+ ]
+}

@@ -1,3 +1,4 @@
+import {downloadShare, listShare, readShareLink, shareLink, shareProvider} from "./cloud_share.js";
 import {compareNames, t, translateError} from "./i18n.js";
 import {isMusicFile} from "./import_files.js";
 import {callNative, fromBase64, isNative, toBase64} from "./native.js";
@@ -18,7 +19,8 @@ export const CLOUD_TYPES = {
 };
 
 /**
- * @typedef {{id?:number, name:string, type:string, root?:string, base:string, user:string, password:string, mode?:"read"|"sync"}} Cloud
+ * @typedef {{id?:number, offline?:string[], offlineGot?:string[], name:string, type:string, root?:string, base:string, user:string, password:string, mode?:"read"|"sync"}} Cloud
+ *      offline, offlineGot: siehe cloud_local.js, nur auf diesem Gerät
  *      root: ganz oben in der Cloud, base: der gewählte Ordner darin. mode sync = MusicTrack gleicht den Ordner ab und schreibt hinein
  * @typedef {{path:string, name:string, folders:string[], etag:string, size:number}} CloudFile
  * @typedef {{path:string, name:string, isFolder:boolean, etag:string, fileId:string, modified:number, size:number}} CloudEntry
@@ -46,6 +48,9 @@ export function createCloud(input){
 
     if(input.type == "share"){
         const link = url(text(input.link));
+        const other = readShareLink(link);
+        // Dort lässt sich nur lesen
+        if(other) return {name:text(input.name) || other.label, type:input.type, ...place(other.root), mode:"read", user:other.user, password:other.hasPassword ? text(input.sharePassword) : ""};
         const match = link.pathname.match(/^(.*?)(?:\/index\.php)?\/s\/([A-Za-z0-9]+)/);
         if(!match) throw new Error(t("cloud.no_share_link"));
         return {name:text(input.name) || link.hostname, type:input.type, ...place(`${link.origin}${match[1]}/public.php/webdav/`), user:match[2], password:text(input.sharePassword)};
@@ -73,6 +78,7 @@ export function cloudInput(cloud){
     const at = type == "nextcloud" ? base.indexOf(nextcloud) : -1;
     const root = cloud.root ?? (at >= 0 ? base.slice(0, at + nextcloud.length) : type == "hidrive" ? `${new URL(base).origin}/` : base);
     const path = cloudPath({root, base});
+    if(shareProvider({type, root})) return {type, name, path, mode, link:shareLink({root, user})};
     if(type == "share") return {type, name, path, mode, link:root.replace(/\/public\.php\/webdav\/$/, `/s/${user}`)};
     return {type, name, user, path, mode, server:at >= 0 ? base.slice(0, at) : root};
 }
@@ -174,6 +180,11 @@ export function parseListing(xml, folder=""){
  * @param {string} [path]
  */
 export async function listFolder(cloud, path=""){
+    if(shareProvider(cloud)){
+        const start = cloudPath(cloud);
+        const entries = await listShare(cloud, fromTop(cloud, path));
+        return {self:null, entries:entries.map(entry => ({...entry, path:start ? entry.path.slice(start.length + 1) : entry.path}))};
+    }
     const url = path ? `${urlOf(cloud, path)}/` : cloud.base;
     return parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), path);
 }
@@ -191,6 +202,9 @@ export const wholeCloud = (cloud) => ({...cloud, base:cloud.root ?? cloud.base, 
 
 /** @returns {string} gewählter Ordner, von ganz oben gesehen */
 export const cloudPath = ({root, base}) => root ? base.slice(root.length).split("/").filter(Boolean).map(decodeURIComponent).join("/") : "";
+
+/** Pfad unterhalb vom gewählten Ordner, von ganz oben gesehen */
+const fromTop = (cloud, path) => [cloudPath(cloud), path].filter(Boolean).join("/");
 
 /** Was MusicTrack selbst anlegt. „.mtrack“ ist in den meisten Programmen versteckt */
 export const DATA_FOLDER = ".mtrack";
@@ -272,6 +286,7 @@ export async function walk(start, visit, {signal, maxFolders, maxDepth}){
  * @returns {Promise<File>}
  */
 export async function downloadFile(cloud, file){
+    if(shareProvider(cloud)) return new File([await downloadShare(cloud, fromTop(cloud, file.path))], file.name);
     return new File([await request("GET", urlOf(cloud, file.path), cloud)], file.name);
 }
 

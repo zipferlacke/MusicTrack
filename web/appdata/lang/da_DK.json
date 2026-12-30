@@ -88,9 +88,8 @@
     "add": "Tilføj",
     "added_to_concert": "„{sheet}“ er nu med i „{concert}“.",
     "upload": {
-      "title": "Tilføj noder",
-      "text": "Vælg filer fra enheden",
-      "confirm": "Tilføj"
+      "more": "Vælg flere",
+      "unsupported": "Understøttes ikke, kun MusicXML og MEI"
     },
     "help": "Hjælp",
     "roles": {
@@ -164,18 +163,15 @@
     "to": "til",
     "tap_hint": "eller træk prikkerne i noderne",
     "no_measure": "Takt {n} findes ikke.",
-    "way": "Øvemåde",
+    "way": "Tilstand",
+    "type_number": "Indtast",
     "in_rhythm": "I tempo",
-    "in_rhythm_hint": "Tiden løber: Der tælles en takt for, og så spiller du med i tempo",
-    "waits": "Øv (eget tempo)",
-    "waits_hint": "Det går først videre, når du rammer tonen",
-    "listen": "Kun lytte",
-    "listen_hint": "Stykket afspilles for dig, uden mikrofon og point",
+    "waits": "Eget tempo",
+    "listen": "Lyt",
     "perform": "Optræden",
     "zoom": "Nodernes størrelse",
     "zoom_out": "Mindre noder",
     "zoom_in": "Større noder",
-    "zoom_reset": "Normal størrelse",
     "scroll": "Rul siderne lodret",
     "bpm": "BPM",
     "edit": "Notater",
@@ -183,8 +179,6 @@
     "edit_off": "Tilstand: normal",
     "feedback": "Feedback",
     "close_feedback": "Luk feedback",
-    "legend": "Farveforklaring (100 cent er afstanden mellem to halvtoner)",
-    "legend_cents": "op til {n} cent ved siden af",
     "apple_sound": "Ingen lyd på iPhone eller iPad? Så er lydløs måske slået til i Kontrolcenter.",
     "no_data": "Der er ingen noder at vise i filen. Tjek filen.",
     "no_instruments": "Instrumentlydene kunne ikke indlæses. Afspilning og optælling er uden lyd.",
@@ -204,7 +198,14 @@
     "faster": "Hurtigere",
     "fullscreen": "Fuld skærm",
     "fullscreen_off": "Afslut fuld skærm",
-    "session_with": "{title} · {n} med"
+    "session_with": "{title} · {n} med",
+    "practise": "Øv",
+    "not_scored": "Uden point",
+    "score_good": "præcist",
+    "score_okay": "næsten",
+    "score_bad": "ved siden af",
+    "again": "Igen",
+    "close": "Luk"
   },
   "mixer": {
     "title": "Mixer",
@@ -212,8 +213,9 @@
     "mute": "Slå lyden fra for {name}",
     "volume": "Lydstyrke {name}",
     "muted": "lydløs",
-    "hidden": "Skjult i noderne",
-    "emphasize": "Fremhæv min stemme"
+    "emphasize": "Fremhæv min stemme",
+    "practise": "Øv {name}",
+    "show": "Vis {name} i noderne"
   },
   "tuner": {
     "title": "Stemning",
@@ -251,8 +253,6 @@
   },
   "sheet": {
     "instruments": "Instrumenter",
-    "visible": "Synlige",
-    "practise": "Øv",
     "diagrams": "Tonediagrammer",
     "while_practising": "Mens du øver",
     "on_tap": "Ved tryk på en node",
@@ -268,17 +268,13 @@
     "tone": "Tonekarakter",
     "tone_holding": "jævn",
     "tone_declining": "aftagende",
-    "pick_visible": "Vis instrumenter",
-    "pick_practise": "Øv instrumenter",
     "display": "Visning",
     "rests": "Pauser",
     "view_paper": "Papirside",
     "stage_notes": "Markér noder ved optræden",
     "all_voices": "alle {n}",
     "voice_upper": "{name} (øverste)",
-    "voice_lower": "{name} (nederste)",
-    "two_voices": "To stemmer på én linje",
-    "two_voices_none": "ikke delt"
+    "voice_lower": "{name} (nederste)"
   },
   "ink": {
     "open": "Fold værktøjslinjen ud",
@@ -317,7 +313,7 @@
     "provider": "Udbyder",
     "types": {
       "nextcloud": "Nextcloud (login)",
-      "share": "Nextcloud (delingslink)",
+      "share": "Delingslink",
       "webdav": "Anden cloud (WebDAV)"
     },
     "address": "Adresse",
@@ -332,10 +328,17 @@
     "privacy": "Adgangen gemmes på denne enhed.",
     "privacy_web": "I webversionen går forespørgsler via MusicTrack-serveren, som ikke gemmer noget af det.",
     "checking": "Kontrollerer forbindelsen …",
-    "state_changed": "ny version",
+    "state_changed": "ændret",
     "state_known": "allerede her",
     "needs_https": "Adressen skal begynde med https.",
-    "no_share_link": "Det er ikke et delingslink fra Nextcloud (…/s/…).",
+    "no_share_link": "Dette link virker ikke. Du kan bruge delingslinks til en mappe hos Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive.",
+    "share_found": "Genkendt: {name}",
+    "share_server": "Forespørgsler går via MusicTrack-serveren, som ikke gemmer noget af det.",
+    "share_only_file": "Det er et link til en enkelt fil. Du skal bruge linket til mappen.",
+    "share_business": "Links fra OneDrive til virksomheder og skoler virker ikke, der skal man logge ind.",
+    "share_short_link": "Brug linket fra ”Del” → ”Kopiér link”. Det begynder med https://1drv.ms.",
+    "share_private": "Mappen er ikke delt med alle, der har linket.",
+    "share_password_wrong": "Adgangskoden mangler eller er forkert.",
     "bad_answer": "Uventet svar fra clouden.",
     "show_password": "Vis adgangskode",
     "skipped": "Disse mapper svarer ikke lige nu og mangler på listen: {folders}",
@@ -354,16 +357,31 @@
     "mode_sync": "Synkroniser",
     "mode_read": "Kun læse",
     "mode_sync_text": "Det samme på alle dine enheder. MusicTrack læser og skriver i én mappe. Sletter du et stykke, slettes det også der, endeligt efter {n} dage.",
-    "mode_read_text": "Hent enkelte noder. Der ændres aldrig noget i clouden.",
+    "mode_read_text": "Se og hent noder, enkeltvis eller hele mapper altid på enheden. Der ændres aldrig noget i clouden.",
     "choose_folder": "Vælg mappe",
     "no_subfolders": "Der er ikke flere mapper her.",
     "target": "I hvilken mappe?",
     "target_like": "Som i clouden: {name}",
     "download": "Download",
     "get_update": "Hent ny version",
-    "fetch_new": "Download alle nye ({n})",
+    "fetch_new": "Download alle ({n})",
     "preview": "Forhåndsvisning",
-    "new_count": "{n} nye",
+    "state_online": "online",
+    "online_count": "{n} online",
+    "pin_whole": "Hele clouden altid på denne enhed",
+    "pin_whole_text": "Nye noder kommer til af sig selv.",
+    "pin_choose": "{name}: download én gang eller altid på denne enhed",
+    "pin_once": "Download kun én gang",
+    "pin_always": "Altid på denne enhed",
+    "got_once": "Downloadet én gang",
+    "got_some": "{x} af {n} på denne enhed",
+    "piece_count": {
+      "one": "{n} stykke",
+      "other": "{n} stykker"
+    },
+    "pinned_above": "Slået til via mappen ovenover",
+    "local_added": "{n} nye",
+    "local_updated": "{n} opdateret",
     "reading": "Mapper læses stadig, {n} stykker indtil videre …",
     "search_failed": "Clouden kunne ikke gennemsøges.",
     "search": "Søg efter et stykke i denne cloud",
@@ -488,6 +506,9 @@
     "name_hint": "Sådan ser de andre dig i en session",
     "tuning": "Kammertone (A4 i Hz)",
     "tuning_hint": "Gælder for alle stykker. 440 til 443 er normalt.",
+    "emphasis_own": "Min stemme",
+    "emphasis_others": "Andre",
+    "emphasis_hint": "Så høje bliver stemmerne, når du trykker på det i mixeren.",
     "tuning_range": "Du kan vælge fra {min} til {max} Hz.",
     "version": "Version",
     "current": "aktuel",
@@ -547,25 +568,24 @@
     "sheets": "Her ligger alle dine stykker. Du kan sortere dem i mapper, for eksempel efter orkester eller år.\nMed de tre prikker kan du flytte, dele eller slette et stykke.",
     "programme": "Træk stykkerne på plads i den rigtige rækkefølge. Når du starter, kommer de efter hinanden.\nVarigheden gælder for det tempo, der er indstillet for hvert stykke, uden pauser mellem stykkerne.",
     "jam": "Alle ser de samme noder og starter samtidig.\n**Deltag:** Indtast koden, eller scan den med kameraet.\n**Start:** Du får en kode til de andre. Hvis nogen mangler et stykke, får de det automatisk.",
-    "mode": "**I tempo:** Der tælles en takt for, og så løber tiden, og du spiller med.\n**Øv (eget tempo):** Det går først videre, når du rammer tonen. Godt til at lære nye noder i ro og mag.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.\n**Optræden** (kun i koncerter): Uden mikrofon og point. Efter sidste takt ligger næste stykke klar med det samme.",
+    "mode": "**I tempo:** Der tælles en takt for, og så løber tiden, og du spiller med.\n**Eget tempo:** Det går først videre, når du rammer tonen. Godt til at lære nye noder i ro og mag.\n**Lyt:** Stykket bliver spillet for dig.\n**Optræden:** Kun noderne, og den aktuelle takt er markeret. I en koncert ligger næste stykke klar med det samme bagefter.",
     "tuning": "Det er den tonehøjde, A4 (a′) er stemt til. Både bedømmelsen og afspilningen retter sig efter den.\n440 Hz er normalt, mange orkestre stemmer til 442 eller 443 Hz.",
-    "visible": "Disse stemmer kan ses i noderne.",
-    "practise": "Disse stemmer bliver bedømt. Vælg dit eget instrument her.",
     "diagram_practise": "Viser en kurve for hver tone, mens du spiller. Her kan du se, om du lå for højt eller for lavt. Er du langt fra, viser en pil, om du skal spille højere eller lavere. Over kurven står den tone, der klinger lige nu.",
     "diagram_tap": "Hvis du trykker på en node, før du spiller, hører du den, og et diagram viser live, om du rammer den for højt, for lavt eller præcist. Godt til enkelte svære toner.",
     "feedback": "Til sidst kan du se i noderne, hvor præcist du har ramt hver tone: grøn, gul eller rød.\nNår det er slået fra, kommer du tilbage til noderne uden denne feedback.",
-    "view": "Gælder for alle stykker.\n**Automatisk:** Så mange linjer, som der er plads til på skærmen. Med − og + bestemmer du størrelsen.\n**Papirside:** Altid hele siden som på papir, på brede skærme to ved siden af hinanden.\n**Én linje:** Noderne glider forbi på én lang linje.",
+    "view": "Gælder for alle stykker.\n**Automatisk:** Så mange linjer, som der er plads til på skærmen. Med − og + bestemmer du størrelsen.\n**Papirside:** Altid hele siden som på papir, på brede skærme to ved siden af hinanden. Spred to fingre for at zoome ind.\n**Én linje:** Noderne glider forbi på én lang linje.",
     "skip_rests": "Det sker der ved lange pauser:\n**Automatisk:** Springer af sig selv frem til lige før din næste indsats.\n**Spørg:** Viser en knap, og du bestemmer.\n**Aldrig:** Alle pauser løber helt til ende.\nI et afsnit og i en fælles prøve springes pauser aldrig over.",
     "note_names": "Skriver navnet ved hver node i disse stemmer.",
     "transpose": "Til instrumenter, der klinger anderledes, end der står i noderne. Angives i halvtoner.\nEksempel: En B-klarinet klinger to halvtoner lavere, altså −2. Hvis det allerede står i filen, er værdien udfyldt på forhånd.",
     "tone": "Hvordan en tone udvikler sig på dit instrument. Det retter bedømmelsen sig efter.\n**Jævn:** Tonen bliver ved med at være lige kraftig, for eksempel på fløjte eller violin. Hele længden tæller lige meget.\n**Aftagende:** Tonen bliver svagere efter anslaget, for eksempel på klaver eller guitar. Begyndelsen tæller mest.",
-    "cloud_type": "**Nextcloud (login):** Din egen konto.\n**Nextcloud (delingslink):** Nogen har delt en mappe med dig. Du behøver ikke en konto.\n**Anden cloud (WebDAV):** Alle andre, der tilbyder WebDAV.",
+    "cloud_type": "**Nextcloud (login):** Din egen konto.\n**Delingslink:** Nogen har sendt dig linket til en mappe, med eller uden adgangskode. Det virker med Nextcloud, Google Drive, HiDrive (Strato, IONOS) og OneDrive. Du behøver ikke en konto.\n**Anden cloud (WebDAV):** Alle andre, der tilbyder WebDAV.",
     "cloud_server": "Den adresse, du også bruger til din cloud i browseren.\nVed andre clouds er det WebDAV-adressen. Den står som regel i udbyderens hjælp.",
     "cloud_password": "Helst en app-adgangskode, der kun gælder for MusicTrack. I Nextcloud finder du den i indstillingerne under „Sikkerhed“.\nDer kan du altid slette den igen uden at ændre din rigtige adgangskode.",
     "cloud_path": "**Synkroniser:** Denne mappe og appen holdes ens. Tryk på mappen til højre for at vælge den.\n**Kun læse:** Her begynder du, når du vælger noder.",
     "pair": "Så får en enhed dine clouds med adgangskode, uden at du skal skrive noget. Det er lige meget, hvilken enhed der viser koden, og hvilken der scanner den.\nKoden indeholder ingen adgangskode. Adgangene sendes krypteret fra enhed til enhed.\nTilslutter du senere endnu en cloud, så tilknyt bare igen. Kun det, der mangler, overføres.",
     "stage_notes": "Ved optræden fremhæves kun den aktuelle takt, det distraherer mindre. Slået til lyser hver node også op.",
-    "two_voices": "Disse linjer deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Så kan du vise, øve og skrue ned for dem hver for sig.\nStår der kun én node, hører den til begge. Af to noder på samme hals hører den øverste til den øvre stemme og den nederste til den nedre.\nSpiller én person det hele, for eksempel dobbeltgreb på violin, så slå linjen fra."
+    "two_voices": "Disse linjer deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Så kan du vise, øve og skrue ned for dem hver for sig.\nStår der kun én node, hører den til begge. Af to noder på samme hals hører den øverste til den øvre stemme og den nederste til den nedre.\nSpiller én person det hele, for eksempel dobbeltgreb på violin, så slå linjen fra.",
+    "legend": "Farverne viser, hvor præcist du ramte tonen:\n**præcist:** op til 10 cent ved siden af\n**næsten:** op til 25 cent\n**ved siden af:** længere væk eller slet ikke spillet\n100 cent er afstanden mellem to halvtoner. I bjælken nederst har hver takt sin farve, grå betyder: ikke spillet."
   },
   "help": {
     "title": "Hjælp",
@@ -586,12 +606,12 @@
       "play": {
         "title": "Afspil og spil med",
         "short": "Vælg instrument, lad appen lytte, og saml point",
-        "steps": "Åbn et stykke. Tryk på **tandhjulet**, og vælg dit instrument under **Øv**.\nTryk på **Afspil**, og giv adgang til mikrofonen den første gang.\nSpil med. Hver node får farve: **grøn** er ramt, **gul** er næsten, **rød** er ved siden af.\nTil sidst ser du dine point fra 0 til 100. Hovedtelefoner hjælper, når appen spiller for dig.\nTryk hurtigt to gange et vilkårligt sted på skærmen for at vise eller skjule linjerne. Det virker også, mens du spiller. Der finder du så lyd, **Forfra** og nodernes størrelse.\nBladr ved at stryge til venstre eller højre, også uden at starte stykket. Rammen i bjælken nederst viser, hvilken del du ser. Vil du hellere rulle gennem det hele oppefra og ned? Brug knappen med de to pile foroven."
+        "steps": "Åbn et stykke. Tryk nederst på **mixeren**, og vælg **Øv** ved dit instrument.\nTryk på **Afspil**, og giv adgang til mikrofonen den første gang.\nSpil med. Hver node får farve: **grøn** er ramt, **gul** er næsten, **rød** er ved siden af.\nTil sidst ser du dine point fra 0 til 100. Hovedtelefoner hjælper, når appen spiller for dig.\nTryk hurtigt to gange et vilkårligt sted på skærmen for at vise eller skjule linjerne. Det virker også, mens du spiller. Der finder du så lyd, **Forfra** og nodernes størrelse.\nBladr ved at stryge til venstre eller højre, også uden at starte stykket. Rammen i bjælken nederst viser, hvilken del du ser. Vil du hellere rulle gennem det hele oppefra og ned? Brug knappen med de to pile foroven."
       },
       "modes": {
-        "title": "De tre øvemåder",
-        "short": "I tempo, i dit eget tempo eller bare lytte",
-        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Øv (eget tempo):** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\n**Kun lytte:** Stykket afspilles for dig, uden mikrofon og point.\nDu kan skifte øverst over noderne. Ved siden af indstiller du tempoet med **BPM**.\n**Mixer:** Knappen med de tre skydere bestemmer, hvor højt hver stemme spilles for dig, også mens stykket kører. Skjulte stemmer kan også slås til dér, så du hører dem uden at se deres noder."
+        "title": "Øv, lyt, optræd",
+        "short": "I tempo, i eget tempo, til at lytte eller til en optræden",
+        "steps": "**I tempo:** Der tælles en takt for, og så løber tiden. Sådan øver du sammenspil.\n**Eget tempo:** Det går først videre, når tonen er rigtig. Sådan lærer du nye noder.\n**Lyt:** Stykket bliver spillet for dig.\n**Optræden:** Kun noderne, og den aktuelle takt er markeret. I en koncert ligger næste stykke klar med det samme bagefter.\nDu skifter nederst: Tryk på **Alt** ved siden af afspilningsknappen. Øverst indstiller du tempoet med **BPM**.\n**Mixer:** Knappen med de tre skydere bestemmer, hvor højt hver stemme spilles for dig, også mens stykket kører. Skjulte stemmer kan også slås til dér, så du hører dem uden at se deres noder. Med **Øv** og øjet bestemmer du også dér, hvad der får point, og hvad der ses i noderne."
       },
       "section": {
         "title": "Øv kun ét sted",
@@ -616,7 +636,7 @@
       "concerts": {
         "title": "Koncerter",
         "short": "Flere stykker i fast rækkefølge",
-        "steps": "Tryk på **Koncert**, og indtast et navn.\nTræk stykkerne ind i programmet, eller tryk på plusset. Øverst står der, hvor længe koncerten varer.\nTryk på **Start** for at gå i gang. Mens du spiller, skifter du til næste stykke med et enkelt tryk.\nI en koncert er **Optræden** valgt på forhånd: uden mikrofon og point, og efter hvert stykke ligger det næste klar. Vil du øve, så vælg **I tempo** foroven.\nMed **Del** giver du koncerten videre som fil. De, der har de samme noder, trykker på **Koncert** → **Importér koncert** ved koncerterne og har det hele i den rigtige rækkefølge.\nI en synkroniseret cloud ligger hver koncert som en fil i **Konzerte-mtrack**, og filnavnet er koncertens navn. Du kan også selv skrive sådan en fil (**Navn.mtrack**): én linje pr. stykke med et nummer og titlen eller filen, for eksempel **1. March.mxl**. MusicTrack tilføjer resten."
+        "steps": "Tryk på **Koncert**, og indtast et navn.\nTræk stykkerne ind i programmet, eller tryk på plusset. Øverst står der, hvor længe koncerten varer.\nTryk på **Start** for at gå i gang. Mens du spiller, skifter du til næste stykke med et enkelt tryk.\nI en koncert er **Optræden** valgt på forhånd: uden mikrofon og point, og efter hvert stykke ligger det næste klar. Vil du øve, så tryk nederst på **Alt**, og vælg **I tempo**.\nMed **Del** giver du koncerten videre som fil. De, der har de samme noder, trykker på **Koncert** → **Importér koncert** ved koncerterne og har det hele i den rigtige rækkefølge.\nI en synkroniseret cloud ligger hver koncert som en fil i **Konzerte-mtrack**, og filnavnet er koncertens navn. Du kan også selv skrive sådan en fil (**Navn.mtrack**): én linje pr. stykke med et nummer og titlen eller filen, for eksempel **1. March.mxl**. MusicTrack tilføjer resten."
       },
       "pen": {
         "title": "Notater med pennen",
@@ -631,7 +651,7 @@
       "cloud": {
         "title": "Noder fra clouden",
         "short": "Hent fra Nextcloud og andre clouds, eller synkroniser",
-        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Søg efter et navn, eller klik dig gennem mapperne. Stykker med flueben har du allerede, nye er fremhævet. Tryk på navnet for en forhåndsvisning eller på pilen for at downloade, og vælg så mappen. Der ændres ikke noget i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem henter du på den anden enhed med **Tilknyt enhed** og en QR-kode."
+        "steps": "Tryk på **Cloud** på hovedsiden, og indtast adresse og adgang.\n**Kun læse:** Søg efter et navn, eller klik dig gennem mapperne. Stykker med flueben har du allerede, nye er fremhævet. Tryk på navnet for en forhåndsvisning eller på pilen for at downloade, og vælg så mappen. Der ændres ikke noget i clouden. Symbolet til højre for en mappe holder den altid på enheden, og nye stykker kommer så til af sig selv. Hentede stykker holdes opdateret og bliver her, også hvis de slettes i clouden.\n**Synkroniser:** Vælg mappen med din samling. Noder, mapper, koncerter, notater og point er så ens på alle enheder. På computeren kan du bare lægge filer i mappen eller flytte dem.\nDet, du sletter, ligger 30 dage i clouden i den skjulte mappe **.mtrack** under **Papierkorb** (papirkurv) og slettes derefter endeligt.\nSprog og cloud-forbindelser følger også med, men ikke adgangskoderne. Dem henter du på den anden enhed med **Tilknyt enhed** og en QR-kode."
       }
     }
   },
@@ -683,7 +703,12 @@
   },
   "voices": {
     "title": "To stemmer på én linje?",
-    "text": "Disse instrumenter har muligvis to stemmer på én linje. Passer det? Slå hver linje til eller fra. Den nedre stemme vises så i farve.",
-    "next": "{name}: vis næste sted"
+    "text": "Disse instrumenter har muligvis to stemmer på én linje. Passer det? Slå hver linje til eller fra. Stemmerne vises så i farver.",
+    "next": "{name}: vis næste sted",
+    "manage": "Administrer stemmer på én linje",
+    "check": "tjek venligst",
+    "upper": "øvre",
+    "lower": "nedre",
+    "both": "begge"
   }
 }

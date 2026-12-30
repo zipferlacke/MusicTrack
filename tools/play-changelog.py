@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Schreibt die Versionshinweise für Google Play so, wie fastlane sie hochlädt:
-fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt, je Block aus
+Schreibt die Versionshinweise für Google Play je Sprache:
+web/appdata/store/<locale>/changelogs/<versionCode>.txt, je Block aus
 web/appdata/store/release_notes_play.txt (<de-DE>…</de-DE>) – wie bei KeePass.
 
 Der versionCode ist der von Tauri: Haupt × 1000000 + Neben × 1000 + Patch
@@ -17,8 +17,8 @@ import re
 import sys
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
-STORE = WURZEL / 'fastlane' / 'metadata' / 'android'
-QUELLE = WURZEL / 'web' / 'appdata' / 'store' / 'release_notes_play.txt'
+STORE = WURZEL / 'web' / 'appdata' / 'store'
+QUELLE = STORE / 'release_notes_play.txt'
 GRENZE = 500  # Zeichen je Sprache, Vorgabe der Play Console
 
 

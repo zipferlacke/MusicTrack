@@ -1,5 +1,4 @@
 import {userDialog as openDialog} from "../libs/wuefl-libs/userDialog/userDialog.js";
-import {userDialogUpload} from "../libs/wuefl-libs/userDialog/userDialogUpload.js";
 import {t} from "./i18n.js";
 
 /**
@@ -49,8 +48,7 @@ function makeClosable(dialog, onlyConfirm, filled=false){
     dialog.addEventListener("focusin", ({target}) => {
         if(target.matches("input, textarea") && target.inputMode != "search" && !before.has(target)) before.set(target, target.value);
     });
-    const hasInput = () => filled || [...before].some(([elm, value]) => !["checkbox", "radio", "file"].includes(elm.type) && elm.isConnected && elm.value !== value)
-        || [...dialog.querySelectorAll("input[type=file]")].some(elm => elm.files.length > 0);
+    const hasInput = () => filled || [...before].some(([elm, value]) => !["checkbox", "radio", "file"].includes(elm.type) && elm.isConnected && elm.value !== value);
 
     const isOutside = ({target, clientX:x, clientY:y}) => {
         const {left, right, top, bottom} = dialog.getBoundingClientRect();
@@ -68,27 +66,4 @@ function makeClosable(dialog, onlyConfirm, filled=false){
         const {submit} = await userDialog({title:t("common.discard_title"), content:`<p>${t("common.discard_text")}</p>`, confirmText:t("common.discard")});
         if(submit) close();
     });
-}
-
-/**
- * userDialogUpload aus den wuefl-libs. Die Texte darin stehen fest auf Deutsch und werden gleich nach dem Öffnen ersetzt.
- * @param {string[]} extensions
- * @param {string[]} mimeTypes
- */
-export function uploadDialog(extensions, mimeTypes){
-    const result = userDialogUpload(extensions, mimeTypes, true);
-    const dialog = [...document.querySelectorAll("dialog.userDialog")].at(-1);
-    // Die Bibliothek merkt sich die Dateien vom letzten Mal und würde sie noch einmal hinzufügen
-    dialog?.querySelector("input[type=file]")?.dispatchEvent(new Event("change"));
-    for(let old; old = dialog?.querySelector(".upload_delete");) old.click();
-    const set = (selector, text) => {
-        const elm = dialog?.querySelector(selector);
-        if(elm) elm.textContent = text;
-    };
-    set("h2", t("home.upload.title"));
-    set(".upload_files__description", t("home.upload.text"));
-    set(".dialog_submit", t("home.upload.confirm"));
-    set(".dialog_close", t("common.cancel"));
-    if(dialog) makeClosable(dialog, false);
-    return result;
 }

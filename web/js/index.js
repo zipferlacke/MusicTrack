@@ -1,12 +1,14 @@
 import {showBanner} from "../libs/wuefl-libs/banner/banner.js";
 
 import {MusicDB} from "./music_db.js";
-import {uploadDialog, userDialog} from "./dialog.js";
+import {chooseFiles} from "./add_files.js";
+import {userDialog} from "./dialog.js";
 import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
-import {importFiles, validExtensions, validMimeTypes} from "./import_files.js";
+import {importFiles, isMusicFile} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
 import {openClouds, usePairing} from "./cloud_dialog.js";
+import {keepLocal} from "./cloud_local.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import "./info.js";
 import {openJam} from "./jam/join.js";
@@ -133,11 +135,14 @@ let runner;
 function initCloud(){
     const button = document.querySelector(".openCloud");
     const icons = {off:"cloud_download", running:"cloud_sync", ok:"cloud_done", offline:"cloud_off", ask:"sync_problem", error:"sync_problem"};
+    const isBusy = () => document.querySelector("dialog.userDialog[open], [data-dragging], .popup-menu") !== null;
     runner = new SyncRunner(db_helper, {
         // Andere Sprache: Die Texte werden beim Laden der Seite gesetzt
         onChanged:({language}) => language ? location.reload() : refresh(),
-        isBusy:() => document.querySelector("dialog.userDialog[open], [data-dragging], .popup-menu") !== null
+        isBusy
     });
+    keepLocal(db_helper, {onChanged:refresh, isBusy});
+    window.addEventListener("musictrack-library", () => refresh());
     const show = () => {
         const {state, text} = runner.status;
         button.querySelector(".msr").textContent = icons[state];
@@ -444,11 +449,11 @@ async function openSheet(id){
     window.location.href = "app.html";
 }
 
-async function addFiles(){
-    const formData = await uploadDialog([...validExtensions, "mtrack"], validMimeTypes);
-    if(!formData.files) return;
-    await saveFiles(formData.files, currentFolderId());
-    await refresh();
+function addFiles(){
+    chooseFiles(async (files) => {
+        await saveFiles(files, currentFolderId());
+        await refresh();
+    });
 }
 
 /**
@@ -458,6 +463,7 @@ async function addFiles(){
 async function saveFiles(files, folderId){
     files = [...files];
     const {ids, failed, unsure} = await importFiles(db_helper, files.filter(({name}) => !isConcertFile(name)), {folderId});
+    failed.push(...files.map(({name}) => name).filter(name => !isMusicFile(name) && !isConcertFile(name)));
     // Erst die Noten, dann findet das Konzert sie gleich
     for(const file of files.filter(({name}) => isConcertFile(name))) await openConcertFile(file);
     if(failed.length > 0) showBanner(t("home.unreadable", {names:failed.map(escapeHtml).join(", ")}), "error", 6000);

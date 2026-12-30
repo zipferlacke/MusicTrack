@@ -80,8 +80,9 @@ etwas, gilt Deutsch. Neue Sprache: `de_DE.json` kopieren, übersetzen, in `langu
 1. `web/news/<Version>/de.md` schreiben und in alle Sprachen übersetzen, Bilder in denselben Ordner. Erst die Neuerungen, das Wichtigste zuerst, dann die Fixes. Der erste Absatz unter jeder Überschrift steht auch in der App.
 2. Nummer oben in `web/appdata/messages.json` eintragen, mit `"news":true`.
 3. `node tools/version.mjs` trägt sie überall ein, erzeugt `short.json` und schreibt je Datei einen Prüfwert nach `web/appdata/sw-files.json`. Der Hashwert über alle steht auch in `web/sw.js` und bei der Version in `messages.json`. Vor jedem Hochladen ausführen, auch ohne neue Nummer. Geräte übernehmen eine Version nur, wenn alle Dateien dazu passen, sonst bleibt die bisherige. `git-release` prüft vorher, ob alles eingetragen ist.
-4. Beim Hochladen müssen auch die `.md`-Dateien in `web/news/` mit auf den Server.
-5. `node tools/check-live.mjs` vergleicht danach alle Dateien mit dem Server und nennt, was fehlt oder abgeschnitten ist.
+4. `git-release` legt das Release auf GitHub sofort an, mit den App-Dateien des letzten. Hat sich `native/` geändert: `git-release --app` baut die Apps, das Release erscheint erst, wenn alle fertig sind.
+5. Beim Hochladen müssen auch die `.md`-Dateien in `web/news/` mit auf den Server.
+6. `node tools/check-live.mjs` vergleicht danach alle Dateien mit dem Server und nennt, was fehlt oder abgeschnitten ist.
 
 ## Konzert-Dateien (.mtrack)
 Eine Textdatei mit Name, Reihenfolge und Kennung der Stücke, ohne die Noten selbst (`web/js/concert_file.js`). Die Kennung

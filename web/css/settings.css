@@ -69,6 +69,26 @@
         }
     }
 
+    .percents {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .percent {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        input[type="number"] {
+            width: 3.25rem;
+            text-align: center;
+        }
+    }
+
     .swatches {
         display: flex;
         gap: 0.75rem;

@@ -4,8 +4,23 @@
 
     "changelog":[
         {
+            "version":"2.2.0",
+            "build":"c4d9b2ea60",
+            "date":"2026-12-29",
+            "news":true,
+            "changes":[
+                "- Zwei Stimmen in einer Zeile verwalten",
+                "- Noten aus Freigabe-Links holen",
+                "- Ordner aus der Cloud immer auf dem Gerät",
+                "- Mischpult: üben, zeigen, hervorheben",
+                "- Modus direkt neben Start",
+                "- Feedback Takt für Takt",
+                "- Klänge deutlich lauter, Gesang klingt nach Gesang"
+            ]
+        },
+        {
             "version":"2.1.1",
-            "build":"aa37c1b2c5",
+            "build":"b342a8b0e7",
             "date":"2026-12-29",
             "news":true,
             "changes":[

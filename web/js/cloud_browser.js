@@ -1,9 +1,10 @@
 import {closeDialog, userDialog} from "./dialog.js";
 import {cloudPath, createFolder, downloadFile, fileState, isOwnFolder, isSynced, listCloud, listFolder, toFile, wholeCloud} from "./cloud.js";
-import {compareNames, t} from "./i18n.js";
+import {fetchPiece, isWanted, likeCloud, pinState, setPinned} from "./cloud_local.js";
+import {compareNames, formatSize, t} from "./i18n.js";
 import {isMusicFile, readFile} from "./import_files.js";
+import {openMenu} from "./menu.js";
 import {previewPages} from "./piece.js";
-import {replaceSheet} from "./sheet_refs.js";
 import {escapeHtml, searchable} from "./utils.js";
 
 const joinPath = (...parts) => parts.filter(Boolean).join("/");
@@ -89,6 +90,8 @@ export async function pickFolder(cloud, {sync, start=""}){
 /** Ordnerliste je Cloud, damit Suche und Zahlen beim nächsten Öffnen gleich da sind */
 const indexes = new Map();
 const FRESH_MS = 5*60_000;
+/** Bis zu so vielen Stücken sind alle Ordner anfangs aufgeklappt */
+const OPEN_FILES = 30;
 
 /** Nur-Lesen: ab dem eingestellten Ordner. Sonst alles, der synchronisierte Ordner ist ohnehin schon in der App */
 const viewOf = (cloud) => isSynced(cloud) ? wholeCloud(cloud) : cloud;
@@ -189,16 +192,6 @@ async function askTarget(db_helper, title, like){
     return {folderId};
 }
 
-/** Bildet einen Ordnerpfad in der App nach */
-async function localFolder(db_helper, names){
-    let parentId = null;
-    for(const name of names){
-        const folder = (await db_helper.getFolders()).find(folder => (folder.parentId ?? null) === parentId && folder.name === name);
-        parentId = folder?.id ?? await db_helper.saveFolder({name, parentId});
-    }
-    return parentId;
-}
-
 /**
  * Noten ansehen, ohne sie zu holen
  * @param {{name:string, load:()=>Promise<File>, canGet:boolean, isUpdate:boolean}} param0
@@ -261,9 +254,6 @@ export async function browseCloud(db_helper, cloud){
     const synced = isSynced(cloud) ? cloudPath(cloud) : null;
     const isInSync = (path) => synced !== null && (synced === "" || path === synced || path.startsWith(`${synced}/`));
     let sheets = await db_helper.getAllSheetMetadata();
-    let path = "";
-    let entries = null;
-    let problem = "";
     let changed = false;
     /** Wird gerade geholt, oder hat nicht geklappt */
     const loading = new Set();
@@ -272,15 +262,19 @@ export async function browseCloud(db_helper, cloud){
     let dialog = null;
     let onIndex = () => {};
     const list = loadIndex(cloud, () => onIndex());
+    /** Aufgeklappte Ordner, die noch nicht durchsucht waren: Inhalt oder Fehlermeldung */
+    const opened = new Map();
+    /** Von Hand auf- oder zugeklappt */
+    const toggled = new Map();
 
     const stateOf = (file) => isInSync(file.path) ? {state:"known"} : fileState(sourceFile(cloud, file), cloud.id, sheets);
     const isNew = (file) => stateOf(file).state == "new";
     const filesIn = (folder) => (list.index?.files ?? []).filter(file => folder == "" || file.path.startsWith(`${folder}/`));
+    /** Ordner, wie er in cloud.offline steht */
+    const pinPath = (folder) => joinPath(cloudPath(cloud), folder);
+    const likeNames = (file) => isSynced(cloud) ? file.folders.slice(-1) : likeCloud(cloud, sourceFile(cloud, file));
 
-    /** Zielordner „wie in der Cloud“ */
-    const likeCloud = (file) => isSynced(cloud) ? file.folders.slice(-1) : [cloud.name, ...file.folders];
-
-    /** Holt nacheinander und lässt dabei weiter blättern */
+    /** Holt nacheinander und lässt dabei weiter stöbern */
     const get = (files, target) => {
         files.forEach(file => {
             loading.add(file.path);
@@ -289,104 +283,174 @@ export async function browseCloud(db_helper, cloud){
         show();
         for(const file of files) queue = queue.then(async () => {
             try{
-                const read = await readFile(await downloadFile(view, file));
-                const {state, sheetId} = stateOf(file);
-                const source = {cloudId:cloud.id, path:sourceFile(cloud, file).path, etag:file.etag};
-                if(state == "changed"){
-                    await replaceSheet(db_helper, sheetId, read, {source, content:Date.now()});
-                    db_helper.onChange?.();
-                }
-                else{
-                    const folderId = target.like ? await localFolder(db_helper, likeCloud(file)) : target.folderId;
-                    await db_helper.saveFile(read.meta, read.mei, read.file, {folderId, source});
-                }
-                changed = true;
-                sheets = await db_helper.getAllSheetMetadata();
+                if(await fetchPiece(db_helper, cloud, sourceFile(cloud, file), target.like ? likeNames(file) : target.folderId ?? null)) changed = true;
             }catch(error){
                 console.warn("Holen:", file.path, error);
                 failed.set(file.path, error.code !== undefined ? error.message : t("home.unreadable", {names:file.name}));
             }
+            sheets = await db_helper.getAllSheetMetadata();
             loading.delete(file.path);
             show();
+            // Fenster schon zu: Die Hauptseite zeigt die Stücke gleich, statt erst am Ende
+            if(!dialog) window.dispatchEvent(new Event("musictrack-library"));
         });
+    };
+    /** Neue Fassungen und alles aus Ordnern, die immer auf dem Gerät sein sollen */
+    const getWanted = () => {
+        if(isSynced(cloud)) return;
+        const files = (list.index?.files ?? []).filter(file => {
+            if(loading.has(file.path) || failed.has(file.path)) return false;
+            const {state} = stateOf(file);
+            return state == "changed" || (state == "new" && isWanted(cloud, sourceFile(cloud, file).path));
+        });
+        if(files.length > 0) get(files, {like:true});
     };
     const askAndGet = async (files) => {
         // Eine neue Fassung ersetzt die alte dort, wo sie liegt
         const fresh = files.filter(file => stateOf(file).state == "new");
-        const like = likeCloud(files[0]);
+        const like = likeNames(files[0]);
         const target = fresh.length == 0 ? {} : await askTarget(db_helper, files.length == 1 ? escapeHtml(files[0].name) : t("cloud.fetch_new", {n:files.length}), (files.length == 1 ? like : like.slice(0, 1)).join(" / "));
         if(target) get(files, target);
     };
 
-    const rowHtml = (file, place="") => {
+    const rowHtml = (file, {place="", level=0}={}) => {
         const {state} = stateOf(file);
-        const info = [place, failed.get(file.path) ?? (state == "changed" ? t("cloud.state_changed") : "")].filter(Boolean).join(" · ");
+        const info = [place, failed.get(file.path)].filter(Boolean).join(" · ");
+        const tag = state == "changed" ? t("cloud.state_changed") : state == "new" ? t("cloud.state_online") : "";
+        const label = state == "changed" ? t("cloud.get_update") : t("cloud.download");
         const action = loading.has(file.path) ? `<span class="msr spinning" role="img" aria-label="${t("cloud.loading")}">progress_activity</span>`
-            : state == "known" ? `<span class="msr" role="img" aria-label="${t("cloud.state_known")}" title="${t("cloud.state_known")}">check_circle</span>`
-            : `<button type="button" data-get="${escapeHtml(file.path)}" aria-label="${escapeHtml(`${state == "changed" ? t("cloud.get_update") : t("cloud.download")}: ${file.name}`)}" title="${state == "changed" ? t("cloud.get_update") : t("cloud.download")}"><span class="msr">${state == "changed" ? "sync" : "download"}</span></button>`;
+            : state == "known" ? `<span class="msr here" role="img" aria-label="${t("cloud.state_known")}" title="${t("cloud.state_known")}">check_circle</span>`
+            : `<button type="button" data-get="${escapeHtml(file.path)}" aria-label="${escapeHtml(`${label}: ${file.name}`)}" title="${label}"><span class="msr">download</span></button>`;
         return `
-            <div class="cloud-row" data-state="${state}">
+            <div class="cloud-row" data-state="${state}" ${place ? "" : "data-leaf"} style="--level:${level}">
                 <button type="button" data-preview="${escapeHtml(file.path)}" title="${t("cloud.preview")}"><span class="msr">music_note</span><span>${escapeHtml(file.name)}${info ? `<small>${escapeHtml(info)}</small>` : ""}</span></button>
-                ${action}
+                ${tag ? `<span class="cloud-badge">${tag}</span>` : ""}${action}
             </div>`;
     };
-    const folderHtml = (folder) => {
-        const fresh = filesIn(folder).filter(isNew).length;
+
+    const parentOf = (other) => other.split("/").slice(0, -1).join("/");
+    /** @returns {{folders:string[], files:import("./cloud.js").CloudFile[]}|{problem:string}|null} null = noch nicht gelesen */
+    const contentOf = (folder) => {
+        const {index} = list;
+        const content = index?.read.has(folder) ? {folders:index.folders.filter(other => parentOf(other) === folder), files:index.files.filter(file => parentOf(file.path) === folder)} : opened.get(folder);
+        content?.folders?.sort(compareNames);
+        content?.files?.sort((a, b) => compareNames(a.name, b.name));
+        return content ?? null;
+    };
+    /** Kleine Clouds stehen gleich ganz offen da */
+    const isOpen = (folder) => toggled.get(folder) ?? (Boolean(list.index?.done) && list.index.files.length <= OPEN_FILES);
+
+    /** @returns {string} z.B. „1,4 MB“. Google nennt keine Größen, dort steht sie erst da, wenn alles auf dem Gerät ist */
+    const sizeOf = (files) => {
+        let sum = 0;
+        for(const file of files){
+            const size = file.size || sheets.find(({id}) => id === stateOf(file).sheetId)?.fileSize;
+            if(!size) return "";
+            sum += size;
+        }
+        return sum > 0 ? formatSize(sum) : "";
+    };
+    const folderHtml = (folder, level) => {
+        const files = filesIn(folder);
+        const online = files.filter(isNew).length;
+        const isShown = isOpen(folder);
+        const isLoading = [...loading].some(path => path.startsWith(`${folder}/`));
+        const pin = pinState(cloud, pinPath(folder));
+        const name = folder.split("/").at(-1);
+        const label = pin == "above" ? t("cloud.pinned_above") : t("cloud.pin_choose", {name});
+        const isHere = !pin && online == 0 && files.length > 0 && Boolean(list.index?.done);
+        const place = folder === synced ? t("cloud.is_synced") : isSynced(cloud) ? "" : pin ? t("cloud.pin_always")
+            : isHere ? t("cloud.got_once") : online < files.length ? t("cloud.got_some", {x:files.length - online, n:files.length}) : "";
+        const info = [place, list.index?.done ? sizeOf(files) : ""].filter(Boolean).join(" · ");
         return `
-            <button type="button" class="cloud-row" data-open="${escapeHtml(folder)}">${folderIcon}<span>${escapeHtml(folder.split("/").at(-1))}${folder === synced ? `<small>${t("cloud.is_synced")}</small>` : ""}</span>
-                ${fresh > 0 ? `<span class="cloud-badge">${t("cloud.new_count", {n:fresh})}</span>` : ""}<span class="msr">chevron_right</span></button>`;
+            <div class="cloud-row" data-folder style="--level:${level}">
+                <button type="button" data-open="${escapeHtml(folder)}" aria-expanded="${isShown}"><span class="msr fold">chevron_right</span><span class="msr">${isShown ? "folder_open" : "folder"}</span><span>${escapeHtml(name)}${info ? `<small>${escapeHtml(info)}</small>` : ""}</span></button>
+                ${online > 0 ? `<span class="cloud-badge">${t("cloud.online_count", {n:online})}</span>` : ""}
+                ${isSynced(cloud) ? "" : `<button type="button" class="pin" data-pin="${escapeHtml(folder)}" data-from="${pin}" aria-haspopup="menu" data-on="${pin != ""}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" ${pin == "above" ? "disabled" : ""}><span class="msr ${isLoading ? "spinning" : pin ? "here" : ""}">${isLoading ? "progress_activity" : pin ? "check_circle" : isHere ? "download_done" : "download_for_offline"}</span></button>`}
+            </div>${isShown ? treeHtml(folder, level + 1) : ""}`;
+    };
+    const treeHtml = (folder, level=0) => {
+        const content = contentOf(folder);
+        const note = (text, type="") => `<p class="${type}" style="--level:${level}">${escapeHtml(text)}</p>`;
+        if(!content) return note(t("cloud.loading"));
+        if(content.problem) return note(content.problem, "cloud-error");
+        return [...content.folders.map(other => folderHtml(other, level)), ...content.files.map(file => rowHtml(file, {level}))].join("") || note(t("cloud.empty_folder"));
     };
 
     /** Was gerade zu sehen ist */
     let visible = [];
     const show = () => {
         if(!dialog?.isConnected) return;
-        const query = dialog.querySelector("input").value;
+        const query = dialog.querySelector(".cloud-search input").value;
         const words = searchable(query).split(/\s+/).filter(Boolean);
         const {index} = list;
         const area = dialog.querySelector(".cloud-entries");
         const top = area.scrollTop;
+        const focused = area.contains(document.activeElement) ? document.activeElement.dataset : null;
         const hint = !index?.done && !list.failed ? t("cloud.reading", {n:index?.files.length ?? 0}) : list.failed ? t("cloud.search_failed") : index?.limited ? t("cloud.limited") : index?.skipped.length > 0 ? t("cloud.skipped", {folders:index.skipped.join(", ")}) : "";
-        let html = "";
         if(words.length > 0){
             visible = (index?.files ?? []).filter(file => words.every(word => searchable(file.path).includes(word))).sort((a, b) => compareNames(a.name, b.name));
-            html = visible.slice(0, 200).map(file => rowHtml(file, file.folders.join(" / "))).join("") || (index?.done ? `<p>${t("common.nothing_found")}</p>` : "");
+            area.innerHTML = visible.slice(0, 200).map(file => rowHtml(file, {place:file.folders.join(" / ")})).join("") || (index?.done ? `<p>${t("common.nothing_found")}</p>` : "");
         }else{
-            const known = index?.read.has(path);
-            const parentOf = (other) => other.split("/").slice(0, -1).join("/");
-            const folders = known ? index.folders.filter(folder => parentOf(folder) === path) : (entries ?? []).filter(({isFolder, name}) => isFolder && !isOwnFolder(name)).map(({path}) => path);
-            const files = known ? index.files.filter(file => parentOf(file.path) === path) : (entries ?? []).filter(({isFolder, name}) => !isFolder && isMusicFile(name)).map(toFile);
-            visible = known ? filesIn(path) : files;
-            if(problem) html = `<p class="cloud-error">${escapeHtml(problem)}</p>`;
-            else if(!known && !entries) html = `<p>${t("cloud.loading")}</p>`;
-            else html = [...folders.sort(compareNames).map(folderHtml), ...files.sort((a, b) => compareNames(a.name, b.name)).map(file => rowHtml(file))].join("") || `<p>${t("cloud.empty_folder")}</p>`;
+            visible = index?.files ?? contentOf("")?.files ?? [];
+            area.innerHTML = treeHtml("");
         }
-        area.innerHTML = html;
         area.scrollTop = top;
-        dialog.querySelector(".cloud-path").hidden = words.length > 0;
-        dialog.querySelector(".cloud-path").innerHTML = pathHtml(cloud.name, path);
+        // Neu gezeichnet: Wer mit der Tastatur bedient, bleibt an derselben Stelle
+        for(const key of ["open", "pin"]) if(focused?.[key] !== undefined) [...area.querySelectorAll(`[data-${key}]`)].find(button => button.dataset[key] === focused[key])?.focus();
+        const whole = dialog.querySelector(".cloud-whole");
+        if(whole){
+            const pin = pinState(cloud, pinPath(""));
+            whole.hidden = words.length > 0;
+            whole.querySelector("input").checked = pin != "";
+            const files = index?.files ?? [];
+            whole.querySelector("small").textContent = index?.done ? [t("cloud.piece_count", {n:files.length}), sizeOf(files)].filter(Boolean).join(" · ") : t("cloud.pin_whole_text");
+            whole.querySelector("input").disabled = pin == "above";
+        }
         dialog.querySelector(".cloud-hint").textContent = words.length > 0 || index?.done || list.failed ? hint : "";
-        const fresh = visible.filter(file => isNew(file) && !loading.has(file.path));
+        const online = visible.filter(file => isNew(file) && !loading.has(file.path));
         const all = dialog.querySelector("[data-all]");
-        all.hidden = fresh.length < 2;
-        all.textContent = t("cloud.fetch_new", {n:fresh.length});
+        all.hidden = online.length < 2;
+        all.textContent = t("cloud.fetch_new", {n:online.length});
     };
-    const open = async (target) => {
-        path = target;
-        entries = null;
-        problem = "";
+    /** Liest einen Ordner sofort, statt auf die Suche im Hintergrund zu warten */
+    const load = async (folder) => {
+        if(contentOf(folder)?.files) return;
+        opened.delete(folder);
         show();
-        dialog.querySelector(".cloud-entries").scrollTop = 0;
-        if(list.index?.read.has(path)) return;
         try{
-            const listing = await listFolder(view, target);
-            if(path === target) ({entries} = listing);
+            const {entries} = await listFolder(view, folder);
+            opened.set(folder, {
+                folders:entries.filter(({isFolder, name}) => isFolder && !isOwnFolder(name)).map(({path}) => path),
+                files:entries.filter(({isFolder, name}) => !isFolder && isMusicFile(name)).map(toFile)
+            });
         }catch(error){
-            if(path === target) problem = error.message;
+            opened.set(folder, {problem:error.message});
         }
         show();
     };
-    const fileAt = (path) => visible.find(file => file.path === path);
+    const pin = async (folder, isOn) => {
+        await setPinned(db_helper, cloud, pinPath(folder), isOn);
+        // Was vorhin nicht geklappt hat, darf es noch einmal versuchen
+        if(isOn) failed.clear();
+        show();
+        getWanted();
+    };
+    /** Einmal holen oder immer aktuell halten */
+    const choosePin = (button) => {
+        const folder = button.dataset.pin;
+        const isAlways = pinState(cloud, pinPath(folder)) == "own";
+        openMenu(button, [
+            {icon:"download", label:t("cloud.pin_once"), checked:!isAlways && filesIn(folder).length > 0 && !filesIn(folder).some(isNew), action:async () => {
+                if(isAlways) await pin(folder, false);
+                const files = filesIn(folder).filter(file => isNew(file) && !loading.has(file.path));
+                if(files.length > 0) get(files, {like:true});
+                else show();
+            }},
+            {icon:"check_circle", label:t("cloud.pin_always"), checked:isAlways, action:() => {if(!isAlways) pin(folder, true)}}
+        ]);
+    };
+    const fileAt = (path) => [...(list.index?.files ?? []), ...[...opened.values()].flatMap(({files=[]}) => files)].find(file => file.path === path);
 
     await userDialog({
         title:escapeHtml(cloud.name),
@@ -394,29 +458,43 @@ export async function browseCloud(db_helper, cloud){
         content:`
             <div class="cloud-browser">
                 <label class="cloud-search"><span class="msr">search</span><input type="text" inputmode="search" enterkeyhint="search" placeholder="${t("cloud.search")}" aria-label="${t("cloud.search")}" autocomplete="off"></label>
-                <nav class="cloud-path"></nav>
+                ${isSynced(cloud) ? "" : `<label class="cloud-whole"><span class="msr">offline_pin</span><span>${t("cloud.pin_whole")}<small>${t("cloud.pin_whole_text")}</small></span><input type="checkbox" data-shape="toggle"></label>`}
                 <div class="cloud-entries"></div>
                 <p class="cloud-hint" role="status"></p>
                 <button type="button" class="button" data-all hidden></button>
             </div>`,
         onInsert:(id) => {
             dialog = document.getElementById(id);
-            onIndex = show;
-            dialog.querySelector("input").addEventListener("input", () => {
+            onIndex = () => {
+                show();
+                getWanted();
+            };
+            dialog.querySelector(".cloud-search input").addEventListener("input", () => {
                 dialog.querySelector(".cloud-entries").scrollTop = 0;
                 show();
             });
+            dialog.querySelector(".cloud-whole input")?.addEventListener("change", (e) => pin("", e.target.checked));
             dialog.addEventListener("click", async (e) => {
-                const button = e.target.closest("[data-open], [data-get], [data-preview], [data-all]");
+                const button = e.target.closest("[data-open], [data-pin], [data-get], [data-preview], [data-all]");
                 if(!button) return;
-                if(button.dataset.open !== undefined) return open(button.dataset.open);
+                if(button.dataset.open !== undefined){
+                    const folder = button.dataset.open;
+                    toggled.set(folder, !isOpen(folder));
+                    show();
+                    if(isOpen(folder)) load(folder);
+                    return;
+                }
+                if(button.dataset.pin !== undefined) return choosePin(button);
                 if(button.hasAttribute("data-all")) return askAndGet(visible.filter(file => isNew(file) && !loading.has(file.path)));
                 const file = fileAt(button.dataset.get ?? button.dataset.preview);
+                if(!file) return;
                 if(button.dataset.get !== undefined) return askAndGet([file]);
                 const {state} = stateOf(file);
                 if(await preview({name:file.name, load:() => downloadFile(view, file), canGet:state != "known" && !loading.has(file.path), isUpdate:state == "changed"})) askAndGet([file]);
             });
-            open("");
+            show();
+            load("");
+            getWanted();
         }
     });
     list.stop();

@@ -8,6 +8,7 @@ import {MusicDB} from "./music_db.js";
 import "./info.js";
 import {NAME_KEY} from "./profile.js";
 import {initialServiceWorker, searchUpdate} from "./sw-functions.js";
+import {getEmphasis, setEmphasis} from "./emphasis.js";
 import {getTuning, setTuning, TUNING_RANGE} from "./tuning.js";
 import {escapeHtml} from "./utils.js";
 
@@ -49,6 +50,15 @@ function initProfile(){
         if(tuning.valueAsNumber != getTuning()) showBanner(t("settings.tuning_range", TUNING_RANGE), "warning", 3000);
         tuning.value = getTuning();
     });
+
+    for(const part of ["own", "others"]){
+        const input = document.querySelector(`#set_emphasis_${part}`);
+        input.value = getEmphasis()[part];
+        input.addEventListener("change", () => {
+            setEmphasis({[part]:input.valueAsNumber});
+            input.value = getEmphasis()[part];
+        });
+    }
 }
 
 function initBackup(){

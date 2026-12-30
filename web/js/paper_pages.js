@@ -1,6 +1,9 @@
 import createVerovioModule from "./libs/node_modules/verovio/dist/verovio-module.mjs";
 import {VerovioToolkit} from "./libs/node_modules/verovio/dist/verovio.mjs";
 
+/** Kommen auf eine Seite aus der Datei so viel mehr Takte als auf A4 passen, stimmen die Umbrüche nicht */
+const MAX_FULL = 3;
+
 /** A4 in 1/10 mm, damit jedes Gerät gleich umbricht */
 const A4 = {pageWidth:2100, pageHeight:2970, scale:40};
 
@@ -8,7 +11,7 @@ const A4 = {pageWidth:2100, pageHeight:2970, scale:40};
  * Seiten wie auf Papier. Sie hängen an den Takten der ganzen Partitur und nicht am Bildschirm,
  * deshalb ist „Seite 4“ auf jedem Gerät dieselbe Stelle.
  *
- * Stehen Seitenumbrüche in den Noten, gelten diese. Sonst wird auf A4 aufgeteilt.
+ * Stehen brauchbare Seitenumbrüche in den Noten, gelten diese. Sonst wird auf A4 aufgeteilt.
  */
 export class PaperPages{
     #mei;
@@ -44,16 +47,25 @@ export class PaperPages{
     async #load(){
         if(this.#toolkit) return this.#toolkit;
         this.#toolkit = new VerovioToolkit(await createVerovioModule());
-        this.#toolkit.setOptions({...A4, breaks:this.#fromFile && this.#hasLines ? "encoded" : "auto", header:"none", footer:"none"});
+        this.#toolkit.setOptions({...A4, breaks:"auto", header:"none", footer:"none"});
         if(!this.#toolkit.loadData(this.#mei)) throw new Error("Noten nicht lesbar");
+        if(this.#fromFile){
+            // Manche Dateien haben nur einen einzigen Umbruch mittendrin
+            const fullest = Math.max(...this.#encoded.map((start, page) => (this.#encoded[page+1] ?? this.#amount) - start));
+            if(fullest > MAX_FULL*this.#amount/this.#toolkit.getPageCount()) this.#encoded = [0];
+            else if(this.#hasLines){
+                this.#toolkit.setOptions({breaks:"encoded"});
+                this.#toolkit.redoLayout();
+            }
+        }
         return this.#toolkit;
     }
 
     /** @returns {Promise<{pages:number[], lines:number[]}>} Index vom ersten Takt jeder Seite und jeder Zeile */
     async layout(){
+        const toolkit = await this.#load();
         // Nur Seiten, aber keine Zeilen in der Datei: umgebrochen wird erst beim Anzeigen
         if(this.#fromFile && !this.#hasLines) return {pages:this.#encoded, lines:this.#encoded};
-        const toolkit = await this.#load();
         const lines = [];
         let measure = 0;
         for(const [, name] of toolkit.getMEI({scoreBased:false}).matchAll(/<(system|measure)[ >]/g)){

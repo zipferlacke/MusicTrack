@@ -4,6 +4,7 @@ import {closeDialog, userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
 import {CLOUD_TYPES, DATA_FOLDER, TRASH_DAYS, checkCloud, cloudInput, cloudPath, createCloud, createFolder, isSynced} from "./cloud.js";
+import {readShareLink} from "./cloud_share.js";
 import {browseCloud, countNew, pickFolder} from "./cloud_browser.js";
 import {openMenu} from "./menu.js";
 import {isNative} from "./native.js";
@@ -99,7 +100,7 @@ export async function openClouds(db_helper, runner){
                 if(isSynced(cloud) || cloud.password === undefined) return;
                 countNew(db_helper, cloud).then(amount => {
                     const badge = dialog.querySelectorAll(".cloud-badge")[index];
-                    badge.textContent = t("cloud.new_count", {n:amount});
+                    badge.textContent = t("cloud.online_count", {n:amount});
                     badge.hidden = amount == 0;
                 });
             });
@@ -209,14 +210,15 @@ async function askCloud(db_helper, previous={type:"nextcloud", mode:"read"}, err
                 ${edit ? "" : pairButton()}
                 <label for="cloud_type"><span>${t("cloud.provider")} ${infoButton("cloud_type")}</span> <div class="select"><select id="cloud_type" name="type">${Object.entries(CLOUD_TYPES).map(([type, {label}]) => `<option value="${type}" ${type == previous.type ? "selected" : ""}>${label}</option>`).join("")}</select></div></label>
                 ${field("server", t("cloud.address"), `type="text" inputmode="url" placeholder="${t("cloud.address_example")}"`, "cloud_server")}
-                ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://${t("cloud.address_example")}/s/…"`)}
+                ${field("link", t("cloud.link"), `type="text" inputmode="url" placeholder="https://…"`)}
+                <p class="cloud-found" hidden></p>
                 ${field("user", t("cloud.user"), `type="text"`)}
                 ${field("password", t("cloud.password"), keep, "cloud_password")}
                 ${field("sharePassword", t("cloud.share_password"), keep)}
                 <fieldset class="cloud-mode">
                     <legend>${t("cloud.mode")}</legend>
                     ${["sync", "read"].map(mode => `
-                        <label><input type="radio" name="mode" value="${mode}" ${mode == (previous.mode ?? "read") ? "checked" : ""}><span class="msr">${mode == "sync" ? "sync" : "lock"}</span><span>${mode == "sync" ? t("cloud.mode_sync") : t("cloud.mode_read")}<small>${mode == "sync" ? t("cloud.mode_sync_text", {n:TRASH_DAYS}) : t("cloud.mode_read_text")}</small></span></label>`).join("")}
+                        <label data-mode="${mode}"><input type="radio" name="mode" value="${mode}" ${mode == (previous.mode ?? "read") ? "checked" : ""}><span class="msr">${mode == "sync" ? "sync" : "lock"}</span><span>${mode == "sync" ? t("cloud.mode_sync") : t("cloud.mode_read")}<small>${mode == "sync" ? t("cloud.mode_sync_text", {n:TRASH_DAYS}) : t("cloud.mode_read_text")}</small></span></label>`).join("")}
                 </fieldset>
                 <div class="cloud-folder-field" data-field="path">
                     <label for="cloud_path"><span>${t("cloud.path")} ${infoButton("cloud_path")}</span></label>
@@ -236,8 +238,28 @@ async function askCloud(db_helper, previous={type:"nextcloud", mode:"read"}, err
             const show = () => dialog.querySelectorAll("[data-field]").forEach(label => {
                 label.hidden = label.dataset.field != "name" && !CLOUD_TYPES[select.value].needs.includes(label.dataset.field);
             });
+            // Beim Freigabe-Link hängt es vom Dienst ab, ob es ein Passwort gibt und ob man schreiben kann
+            const link = dialog.querySelector("#cloud_link");
+            const showProvider = () => {
+                let other = null;
+                if(select.value == "share") try{
+                    other = readShareLink(new URL(/^https?:/i.test(link.value.trim()) ? link.value.trim() : `https://${link.value.trim()}`));
+                }catch{
+                    // Noch nicht fertig eingetippt. Was am Link nicht stimmt, sagt createCloud
+                }
+                const found = dialog.querySelector(".cloud-found");
+                found.hidden = !other;
+                if(other) found.textContent = `${t("cloud.share_found", {name:other.label})}${isNative ? ` ${t("cloud.share_server")}` : ""}`;
+                // Bleibt nur eins übrig, steht es allein da
+                dialog.querySelector(`[data-mode="sync"]`).hidden = Boolean(other);
+                if(other) dialog.querySelector(`[data-mode="read"] input`).checked = true;
+                dialog.querySelector(`[data-field="sharePassword"]`).hidden = select.value != "share" || other?.hasPassword === false;
+            };
             select.addEventListener("change", show);
+            select.addEventListener("change", showProvider);
+            link.addEventListener("input", showProvider);
             show();
+            showProvider();
             watchPasswords(dialog);
             dialog.querySelector("[data-pair]")?.addEventListener("click", () => {
                 pair = true;
@@ -284,6 +306,8 @@ async function askCloud(db_helper, previous={type:"nextcloud", mode:"read"}, err
         }
         if(edit){
             if(edit.uid) cloud.uid = edit.uid;
+            // Welche Ordner immer auf dem Gerät sind, bleibt, solange es dieselbe Cloud ist
+            if(edit.offline && !isSynced(cloud) && cloud.root === edit.root) Object.assign(cloud, {offline:edit.offline, offlineGot:edit.offlineGot});
             cloud.id = edit.id;
             await db_helper.updateCloud(cloud, edit.base);
         }else{

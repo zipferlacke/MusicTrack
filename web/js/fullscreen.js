@@ -6,7 +6,8 @@ import {t} from "./i18n.js";
  * @param {HTMLButtonElement} button
  */
 export function initFullscreen(button){
-    const isInstalled = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)").matches || navigator.standalone;
+    // „browser“ gilt nur in einem normalen Tab, in keiner Form der installierten App (iPad: navigator.standalone)
+    const isInstalled = !matchMedia("(display-mode: browser)").matches || navigator.standalone;
     // Safari auf dem iPhone kann das nicht, da fehlt der Knopf
     button.hidden = isNative || isInstalled || !document.fullscreenEnabled;
     if(button.hidden) return;

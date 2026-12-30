@@ -137,7 +137,7 @@ export class Jam{
         // Beim Auftritt geht es nach dem letzten Takt für alle gleich mit dem nächsten Stück weiter
         this.#engine.addEventListener("finished", () => {
             const {programme} = this.#room.state;
-            if(this.#room.isHost && this.#engine.inConcert && this.#engine.mode == "listen" && programme.index < programme.items.length-1) this.#room.goTo(programme.index+1);
+            if(this.#room.isHost && this.#engine.inConcert && this.#engine.mode == "perform" && programme.index < programme.items.length-1) this.#room.goTo(programme.index+1);
         });
         document.body.toggleAttribute("data-jam", true);
         this.#elm.panel.hidden = false;

@@ -1,0 +1,5 @@
+• Mikser: ćwicz, pokaż i wyróżnij każdy głos
+• Tryb obok przycisku Start, ocena takt po takcie
+• Przewracanie stron podczas pauzy, powiększanie dwoma palcami
+• Znacznie głośniejsze dźwięki, śpiew brzmi jak śpiew
+• Poprawka: strona papierowa wykorzystuje całą szerokość

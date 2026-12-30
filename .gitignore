@@ -17,3 +17,7 @@ patches/
 # Beispielnoten für die Screenshots – nur lokal (Urheberrecht), siehe tools/demo/seed.js
 tools/demo/*.musicxml
 tools/demo/*.mxl
+
+# Bilder von takeshots: nicht eingecheckt, `takeshots MusicTrack` erzeugt sie
+web/appdata/store/*/images/
+web/appdata/images/
