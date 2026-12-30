@@ -2,8 +2,8 @@
 #
 # Nur nötig, wenn sich unter native/ etwas ändert. Neue Fassungen der Webseite kommen von selbst in die App.
 #
-# Start: von Hand unter "Actions" oder durch einen Tag wie app-v2.0.0 (`git-release --app`). Beim Tag kommen die
-# Dateien an das Release der Version (v2.0.0) und ersetzen dort die übernommenen; das Release selbst legt release.yml an.
+# Start: von Hand unter "Actions" oder durch einen Tag wie app-v2.0.0 (`git-release --app`). Beim Tag entsteht
+# danach das Release der Version (v2.0.0) mit den gebauten Dateien; ohne --app übernimmt release.yml die bisherigen.
 #
 # Android: AAB (Play Store) und APKs je Prozessortyp, signiert über Gradle (tools/android-einbinden.py).
 # Secrets ANDROID_KEYSTORE (Datei als base64), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS und – falls
@@ -215,11 +215,11 @@ jobs:
             native/dist/MusicTrack-android.aab
           if-no-files-found: error
 
-  # Läuft auch, wenn einzelne Builds scheitern: Das Release enthält dann,
-  # was fertig geworden ist.
+  # Erst wenn alles gebaut ist: Release zur Version (`v…`) mit den neuen Dateien veröffentlichen. Scheitert ein Teil, bleibt
+  # das bisherige Release das neueste – unter „Actions“ „Re-run failed jobs“, danach läuft dieser Schritt.
   release:
     name: Release
-    if: startsWith(github.ref, 'refs/tags/') && !cancelled()
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [desktop, android]
     runs-on: ubuntu-latest
     permissions:
@@ -227,30 +227,16 @@ jobs:
     defaults:
       run:
         working-directory: .
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NAME: ''
     steps:
       - uses: actions/checkout@v5
 
-      # checkout holt beim flachen Klonen nur den Commit, nicht das Tag-Objekt
-      # mit seiner Beschreibung – also ausdrücklich nachladen. git-release --app
-      # schreibt „Version X.Y.Z“ als erste Zeile, darunter die Änderungen.
-      - name: Beschreibung aus dem Tag
-        run: |
-          git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
-          TITLE=$(git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:subject)')
-          git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:body)' \
-            | sed '/^-----BEGIN PGP SIGNATURE-----/,$d' \
-            | sed '/^[[:space:]]*$/d; s/^[-*][[:space:]]*//; s/^/- /' > release-notes.md
-          echo "TITLE=${TITLE:-Version ${GITHUB_REF_NAME#app-v}}" >> "$GITHUB_ENV"
-          echo "RELEASE_TAG=${GITHUB_REF_NAME#app-}" >> "$GITHUB_ENV"
-          cat release-notes.md
-
       - uses: actions/download-artifact@v4
         with:
-          path: dist
+          path: gebaut
 
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          name: ${{ env.TITLE }}
-          body_path: release-notes.md
-          files: dist/**/*
+      - name: Release mit den neuen App-Dateien
+        run: TAG="${GITHUB_REF_NAME#app-}" bash .github/release.sh gebaut
