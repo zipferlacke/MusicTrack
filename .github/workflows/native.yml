@@ -129,10 +129,12 @@ jobs:
         with:
           node-version: 22
 
+      # Das neueste NDK des Runners, wie bei WMap und WKeePass. Erst ab NDK 28
+      # richtet der Linker auf 16-KB-Speicherseiten aus, das verlangt der Play Store.
       - name: NDK
         run: |
-          sdkmanager "ndk;27.2.12479018"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          test -d "$ANDROID_NDK_LATEST_HOME" || { echo "Kein NDK auf dem Runner" >&2; exit 1; }
+          echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
 
       # Upload-Schlüssel aus den Secrets – wie lokal .secrets/…properties.
       # tools/android-einbinden.py trägt damit die Signatur in Gradle ein, Gradle
@@ -183,6 +185,24 @@ jobs:
         run: |
           npm run tauri -- android build --ci --aab --target aarch64 --target armv7 --target x86_64
           npm run tauri -- android build --ci --apk --split-per-abi --target aarch64 --target armv7 --target x86_64
+
+      # Sonst lehnt der Play Store das AAB ab: „unterstützt keine Speicherseiten
+      # mit 16 KB“. Betrifft nur die 64-Bit-Bibliotheken.
+      - name: 16-KB-Speicherseiten prüfen
+        run: |
+          AAB=$(find src-tauri/gen/android/app/build/outputs/bundle -name '*release*.aab' | head -1)
+          rm -rf "$RUNNER_TEMP/aab"
+          unzip -q "$AAB" 'base/lib/*' -d "$RUNNER_TEMP/aab"
+          for ABI in arm64-v8a x86_64; do
+            for SO in "$RUNNER_TEMP/aab/base/lib/$ABI"/*.so; do
+              readelf -lW "$SO" | awk -v so="$ABI/${SO##*/}" '
+                $1 == "LOAD" { n++; if ($NF !~ /^0x[0-9a-f]*[48c]000$|^0x[0-9a-f]+0000$/) schlecht = 1 }
+                END {
+                  if (!n || schlecht) { print so ": nicht auf 16 KB ausgerichtet"; exit 1 }
+                  print so ": 16 KB in Ordnung"
+                }'
+            done
+          done
 
       # arm64 (fast alle Handys) heißt schlicht MusicTrack-android.apk,
       # die anderen tragen ihren Typ im Namen.
