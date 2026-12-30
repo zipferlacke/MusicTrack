@@ -1,5 +1,3 @@
-MusicTrack
-
 • Mixer: practise, show and emphasise each voice
 • Mode right next to Start, feedback bar by bar
 • Turn pages while paused, zoom with two fingers

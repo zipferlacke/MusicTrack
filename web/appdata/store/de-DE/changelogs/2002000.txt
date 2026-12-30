@@ -1,5 +1,3 @@
-MusicTrack
-
 • Mischpult: je Stimme üben, anzeigen und hervorheben
 • Modus direkt neben Start, Feedback Takt für Takt
 • In der Pause blättern, Noten mit zwei Fingern vergrößern

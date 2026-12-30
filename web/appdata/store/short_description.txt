@@ -1,27 +1,27 @@
 <de-DE>
-MusicTrack: Noten live üben – lokal, ohne Konto
+Noten live üben – lokal, ohne Konto
 </de-DE>
 
 <en-GB>
-MusicTrack: Play sheet music live – local, no account
+Play sheet music live – local, no account
 </en-GB>
 
 <da-DK>
-MusicTrack: Spil noder live – lokalt, uden konto
+Spil noder live – lokalt, uden konto
 </da-DK>
 
 <fr-FR>
-MusicTrack : Joue tes partitions en direct – en local, sans compte
+Joue tes partitions en direct – en local, sans compte
 </fr-FR>
 
 <no-NO>
-MusicTrack: Spill noter live – lokalt, uten konto
+Spill noter live – lokalt, uten konto
 </no-NO>
 
 <pl-PL>
-MusicTrack: Graj z nutami na żywo – lokalnie, bez konta
+Graj z nutami na żywo – lokalnie, bez konta
 </pl-PL>
 
 <sv-SE>
-MusicTrack: Spela noter live – lokalt, utan konto
+Spela noter live – lokalt, utan konto
 </sv-SE>
