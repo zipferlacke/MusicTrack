@@ -538,7 +538,7 @@
   },
   "compose": [
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/1-titel-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/1-titel-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -574,7 +574,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/2-noten-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/2-noten-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -645,7 +645,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/3-lernen-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/3-lernen-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -716,7 +716,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/4-vorspielen-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/4-vorspielen-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -787,7 +787,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/5-probe-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/5-probe-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -856,7 +856,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/6-bibliothek-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/6-bibliothek-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -927,7 +927,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/phoneScreenshots/7-laden-narrow-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/phoneScreenshots/7-laden-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -988,7 +988,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/1-titel-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/1-titel-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1038,7 +1038,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/2-noten-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/2-noten-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1104,7 +1104,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/3-lernen-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/3-lernen-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1170,7 +1170,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/4-vorspielen-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/4-vorspielen-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1236,7 +1236,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/5-probe-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/5-probe-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1302,7 +1302,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/6-bibliothek-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/6-bibliothek-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1375,7 +1375,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/tenInchScreenshots/7-laden-wide-{lang}.png",
+      "out": "../web/appdata/store/{lang}/images/tenInchScreenshots/7-laden-wide-{lang}.png",
       "formats": [
         "promo-wide"
       ],
@@ -1491,7 +1491,7 @@
       "background": "linear-gradient(150deg, #4a9ee0 0%, #7a72dc 24%, #d8507e 52%, #f2453f 66%, #fb9a00 100%)"
     },
     {
-      "out": "../fastlane/metadata/android/{lang}/images/featureGraphic.png",
+      "out": "../web/appdata/store/{lang}/images/featureGraphic-{lang}.png",
       "formats": [
         "feature"
       ],
@@ -1549,7 +1549,7 @@
     },
     {
       "copy": "../web/appdata/mTrack-maskable-512.png",
-      "out": "../fastlane/metadata/android/{lang}/images/icon.png"
+      "out": "../web/appdata/store/{lang}/images/icon-{lang}.png"
     }
   ],
   "themes": {

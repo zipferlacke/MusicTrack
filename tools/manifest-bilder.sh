@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Die deutschen Werbebilder (fastlane) als Screenshots der Web-App: Chrome zeigt sie beim
+# Die deutschen Store-Bilder als Screenshots der Web-App: Chrome zeigt sie beim
 # Installieren. Erst `takeshots MusicTrack`, dann dieses Skript.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-QUELLE=fastlane/metadata/android/de-DE/images
+QUELLE=web/appdata/store/de-DE/images
 ZIEL=web/appdata/screenshots
 mkdir -p "$ZIEL"
 rm -f "$ZIEL"/*.webp
