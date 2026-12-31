@@ -1,48 +1,62 @@
 <de-DE>
-• Mischpult: „Meine Stimme hervorheben“ zum An- und Ausschalten
-• Fix: „Alles stumm“ im Mischpult klar zu erkennen
-• Fix: Freigabe-Links von HiDrive
-• Fix: Knöpfe bleiben nach dem Antippen nicht mehr eingefärbt
+• Cloud verbinden mit nur einem Feld, Anbieter wird erkannt
+• Einzelne Cloud per QR-Code teilen
+• Mischpult: „Meine Stimme“ wählen und hervorheben
+• Papierseite fast wie gedruckt
+• Einzelne Notenzeilen kleiner einstellbar
+• Fix: Links von HiDrive, winziger Liedtext, Knöpfe auf Touchgeräten
 </de-DE>
 
 <en-GB>
-• Mixer: switch “Emphasise my part” on and off
-• Fix: clear to see when everything is muted
-• Fix: HiDrive share links
-• Fix: buttons no longer stay coloured after a tap
+• Connect a cloud with just one field, provider is recognised
+• Share a single cloud by QR code
+• Mixer: choose and emphasise “My part”
+• Paper page almost like the printout
+• Make single staves smaller
+• Fix: HiDrive links, tiny lyrics, buttons on touch devices
 </en-GB>
 
 <da-DK>
-• Mixer: slå „Fremhæv min stemme“ til og fra
-• Rettet: tydeligt, når alt er slået fra
-• Rettet: delingslinks fra HiDrive
-• Rettet: knapper forbliver ikke farvede efter et tryk
+• Forbind cloud med kun ét felt, udbyderen genkendes
+• Del en enkelt cloud med QR-kode
+• Mixer: vælg og fremhæv „Min stemme“
+• Papirsiden næsten som trykt
+• Enkelte nodelinjer kan gøres mindre
+• Rettet: links fra HiDrive, lillebitte sangtekst, knapper på touchenheder
 </da-DK>
 
 <fr-FR>
-• Table de mixage : « Mettre ma voix en avant » s’active et se désactive
-• Correctif : on voit clairement quand tout est muet
-• Correctif : liens de partage HiDrive
-• Correctif : les boutons ne restent plus colorés après un appui
+• Connecter un cloud avec un seul champ, fournisseur reconnu
+• Partager un cloud par code QR
+• Table de mixage : choisir « Ma voix » et la mettre en avant
+• Page papier presque comme imprimée
+• Certaines portées peuvent être réduites
+• Correctif : liens HiDrive, paroles minuscules, boutons tactiles
 </fr-FR>
 
 <no-NO>
-• Mikser: slå «Fremhev min stemme» av og på
-• Rettet: tydelig når alt er dempet
-• Rettet: delingslenker fra HiDrive
-• Rettet: knapper blir ikke værende farget etter et trykk
+• Koble til sky med bare ett felt, leverandøren gjenkjennes
+• Del en enkelt sky med QR-kode
+• Mikser: velg og fremhev «Min stemme»
+• Papirsiden nesten som trykt
+• Enkelte notelinjer kan gjøres mindre
+• Rettet: lenker fra HiDrive, bitte liten sangtekst, knapper på berøringsenheter
 </no-NO>
 
 <pl-PL>
-• Mikser: włączanie i wyłączanie „Wyróżnij mój głos”
-• Poprawka: wyraźnie widać, gdy wszystko jest wyciszone
-• Poprawka: linki udostępniania HiDrive
-• Poprawka: przyciski nie pozostają podświetlone po dotknięciu
+• Łączenie chmury jednym polem, dostawca jest rozpoznawany
+• Udostępnianie jednej chmury kodem QR
+• Mikser: wybór i wyróżnianie „Mój głos”
+• Strona papierowa prawie jak wydruk
+• Pojedyncze pięciolinie można zmniejszyć
+• Poprawka: linki HiDrive, malutki tekst pieśni, przyciski dotykowe
 </pl-PL>
 
 <sv-SE>
-• Mixer: slå på och av ”Framhäv min stämma”
-• Rättat: tydligt när allt är tystat
-• Rättat: delningslänkar från HiDrive
-• Rättat: knappar förblir inte färgade efter ett tryck
+• Anslut moln med bara ett fält, leverantören identifieras
+• Dela ett enskilt moln med QR-kod
+• Mixer: välj och framhäv ”Min stämma”
+• Papperssidan nästan som tryckt
+• Enstaka notrader kan göras mindre
+• Rättat: länkar från HiDrive, pytteliten sångtext, knappar på pekskärm
 </sv-SE>

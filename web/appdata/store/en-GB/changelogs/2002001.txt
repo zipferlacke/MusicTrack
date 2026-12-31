@@ -1,4 +1,6 @@
-• Mixer: switch “Emphasise my part” on and off
-• Fix: clear to see when everything is muted
-• Fix: HiDrive share links
-• Fix: buttons no longer stay coloured after a tap
+• Connect a cloud with just one field, provider is recognised
+• Share a single cloud by QR code
+• Mixer: choose and emphasise “My part”
+• Paper page almost like the printout
+• Make single staves smaller
+• Fix: HiDrive links, tiny lyrics, buttons on touch devices

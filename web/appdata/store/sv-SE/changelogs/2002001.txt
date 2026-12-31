@@ -1,4 +1,6 @@
-• Mixer: slå på och av ”Framhäv min stämma”
-• Rättat: tydligt när allt är tystat
-• Rättat: delningslänkar från HiDrive
-• Rättat: knappar förblir inte färgade efter ett tryck
+• Anslut moln med bara ett fält, leverantören identifieras
+• Dela ett enskilt moln med QR-kod
+• Mixer: välj och framhäv ”Min stämma”
+• Papperssidan nästan som tryckt
+• Enstaka notrader kan göras mindre
+• Rättat: länkar från HiDrive, pytteliten sångtext, knappar på pekskärm

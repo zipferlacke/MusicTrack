@@ -1,4 +1,6 @@
-• Mischpult: „Meine Stimme hervorheben“ zum An- und Ausschalten
-• Fix: „Alles stumm“ im Mischpult klar zu erkennen
-• Fix: Freigabe-Links von HiDrive
-• Fix: Knöpfe bleiben nach dem Antippen nicht mehr eingefärbt
+• Cloud verbinden mit nur einem Feld, Anbieter wird erkannt
+• Einzelne Cloud per QR-Code teilen
+• Mischpult: „Meine Stimme“ wählen und hervorheben
+• Papierseite fast wie gedruckt
+• Einzelne Notenzeilen kleiner einstellbar
+• Fix: Links von HiDrive, winziger Liedtext, Knöpfe auf Touchgeräten
