@@ -1,0 +1,216 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "Forbind cloud: kun ét felt",
+    "de": "Cloud verbinden: nur noch ein Feld",
+    "en": "Connect a cloud: just one field",
+    "fr": "Connecter un cloud : un seul champ",
+    "nb": "Koble til sky: bare ett felt",
+    "pl": "Łączenie chmury: tylko jedno pole",
+    "sv": "Anslut moln: bara ett fält"
+   },
+   "text": {
+    "da": "Indsæt linket eller adressen. MusicTrack genkender udbyderen og viser kun det nødvendige. Er den forkert, skifter du den med et tryk.",
+    "de": "Füg den Link oder die Adresse ein. MusicTrack erkennt den Anbieter und zeigt nur, was dafür nötig ist. Stimmt er nicht, änderst du ihn mit einem Tipp.",
+    "en": "Paste the link or address. MusicTrack recognises the provider and only shows what it needs. If it is wrong, change it with one tap.",
+    "fr": "Colle le lien ou l’adresse. MusicTrack reconnaît le fournisseur et n’affiche que le nécessaire. S’il se trompe, tu le modifies d’un seul geste.",
+    "nb": "Lim inn lenken eller adressen. MusicTrack gjenkjenner leverandøren og viser bare det som trengs. Er den feil, endrer du den med ett trykk.",
+    "pl": "Wklej link lub adres. MusicTrack rozpoznaje dostawcę i pokazuje tylko to, co potrzebne. Jeśli się pomyli, zmienisz go jednym dotknięciem.",
+    "sv": "Klistra in länken eller adressen. MusicTrack identifierar leverantören och visar bara det som behövs. Blir det fel ändrar du med ett tryck."
+   }
+  },
+  {
+   "title": {
+    "da": "Del en cloud med QR-kode",
+    "de": "Eine Cloud per QR-Code teilen",
+    "en": "Share a cloud by QR code",
+    "fr": "Partager un cloud par code QR",
+    "nb": "Del en sky med QR-kode",
+    "pl": "Udostępnianie chmury kodem QR",
+    "sv": "Dela ett moln med QR-kod"
+   },
+   "text": {
+    "da": "Tryk på de tre prikker ved en cloud og så på „Del med QR-kode“. Andre scanner koden under „Forbind cloud“ eller åbner linket.",
+    "de": "Tippe bei einer Cloud auf die drei Punkte und dann auf „Per QR-Code teilen“. Andere scannen den Code unter „Cloud verbinden“ oder öffnen den Link.",
+    "en": "Tap the three dots on a cloud, then “Share by QR code”. Others scan the code under “Connect cloud” or open the link.",
+    "fr": "Touche les trois points d’un cloud, puis « Partager par code QR ». Les autres scannent le code sous « Connecter un cloud » ou ouvrent le lien.",
+    "nb": "Trykk på de tre prikkene ved en sky og så på «Del med QR-kode». Andre skanner koden under «Koble til sky» eller åpner lenken.",
+    "pl": "Dotknij trzech kropek przy chmurze, a potem „Udostępnij kodem QR”. Inni skanują kod w „Połącz chmurę” lub otwierają link.",
+    "sv": "Tryck på de tre prickarna vid ett moln och sedan på ”Dela med QR-kod”. Andra skannar koden under ”Anslut moln” eller öppnar länken."
+   }
+  },
+  {
+   "title": {
+    "da": "I mixeren: „Min stemme“ i stedet for „Øv“",
+    "de": "Im Mischpult: „Meine Stimme“ statt „Üben“",
+    "en": "In the mixer: “My part” instead of “Practise”",
+    "fr": "Dans la table de mixage : « Ma voix » au lieu de « Travailler »",
+    "nb": "I mikseren: «Min stemme» i stedet for «Øv»",
+    "pl": "W mikserze: „Mój głos” zamiast „Ćwicz”",
+    "sv": "I mixern: ”Min stämma” i stället för ”Öva”"
+   },
+   "text": {
+    "da": "Med „Min stemme“ markerer du, hvilken stemme du spiller. Om du øver eller bare lytter, vælger du nederst ved siden af Start.",
+    "de": "Mit „Meine Stimme“ markierst du, welche Stimme du spielst. Ob du übst oder nur zuhörst, stellst du unten neben Start ein.",
+    "en": "“My part” marks which voice you play. Whether you practise or just listen is set at the bottom next to Start.",
+    "fr": "« Ma voix » indique quelle voix tu joues. Travailler ou seulement écouter se choisit en bas, à côté de Démarrer.",
+    "nb": "Med «Min stemme» merker du hvilken stemme du spiller. Om du øver eller bare lytter, velger du nederst ved siden av Start.",
+    "pl": "„Mój głos” oznacza, który głos grasz. To, czy ćwiczysz, czy tylko słuchasz, ustawiasz na dole obok Start.",
+    "sv": "Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller bara lyssnar väljer du längst ner bredvid Start."
+   }
+  },
+  {
+   "title": {
+    "da": "Slå „Fremhæv min stemme“ til og fra",
+    "de": "Meine Stimme hervorheben an- und ausschalten",
+    "en": "Switch “Emphasise my part” on and off",
+    "fr": "Activer ou désactiver « Mettre ma voix en avant »",
+    "nb": "Slå «Fremhev min stemme» av og på",
+    "pl": "Włączanie i wyłączanie „Wyróżnij mój głos”",
+    "sv": "Slå på och av ”Framhäv min stämma”"
+   },
+   "text": {
+    "da": "„Fremhæv min stemme“ er nu en kontakt i mixeren: Til er din stemme højere end de andre, fra er alle lige høje.",
+    "de": "„Meine Stimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.",
+    "en": "“Emphasise my part” is now a switch in the mixer: on, your part is louder than the others; off, all are equally loud.",
+    "fr": "« Mettre ma voix en avant » est maintenant un interrupteur dans la table de mixage : activé, ta voix est plus forte que les autres ; désactivé, toutes sont au même volume.",
+    "nb": "«Fremhev min stemme» er nå en bryter i mikseren: På er stemmen din høyere enn de andre, av er alle like høye.",
+    "pl": "„Wyróżnij mój głos” to teraz przełącznik w mikserze: włączony – twój głos jest głośniejszy od innych, wyłączony – wszystkie są tak samo głośne.",
+    "sv": "”Framhäv min stämma” är nu en knapp för av och på i mixern: På är din stämma högre än de andra, av är alla lika höga."
+   }
+  },
+  {
+   "title": {
+    "da": "Papirsiden tættere på originalen",
+    "de": "Papierseite näher am Original",
+    "en": "Paper page closer to the original",
+    "fr": "Page papier plus proche de l’original",
+    "nb": "Papirsiden nærmere originalen",
+    "pl": "Strona papierowa bliższa oryginałowi",
+    "sv": "Papperssidan närmare originalet"
+   },
+   "text": {
+    "da": "Står papirstørrelse, marginer, afstande og ombrydninger i filen, ser papirsiden nu næsten ud som udskriften, med titlen over første linje.",
+    "de": "Stehen in der Datei Papiergröße, Ränder, Abstände und Umbrüche, sieht die Papierseite jetzt fast so aus wie ausgedruckt, mit dem Titel über der ersten Zeile.",
+    "en": "If the file contains paper size, margins, spacing and breaks, the paper page now looks almost like the printout, with the title above the first line.",
+    "fr": "Si le fichier contient le format, les marges, les espacements et les sauts, la page papier ressemble maintenant presque à l’impression, avec le titre au-dessus de la première ligne.",
+    "nb": "Står papirstørrelse, marger, avstander og brytninger i filen, ser papirsiden nå nesten ut som utskriften, med tittelen over første linje.",
+    "pl": "Jeśli plik zawiera format papieru, marginesy, odstępy i podziały, strona papierowa wygląda teraz prawie jak wydruk, z tytułem nad pierwszą linią.",
+    "sv": "Finns pappersstorlek, marginaler, avstånd och brytningar i filen ser papperssidan nu nästan ut som utskriften, med titeln ovanför första raden."
+   }
+  },
+  {
+   "title": {
+    "da": "Enkelte linjer mindre",
+    "de": "Einzelne Zeilen kleiner",
+    "en": "Make single lines smaller",
+    "fr": "Réduire certaines portées",
+    "nb": "Enkelte linjer mindre",
+    "pl": "Pojedyncze pięciolinie mniejsze",
+    "sv": "Enstaka rader mindre"
+   },
+   "text": {
+    "da": "I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre. Hver har sin egen størrelse, 70 % fra starten.",
+    "de": "In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen. Jede hat ihre eigene Größe, am Anfang 70 %.",
+    "en": "In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space. Each has its own size, 70 % to start with.",
+    "fr": "Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place. Chacune a sa propre taille, 70 % au départ.",
+    "nb": "I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass. Hver har sin egen størrelse, 70 % fra start.",
+    "pl": "W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca. Każda ma własną wielkość, na początku 70 %.",
+    "sv": "I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats. Var och en har sin egen storlek, 70 % från början."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "Er alt slået fra i mixeren, bliver alt, der har med lyden at gøre, nu gråt, og ved hver stemme står der, at den er lydløs. Knappen er større og står ved siden af „Fremhæv min stemme“.",
+   "de": "Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Meine Stimme hervorheben“.",
+   "en": "When everything is muted in the mixer, everything to do with sound now turns grey and each voice says “muted”. The button for it is larger and sits next to “Emphasise my part”.",
+   "fr": "Quand tout est muet dans la table de mixage, tout ce qui concerne le son devient gris et chaque voix est indiquée comme muette. Le bouton est plus grand et se trouve à côté de « Mettre ma voix en avant ».",
+   "nb": "Er alt dempet i mikseren, blir alt som har med lyden å gjøre nå grått, og ved hver stemme står det at den er dempet. Knappen er større og står ved siden av «Fremhev min stemme».",
+   "pl": "Gdy w mikserze wszystko jest wyciszone, wszystko, co dotyczy dźwięku, robi się szare, a przy każdym głosie widać, że jest wyciszony. Przycisk jest większy i znajduje się obok „Wyróżnij mój głos”.",
+   "sv": "Är allt tystat i mixern blir allt som har med ljudet att göra nu grått, och vid varje stämma står det att den är tystad. Knappen är större och finns bredvid ”Framhäv min stämma”."
+  },
+  {
+   "da": "Delingslinks fra HiDrive (Strato, IONOS) stoppede med „Status 400“.",
+   "de": "Freigabe-Links von HiDrive (Strato, IONOS) brachen mit „Status 400“ ab.",
+   "en": "HiDrive share links (Strato, IONOS) stopped with “Status 400”.",
+   "fr": "Les liens de partage HiDrive (Strato, IONOS) échouaient avec « Status 400 ».",
+   "nb": "Delingslenker fra HiDrive (Strato, IONOS) stoppet med «Status 400».",
+   "pl": "Linki udostępniania HiDrive (Strato, IONOS) kończyły się błędem „Status 400”.",
+   "sv": "Delningslänkar från HiDrive (Strato, IONOS) avbröts med ”Status 400”."
+  },
+  {
+   "da": "På touchenheder forblev en knap farvet efter et tryk. Nu ser du med det samme, om den er til eller fra.",
+   "de": "Auf Touchgeräten blieb ein Knopf nach dem Antippen eingefärbt. Jetzt siehst du gleich, ob er an oder aus ist.",
+   "en": "On touch devices a button stayed coloured after a tap. Now you see right away whether it is on or off.",
+   "fr": "Sur les appareils tactiles, un bouton restait coloré après un appui. Tu vois maintenant tout de suite s’il est activé ou non.",
+   "nb": "På berøringsenheter ble en knapp værende farget etter et trykk. Nå ser du med en gang om den er på eller av.",
+   "pl": "Na urządzeniach dotykowych przycisk po dotknięciu pozostawał podświetlony. Teraz od razu widać, czy jest włączony.",
+   "sv": "På pekskärmar förblev en knapp färgad efter ett tryck. Nu ser du direkt om den är på eller av."
+  },
+  {
+   "da": "På iPhone og iPad var den øverste kant af appen stadig lidt sløret.",
+   "de": "Auf iPhone und iPad war der oberste Rand der App noch etwas verschwommen.",
+   "en": "On iPhone and iPad the very top of the app was still slightly blurred.",
+   "fr": "Sur iPhone et iPad, le bord supérieur de l’app était encore un peu flou.",
+   "nb": "På iPhone og iPad var den øverste kanten av appen fortsatt litt uskarp.",
+   "pl": "Na iPhonie i iPadzie górna krawędź aplikacji była nadal trochę rozmyta.",
+   "sv": "På iPhone och iPad var appens överkant fortfarande lite suddig."
+  },
+  {
+   "da": "Knappen ved siden af Start er nu lige bred i alle tilstande.",
+   "de": "Der Knopf neben Start ist jetzt bei jedem Modus gleich breit.",
+   "en": "The button next to Start now has the same width in every mode.",
+   "fr": "Le bouton à côté de Démarrer garde la même largeur dans tous les modes.",
+   "nb": "Knappen ved siden av Start er nå like bred i alle moduser.",
+   "pl": "Przycisk obok Start ma teraz w każdym trybie tę samą szerokość.",
+   "sv": "Knappen bredvid Start är nu lika bred i alla lägen."
+  },
+  {
+   "da": "Din egen stemme træder tydeligere frem i noderne, også ved halvnoder og to stemmer på én linje.",
+   "de": "Die eigene Stimme hebt sich in den Noten deutlicher ab, auch bei halben Noten und wenn zwei Stimmen in einer Zeile stehen.",
+   "en": "Your own part stands out more clearly in the sheet music, including half notes and two voices on one line.",
+   "fr": "Ta propre voix ressort mieux dans la partition, même pour les blanches et quand deux voix partagent une portée.",
+   "nb": "Din egen stemme skiller seg tydeligere ut i notene, også ved halvnoter og to stemmer på én linje.",
+   "pl": "Własny głos wyraźniej wyróżnia się w nutach, także przy półnutach i dwóch głosach na jednej pięciolinii.",
+   "sv": "Din egen stämma framträder tydligare i noterna, även vid halvnoter och två stämmor på en rad."
+  },
+  {
+   "da": "Sangteksten blev lillebitte i hele stykket, hvis der var trangt et enkelt sted. Nu bliver den kun lidt mindre dér.",
+   "de": "Liedtext wurde im ganzen Stück winzig, wenn es an einer einzigen Stelle eng war. Jetzt wird er nur dort etwas kleiner.",
+   "en": "Lyrics became tiny in the whole piece if a single spot was tight. Now they only shrink a little there.",
+   "fr": "Les paroles devenaient minuscules dans tout le morceau dès qu’un seul endroit était serré. Elles ne rétrécissent plus un peu qu’à cet endroit.",
+   "nb": "Sangteksten ble bitte liten i hele stykket hvis det var trangt ett sted. Nå blir den bare litt mindre der.",
+   "pl": "Tekst pieśni stawał się malutki w całym utworze, gdy w jednym miejscu było ciasno. Teraz tylko tam jest nieco mniejszy.",
+   "sv": "Sångtexten blev pytteliten i hela stycket om det var trångt på ett enda ställe. Nu blir den bara lite mindre där."
+  },
+  {
+   "da": "Nogle filer gør enkelte linjer mindre. På skærmen er alle linjer nu lige store, kun papirsiden er som trykt.",
+   "de": "Manche Dateien geben einzelne Zeilen kleiner vor. Am Bildschirm sind jetzt alle Zeilen gleich groß, nur auf der Papierseite bleibt es wie gedruckt.",
+   "en": "Some files make single lines smaller. On screen all lines now have the same size, only the paper page keeps them as printed.",
+   "fr": "Certains fichiers réduisent certaines portées. À l’écran, toutes ont maintenant la même taille, seule la page papier reste comme imprimée.",
+   "nb": "Noen filer gjør enkelte linjer mindre. På skjermen er alle linjer nå like store, bare papirsiden er som trykt.",
+   "pl": "Niektóre pliki zmniejszają pojedyncze pięciolinie. Na ekranie wszystkie są teraz tej samej wielkości, tylko strona papierowa pozostaje jak w druku.",
+   "sv": "Vissa filer gör enstaka rader mindre. På skärmen är alla rader nu lika stora, bara papperssidan är som tryckt."
+  },
+  {
+   "da": "Buer og tegn for de andre stemmer er nu også grå.",
+   "de": "Bögen und Zeichen der anderen Stimmen sind jetzt auch grau.",
+   "en": "Slurs and signs of the other parts are now grey too.",
+   "fr": "Les liaisons et signes des autres voix sont maintenant gris aussi.",
+   "nb": "Buer og tegn for de andre stemmene er nå også grå.",
+   "pl": "Łuki i znaki pozostałych głosów też są teraz szare.",
+   "sv": "Bågar och tecken för de andra stämmorna är nu också grå."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md"
+ ]
+}

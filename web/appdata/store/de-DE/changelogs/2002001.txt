@@ -1,0 +1,6 @@
+• Cloud verbinden mit nur einem Feld, Anbieter wird erkannt
+• Einzelne Cloud per QR-Code teilen
+• Mischpult: „Meine Stimme“ wählen und hervorheben
+• Papierseite fast wie gedruckt
+• Einzelne Notenzeilen kleiner einstellbar
+• Fix: Links von HiDrive, winziger Liedtext, Knöpfe auf Touchgeräten

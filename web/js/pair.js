@@ -28,7 +28,7 @@ const toUrl = (bytes) => toBase64(new Uint8Array(bytes)).replaceAll("+", "-").re
 const fromUrl = (text) => fromBase64(text.replaceAll("-", "+").replaceAll("_", "/"));
 
 /** @returns {string|null} Einladung aus einem QR-Code: Raum.Schlüssel.Geheimnis */
-const readInvitation = (text) => text.match(new RegExp(`[?&]${PARAMETER}=1#([A-Z2-9]{6}\\.[\\w-]{80,100}\\.[\\w-]{20,30})$`))?.[1] ?? null;
+export const readInvitation = (text) => text.match(new RegExp(`[?&]${PARAMETER}=1#([A-Z2-9]{6}\\.[\\w-]{80,100}\\.[\\w-]{20,30})$`))?.[1] ?? null;
 
 /** Wer den Code mit der Kamera-App scannt, landet mit der Einladung in der Adresse auf der Hauptseite */
 export function takeInvitation(){

@@ -1,55 +1,62 @@
 <de-DE>
-• Mischpult: je Stimme üben, anzeigen und hervorheben
-• Modus direkt neben Start, Feedback Takt für Takt
-• In der Pause blättern, Noten mit zwei Fingern vergrößern
-• Klänge deutlich lauter, Gesang klingt nach Gesang
-• Fix: Die Papierseite nutzt die ganze Breite
+• Cloud verbinden mit nur einem Feld, Anbieter wird erkannt
+• Einzelne Cloud per QR-Code teilen
+• Mischpult: „Meine Stimme“ wählen und hervorheben
+• Papierseite fast wie gedruckt
+• Einzelne Notenzeilen kleiner einstellbar
+• Fix: Links von HiDrive, winziger Liedtext, Knöpfe auf Touchgeräten
 </de-DE>
 
 <en-GB>
-• Mixer: practise, show and emphasise each voice
-• Mode right next to Start, feedback bar by bar
-• Turn pages while paused, zoom with two fingers
-• Much louder sounds, vocal parts sound like singing
-• Fix: the paper page uses the full width
+• Connect a cloud with just one field, provider is recognised
+• Share a single cloud by QR code
+• Mixer: choose and emphasise “My part”
+• Paper page almost like the printout
+• Make single staves smaller
+• Fix: HiDrive links, tiny lyrics, buttons on touch devices
 </en-GB>
 
 <da-DK>
-• Mixer: øv, vis og fremhæv hver stemme
-• Tilstand ved siden af Start, feedback takt for takt
-• Bladr i pausen, forstør noderne med to fingre
-• Meget højere lyde, sang lyder som sang
-• Rettet: papirsiden bruger hele bredden
+• Forbind cloud med kun ét felt, udbyderen genkendes
+• Del en enkelt cloud med QR-kode
+• Mixer: vælg og fremhæv „Min stemme“
+• Papirsiden næsten som trykt
+• Enkelte nodelinjer kan gøres mindre
+• Rettet: links fra HiDrive, lillebitte sangtekst, knapper på touchenheder
 </da-DK>
 
 <fr-FR>
-• Table de mixage : travailler, afficher et mettre en avant chaque voix
-• Mode à côté de Démarrer, retour mesure par mesure
-• Tourner les pages en pause, agrandir avec deux doigts
-• Sons nettement plus forts, le chant sonne comme du chant
-• Correctif : la page papier utilise toute la largeur
+• Connecter un cloud avec un seul champ, fournisseur reconnu
+• Partager un cloud par code QR
+• Table de mixage : choisir « Ma voix » et la mettre en avant
+• Page papier presque comme imprimée
+• Certaines portées peuvent être réduites
+• Correctif : liens HiDrive, paroles minuscules, boutons tactiles
 </fr-FR>
 
 <no-NO>
-• Mikser: øv, vis og fremhev hver stemme
-• Modus ved siden av Start, tilbakemelding takt for takt
-• Bla i pausen, forstørr notene med to fingre
-• Mye høyere lyder, sang høres ut som sang
-• Rettet: papirsiden bruker hele bredden
+• Koble til sky med bare ett felt, leverandøren gjenkjennes
+• Del en enkelt sky med QR-kode
+• Mikser: velg og fremhev «Min stemme»
+• Papirsiden nesten som trykt
+• Enkelte notelinjer kan gjøres mindre
+• Rettet: lenker fra HiDrive, bitte liten sangtekst, knapper på berøringsenheter
 </no-NO>
 
 <pl-PL>
-• Mikser: ćwicz, pokaż i wyróżnij każdy głos
-• Tryb obok przycisku Start, ocena takt po takcie
-• Przewracanie stron podczas pauzy, powiększanie dwoma palcami
-• Znacznie głośniejsze dźwięki, śpiew brzmi jak śpiew
-• Poprawka: strona papierowa wykorzystuje całą szerokość
+• Łączenie chmury jednym polem, dostawca jest rozpoznawany
+• Udostępnianie jednej chmury kodem QR
+• Mikser: wybór i wyróżnianie „Mój głos”
+• Strona papierowa prawie jak wydruk
+• Pojedyncze pięciolinie można zmniejszyć
+• Poprawka: linki HiDrive, malutki tekst pieśni, przyciski dotykowe
 </pl-PL>
 
 <sv-SE>
-• Mixer: öva, visa och framhäv varje stämma
-• Läget bredvid Start, återkoppling takt för takt
-• Bläddra i pausen, förstora med två fingrar
-• Mycket starkare ljud, sång låter som sång
-• Rättat: papperssidan använder hela bredden
+• Anslut moln med bara ett fält, leverantören identifieras
+• Dela ett enskilt moln med QR-kod
+• Mixer: välj och framhäv ”Min stämma”
+• Papperssidan nästan som tryckt
+• Enstaka notrader kan göras mindre
+• Rättat: länkar från HiDrive, pytteliten sångtext, knappar på pekskärm
 </sv-SE>

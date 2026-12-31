@@ -360,6 +360,16 @@
         --safe-top: calc(max(env(safe-area-inset-top, 0px), var(--inset-top, 0px)) + var(--extra-top, 0px));
         box-sizing: border-box;
         padding: var(--safe-top) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+        /* Mit diesem Streifen zeichnen iPhone und iPad den oberen Rand nicht verschwommen (js/theme.js) */
+        &[data-ios] body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 3;
+            height: var(--safe-top);
+            background-color: var(--bg-default);
+            pointer-events: none;
+        }
     }
 
     /* Zwei Stimmen in einer Zeile? (js/voice_dialog.js) */

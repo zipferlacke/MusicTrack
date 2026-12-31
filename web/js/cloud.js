@@ -12,10 +12,10 @@ const MAX_FAILED = 3;
 const PARALLEL = 4;
 
 export const CLOUD_TYPES = {
-    nextcloud:{label:t("cloud.types.nextcloud"), needs:["server", "user", "password", "path"]},
-    share:{label:t("cloud.types.share"), needs:["link", "sharePassword", "path"]},
-    hidrive:{label:"IONOS HiDrive", needs:["user", "password", "path"]},
-    webdav:{label:t("cloud.types.webdav"), needs:["server", "user", "password", "path"]},
+    nextcloud:{needs:["user", "password"]},
+    share:{needs:["sharePassword"]},
+    hidrive:{needs:["user", "password"]},
+    webdav:{needs:["user", "password"]},
 };
 
 /**
@@ -58,7 +58,7 @@ export function createCloud(input){
     const user = text(input.user);
     const password = String(input.password ?? "");
     if(input.type == "hidrive"){
-        return {name:text(input.name) || "HiDrive", type:input.type, ...place("https://webdav.hidrive.ionos.com"), user, password};
+        return {name:text(input.name) || "HiDrive", type:input.type, ...place(`https://webdav.hidrive.${/strato/i.test(input.server) ? "strato" : "ionos"}.com`), user, password};
     }
     const server = url(text(input.server));
     // Wer die Adresse aus dem Browser kopiert, hat oft noch /apps/files dahinter
@@ -187,6 +187,20 @@ export async function listFolder(cloud, path=""){
     }
     const url = path ? `${urlOf(cloud, path)}/` : cloud.base;
     return parseListing(new TextDecoder().decode(await request("PROPFIND", url, cloud)), path);
+}
+
+/**
+ * Nextcloud und ownCloud verraten sich in status.php, auch ohne Anmeldung
+ * @param {URL} url
+ * @returns {Promise<boolean|null>} null = der Server antwortet nicht
+ */
+export async function isNextcloud({origin, pathname}){
+    try{
+        const answer = await request("GET", `${origin}${pathname.replace(/\/+$/, "")}/status.php`, {user:"", password:""});
+        return "versionstring" in JSON.parse(new TextDecoder().decode(answer));
+    }catch(error){
+        return error instanceof SyntaxError || ["denied", "missing"].includes(error.code) ? false : null;
+    }
 }
 
 /**

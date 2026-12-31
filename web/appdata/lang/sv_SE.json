@@ -209,13 +209,16 @@
   },
   "mixer": {
     "title": "Mixer",
-    "all": "Allt",
+    "mute_all": "Tysta allt",
     "mute": "Tysta {name}",
     "volume": "Volym {name}",
     "muted": "tyst",
     "emphasize": "Framhäv min stämma",
-    "practise": "Öva {name}",
-    "show": "Visa {name} i noterna"
+    "practise": "{name} är min stämma",
+    "show": "Visa {name} i noterna",
+    "own": "Min stämma",
+    "no_own": "Vilken stämma spelar du? Välj den i mixern med ”Min stämma”.",
+    "only_listen": "Bara lyssna"
   },
   "tuner": {
     "title": "Stämma",
@@ -274,7 +277,8 @@
     "stage_notes": "Markera noter vid framträdande",
     "all_voices": "alla {n}",
     "voice_upper": "{name} (övre)",
-    "voice_lower": "{name} (undre)"
+    "voice_lower": "{name} (undre)",
+    "small_staffs": "Mindre rader"
   },
   "ink": {
     "open": "Öppna verktygsfältet",
@@ -311,18 +315,10 @@
     "connect_title": "Anslut moln",
     "connect": "Anslut",
     "provider": "Leverantör",
-    "types": {
-      "nextcloud": "Nextcloud (inloggning)",
-      "share": "Delningslänk",
-      "webdav": "Annat moln (WebDAV)"
-    },
-    "address": "Adress",
-    "address_example": "moln.exempel.se",
-    "link": "Delningslänk",
+    "address": "Länk eller adress",
     "user": "Användarnamn",
     "password": "Lösenord (helst ett applösenord)",
     "share_password": "Lösenord för delningen (om det behövs)",
-    "path": "Mapp",
     "path_example": "Noter/Orkester",
     "display_name": "Visningsnamn (valfritt)",
     "privacy": "Inloggningen sparas på den här enheten.",
@@ -332,7 +328,6 @@
     "state_known": "finns redan",
     "needs_https": "Adressen måste börja med https.",
     "no_share_link": "Den här länken fungerar inte. Du kan använda delningslänkar till en mapp hos Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive.",
-    "share_found": "Identifierad: {name}",
     "share_server": "Förfrågningar går via MusicTrack-servern, som inte sparar något av det.",
     "share_only_file": "Det här är en länk till en enda fil. Du behöver länken till mappen.",
     "share_business": "Länkar från OneDrive för företag och skolor fungerar inte, där måste man logga in.",
@@ -356,8 +351,8 @@
     "mode": "Vad ska molnet användas till?",
     "mode_sync": "Synkronisera",
     "mode_read": "Endast läsa",
-    "mode_sync_text": "Samma sak på alla dina enheter. MusicTrack läser och skriver i en mapp. Tar du bort ett stycke tas det bort även där, för gott efter {n} dagar.",
-    "mode_read_text": "Visa och hämta noter, en och en eller hela mappar alltid på enheten. Inget ändras någonsin i molnet.",
+    "mode_sync_text": "Samma på alla enheter, även när du tar bort",
+    "mode_read_text": "Visa och hämta noter",
     "choose_folder": "Välj mapp",
     "no_subfolders": "Det finns inga fler mappar här.",
     "target": "I vilken mapp?",
@@ -389,7 +384,31 @@
     "edit": "Redigera",
     "remove": "Ta bort",
     "remove_title": "Ta bort molnet?",
-    "remove_text": "”{name}” tas bort från appen. Dina noter finns kvar här och i molnet."
+    "remove_text": "”{name}” tas bort från appen. Dina noter finns kvar här och i molnet.",
+    "address_hint": "klistra in eller skriv",
+    "address_missing": "Ange länken eller adressen högst upp.",
+    "by_login": "inloggning",
+    "by_link": "delningslänk",
+    "webdav": "Annat moln (WebDAV)",
+    "change": "Ändra",
+    "choose": "Välj",
+    "kind_waiting": "Identifieras via adressen",
+    "kind_unknown": "Kunde inte identifieras. Välj leverantör själv.",
+    "no_dropbox": "Dropbox fungerar tyvärr inte. Möjliga är Nextcloud, Google Drive, HiDrive, OneDrive och andra med WebDAV.",
+    "start_folder": "Startmapp",
+    "start_read": "Bara den här mappen visas, med allt i den.",
+    "start_sync": "Den här mappen synkroniseras.",
+    "start_top": "hela molnet",
+    "scan": "Skanna QR-kod",
+    "invite": "Dela med QR-kod",
+    "invite_title": "Dela {name}",
+    "invite_text": "Tryck på ”Moln” i MusicTrack på den andra enheten och skanna QR-koden där.",
+    "invite_login": "Användarnamn och lösenord ingår inte, alla loggar in själva.",
+    "invite_password": "Ta med delningens lösenord",
+    "invite_password_text": "Alla som har koden kommer då in i mappen.",
+    "invite_link": "Dela länk",
+    "invite_image": "Spara bild",
+    "link_copied": "Länken har kopierats"
   },
   "jam": {
     "title": "Gemensamt rep",
@@ -508,7 +527,7 @@
     "tuning_hint": "Gäller för alla stycken. Vanligt är 440 till 443.",
     "emphasis_own": "Min stämma",
     "emphasis_others": "Andra",
-    "emphasis_hint": "Så höga blir stämmorna när du trycker på det i mixern.",
+    "emphasis_hint": "Så höga är stämmorna när det är på i mixern. Är det av är alla lika höga som din stämma.",
     "tuning_range": "Du kan välja från {min} till {max} Hz.",
     "version": "Version",
     "current": "aktuell",
@@ -578,14 +597,15 @@
     "note_names": "Skriver namnet vid varje not i de här stämmorna.",
     "transpose": "För instrument som klingar annorlunda än det står i noterna. Anges i halvtoner.\nExempel: En B-klarinett klingar två halvtoner lägre, alltså −2. Står det redan i filen är värdet ifyllt från början.",
     "tone": "Hur en ton utvecklas på ditt instrument. Bedömningen rättar sig efter det.\n**Jämnt:** Tonen håller samma styrka, till exempel på flöjt eller fiol. Hela längden räknas lika mycket.\n**Avtagande:** Tonen blir svagare efter anslaget, till exempel på piano eller gitarr. Början räknas mest.",
-    "cloud_type": "**Nextcloud (inloggning):** Ditt eget konto.\n**Delningslänk:** Någon har skickat dig länken till en mapp, med eller utan lösenord. Det fungerar med Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive. Du behöver inget konto.\n**Annat moln (WebDAV):** Alla andra som erbjuder WebDAV.",
-    "cloud_server": "Adressen som du också använder till ditt moln i webbläsaren.\nFör andra moln är det WebDAV-adressen. Den står oftast på leverantörens hjälpsidor.",
+    "cloud_address": "**Delningslänk:** Någon har skickat dig länken till en mapp, med eller utan lösenord. Det fungerar med Nextcloud, Google Drive, HiDrive (Strato, IONOS) och OneDrive. Du behöver inget konto.\n**Ditt eget moln:** Adressen som du också använder i webbläsaren.\n**Annat moln:** WebDAV-adressen. Den står oftast i leverantörens hjälp.",
     "cloud_password": "Helst ett applösenord som bara gäller för MusicTrack. I Nextcloud hittar du det i inställningarna under ”Säkerhet”.\nDär kan du radera det igen när som helst utan att ändra ditt vanliga lösenord.",
-    "cloud_path": "**Synkronisera:** Den här mappen och appen hålls lika. Tryck på mappen till höger för att välja den.\n**Endast läsa:** Här börjar du när du väljer noter.",
+    "cloud_mode": "**Endast läsa:** Visa och hämta noter, en och en eller hela mappar alltid på enheten. Inget ändras någonsin i molnet.\n**Synkronisera:** Samma sak på alla dina enheter. MusicTrack läser och skriver i en mapp. Tar du bort ett stycke tas det bort även där, för gott efter 30 dagar.",
+    "cloud_path": "I ett moln finns ofta mycket annat. Med startmappen talar du om var dina noter ligger, till exempel **Noter/Orkester**. MusicTrack letar då bara där, även i mapparna under.\nTryck på mappen till höger för att välja den. Du behöver inte skriva något.",
     "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs.",
     "stage_notes": "Vid framträdanden markeras bara den aktuella takten, det stör mindre. Påslaget lyser även varje not upp.",
     "two_voices": "De här raderna delas i en övre och en undre stämma, till exempel 1:a och 2:a trumpet. Då kan du visa, öva och sänka dem var för sig.\nFinns det bara en not hör den till båda. Av två noter på samma skaft hör den övre till den övre stämman och den undre till den undre.\nSpelar en person allt, till exempel dubbelgrepp på fiol, slår du av raden.",
-    "legend": "Färgerna visar hur exakt du träffade tonen:\n**exakt:** upp till 10 cent fel\n**nästan:** upp till 25 cent\n**miss:** längre bort eller inte spelad alls\n100 cent är avståndet mellan två halvtoner. I fältet längst ner har varje takt sin färg, grått betyder: inte spelad."
+    "legend": "Färgerna visar hur exakt du träffade tonen:\n**exakt:** upp till 10 cent fel\n**nästan:** upp till 25 cent\n**miss:** längre bort eller inte spelad alls\n100 cent är avståndet mellan två halvtoner. I fältet längst ner har varje takt sin färg, grått betyder: inte spelad.",
+    "small_staffs": "De här instrumenten visas i mindre notrader. Då blir det mer plats för din stämma, och du ser ändå de andra.\nValda rader är först 70 % så stora som de andra. Du kan ändra storleken för var och en nedanför, från 40 till 100 %.\nDet gäller bara det här stycket, i alla vyer."
   },
   "help": {
     "title": "Hjälp",
@@ -606,12 +626,12 @@
       "play": {
         "title": "Spela upp och spela med",
         "short": "Välj instrument, låt appen lyssna, samla poäng",
-        "steps": "Öppna ett stycke. Tryck på **mixern** längst ner och välj **Öva** vid ditt instrument.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek.\nBläddra genom att svepa åt vänster eller höger, även utan att starta stycket. Ramen i fältet längst ner visar vilken del du ser. Vill du hellre rulla genom allt uppifrån och ner? Använd knappen med de två pilarna högst upp."
+        "steps": "Öppna ett stycke. Tryck på **mixern** längst ner och välj **Min stämma** vid ditt instrument.\nTryck på **Spela upp** och tillåt mikrofonen första gången.\nSpela med. Varje not får en färg: **grönt** är träff, **gult** nästan, **rött** är miss.\nI slutet ser du dina poäng från 0 till 100. Använd gärna hörlurar när appen spelar för dig.\nTryck snabbt två gånger var som helst på skärmen för att visa eller dölja fälten. Det fungerar även medan du spelar. Där hittar du då ljud, **Från början** och noternas storlek.\nBläddra genom att svepa åt vänster eller höger, även utan att starta stycket. Ramen i fältet längst ner visar vilken del du ser. Vill du hellre rulla genom allt uppifrån och ner? Använd knappen med de två pilarna högst upp."
       },
       "modes": {
         "title": "Öva, lyssna, uppträda",
         "short": "I rytmen, i eget tempo, för att lyssna eller för ett uppträdande",
-        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Eget tempo:** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\n**Lyssna:** Stycket spelas upp för dig.\n**Uppträdande:** Bara noterna, och den aktuella takten är markerad. I en konsert ligger nästa stycke redo direkt efteråt.\nDu byter längst ner: tryck på **Allt** bredvid uppspelningsknappen. Högst upp ställer du in tempot med **BPM**.\n**Mixer:** Knappen med de tre reglagen ställer in hur högt varje stämma spelas upp för dig, även medan stycket spelas. Dolda stämmor kan också slås på där, så hör du dem utan att se deras noter. Med **Öva** och ögat bestämmer du också där vad som ger poäng och vad som syns i noterna."
+        "steps": "**I rytmen:** Du får en takts inräkning, sedan går tiden. Så övar du på samspel.\n**Eget tempo:** Det går inte vidare förrän tonen stämmer. Så lär du dig nya noter.\n**Lyssna:** Stycket spelas upp för dig.\n**Uppträdande:** Bara noterna, och den aktuella takten är markerad. I en konsert ligger nästa stycke redo direkt efteråt.\nDu byter längst ner: tryck på **Allt** bredvid uppspelningsknappen. Högst upp ställer du in tempot med **BPM**.\n**Mixer:** Knappen med de tre reglagen ställer in hur högt varje stämma spelas upp för dig, även medan stycket spelas. Dolda stämmor kan också slås på där, så hör du dem utan att se deras noter. Med **Min stämma** och ögat bestämmer du också där vad som ger poäng och vad som syns i noterna."
       },
       "section": {
         "title": "Öva bara ett ställe",
@@ -651,7 +671,7 @@
       "cloud": {
         "title": "Noter från molnet",
         "short": "Hämta från Nextcloud och andra moln, eller synkronisera",
-        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Sök efter ett namn eller klicka dig igenom mapparna. Stycken med bock har du redan, nya är markerade. Tryck på namnet för en förhandsvisning eller på pilen för att ladda ner och välj sedan mapp. Inget ändras i molnet. Symbolen till höger om en mapp håller den alltid kvar på enheten, och nya stycken tillkommer då av sig själva. Hämtade stycken hålls uppdaterade och finns kvar här även om de tas bort i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Dem hämtar du på den andra enheten med **Koppla enhet** och en QR-kod."
+        "steps": "Tryck på **Moln** på huvudsidan och ange adress och inloggning.\n**Endast läsa:** Sök efter ett namn eller klicka dig igenom mapparna. Stycken med bock har du redan, nya är markerade. Tryck på namnet för en förhandsvisning eller på pilen för att ladda ner och välj sedan mapp. Inget ändras i molnet. Symbolen till höger om en mapp håller den alltid kvar på enheten, och nya stycken tillkommer då av sig själva. Hämtade stycken hålls uppdaterade och finns kvar här även om de tas bort i molnet.\n**Synkronisera:** Välj mappen med din samling. Noter, mappar, konserter, anteckningar och poäng är då lika på alla enheter. På datorn kan du bara lägga filer i mappen eller flytta dem.\nDet du tar bort ligger 30 dagar i molnet i den dolda mappen **.mtrack** under **Papierkorb** (papperskorg) och tas sedan bort för gott.\nSpråk och molnanslutningar följer också med, men inte lösenorden. Dem hämtar du på den andra enheten med **Koppla enhet** i inställningarna och en QR-kod."
       }
     }
   },
@@ -672,7 +692,6 @@
   },
   "pair": {
     "title": "Koppla enhet",
-    "from_other": "Hämta från en annan enhet",
     "show_text": "Skanna koden med MusicTrack på den andra enheten. Den gäller i 2 minuter.",
     "scan_instead": "Skanna i stället",
     "scan_title": "Skanna koden från den andra enheten",
@@ -686,7 +705,9 @@
     "given": "Lämnat vidare:",
     "nothing": "Båda enheterna har redan alla inloggningar.",
     "expired": "Koden gäller inte längre. Visa en ny på den andra enheten.",
-    "cancelled": "Kopplingen avbröts."
+    "cancelled": "Kopplingen avbröts.",
+    "open": "QR-kod",
+    "hint": "Överför alla dina molnanslutningar med lösenord till din andra enhet."
   },
   "news": {
     "title": "Nytt i MusicTrack {version}",

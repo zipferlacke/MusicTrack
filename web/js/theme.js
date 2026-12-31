@@ -88,8 +88,38 @@
         }
     }
 
-    // iPhone und iPad zeichnen den oberen Rand verschwommen, und zwar weiter hinunter, als sie als Abstand angeben. iPads melden sich als Mac.
-    if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) root.style.setProperty("--extra-top", "0.5rem");
+    // iPhone und iPad zeichnen den oberen Rand verschwommen, und zwar weiter hinunter, als sie als Abstand angeben. Das lassen sie nur
+    // sein, wenn dort ein fester, deckender Streifen über die ganze Breite liegt, höher als 10 px (css/controll.css). iPads melden sich als Mac.
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)){
+        root.style.setProperty("--extra-top", "0.75rem");
+        root.toggleAttribute("data-ios", true);
+    }
+
+    /*
+     * Nach einem Tipp mit Finger oder Stift gilt :hover bis zum nächsten Tipp weiter und verdeckt, ob ein Knopf an oder aus ist.
+     * Deshalb wirkt :hover überall, auch in wuefl-libs, nur solange zuletzt die Maus benutzt wurde.
+     */
+    if(navigator.maxTouchPoints > 0){
+        const limitHover = (rules) => {
+            for(const rule of rules){
+                if(rule.selectorText?.includes(":hover")) rule.selectorText = rule.selectorText.replaceAll(":hover", ":hover:where(:root:not([data-touch]) *)");
+                if(rule.styleSheet) limitHover(rule.styleSheet.cssRules);
+                else if(rule.cssRules) limitHover(rule.cssRules);
+            }
+        };
+        const setTouch = ({pointerType}) => root.toggleAttribute("data-touch", pointerType != "mouse");
+        root.toggleAttribute("data-touch", !window.matchMedia("(hover: hover)").matches);
+        for(const type of ["pointerdown", "pointermove"]) window.addEventListener(type, setTouch, {capture:true, passive:true});
+        window.addEventListener("load", () => {
+            for(const sheet of document.styleSheets){
+                try{
+                    limitHover(sheet.cssRules);
+                }catch{
+                    // Von einem fremden Server, nicht lesbar
+                }
+            }
+        });
+    }
 
     apply();
     window.addEventListener("load", colorBars);

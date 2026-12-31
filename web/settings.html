@@ -8,6 +8,8 @@
     <script src="./js/theme.js"></script>
     <link rel="stylesheet" href="./css/controll.css">
     <link rel="stylesheet" href="./css/settings.css">
+    <link rel="stylesheet" href="./css/cloud.css">
+    <link rel="stylesheet" href="./css/jam.css">
     <link rel="manifest" href="./appdata/manifest.json">
     <script type="module" src="./js/start.js" data-page="settings"></script>
     <title data-i18n="common.settings">Einstellungen</title>
@@ -37,9 +39,9 @@
                 <input type="number" id="set_tuning" step="0.1" inputmode="decimal">
             </label>
             <div class="setting" role="group" aria-labelledby="label_emphasis">
-                <span><span id="label_emphasis" data-i18n="mixer.emphasize">Übestimme hervorheben</span><small data-i18n="settings.emphasis_hint">So laut werden die Stimmen, wenn du im Mischpult darauf tippst.</small></span>
+                <span><span id="label_emphasis" data-i18n="mixer.emphasize">Meine Stimme hervorheben</span><small data-i18n="settings.emphasis_hint">So laut sind die Stimmen, wenn das im Mischpult an ist. Ist es aus, sind alle so laut wie deine.</small></span>
                 <div class="percents">
-                    <label><span data-i18n="settings.emphasis_own">Übestimme</span><span class="percent"><input type="number" id="set_emphasis_own" min="0" max="100" inputmode="numeric">%</span></label>
+                    <label><span data-i18n="settings.emphasis_own">Meine Stimme</span><span class="percent"><input type="number" id="set_emphasis_own" min="0" max="100" inputmode="numeric">%</span></label>
                     <label><span data-i18n="settings.emphasis_others">Andere</span><span class="percent"><input type="number" id="set_emphasis_others" min="0" max="100" inputmode="numeric">%</span></label>
                 </div>
             </div>
@@ -54,6 +56,14 @@
                 </div>
             </div>
             <small data-i18n="settings.backup.hint">Alles in einer Datei, zum Sichern oder für ein anderes Gerät.</small>
+        </section>
+
+        <section class="backup">
+            <div class="versions-head">
+                <h2 class="heading-2"><span data-i18n="pair.title">Gerät koppeln</span> <button type="button" class="info" data-info="pair"></button></h2>
+                <button class="button" id="pair"><span class="msr">qr_code_2</span><span data-i18n="pair.open">QR-Code</span></button>
+            </div>
+            <small data-i18n="pair.hint">Bringt alle deine Cloud-Zugänge samt Passwort auf dein anderes Gerät.</small>
         </section>
 
         <section class="versions">

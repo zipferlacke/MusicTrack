@@ -13,7 +13,9 @@ import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {WrongNote} from "./wrong_note.js";
 import {BackgroundVoices} from "./background_voices.js";
-import {readParts, splitInstruments, hideVoices, markOthers, voiceName} from "./voice_parts.js";
+import {readParts, splitInstruments, hideVoices, markOthers, markOtherSigns, voiceName} from "./voice_parts.js";
+import {FileHelper} from "./music_metadata_extender.js";
+import {readPaperSize} from "./paper_size.js";
 import {PaperPages} from "./paper_pages.js";
 import {Speaker} from "./speaker.js";
 import {getEmphasis} from "./emphasis.js";
@@ -27,7 +29,10 @@ import * as Types from "./types.js";
 /** So viel früher als sie erklingen, werden Töne an das Audiosystem übergeben */
 const AHEAD_MS = 500;
 /** Zählt hoch, wenn sich die Aufteilung auf Papierseiten ändert */
-const PAPER_VERSION = 2;
+const PAPER_VERSION = 3;
+/** Größe der Zeilen in %, die in den Einstellungen vom Stück als kleiner gewählt sind */
+const SMALL_STAFF = 70;
+const STAFF_LIMITS = [40, 100];
 /** Mehr Verzögerung wird nicht ausgeglichen, dann ist die Angabe vom Browser unglaubwürdig */
 const MAX_LATENCY_MS = 350;
 /** Länger wartet der Start nicht auf die Klänge */
@@ -326,6 +331,7 @@ export class MusicEngine extends EventTarget{
             const isCurrent = rawSheetMataData.paperVersion === PAPER_VERSION;
             this.sheetData.paperPages = isCurrent ? rawSheetMataData.paperPages ?? null : null;
             this.sheetData.paperLines = isCurrent ? rawSheetMataData.paperLines ?? null : null;
+            this.musicSheet.paperSize = isCurrent ? rawSheetMataData.paperSize ?? null : null;
             this.musicSheet.paperShrink = 1;
             this.#paper = null;
             this.section = null;
@@ -419,7 +425,7 @@ export class MusicEngine extends EventTarget{
     /** Papierseiten vom aktuellen Stück, mit allen Stimmen */
     async openPaper(){
         const {sheetId} = this.sheetData;
-        this.#paper ??= new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer);
+        this.#paper ??= new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer, this.musicSheet.paperSize);
         return this.#paper;
     }
 
@@ -430,12 +436,28 @@ export class MusicEngine extends EventTarget{
     async paperLayout(){
         const {sheetId} = this.sheetData;
         if(!this.sheetData.paperPages || !this.sheetData.paperLines){
-            const {pages, lines} = await (await this.openPaper()).layout();
-            await this.db_helper.updateSheet(sheetId, sheet => {sheet.paperPages = pages; sheet.paperLines = lines; sheet.paperVersion = PAPER_VERSION});
-            if(sheetId === this.sheetData.sheetId) Object.assign(this.sheetData, {paperPages:pages, paperLines:lines});
+            const size = await this.#readPaperSize(sheetId);
+            const {pages, lines} = await new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer, size).layout();
+            await this.db_helper.updateSheet(sheetId, sheet => {sheet.paperPages = pages; sheet.paperLines = lines; sheet.paperSize = size; sheet.paperVersion = PAPER_VERSION});
+            if(sheetId === this.sheetData.sheetId){
+                Object.assign(this.sheetData, {paperPages:pages, paperLines:lines});
+                this.musicSheet.paperSize = size;
+                this.#paper = null;
+            }
             return {pages, lines};
         }
         return {pages:this.sheetData.paperPages, lines:this.sheetData.paperLines};
+    }
+
+    /** Die Maße stehen nur in der ursprünglichen Datei */
+    async #readPaperSize(sheetId){
+        try{
+            const original = await this.db_helper.getOriginal(sheetId);
+            return original ? readPaperSize(await new FileHelper().convertFiletoSting(original.name, original.data)) : null;
+        }catch(error){
+            console.warn("Papiermaße nicht gelesen:", error);
+            return null;
+        }
     }
 
     #clampBPM(bpm){
@@ -587,6 +609,11 @@ export class MusicEngine extends EventTarget{
         return !this.#isListening && this.sheetData.instruments.some(instrument => instrument.visible && instrument.analyse);
     }
 
+    /** Es soll geübt werden, aber keine Stimme ist als eigene markiert */
+    get missesOwnVoice(){
+        return ["normal", "learn"].includes(this.mode) && !this.#isPractising();
+    }
+
     /**
      * Musik Stück wird gestartet
      * @param {{startAt?:number, at?:number}} [param0]
@@ -607,6 +634,7 @@ export class MusicEngine extends EventTarget{
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
+            if(this.missesOwnVoice) showBanner(t("mixer.no_own"), "info", 5000);
             this.#setState("running");
             this.refresh();
             this.musicSheet.all(".note").forEach(noteElm => noteElm.style.removeProperty('--note-color'));
@@ -1229,12 +1257,34 @@ export class MusicEngine extends EventTarget{
         this.#loadBackground();
     }
 
-    /** Die geübten Stimmen lauter als die anderen, wie in den Einstellungen der App gewählt. Was stumm ist, bleibt stumm. */
-    emphasizePractised(){
+    /** Ob die geübten Stimmen lauter gestellt sind als die anderen */
+    get isEmphasized(){
+        const {instruments, options} = this.sheetData;
+        if(options.emphasize !== undefined) return options.emphasize;
+        // Bis 2.2.0 wurden nur die Lautstärken gesetzt
         const {own, others} = getEmphasis();
-        for(const instrument of this.sheetData.instruments) instrument.volume = instrument.analyse ? own : others;
+        return own != others && instruments.some(({analyse}) => analyse) && instruments.every(({analyse, volume}) => volume === (analyse ? own : others));
+    }
+
+    /**
+     * An: die geübten Stimmen lauter als die anderen, wie in den Einstellungen der App gewählt. Aus: alle so laut wie die geübte.
+     * Was stumm ist, bleibt stumm.
+     */
+    async emphasizePractised(isOn){
+        const {sheetId, options} = this.sheetData;
+        options.emphasize = isOn;
+        this.#setEmphasis(isOn);
         this.#applyVolumes();
+        await this.db_helper.setSheetOptions(sheetId, options);
         return this.saveVoices();
+    }
+
+    /** Ist keine Stimme die eigene, gibt es nichts hervorzuheben */
+    #setEmphasis(isOn){
+        const {own, others} = getEmphasis();
+        const {instruments} = this.sheetData;
+        const hasOwn = instruments.some(({analyse}) => analyse);
+        for(const instrument of instruments) instrument.volume = instrument.analyse || !isOn || !hasOwn ? own : others;
     }
 
     saveVoices(){
@@ -1353,6 +1403,8 @@ export class MusicEngine extends EventTarget{
      * @param {{visible?:boolean, analyse?:boolean}} param1
      */
     setVoiceUse(instrument, {visible, analyse}){
+        const {isEmphasized} = this;
+        const before = instrument.analyse;
         // Üben lässt sich nur, was zu sehen ist
         if(visible !== undefined){
             instrument.visible = visible;
@@ -1361,6 +1413,11 @@ export class MusicEngine extends EventTarget{
         if(analyse !== undefined){
             instrument.analyse = analyse;
             if(analyse) instrument.visible = true;
+        }
+        if(isEmphasized && instrument.analyse != before){
+            // Kommt die erste eigene dazu oder fällt die letzte weg, ändern sich auch die anderen
+            if(this.sheetData.instruments.filter(({analyse}) => analyse).length <= 1) this.#setEmphasis(true);
+            else instrument.volume = getEmphasis()[instrument.analyse ? "own" : "others"];
         }
         this.#applyVolumes();
         return this.saveVoices();
@@ -1532,7 +1589,9 @@ export class MusicEngine extends EventTarget{
         const staffs = [...new Set(this.sheetData.instruments.flatMap(({staffNumbers}) => staffNumbers))];
         // Eine Zeile verschwindet oder wird grau, wenn das für alle Stimmen darin gilt
         const hiddenInstruments = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible}) => !visible));
-        let cssSelectors = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible, analyse}) => !visible || !analyse));
+        // Ist keine Stimme die eigene, bleiben alle kräftig
+        const hasOwn = this.sheetData.instruments.some(({visible, analyse}) => visible && analyse);
+        const otherStaffs = !hasOwn ? [] : staffs.filter(staff => this.#instrumentsOn(staff).every(({visible, analyse}) => !visible || !analyse));
         this.measures = [...xml.querySelectorAll("measure")].map((measure, index) => ({id:measure.getAttribute("xml:id"), n:measure.getAttribute("n") || String(index+1)}));
         
         // Plaziere ggf. Notennamen
@@ -1559,10 +1618,19 @@ export class MusicEngine extends EventTarget{
             if(hiddenInstruments.includes(staff)) continue;
             const hidden = this.#instrumentsOn(staff).find(({visible}) => !visible);
             if(hidden) hiddenVoices.set(staff, hidden.part);
-            if(!cssSelectors.includes(staff)) mixedStaffs.add(staff);
+            if(hasOwn && !otherStaffs.includes(staff)) mixedStaffs.add(staff);
         }
         hideVoices(xml, parts, hiddenVoices);
         if(mixedStaffs.size > 0) markOthers(xml, parts, mixedStaffs, (id, staff) => !this.#isPractised(id, staff));
+        if(hasOwn) markOtherSigns(xml, otherStaffs);
+        // Manche Dateien drucken einzelne Zeilen kleiner. Am Bildschirm wären sie schlecht zu lesen, auf der Papierseite bleibt es wie gedruckt
+        if(this.options.view != "paper") xml.querySelectorAll("staffDef[scale]").forEach(elm => elm.removeAttribute("scale"));
+        // Selbst gewählt gilt es überall
+        const staffSizes = new Map(this.sheetData.instruments.flatMap(({id, staffNumbers}) => staffNumbers.map(staff => [staff, this.sheetData.options.staffSizes?.[id]])).filter(([, size]) => size));
+        for(const elm of xml.querySelectorAll("staffDef")){
+            const size = staffSizes.get(Number(elm.getAttribute("n")));
+            if(size) elm.setAttribute("scale", `${size}%`);
+        }
 
         // Lösche temporär alle Instrumnte die ausgeblendet werden aus mei-Datei
 
@@ -1601,6 +1669,7 @@ export class MusicEngine extends EventTarget{
         // Auf Papierseiten stehen dieselben Takte in einer Zeile wie auf Papier
         if(this.options.view == "paper"){
             const {lines} = await this.paperLayout();
+            this.musicSheet.hasPrintedLines = lines.length > 1 && this.musicSheet.paperSize?.lines.join() === lines.join();
             const measures = xml.querySelectorAll("measure");
             xml.querySelectorAll("sb, pb").forEach(elm => elm.remove());
             for(const index of lines) if(index > 0) measures[index]?.before(xml.createElementNS("http://www.music-encoding.org/ns/mei", "sb"));
@@ -1614,8 +1683,14 @@ export class MusicEngine extends EventTarget{
             return acc;
         }, {});
 
-        cssSelectors = [...cssSelectors.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"].join(", ")
-        this.sheetData.style.noAnalyseCSS.textContent = `${cssSelectors}{fill:rgb(120 120 120)}`;
+        // Die eigenen Noten bekommen dazu einen dünnen Rand. Halbe und ganze sind innen hohl und fallen sonst kaum auf
+        const others = [...otherStaffs.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"];
+        const hasOthers = otherStaffs.some(staff => staffInstrumentMapRev[staff]) || [...mixedStaffs].some(staff => this.#instrumentsOn(staff).some(({visible, analyse}) => visible && !analyse));
+        this.sheetData.style.noAnalyseCSS.textContent = !hasOthers ? "" : `
+            ${others.join(", ")}{fill:var(--other-voice)}
+            ${others.map(selector => selector == ".other-voice" ? selector : `${selector} :is(.note, .chord, .rest, .beam, .tuplet)`).join(", ")}{color:var(--other-voice)}
+            .shared-text{fill:var(--text-color); color:var(--text-color)}
+            :is(g.note, g.chord):not(${others.flatMap(selector => [selector, `${selector} *`]).join(", ")}) :is(.notehead use, .stem path, .stem rect){color:var(--note-color, var(--text-clr)); stroke:currentColor; stroke-width:40px}`;
 
         this.musicSheet.view = this.options.view;
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM);
@@ -1633,6 +1708,7 @@ export class MusicEngine extends EventTarget{
         const toggle = (key, name, info) => field(name, info, `<input type="checkbox" name="${key}" aria-label="${name}" data-shape="toggle" ${options[key] ? "checked" : ""}>`, "switch");
         const select = (id, name, values, selected) => `<select id="${id}" name="${name}">${Object.entries(values).map(([value, text]) => `<option value="${value}" ${value == selected ? "selected" : ""}>${text}</option>`).join("")}</select>`;
         const voices = (id, isSelected) => `<select id="${id}" name="${id}" multiple>${instruments.map(instrument => `<option value="${instrument.id}" ${isSelected(instrument) ? "selected" : ""}>${escapeHtml(voiceName(instrument))}</option>`).join("")}</select>`;
+        const staffs = instruments.filter(({part}) => part != "lower");
         const html = `<div class="sheet-settings">
             <section>
                 <h2>${t("sheet.instruments")}</h2>
@@ -1644,6 +1720,9 @@ export class MusicEngine extends EventTarget{
             <section>
                 <h2>${t("sheet.display")}</h2>
                 ${field(t("sheet.view"), "view", select("sheet_view", "view", {auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")}, getView()))}
+                ${all > 1 ? field(t("sheet.small_staffs"), "small_staffs", `<select id="smallStaffs" name="smallStaffs" multiple>${staffs.map(({id, name}) => `<option value="${id}" ${options.staffSizes?.[id] ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`) : ""}
+                ${all > 1 ? `<div class="transpose wide staff-sizes">${staffs.map(({id, name}) => `
+                    <div data-staff="${id}"><span>${escapeHtml(name)} (%)</span><input type="number" name="staffSizes[][size]" value="${options.staffSizes?.[id] ?? SMALL_STAFF}" min="${STAFF_LIMITS[0]}" max="${STAFF_LIMITS[1]}" step="5" aria-label="${escapeHtml(name)} (%)"><input type="hidden" name="staffSizes[][id]" value="${id}"></div>`).join("")}</div>` : ""}
                 ${field(t("sheet.rests"), "skip_rests", this.options.together ? `<p id="sheet_skipRest_together">${t("sheet.skip_never")}</p>` : select("sheet_rests", "skipRest", {auto:t("sheet.skip_auto"), ask:t("sheet.skip_ask"), never:t("sheet.skip_never")}, options.skipRest))}
                 ${toggle("showReview", t("sheet.show_feedback"), "feedback")}
                 ${toggle("showStageNotes", t("sheet.stage_notes"), "stage_notes")}
@@ -1669,8 +1748,17 @@ export class MusicEngine extends EventTarget{
                 const names = chosen.map(option => option.textContent.trim());
                 return names.length > 2 ? `${names.slice(0, 2).join(", ")} +${names.length - 2}` : names.join(", ");
             };
-            const titles = {showNoteNames:t("sheet.note_names"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
+            const titles = {showNoteNames:t("sheet.note_names"), smallStaffs:t("sheet.small_staffs"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
             for(const select of dialog.querySelectorAll("select")) picker.create(select, {title:titles[select.id], ...(select.multiple ? {summary} : {})});
+
+            // Nur die gewählten Zeilen haben eine Größe
+            const small = dialog.querySelector("#smallStaffs");
+            const showSizes = () => {
+                const chosen = [...small.selectedOptions].map(({value}) => value);
+                for(const elm of dialog.querySelectorAll("[data-staff]")) elm.hidden = !chosen.includes(elm.dataset.staff);
+            };
+            small?.addEventListener("change", showSizes);
+            if(small) showSizes();
         };
 
         const {submit, data} = await userDialog({
@@ -1687,6 +1775,9 @@ export class MusicEngine extends EventTarget{
         if(!this.options.together) options.skipRest = data.skipRest;
         options.noteAnalyse = data.noteAnalyse;
         options.showNoteNames = (data.showNoteNames ?? []).map(Number);
+        const small = (data.smallStaffs ?? []).map(Number);
+        options.staffSizes = Object.fromEntries((data.staffSizes ?? []).filter(({id}) => small.includes(Number(id)))
+            .map(({id, size}) => [id, Math.min(Math.max(Math.round(Number(size)) || SMALL_STAFF, STAFF_LIMITS[0]), STAFF_LIMITS[1])]));
         for(const key of ["showNoteDiagramsOnAnalyse", "showNoteDiagramOnTab", "showReview", "showStageNotes"]) options[key] = data[key];
         // Zwei Stimmen in einer Zeile spielen in derselben Stimmung
         for(const {id, transSemi} of data.transSemi) for(const instrument of this.#instrumentsOn(instruments[id].staffNumbers[0])) instrument.transSemi = Number(transSemi) || 0;

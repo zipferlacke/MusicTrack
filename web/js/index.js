@@ -7,7 +7,7 @@ import {compareNames, t} from "./i18n.js";
 import {initialServiceWorker} from "./sw-functions.js"
 import {importFiles, isMusicFile} from "./import_files.js";
 import {TRASH_DAYS} from "./cloud.js";
-import {openClouds, usePairing} from "./cloud_dialog.js";
+import {openClouds, useInvite, usePairing} from "./cloud_dialog.js";
 import {keepLocal} from "./cloud_local.js";
 import {activeSession, initSessionBar, reportActivity} from "./jam/session.js";
 import "./info.js";
@@ -15,6 +15,7 @@ import {openJam} from "./jam/join.js";
 import {initFolderDrag} from "./folder_drag.js";
 import {openMenu} from "./menu.js";
 import {callNative, fromBase64, isNative} from "./native.js";
+import {takeCloudInvite} from "./cloud_invite.js";
 import {takeInvitation} from "./pair.js";
 import {shareSheet} from "./share.js";
 import {SyncRunner} from "./sync_runner.js";
@@ -97,6 +98,10 @@ async function init(){
     // QR-Code zum Koppeln mit der Kamera-App gescannt
     const pairing = takeInvitation();
     if(pairing && !session) await usePairing(db_helper, runner, pairing);
+
+    // Jemand hat eine einzelne Cloud geteilt
+    const invite = takeCloudInvite();
+    if(invite && !session && await useInvite(db_helper, runner, invite)) await refresh();
 
     // Native App: Noten, die aus anderen Apps an MusicTrack geteilt wurden
     if(isNative){

@@ -1,0 +1,6 @@
+• Connect a cloud with just one field, provider is recognised
+• Share a single cloud by QR code
+• Mixer: choose and emphasise “My part”
+• Paper page almost like the printout
+• Make single staves smaller
+• Fix: HiDrive links, tiny lyrics, buttons on touch devices

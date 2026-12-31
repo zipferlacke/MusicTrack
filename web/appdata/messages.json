@@ -4,6 +4,20 @@
 
     "changelog":[
         {
+            "version":"2.2.1",
+            "build":"197a0abcad",
+            "date":"2026-12-31",
+            "news":true,
+            "changes":[
+                "- Cloud verbinden mit nur einem Feld",
+                "- Einzelne Cloud per QR-Code teilen",
+                "- Mischpult: „Meine Stimme“, hervorheben als Schalter",
+                "- Papierseite fast wie gedruckt, einzelne Zeilen kleiner",
+                "- Alles stumm im Mischpult klarer",
+                "- Freigabe-Links von HiDrive gehen wieder"
+            ]
+        },
+        {
             "version":"2.2.0",
             "build":"c4d9b2ea60",
             "date":"2026-12-29",

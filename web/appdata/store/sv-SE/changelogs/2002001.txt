@@ -1,0 +1,6 @@
+• Anslut moln med bara ett fält, leverantören identifieras
+• Dela ett enskilt moln med QR-kod
+• Mixer: välj och framhäv ”Min stämma”
+• Papperssidan nästan som tryckt
+• Enstaka notrader kan göras mindre
+• Rättat: länkar från HiDrive, pytteliten sångtext, knappar på pekskärm
