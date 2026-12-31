@@ -135,6 +135,33 @@
    "nb": "Din egen stemme skiller seg tydeligere ut i notene, også ved halvnoter og to stemmer på én linje.",
    "pl": "Własny głos wyraźniej wyróżnia się w nutach, także przy półnutach i dwóch głosach na jednej pięciolinii.",
    "sv": "Din egen stämma framträder tydligare i noterna, även vid halvnoter och två stämmor på en rad."
+  },
+  {
+   "da": "Sangteksten blev lillebitte i hele stykket, hvis der var trangt et enkelt sted. Nu bliver den kun lidt mindre dér.",
+   "de": "Liedtext wurde im ganzen Stück winzig, wenn es an einer einzigen Stelle eng war. Jetzt wird er nur dort etwas kleiner.",
+   "en": "Lyrics became tiny in the whole piece if a single spot was tight. Now they only shrink a little there.",
+   "fr": "Les paroles devenaient minuscules dans tout le morceau dès qu’un seul endroit était serré. Elles ne rétrécissent plus un peu qu’à cet endroit.",
+   "nb": "Sangteksten ble bitte liten i hele stykket hvis det var trangt ett sted. Nå blir den bare litt mindre der.",
+   "pl": "Tekst pieśni stawał się malutki w całym utworze, gdy w jednym miejscu było ciasno. Teraz tylko tam jest nieco mniejszy.",
+   "sv": "Sångtexten blev pytteliten i hela stycket om det var trångt på ett enda ställe. Nu blir den bara lite mindre där."
+  },
+  {
+   "da": "Nogle filer gør enkelte linjer mindre. På skærmen er alle linjer nu lige store, kun papirsiden er som trykt.",
+   "de": "Manche Dateien geben einzelne Zeilen kleiner vor. Am Bildschirm sind jetzt alle Zeilen gleich groß, nur auf der Papierseite bleibt es wie gedruckt.",
+   "en": "Some files make single lines smaller. On screen all lines now have the same size, only the paper page keeps them as printed.",
+   "fr": "Certains fichiers réduisent certaines portées. À l’écran, toutes ont maintenant la même taille, seule la page papier reste comme imprimée.",
+   "nb": "Noen filer gjør enkelte linjer mindre. På skjermen er alle linjer nå like store, bare papirsiden er som trykt.",
+   "pl": "Niektóre pliki zmniejszają pojedyncze pięciolinie. Na ekranie wszystkie są teraz tej samej wielkości, tylko strona papierowa pozostaje jak w druku.",
+   "sv": "Vissa filer gör enstaka rader mindre. På skärmen är alla rader nu lika stora, bara papperssidan är som tryckt."
+  },
+  {
+   "da": "Buer og tegn for de andre stemmer er nu også grå.",
+   "de": "Bögen und Zeichen der anderen Stimmen sind jetzt auch grau.",
+   "en": "Slurs and signs of the other parts are now grey too.",
+   "fr": "Les liaisons et signes des autres voix sont maintenant gris aussi.",
+   "nb": "Buer og tegn for de andre stemmene er nå også grå.",
+   "pl": "Łuki i znaki pozostałych głosów też są teraz szare.",
+   "sv": "Bågar och tecken för de andra stämmorna är nu också grå."
   }
  ],
  "files": [

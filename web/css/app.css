@@ -215,6 +215,7 @@
                     rect.bg_note{fill:var(--clr-warning-500);}
                 };
                 
+                --other-voice: light-dark(rgb(135 135 135), rgb(125 125 125));
                 g.note { fill: var(--note-color, var(--text-clr)); }
                 
                 /* Was statt der richtigen Note gespielt wurde */

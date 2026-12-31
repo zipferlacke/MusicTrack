@@ -13,7 +13,7 @@ import {getTuning, tuningCents} from "./tuning.js";
 import {MusicDiagrams} from "./music_digramms.js";
 import {WrongNote} from "./wrong_note.js";
 import {BackgroundVoices} from "./background_voices.js";
-import {readParts, splitInstruments, hideVoices, markOthers, voiceName} from "./voice_parts.js";
+import {readParts, splitInstruments, hideVoices, markOthers, markOtherSigns, voiceName} from "./voice_parts.js";
 import {PaperPages} from "./paper_pages.js";
 import {Speaker} from "./speaker.js";
 import {getEmphasis} from "./emphasis.js";
@@ -1600,6 +1600,9 @@ export class MusicEngine extends EventTarget{
         }
         hideVoices(xml, parts, hiddenVoices);
         if(mixedStaffs.size > 0) markOthers(xml, parts, mixedStaffs, (id, staff) => !this.#isPractised(id, staff));
+        if(hasOwn) markOtherSigns(xml, otherStaffs);
+        // Manche Dateien drucken einzelne Zeilen kleiner. Am Bildschirm wären sie schlecht zu lesen, auf der Papierseite bleibt es wie gedruckt
+        if(this.options.view != "paper") xml.querySelectorAll("staffDef[scale]").forEach(elm => elm.removeAttribute("scale"));
 
         // Lösche temporär alle Instrumnte die ausgeblendet werden aus mei-Datei
 
@@ -1655,7 +1658,9 @@ export class MusicEngine extends EventTarget{
         const others = [...otherStaffs.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"];
         const hasOthers = otherStaffs.some(staff => staffInstrumentMapRev[staff]) || [...mixedStaffs].some(staff => this.#instrumentsOn(staff).some(({visible, analyse}) => visible && !analyse));
         this.sheetData.style.noAnalyseCSS.textContent = !hasOthers ? "" : `
-            ${others.join(", ")}{fill:light-dark(rgb(135 135 135), rgb(125 125 125))}
+            ${others.join(", ")}{fill:var(--other-voice)}
+            ${others.map(selector => selector == ".other-voice" ? selector : `${selector} :is(.note, .chord, .rest, .beam, .tuplet)`).join(", ")}{color:var(--other-voice)}
+            .shared-text{fill:var(--text-color); color:var(--text-color)}
             :is(g.note, g.chord):not(${others.flatMap(selector => [selector, `${selector} *`]).join(", ")}) :is(.notehead use, .stem path, .stem rect){color:var(--note-color, var(--text-clr)); stroke:currentColor; stroke-width:40px}`;
 
         this.musicSheet.view = this.options.view;

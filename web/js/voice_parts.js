@@ -23,6 +23,8 @@ const WIND_NAMES = /tromp|trump|horn|cor(?!d|o)|posaun|tromb|puzon|basun|tub|eup
 /** Bei Streichern geht beides: Doppelgriffe oder zwei Spieler */
 const STRINGS = [[40, 45], [48, 51], [110, 110]];
 const OTHER = "other-voice";
+/** Liedtext, der auch für die eigene Stimme gilt */
+const SHARED_TEXT = "shared-text";
 const STEPS = "cdefgab";
 
 const idOf = (elm) => elm.getAttribute("xml:id");
@@ -279,6 +281,28 @@ export function markOthers(xml, parts, staffs, isOther){
             const notes = [...group.querySelectorAll("note")];
             if(notes.length > 0 && notes.every(note => others.has(note))) mark(group);
         }
+        // Der Liedtext steht meist nur an einer Stimme und gilt dann für beide
+        const verses = [...staff.querySelectorAll("verse")];
+        if(verses.every(verse => others.has(verse.closest("note")) || [...(verse.closest("chord")?.querySelectorAll("note") ?? [])].some(note => others.has(note)))) verses.forEach(verse => addType(verse, SHARED_TEXT));
+    }
+}
+
+/** Gilt für alle oder für die ganze Zeile */
+const SHARED = "staff, harm, tempo, reh, mNum";
+
+/**
+ * Bögen, Lautstärke, Triller und Ähnliches stehen neben den Noten im Takt und nicht darin. Gehören sie zu einer anderen
+ * Stimme, werden sie auch grau. Nach markOthers()
+ * @param {Document} xml wird geändert
+ * @param {number[]} otherStaffs Zeilen, die ganz grau sind
+ */
+export function markOtherSigns(xml, otherStaffs){
+    const byId = new Map([...xml.querySelectorAll("note, chord, rest, mRest, multiRest")].map(elm => [idOf(elm), elm]));
+    const isOther = (elm) => otherStaffs.includes(numberOf(elm.closest("staff"))) || elm.getAttribute("type")?.split(" ").includes(OTHER);
+    for(const sign of xml.querySelectorAll(`measure > :not(${SHARED})`)){
+        const note = byId.get((sign.getAttribute("startid") ?? sign.getAttribute("endid"))?.slice(1));
+        const staffs = (sign.getAttribute("staff") ?? "").split(" ").filter(Boolean).map(Number);
+        if(note ? isOther(note) : staffs.length > 0 && staffs.every(staff => otherStaffs.includes(staff))) addType(sign, OTHER);
     }
 }
 

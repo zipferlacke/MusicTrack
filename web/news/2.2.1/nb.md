@@ -34,3 +34,6 @@ Er ingen valgt ennå, minner MusicTrack deg på det, og alle stemmer vises like 
 - **Fix 4:** På iPhone og iPad var den øverste kanten av appen fortsatt litt uskarp.
 - **Fix 5:** Knappen ved siden av Start er nå like bred i alle moduser.
 - **Fix 6:** Din egen stemme skiller seg tydeligere ut i notene, også ved halvnoter og to stemmer på én linje.
+- **Fix 7:** Sangteksten ble bitte liten i hele stykket hvis det var trangt ett sted. Nå blir den bare litt mindre der.
+- **Fix 8:** Noen filer gjør enkelte linjer mindre. På skjermen er alle linjer nå like store, bare papirsiden er som trykt.
+- **Fix 9:** Buer og tegn for de andre stemmene er nå også grå.

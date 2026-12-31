@@ -34,3 +34,6 @@ Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller ba
 - **Fix 4:** På iPhone och iPad var appens överkant fortfarande lite suddig.
 - **Fix 5:** Knappen bredvid Start är nu lika bred i alla lägen.
 - **Fix 6:** Din egen stämma framträder tydligare i noterna, även vid halvnoter och två stämmor på en rad.
+- **Fix 7:** Sångtexten blev pytteliten i hela stycket om det var trångt på ett enda ställe. Nu blir den bara lite mindre där.
+- **Fix 8:** Vissa filer gör enstaka rader mindre. På skärmen är alla rader nu lika stora, bara papperssidan är som tryckt.
+- **Fix 9:** Bågar och tecken för de andra stämmorna är nu också grå.

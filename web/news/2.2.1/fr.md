@@ -34,3 +34,6 @@ Si aucune n’est encore choisie, MusicTrack te le rappelle et toutes les voix s
 - **Fix 4:** Sur iPhone et iPad, le bord supérieur de l’app était encore un peu flou.
 - **Fix 5:** Le bouton à côté de Démarrer garde la même largeur dans tous les modes.
 - **Fix 6:** Ta propre voix ressort mieux dans la partition, même pour les blanches et quand deux voix partagent une portée.
+- **Fix 7:** Les paroles devenaient minuscules dans tout le morceau dès qu’un seul endroit était serré. Elles ne rétrécissent plus un peu qu’à cet endroit.
+- **Fix 8:** Certains fichiers réduisent certaines portées. À l’écran, toutes ont maintenant la même taille, seule la page papier reste comme imprimée.
+- **Fix 9:** Les liaisons et signes des autres voix sont maintenant gris aussi.

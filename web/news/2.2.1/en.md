@@ -34,3 +34,6 @@ If none is chosen yet, MusicTrack reminds you, and all parts are shown equally s
 - **Fix 4:** On iPhone and iPad the very top of the app was still slightly blurred.
 - **Fix 5:** The button next to Start now has the same width in every mode.
 - **Fix 6:** Your own part stands out more clearly in the sheet music, including half notes and two voices on one line.
+- **Fix 7:** Lyrics became tiny in the whole piece if a single spot was tight. Now they only shrink a little there.
+- **Fix 8:** Some files make single lines smaller. On screen all lines now have the same size, only the paper page keeps them as printed.
+- **Fix 9:** Slurs and signs of the other parts are now grey too.

@@ -34,3 +34,6 @@ Ist noch keine gewählt, erinnert dich MusicTrack daran, und alle Stimmen sind g
 - **Fix 4:** Auf iPhone und iPad war der oberste Rand der App noch etwas verschwommen.
 - **Fix 5:** Der Knopf neben Start ist jetzt bei jedem Modus gleich breit.
 - **Fix 6:** Die eigene Stimme hebt sich in den Noten deutlicher ab, auch bei halben Noten und wenn zwei Stimmen in einer Zeile stehen.
+- **Fix 7:** Liedtext wurde im ganzen Stück winzig, wenn es an einer einzigen Stelle eng war. Jetzt wird er nur dort etwas kleiner.
+- **Fix 8:** Manche Dateien geben einzelne Zeilen kleiner vor. Am Bildschirm sind jetzt alle Zeilen gleich groß, nur auf der Papierseite bleibt es wie gedruckt.
+- **Fix 9:** Bögen und Zeichen der anderen Stimmen sind jetzt auch grau.

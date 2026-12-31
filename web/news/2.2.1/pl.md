@@ -34,3 +34,6 @@ Jeśli żaden nie jest jeszcze wybrany, MusicTrack o tym przypomni, a wszystkie 
 - **Fix 4:** Na iPhonie i iPadzie górna krawędź aplikacji była nadal trochę rozmyta.
 - **Fix 5:** Przycisk obok Start ma teraz w każdym trybie tę samą szerokość.
 - **Fix 6:** Własny głos wyraźniej wyróżnia się w nutach, także przy półnutach i dwóch głosach na jednej pięciolinii.
+- **Fix 7:** Tekst pieśni stawał się malutki w całym utworze, gdy w jednym miejscu było ciasno. Teraz tylko tam jest nieco mniejszy.
+- **Fix 8:** Niektóre pliki zmniejszają pojedyncze pięciolinie. Na ekranie wszystkie są teraz tej samej wielkości, tylko strona papierowa pozostaje jak w druku.
+- **Fix 9:** Łuki i znaki pozostałych głosów też są teraz szare.
