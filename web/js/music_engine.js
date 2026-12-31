@@ -1655,8 +1655,8 @@ export class MusicEngine extends EventTarget{
         const others = [...otherStaffs.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"];
         const hasOthers = otherStaffs.some(staff => staffInstrumentMapRev[staff]) || [...mixedStaffs].some(staff => this.#instrumentsOn(staff).some(({visible, analyse}) => visible && !analyse));
         this.sheetData.style.noAnalyseCSS.textContent = !hasOthers ? "" : `
-            ${others.join(", ")}{fill:light-dark(rgb(180 180 180), rgb(95 95 95))}
-            :is(g.note, g.chord):not(${others.flatMap(selector => [selector, `${selector} *`]).join(", ")}) :is(.notehead use, .stem path, .stem rect){color:var(--note-color, var(--text-clr)); stroke:currentColor; stroke-width:30px}`;
+            ${others.join(", ")}{fill:light-dark(rgb(135 135 135), rgb(125 125 125))}
+            :is(g.note, g.chord):not(${others.flatMap(selector => [selector, `${selector} *`]).join(", ")}) :is(.notehead use, .stem path, .stem rect){color:var(--note-color, var(--text-clr)); stroke:currentColor; stroke-width:40px}`;
 
         this.musicSheet.view = this.options.view;
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM);
