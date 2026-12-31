@@ -14,7 +14,13 @@ Med startmappen bestemmer du hvilken mappe som vises, for eksempel bare den med 
 
 Trykk på de tre prikkene ved en sky og så på «Del med QR-kode». Andre skanner koden under «Koble til sky» eller åpner lenken.
 
-Brukernavn og passord er aldri med. For en delingslenke med passord bestemmer du om det skal være med.
+Brukernavn og passord er aldri med. For en delingslenke med passord bestemmer du om det skal være med. «Koble til enhet» for dine egne enheter finner du nå i innstillingene.
+
+### I mikseren: «Min stemme» i stedet for «Øv»
+
+Med «Min stemme» merker du hvilken stemme du spiller. Om du øver eller bare lytter, velger du nederst ved siden av Start.
+
+Er ingen stemme merket, sier MusicTrack fra, for da vurderes ingenting.
 
 ### Slå «Fremhev min stemme» av og på
 

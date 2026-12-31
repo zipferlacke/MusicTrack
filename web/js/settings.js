@@ -6,6 +6,7 @@ import {activeSession, reportActivity} from "./jam/session.js";
 import {chosenLanguage, deviceLanguage, languages, setLanguage, t} from "./i18n.js";
 import {MusicDB} from "./music_db.js";
 import "./info.js";
+import {pairDevice} from "./pair.js";
 import {NAME_KEY} from "./profile.js";
 import {initialServiceWorker, searchUpdate} from "./sw-functions.js";
 import {getEmphasis, setEmphasis} from "./emphasis.js";
@@ -91,6 +92,11 @@ function initBackup(){
     });
 }
 
+/** Eigene Cloud-Zugänge auf ein anderes Gerät bringen. Abgeglichen wird, sobald die Hauptseite offen ist */
+function initPairing(){
+    document.querySelector("#pair").addEventListener("click", () => pairDevice(db_helper));
+}
+
 async function initVersions(){
     document.querySelector("#version").textContent = VERSION;
     // Die Liste kommt frisch vom Server und kennt vielleicht schon neuere Versionen
@@ -120,6 +126,7 @@ async function initVersions(){
 initAppearance();
 initProfile();
 initBackup();
+initPairing();
 await initVersions();
 
 // Läuft eine Session, kümmert sich die Notenansicht um Updates
@@ -129,6 +136,7 @@ if(session){
     document.querySelector("#update").hidden = true;
     // Die Probe merkt sich Stücke über ihre Nummer, die ändert sich beim Einspielen
     document.querySelector("#backup_restore").disabled = true;
+    document.querySelector("#pair").disabled = true;
 }else await initialServiceWorker({
     firstTime:await db_helper.isFirstTime(),
     funcUpdateVersion:(version) => db_helper.setAppVersion(version)

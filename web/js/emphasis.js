@@ -1,4 +1,4 @@
-/** „Übestimme hervorheben“ im Mischpult: Lautstärke in Prozent. Gilt für alle Stücke auf diesem Gerät. */
+/** „Meine Stimme hervorheben“ im Mischpult: Lautstärke in Prozent. Gilt für alle Stücke auf diesem Gerät. */
 const DEFAULT = {own:75, others:35};
 const KEY = "musictrack-emphasis";
 

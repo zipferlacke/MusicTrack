@@ -222,8 +222,11 @@
     "volume": "Głośność: {name}",
     "muted": "wyciszony",
     "emphasize": "Wyróżnij mój głos",
-    "practise": "Ćwicz: {name}",
-    "show": "Pokaż w nutach: {name}"
+    "practise": "{name} to mój głos",
+    "show": "Pokaż w nutach: {name}",
+    "own": "Mój głos",
+    "no_own": "Najlepiej oznacz w mikserze jeden głos jako swój, inaczej podczas ćwiczenia nic nie będzie oceniane.",
+    "only_listen": "Tylko słuchać"
   },
   "tuner": {
     "title": "Strojenie",
@@ -355,8 +358,8 @@
     "mode": "Do czego służy ta chmura?",
     "mode_sync": "Synchronizuj",
     "mode_read": "Tylko odczyt",
-    "mode_sync_text": "To samo na wszystkich urządzeniach. MusicTrack czyta i zapisuje w jednym folderze. Jeśli usuniesz utwór, zostanie usunięty także tam, trwale po {n} dniach.",
-    "mode_read_text": "Przeglądanie i pobieranie nut, pojedynczo lub całe foldery zawsze na urządzeniu. W chmurze nic się nigdy nie zmienia.",
+    "mode_sync_text": "To samo na wszystkich urządzeniach, także usuwanie",
+    "mode_read_text": "Przeglądanie i pobieranie nut",
     "choose_folder": "Wybierz folder",
     "no_subfolders": "Nie ma tu więcej folderów.",
     "target": "Do którego folderu?",
@@ -609,7 +612,8 @@
     "tone": "Jak zachowuje się dźwięk na twoim instrumencie. Uwzględnia to ocena.\n**Równomierny:** dźwięk jest cały czas tak samo głośny, na przykład na flecie lub skrzypcach. Cała długość liczy się tak samo.\n**Zanikający:** dźwięk po zagraniu cichnie, na przykład na fortepianie lub gitarze. Początek liczy się bardziej.",
     "cloud_address": "**Link udostępniania:** ktoś wysłał ci link do folderu, z hasłem lub bez. Działa to z Nextcloud, Google Drive, HiDrive (Strato, IONOS) i OneDrive. Nie potrzebujesz konta.\n**Własna chmura:** adres, którego używasz też w przeglądarce.\n**Inna chmura:** adres WebDAV. Zwykle znajdziesz go w pomocy dostawcy.",
     "cloud_password": "Najlepiej hasło aplikacji, które działa tylko dla MusicTrack. W Nextcloud znajdziesz je w ustawieniach w sekcji „Bezpieczeństwo”.\nMożesz je tam w każdej chwili usunąć bez zmiany swojego właściwego hasła.",
-    "cloud_path": "W chmurze często jest wiele innych rzeczy. Folder startowy mówi, gdzie leżą twoje nuty, na przykład **Nuty/Orkiestra**. MusicTrack szuka wtedy tylko tam, także w podfolderach.\nDotknij folderu po prawej, aby go wybrać. Nie musisz nic wpisywać.\n**Tylko odczyt:** zostaw pole puste, aby widzieć całą chmurę.\n**Synchronizuj:** ten folder i aplikacja pozostają takie same. Jeśli pole jest puste, MusicTrack zapyta po połączeniu.",
+    "cloud_mode": "**Tylko odczyt:** Przeglądanie i pobieranie nut, pojedynczo lub całe foldery zawsze na urządzeniu. W chmurze nic się nigdy nie zmienia.\n**Synchronizuj:** To samo na wszystkich urządzeniach. MusicTrack czyta i zapisuje w jednym folderze. Jeśli usuniesz utwór, zostanie usunięty także tam, trwale po 30 dniach.",
+    "cloud_path": "W chmurze często jest wiele innych rzeczy. Folder startowy mówi, gdzie leżą twoje nuty, na przykład **Nuty/Orkiestra**. MusicTrack szuka wtedy tylko tam, także w podfolderach.\nDotknij folderu po prawej, aby go wybrać. Nie musisz nic wpisywać.",
     "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje.",
     "stage_notes": "Podczas występu podświetlany jest tylko bieżący takt, co mniej rozprasza. Po włączeniu podświetla się też każda nuta.",
     "two_voices": "Te pięciolinie są dzielone na głos górny i dolny, na przykład 1. i 2. trąbkę. Możesz je wtedy osobno pokazywać, ćwiczyć i ściszać.\nJeśli jest tylko jedna nuta, należy do obu. Z dwóch nut na jednej lasce górna należy do głosu górnego, a dolna do dolnego.\nJeśli wszystko gra jedna osoba, na przykład dwudźwięki na skrzypcach, wyłącz pięciolinię.",
@@ -634,12 +638,12 @@
       "play": {
         "title": "Odtwarzanie i granie",
         "short": "Wybierz instrument, graj i zbieraj punkty",
-        "steps": "Otwórz utwór. Dotknij u dołu **miksera** i przy swoim instrumencie wybierz **Ćwicz**.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać. Wolisz przewijać wszystko z góry na dół? Użyj u góry przycisku z dwiema strzałkami."
+        "steps": "Otwórz utwór. Dotknij u dołu **miksera** i przy swoim instrumencie wybierz **Mój głos**.\nDotknij **Odtwórz** i za pierwszym razem zezwól na dostęp do mikrofonu.\nGraj razem z utworem. Każda nuta zmienia kolor: **zielony** – dźwięk trafiony, **żółty** – prawie trafiony, **czerwony** – nietrafiony.\nNa koniec zobaczysz swój wynik od 0 do 100 punktów. Gdy aplikacja odtwarza utwór, przydają się słuchawki.\nDotknij szybko dwa razy dowolnego miejsca na ekranie, aby pokazać lub ukryć paski. Działa to także podczas grania: znajdziesz tam dźwięk, **Od nowa** i wielkość nut.\nStrony przewracasz, przesuwając palcem w lewo lub w prawo, także bez uruchamiania utworu. Ramka na pasku u dołu pokazuje, którą część widać. Wolisz przewijać wszystko z góry na dół? Użyj u góry przycisku z dwiema strzałkami."
       },
       "modes": {
         "title": "Ćwiczenie, słuchanie, występ",
         "short": "W rytmie, we własnym tempie, do słuchania albo na występ",
-        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Własne tempo:** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Słuchaj:** utwór jest odtwarzany dla ciebie.\n**Występ:** same nuty z zaznaczonym bieżącym taktem. W koncercie zaraz potem czeka następny utwór.\nTryb zmienisz u dołu: dotknij **Całość** obok przycisku odtwarzania. U góry, w polu **BPM**, ustawisz tempo.\n**Mikser:** Przycisk z trzema suwakami ustawia głośność każdego głosu, także podczas odtwarzania. Możesz tam też włączyć ukryte głosy, wtedy je słyszysz, nie widząc ich nut. Przyciskiem **Ćwicz** i okiem ustawisz tam też, co jest oceniane i co widać w nutach."
+        "steps": "**W rytmie:** jeden takt odliczania, potem czas biegnie. Tak ćwiczysz grę z innymi.\n**Własne tempo:** dalej dopiero wtedy, gdy dźwięk się zgadza. Tak uczysz się nowych nut.\n**Słuchaj:** utwór jest odtwarzany dla ciebie.\n**Występ:** same nuty z zaznaczonym bieżącym taktem. W koncercie zaraz potem czeka następny utwór.\nTryb zmienisz u dołu: dotknij **Całość** obok przycisku odtwarzania. U góry, w polu **BPM**, ustawisz tempo.\n**Mikser:** Przycisk z trzema suwakami ustawia głośność każdego głosu, także podczas odtwarzania. Możesz tam też włączyć ukryte głosy, wtedy je słyszysz, nie widząc ich nut. Przyciskiem **Mój głos** i okiem ustawisz tam też, co jest oceniane i co widać w nutach."
       },
       "section": {
         "title": "Ćwiczenie jednego fragmentu",
@@ -679,7 +683,7 @@
       "cloud": {
         "title": "Nuty z chmury",
         "short": "Pobieranie z Nextcloud i innych chmur lub synchronizacja",
-        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Wyszukaj nazwę lub przejdź przez foldery. Utwory z ptaszkiem już masz, nowe są wyróżnione. Dotknij nazwy, aby zobaczyć podgląd, lub strzałki, aby pobrać, a potem wybierz folder. W chmurze nic się nie zmienia. Symbol po prawej stronie folderu zatrzymuje go zawsze na urządzeniu, a nowe utwory dochodzą wtedy same. Pobrane utwory są stale aktualne i zostają tutaj, nawet gdy znikną z chmury.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Pobierzesz je na drugim urządzeniu przez **Połącz urządzenie** i kod QR."
+        "steps": "Na stronie głównej dotknij **Chmura** i wpisz adres oraz dane logowania.\n**Tylko odczyt:** Wyszukaj nazwę lub przejdź przez foldery. Utwory z ptaszkiem już masz, nowe są wyróżnione. Dotknij nazwy, aby zobaczyć podgląd, lub strzałki, aby pobrać, a potem wybierz folder. W chmurze nic się nie zmienia. Symbol po prawej stronie folderu zatrzymuje go zawsze na urządzeniu, a nowe utwory dochodzą wtedy same. Pobrane utwory są stale aktualne i zostają tutaj, nawet gdy znikną z chmury.\n**Synchronizuj:** Wybierz folder ze swoją kolekcją. Nuty, foldery, koncerty, notatki i punkty są wtedy takie same na wszystkich urządzeniach. Na komputerze możesz po prostu wkładać pliki do folderu lub je przenosić.\nTo, co usuniesz, pozostaje w chmurze przez 30 dni w ukrytym folderze **.mtrack** w **Papierkorb** (kosz), a potem jest trwale usuwane.\nSynchronizowane są też język i połączenia z chmurami, ale bez haseł. Pobierzesz je na drugim urządzeniu przez **Połącz urządzenie** w ustawieniach i kod QR."
       }
     }
   },
@@ -713,7 +717,9 @@
     "given": "Przekazano:",
     "nothing": "Oba urządzenia mają już wszystkie dane dostępu.",
     "expired": "Kod stracił ważność. Wyświetl nowy na drugim urządzeniu.",
-    "cancelled": "Łączenie zostało przerwane."
+    "cancelled": "Łączenie zostało przerwane.",
+    "open": "Kod QR",
+    "hint": "Przenosi wszystkie połączenia z chmurami wraz z hasłami na twoje drugie urządzenie."
   },
   "news": {
     "title": "Nowości w MusicTrack {version}",

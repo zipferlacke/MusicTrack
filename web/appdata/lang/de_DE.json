@@ -213,9 +213,12 @@
     "mute": "{name} stummschalten",
     "volume": "Lautstärke {name}",
     "muted": "stumm",
-    "emphasize": "Übestimme hervorheben",
-    "practise": "{name} üben",
-    "show": "{name} in den Noten zeigen"
+    "emphasize": "Meine Stimme hervorheben",
+    "practise": "{name} ist meine Stimme",
+    "show": "{name} in den Noten zeigen",
+    "own": "Meine Stimme",
+    "no_own": "Markier im Mischpult am besten eine Stimme als deine, sonst wird beim Üben nichts bewertet.",
+    "only_listen": "Nur anhören"
   },
   "tuner": {
     "title": "Stimmen",
@@ -347,8 +350,8 @@
     "mode": "Wofür ist diese Cloud?",
     "mode_sync": "Synchronisieren",
     "mode_read": "Nur lesen",
-    "mode_sync_text": "Auf allen Geräten dasselbe. MusicTrack liest und schreibt in einem Ordner. Löschst du ein Stück, wird es auch dort gelöscht, endgültig nach {n} Tagen.",
-    "mode_read_text": "Noten ansehen und holen, einzeln oder ganze Ordner immer auf dem Gerät. In der Cloud wird nie etwas geändert.",
+    "mode_sync_text": "Auf allen Geräten dasselbe, auch beim Löschen",
+    "mode_read_text": "Noten ansehen und holen",
     "choose_folder": "Ordner aussuchen",
     "no_subfolders": "Hier liegen keine weiteren Ordner.",
     "target": "In welchen Ordner?",
@@ -521,9 +524,9 @@
     "name_hint": "So sehen dich die anderen in einer Session",
     "tuning": "Kammerton (A4 in Hz)",
     "tuning_hint": "Gilt für alle Stücke. Üblich sind 440 bis 443.",
-    "emphasis_own": "Übestimme",
+    "emphasis_own": "Meine Stimme",
     "emphasis_others": "Andere",
-    "emphasis_hint": "So laut sind die Stimmen, wenn das im Mischpult an ist. Ist es aus, sind alle so laut wie die Übestimme.",
+    "emphasis_hint": "So laut sind die Stimmen, wenn das im Mischpult an ist. Ist es aus, sind alle so laut wie deine.",
     "tuning_range": "Möglich sind {min} bis {max} Hz.",
     "version": "Version",
     "current": "aktuell",
@@ -595,7 +598,8 @@
     "tone": "Wie ein Ton auf deinem Instrument verläuft. Danach richtet sich die Bewertung.\n**Gleichmäßig:** Der Ton bleibt gleich laut, zum Beispiel bei Flöte oder Geige. Die ganze Länge zählt gleich viel.\n**Abfallend:** Der Ton wird nach dem Anschlag leiser, zum Beispiel bei Klavier oder Gitarre. Der Anfang zählt mehr.",
     "cloud_address": "**Freigabe-Link:** Jemand hat dir den Link zu einem Ordner geschickt, mit oder ohne Passwort. Das geht mit Nextcloud, Google Drive, HiDrive (Strato, IONOS) und OneDrive. Ein Konto brauchst du nicht.\n**Eigene Cloud:** Die Adresse, die du auch im Browser benutzt.\n**Andere Cloud:** Die WebDAV-Adresse. Sie steht meist in der Hilfe des Anbieters.",
     "cloud_password": "Am besten ein App-Passwort, das nur für MusicTrack gilt. In Nextcloud findest du es in den Einstellungen unter „Sicherheit“.\nDort kannst du es jederzeit wieder löschen, ohne dein richtiges Passwort zu ändern.",
-    "cloud_path": "In einer Cloud liegt oft viel anderes. Mit dem Startordner sagst du, wo deine Noten liegen, zum Beispiel **Noten/Orchester**. MusicTrack sieht dann nur dort nach, auch in den Ordnern darunter.\nTippe rechts auf den Ordner, um ihn auszusuchen. Du musst nichts eintippen.\n**Nur lesen:** Lässt du das Feld leer, siehst du die ganze Cloud.\n**Synchronisieren:** Dieser Ordner und die App bleiben gleich. Lässt du das Feld leer, fragt MusicTrack nach dem Verbinden.",
+    "cloud_mode": "**Nur lesen:** Noten ansehen und holen, einzeln oder ganze Ordner immer auf dem Gerät. In der Cloud wird nie etwas geändert.\n**Synchronisieren:** Auf allen Geräten dasselbe. MusicTrack liest und schreibt in einem Ordner. Löschst du ein Stück, wird es auch dort gelöscht, endgültig nach 30 Tagen.",
+    "cloud_path": "In einer Cloud liegt oft viel anderes. Mit dem Startordner sagst du, wo deine Noten liegen, zum Beispiel **Noten/Orchester**. MusicTrack sieht dann nur dort nach, auch in den Ordnern darunter.\nTippe rechts auf den Ordner, um ihn auszusuchen. Du musst nichts eintippen.",
     "pair": "So bekommt ein Gerät deine Clouds samt Passwort, ohne dass du etwas eintippst. Welches Gerät den Code zeigt und welches ihn scannt, ist egal.\nIm Code steht kein Passwort. Die Zugänge gehen verschlüsselt von Gerät zu Gerät.\nHast du später eine weitere Cloud verbunden, kopple einfach noch einmal. Übertragen wird nur, was fehlt.",
     "stage_notes": "Beim Auftritt wird nur der aktuelle Takt hinterlegt, das lenkt weniger ab. Eingeschaltet leuchtet zusätzlich jede Note auf.",
     "two_voices": "Diese Zeilen werden in eine obere und eine untere Stimme geteilt, zum Beispiel 1. und 2. Trompete. Du kannst sie dann einzeln anzeigen, üben und leiser stellen.\nSteht nur eine Note da, gehört sie beiden. Von zwei Noten an einem Hals gehört die obere zur oberen Stimme, die untere zur unteren.\nSpielt eine Person alles, etwa Doppelgriffe auf der Geige, schalte die Zeile aus.",
@@ -620,12 +624,12 @@
       "play": {
         "title": "Abspielen und mitspielen",
         "short": "Instrument wählen, zuhören lassen, Punkte sammeln",
-        "steps": "Öffne ein Stück. Tippe unten auf das **Mischpult** und wähle bei deinem Instrument **Üben**.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße.\nBlättern geht mit einem Wisch nach links oder rechts, auch ohne das Stück zu starten. Der Rahmen im Balken unten zeigt, welcher Teil gerade zu sehen ist. Lieber alles untereinander zum Scrollen? Dafür gibt es oben den Knopf mit den zwei Pfeilen."
+        "steps": "Öffne ein Stück. Tippe unten auf das **Mischpult** und wähle bei deinem Instrument **Meine Stimme**.\nTippe auf **Abspielen** und erlaube beim ersten Mal das Mikrofon.\nSpiel mit. Jede Note färbt sich: **grün** ist getroffen, **gelb** fast, **rot** daneben.\nAm Ende siehst du deine Punkte von 0 bis 100. Kopfhörer helfen, wenn die App dir vorspielt.\nTippe zweimal schnell irgendwo auf den Bildschirm, um die Leisten ein- und auszublenden. Das geht auch beim Spielen, dort findest du dann Ton, **Von vorn** und die Notengröße.\nBlättern geht mit einem Wisch nach links oder rechts, auch ohne das Stück zu starten. Der Rahmen im Balken unten zeigt, welcher Teil gerade zu sehen ist. Lieber alles untereinander zum Scrollen? Dafür gibt es oben den Knopf mit den zwei Pfeilen."
       },
       "modes": {
         "title": "Üben, anhören, auftreten",
         "short": "Im Rhythmus, im eigenen Tempo, zum Zuhören oder für den Auftritt",
-        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Eigenes Tempo:** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Anhören:** Das Stück wird dir vorgespielt.\n**Auftritt:** Nur die Noten, der aktuelle Takt ist markiert. Im Konzert liegt danach gleich das nächste Stück bereit.\nUmschalten kannst du unten: Tippe neben dem Abspielen-Knopf auf **Alles**. Oben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen. Mit **Üben** und dem Auge legst du dort auch fest, was bewertet wird und was in den Noten zu sehen ist."
+        "steps": "**Im Rhythmus:** Ein Takt wird vorgezählt, dann läuft die Zeit. So übst du das Zusammenspiel.\n**Eigenes Tempo:** Es geht erst weiter, wenn der Ton stimmt. So lernst du neue Noten.\n**Anhören:** Das Stück wird dir vorgespielt.\n**Auftritt:** Nur die Noten, der aktuelle Takt ist markiert. Im Konzert liegt danach gleich das nächste Stück bereit.\nUmschalten kannst du unten: Tippe neben dem Abspielen-Knopf auf **Alles**. Oben stellst du mit **BPM** das Tempo ein.\n**Mischpult:** Der Knopf mit den drei Reglern stellt ein, wie laut dir jede Stimme vorgespielt wird, auch während es läuft. Ausgeblendete Stimmen kannst du dort ebenfalls einschalten, dann hörst du sie, ohne ihre Noten zu sehen. Mit **Meine Stimme** und dem Auge legst du dort auch fest, was bewertet wird und was in den Noten zu sehen ist."
       },
       "section": {
         "title": "Nur eine Stelle üben",
@@ -665,7 +669,7 @@
       "cloud": {
         "title": "Noten aus der Cloud",
         "short": "Aus Nextcloud und anderen Clouds holen oder synchronisieren",
-        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Such nach einem Namen oder klick dich durch die Ordner. Stücke mit Haken hast du schon, neue sind hervorgehoben. Tippe auf den Namen für eine Vorschau oder auf den Pfeil zum Herunterladen, dann wählst du den Ordner. In der Cloud wird nichts verändert. Das Symbol rechts am Ordner hält ihn immer auf dem Gerät, neue Stücke kommen dann von selbst dazu. Geholte Stücke bleiben immer aktuell und bleiben hier, auch wenn sie in der Cloud gelöscht werden.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Die holst du auf dem anderen Gerät mit **Gerät koppeln** und einem QR-Code."
+        "steps": "Tippe auf der Hauptseite auf **Cloud** und trag die Adresse und den Zugang ein.\n**Nur lesen:** Such nach einem Namen oder klick dich durch die Ordner. Stücke mit Haken hast du schon, neue sind hervorgehoben. Tippe auf den Namen für eine Vorschau oder auf den Pfeil zum Herunterladen, dann wählst du den Ordner. In der Cloud wird nichts verändert. Das Symbol rechts am Ordner hält ihn immer auf dem Gerät, neue Stücke kommen dann von selbst dazu. Geholte Stücke bleiben immer aktuell und bleiben hier, auch wenn sie in der Cloud gelöscht werden.\n**Synchronisieren:** Such den Ordner mit deiner Sammlung aus. Noten, Ordner, Konzerte, Notizen und Punkte sind dann auf allen Geräten gleich. Am Rechner kannst du Dateien einfach in den Ordner legen oder verschieben.\nWas du löschst, liegt in der Cloud noch 30 Tage im versteckten Ordner **.mtrack** unter **Papierkorb** und wird dann endgültig gelöscht.\nAuch Sprache und Cloud-Verbindungen gehen mit, nur nicht die Passwörter. Die holst du auf dem anderen Gerät mit **Gerät koppeln** in den Einstellungen und einem QR-Code."
       }
     }
   },
@@ -699,7 +703,9 @@
     "given": "Weitergegeben:",
     "nothing": "Beide Geräte haben schon alle Zugänge.",
     "expired": "Der Code gilt nicht mehr. Zeig auf dem anderen Gerät einen neuen an.",
-    "cancelled": "Das Koppeln wurde abgebrochen."
+    "cancelled": "Das Koppeln wurde abgebrochen.",
+    "open": "QR-Code",
+    "hint": "Bringt alle deine Cloud-Zugänge samt Passwort auf dein anderes Gerät."
   },
   "news": {
     "title": "Neu in MusicTrack {version}",

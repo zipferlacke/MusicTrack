@@ -14,7 +14,13 @@ Med startmappen bestemmer du, hvilken mappe der vises, for eksempel kun den med 
 
 Tryk på de tre prikker ved en cloud og så på „Del med QR-kode“. Andre scanner koden under „Forbind cloud“ eller åbner linket.
 
-Brugernavn og adgangskode er aldrig med. Ved et delingslink med adgangskode bestemmer du, om den skal med.
+Brugernavn og adgangskode er aldrig med. Ved et delingslink med adgangskode bestemmer du, om den skal med. „Tilknyt enhed“ til dine egne enheder finder du nu i indstillingerne.
+
+### I mixeren: „Min stemme“ i stedet for „Øv“
+
+Med „Min stemme“ markerer du, hvilken stemme du spiller. Om du øver eller bare lytter, vælger du nederst ved siden af Start.
+
+Er ingen stemme markeret, gør MusicTrack dig opmærksom på det, for så bedømmes intet.
 
 ### Slå „Fremhæv min stemme“ til og fra
 

@@ -587,6 +587,11 @@ export class MusicEngine extends EventTarget{
         return !this.#isListening && this.sheetData.instruments.some(instrument => instrument.visible && instrument.analyse);
     }
 
+    /** Es soll geübt werden, aber keine Stimme ist als eigene markiert */
+    get missesOwnVoice(){
+        return ["normal", "learn"].includes(this.mode) && !this.#isPractising();
+    }
+
     /**
      * Musik Stück wird gestartet
      * @param {{startAt?:number, at?:number}} [param0]
@@ -607,6 +612,7 @@ export class MusicEngine extends EventTarget{
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
+            if(this.missesOwnVoice) showBanner(t("mixer.no_own"), "warning", 5000);
             this.#setState("running");
             this.refresh();
             this.musicSheet.all(".note").forEach(noteElm => noteElm.style.removeProperty('--note-color'));
@@ -1243,13 +1249,20 @@ export class MusicEngine extends EventTarget{
      * Was stumm ist, bleibt stumm.
      */
     async emphasizePractised(isOn){
-        const {own, others} = getEmphasis();
-        const {sheetId, options, instruments} = this.sheetData;
+        const {sheetId, options} = this.sheetData;
         options.emphasize = isOn;
-        for(const instrument of instruments) instrument.volume = instrument.analyse || !isOn ? own : others;
+        this.#setEmphasis(isOn);
         this.#applyVolumes();
         await this.db_helper.setSheetOptions(sheetId, options);
         return this.saveVoices();
+    }
+
+    /** Ist keine Stimme die eigene, gibt es nichts hervorzuheben */
+    #setEmphasis(isOn){
+        const {own, others} = getEmphasis();
+        const {instruments} = this.sheetData;
+        const hasOwn = instruments.some(({analyse}) => analyse);
+        for(const instrument of instruments) instrument.volume = instrument.analyse || !isOn || !hasOwn ? own : others;
     }
 
     saveVoices(){
@@ -1379,7 +1392,11 @@ export class MusicEngine extends EventTarget{
             instrument.analyse = analyse;
             if(analyse) instrument.visible = true;
         }
-        if(isEmphasized && instrument.analyse != before) instrument.volume = getEmphasis()[instrument.analyse ? "own" : "others"];
+        if(isEmphasized && instrument.analyse != before){
+            // Kommt die erste eigene dazu oder fällt die letzte weg, ändern sich auch die anderen
+            if(this.sheetData.instruments.filter(({analyse}) => analyse).length <= 1) this.#setEmphasis(true);
+            else instrument.volume = getEmphasis()[instrument.analyse ? "own" : "others"];
+        }
         this.#applyVolumes();
         return this.saveVoices();
     }

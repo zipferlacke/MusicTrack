@@ -1,5 +1,5 @@
 <de-DE>
-• Mischpult: „Übestimme hervorheben“ zum An- und Ausschalten
+• Mischpult: „Meine Stimme hervorheben“ zum An- und Ausschalten
 • Fix: „Alles stumm“ im Mischpult klar zu erkennen
 • Fix: Freigabe-Links von HiDrive
 • Fix: Knöpfe bleiben nach dem Antippen nicht mehr eingefärbt

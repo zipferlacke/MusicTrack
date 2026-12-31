@@ -14,7 +14,13 @@ Folder startowy określa, który folder jest pokazywany, na przykład tylko ten 
 
 Dotknij trzech kropek przy chmurze, a potem „Udostępnij kodem QR”. Inni skanują kod w „Połącz chmurę” lub otwierają link.
 
-Nazwa użytkownika i hasło nigdy nie są dołączane. Przy linku udostępniania z hasłem decydujesz, czy je dołączyć.
+Nazwa użytkownika i hasło nigdy nie są dołączane. Przy linku udostępniania z hasłem decydujesz, czy je dołączyć. „Połącz urządzenie” dla własnych urządzeń znajdziesz teraz w ustawieniach.
+
+### W mikserze: „Mój głos” zamiast „Ćwicz”
+
+„Mój głos” oznacza, który głos grasz. To, czy ćwiczysz, czy tylko słuchasz, ustawiasz na dole obok Start.
+
+Jeśli żaden głos nie jest oznaczony, MusicTrack o tym poinformuje, bo wtedy nic nie jest oceniane.
 
 ### Włączanie i wyłączanie „Wyróżnij mój głos”
 

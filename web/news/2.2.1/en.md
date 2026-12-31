@@ -14,7 +14,13 @@ The start folder sets which folder is shown, for example only the one with your 
 
 Tap the three dots on a cloud, then “Share by QR code”. Others scan the code under “Connect cloud” or open the link.
 
-User name and password are never included. For a share link with a password, you decide whether to include it.
+User name and password are never included. For a share link with a password, you decide whether to include it. “Pair device” for your own devices is now in the settings.
+
+### In the mixer: “My part” instead of “Practise”
+
+“My part” marks which voice you play. Whether you practise or just listen is set at the bottom next to Start.
+
+If no voice is marked, MusicTrack tells you, because nothing is scored then.
 
 ### Switch “Emphasise my part” on and off
 

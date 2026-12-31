@@ -3,7 +3,7 @@ import {busy} from "./busy.js";
 import {closeDialog, userDialog} from "./dialog.js";
 import {t} from "./i18n.js";
 import {infoButton} from "./info.js";
-import {CLOUD_TYPES, DATA_FOLDER, TRASH_DAYS, checkCloud, cloudInput, cloudPath, createCloud, createFolder, isSynced} from "./cloud.js";
+import {CLOUD_TYPES, DATA_FOLDER, checkCloud, cloudInput, cloudPath, createCloud, createFolder, isSynced} from "./cloud.js";
 import {KINDS, askKind, isDropbox, kindLabel, kindOf} from "./cloud_detect.js";
 import {inviteToCloud, readCloudInvite} from "./cloud_invite.js";
 import {browseCloud, countNew, pickFolder} from "./cloud_browser.js";
@@ -12,12 +12,6 @@ import {openMenu} from "./menu.js";
 import {isNative} from "./native.js";
 import {pairDevice, readInvitation} from "./pair.js";
 import {escapeHtml} from "./utils.js";
-
-/** Statt etwas einzutragen, sollen die Zugänge von einem anderen Gerät kommen */
-const PAIR = Symbol("pair");
-
-/** Knopf dafür, schließt den Dialog */
-const pairButton = () => `<button type="button" class="button cloud-pair" data-pair><span class="msr">qr_code_2</span>${t("pair.title")}</button>`;
 
 /** Eingabefeld für ein Passwort, das sich mit dem Auge anzeigen lässt */
 const passwordInput = (attributes) => `<span class="password"><input type="password" ${attributes}><button type="button" aria-pressed="false" aria-label="${t("cloud.show_password")}" title="${t("cloud.show_password")}"><span class="msr">visibility</span></button></span>`;
@@ -61,7 +55,6 @@ export async function openClouds(db_helper, runner){
             </div>
             <div class="cloud-actions">
                 <button type="button" class="button" data-new><span class="msr">add</span>${t("cloud.connect_title")}</button>
-                <button type="button" class="button" data-pair><span class="msr">qr_code_2</span>${t("pair.title")}</button>
             </div>`,
         onInsert:(id) => {
             const dialog = document.getElementById(id);
@@ -73,7 +66,6 @@ export async function openClouds(db_helper, runner){
             dialog.addEventListener("click", (e) => {
                 const button = e.target.closest("button");
                 if(!button) return;
-                if(button.hasAttribute("data-pair")) then(() => usePairing(db_helper, runner));
                 if(button.hasAttribute("data-new")) then(async () => {
                     const cloud = await askCloud(db_helper);
                     return cloud ? await useCloud(db_helper, runner, cloud) : await openClouds(db_helper, runner);
@@ -119,7 +111,7 @@ export async function openClouds(db_helper, runner){
 async function openCloud(db_helper, runner, cloud){
     if(cloud.password === undefined){
         cloud = await askPassword(db_helper, cloud);
-        if(!cloud || cloud === PAIR || isSynced(cloud)) return await useCloud(db_helper, runner, cloud);
+        if(!cloud || isSynced(cloud)) return await useCloud(db_helper, runner, cloud);
     }
     return await browseCloud(db_helper, cloud);
 }
@@ -127,7 +119,6 @@ async function openCloud(db_helper, runner, cloud){
 /** Gerade verbunden: synchronisieren oder gleich nach Noten sehen */
 async function useCloud(db_helper, runner, cloud){
     if(!cloud) return false;
-    if(cloud === PAIR) return await usePairing(db_helper, runner);
     if(cloud.pairing) return await usePairing(db_helper, runner, cloud.pairing);
     if(!isSynced(cloud)) return await openCloud(db_helper, runner, cloud);
     runner.run({full:true});
@@ -162,7 +153,6 @@ async function prepareClouds(db_helper){
  */
 async function askPassword(db_helper, cloud, error=""){
     let password = "";
-    let pair = false;
     const result = await userDialog({
         title:escapeHtml(cloud.name),
         content:`
@@ -170,21 +160,12 @@ async function askPassword(db_helper, cloud, error=""){
                 ${error ? `<p class="cloud-error">${escapeHtml(error)}</p>` : ""}
                 <p>${t("cloud.password_again")}</p>
                 <label for="cloud_password"><span>${t("cloud.password")} ${infoButton("cloud_password")}</span> ${passwordInput(`id="cloud_password" name="password" autocomplete="off" autocapitalize="off" spellcheck="false"`)}</label>
-                ${pairButton()}
             </div>`,
         confirmText:t("cloud.connect"),
-        onInsert:(id) => {
-            const dialog = document.getElementById(id);
-            watchPasswords(dialog);
-            dialog.querySelector("[data-pair]").addEventListener("click", () => {
-                pair = true;
-                dialog.querySelector(".dialog_close").click();
-            });
-        },
+        onInsert:(id) => watchPasswords(document.getElementById(id)),
         // Direkt aus dem Formular lesen: userDialog macht aus dem Passwort „0123“ sonst die Zahl 123
         onSubmit:(id) => {password = String(new FormData(document.getElementById(id).querySelector("form")).get("password"))}
     });
-    if(pair) return PAIR;
     if(!result.submit) return null;
     const complete = {...cloud, password, passwordChanged:Date.now()};
     try{
@@ -204,7 +185,6 @@ async function askPassword(db_helper, cloud, error=""){
 async function askCloud(db_helper, previous={mode:"read"}, error="", edit=null){
     const keep = edit?.password ? `placeholder="${t("cloud.password_keep")}"` : "";
     let input = {};
-    let pair = false;
     let scan = false;
     const address = previous.address ?? previous.link ?? previous.server ?? "";
     // Von Hand gewählt, beim Bearbeiten oder aus einer Einladung steht es schon fest
@@ -221,7 +201,6 @@ async function askCloud(db_helper, previous={mode:"read"}, error="", edit=null){
                 <label for="cloud_address"><span>${t("cloud.address")} ${infoButton("cloud_address")}</span> <input id="cloud_address" name="address" type="text" inputmode="url" value="${escapeHtml(address)}" placeholder="${t("cloud.address_hint")}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
                 ${edit ? "" : `<div class="cloud-actions">
                     <button type="button" class="button" data-scan><span class="msr">qr_code_scanner</span>${t("cloud.scan")}</button>
-                    <button type="button" class="button" data-pair><span class="msr">qr_code_2</span>${t("pair.title")}</button>
                 </div>`}
                 <div class="cloud-kind">
                     <input type="hidden" name="kind" value="${first}">
@@ -233,9 +212,9 @@ async function askCloud(db_helper, previous={mode:"read"}, error="", edit=null){
                 ${field("password", t("cloud.password"), keep, "cloud_password")}
                 ${field("sharePassword", t("cloud.share_password"), keep)}
                 <fieldset class="cloud-mode">
-                    <legend>${t("cloud.mode")}</legend>
-                    ${["sync", "read"].map(mode => `
-                        <label data-mode="${mode}"><input type="radio" name="mode" value="${mode}" ${mode == (previous.mode ?? "read") ? "checked" : ""}><span class="msr">${mode == "sync" ? "sync" : "lock"}</span><span>${mode == "sync" ? t("cloud.mode_sync") : t("cloud.mode_read")}<small>${mode == "sync" ? t("cloud.mode_sync_text", {n:TRASH_DAYS}) : t("cloud.mode_read_text")}</small></span></label>`).join("")}
+                    <legend>${t("cloud.mode")} ${infoButton("cloud_mode")}</legend>
+                    ${["read", "sync"].map(mode => `
+                        <label data-mode="${mode}"><input type="radio" name="mode" value="${mode}" ${mode == (previous.mode ?? "read") ? "checked" : ""}><span class="msr">${mode == "sync" ? "sync" : "lock"}</span><span>${mode == "sync" ? t("cloud.mode_sync") : t("cloud.mode_read")}<small>${mode == "sync" ? t("cloud.mode_sync_text") : t("cloud.mode_read_text")}</small></span></label>`).join("")}
                 </fieldset>
                 <div class="cloud-folder-field">
                     <label for="cloud_path"><span>${t("cloud.start_folder")} ${infoButton("cloud_path")}</span><small></small></label>
@@ -254,12 +233,10 @@ async function askCloud(db_helper, previous={mode:"read"}, error="", edit=null){
             const form = dialog.querySelector("form");
             initKind(dialog, form);
             watchPasswords(dialog);
-            for(const [name, action] of [["pair", () => {pair = true}], ["scan", () => {scan = true}]]){
-                dialog.querySelector(`[data-${name}]`)?.addEventListener("click", () => {
-                    action();
-                    closeDialog(dialog);
-                });
-            }
+            dialog.querySelector("[data-scan]")?.addEventListener("click", () => {
+                scan = true;
+                closeDialog(dialog);
+            });
             dialog.querySelector("[data-pick]").addEventListener("click", async () => {
                 const problem = dialog.querySelector("[data-problem]");
                 problem.hidden = true;
@@ -278,7 +255,6 @@ async function askCloud(db_helper, previous={mode:"read"}, error="", edit=null){
         onSubmit:(id) => {input = Object.fromEntries(new FormData(document.getElementById(id).querySelector("form")))}
     });
     if(scan) return await scanCloud(db_helper);
-    if(pair) return PAIR;
     if(!result.submit) return null;
 
     try{
@@ -348,7 +324,7 @@ function initKind(dialog, form){
         about.textContent = noDropbox ? t("cloud.no_dropbox")
             : entry ? [entry.type == "share" ? t("cloud.by_link") : entry == KINDS.webdav ? "" : t("cloud.by_login"), entry.readOnly ? t("cloud.read_only") : ""].filter(Boolean).join(" · ")
             : isChecking ? t("cloud.checking") : timer === null && address.value.trim() ? t("cloud.kind_unknown") : t("cloud.kind_waiting");
-        // Scannen und Koppeln sind der andere Weg, solange noch nichts eingetragen ist
+        // Scannen ist der andere Weg, solange noch nichts eingetragen ist
         const others = dialog.querySelector(".cloud-actions");
         if(others) others.hidden = Boolean(address.value.trim());
         button.textContent = entry ? t("cloud.change") : t("cloud.choose");

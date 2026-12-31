@@ -14,7 +14,13 @@ Med startmappen bestämmer du vilken mapp som visas, till exempel bara den med n
 
 Tryck på de tre prickarna vid ett moln och sedan på ”Dela med QR-kod”. Andra skannar koden under ”Anslut moln” eller öppnar länken.
 
-Användarnamn och lösenord ingår aldrig. För en delningslänk med lösenord bestämmer du om det ska följa med.
+Användarnamn och lösenord ingår aldrig. För en delningslänk med lösenord bestämmer du om det ska följa med. ”Koppla enhet” för dina egna enheter finns nu i inställningarna.
+
+### I mixern: ”Min stämma” i stället för ”Öva”
+
+Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller bara lyssnar väljer du längst ner bredvid Start.
+
+Är ingen stämma markerad säger MusicTrack till, för då bedöms inget.
 
 ### Slå på och av ”Framhäv min stämma”
 

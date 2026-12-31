@@ -42,8 +42,28 @@
   },
   {
    "title": {
+    "da": "I mixeren: „Min stemme“ i stedet for „Øv“",
+    "de": "Im Mischpult: „Meine Stimme“ statt „Üben“",
+    "en": "In the mixer: “My part” instead of “Practise”",
+    "fr": "Dans la table de mixage : « Ma voix » au lieu de « Travailler »",
+    "nb": "I mikseren: «Min stemme» i stedet for «Øv»",
+    "pl": "W mikserze: „Mój głos” zamiast „Ćwicz”",
+    "sv": "I mixern: ”Min stämma” i stället för ”Öva”"
+   },
+   "text": {
+    "da": "Med „Min stemme“ markerer du, hvilken stemme du spiller. Om du øver eller bare lytter, vælger du nederst ved siden af Start.",
+    "de": "Mit „Meine Stimme“ markierst du, welche Stimme du spielst. Ob du übst oder nur zuhörst, stellst du unten neben Start ein.",
+    "en": "“My part” marks which voice you play. Whether you practise or just listen is set at the bottom next to Start.",
+    "fr": "« Ma voix » indique quelle voix tu joues. Travailler ou seulement écouter se choisit en bas, à côté de Démarrer.",
+    "nb": "Med «Min stemme» merker du hvilken stemme du spiller. Om du øver eller bare lytter, velger du nederst ved siden av Start.",
+    "pl": "„Mój głos” oznacza, który głos grasz. To, czy ćwiczysz, czy tylko słuchasz, ustawiasz na dole obok Start.",
+    "sv": "Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller bara lyssnar väljer du längst ner bredvid Start."
+   }
+  },
+  {
+   "title": {
     "da": "Slå „Fremhæv min stemme“ til og fra",
-    "de": "Übestimme hervorheben an- und ausschalten",
+    "de": "Meine Stimme hervorheben an- und ausschalten",
     "en": "Switch “Emphasise my part” on and off",
     "fr": "Activer ou désactiver « Mettre ma voix en avant »",
     "nb": "Slå «Fremhev min stemme» av og på",
@@ -52,7 +72,7 @@
    },
    "text": {
     "da": "„Fremhæv min stemme“ er nu en kontakt i mixeren: Til er din stemme højere end de andre, fra er alle lige høje.",
-    "de": "„Übestimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.",
+    "de": "„Meine Stimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.",
     "en": "“Emphasise my part” is now a switch in the mixer: on, your part is louder than the others; off, all are equally loud.",
     "fr": "« Mettre ma voix en avant » est maintenant un interrupteur dans la table de mixage : activé, ta voix est plus forte que les autres ; désactivé, toutes sont au même volume.",
     "nb": "«Fremhev min stemme» er nå en bryter i mikseren: På er stemmen din høyere enn de andre, av er alle like høye.",
@@ -64,7 +84,7 @@
  "fix": [
   {
    "da": "Er alt slået fra i mixeren, bliver alt, der har med lyden at gøre, nu gråt, og ved hver stemme står der, at den er lydløs. Knappen er større og står ved siden af „Fremhæv min stemme“.",
-   "de": "Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Übestimme hervorheben“.",
+   "de": "Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Meine Stimme hervorheben“.",
    "en": "When everything is muted in the mixer, everything to do with sound now turns grey and each voice says “muted”. The button for it is larger and sits next to “Emphasise my part”.",
    "fr": "Quand tout est muet dans la table de mixage, tout ce qui concerne le son devient gris et chaque voix est indiquée comme muette. Le bouton est plus grand et se trouve à côté de « Mettre ma voix en avant ».",
    "nb": "Er alt dempet i mikseren, blir alt som har med lyden å gjøre nå grått, og ved hver stemme står det at den er dempet. Knappen er større og står ved siden av «Fremhev min stemme».",

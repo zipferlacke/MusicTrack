@@ -214,8 +214,11 @@
     "volume": "Volume : {name}",
     "muted": "muet",
     "emphasize": "Mettre ma voix en avant",
-    "practise": "Travailler {name}",
-    "show": "Afficher {name} dans la partition"
+    "practise": "{name} est ma voix",
+    "show": "Afficher {name} dans la partition",
+    "own": "Ma voix",
+    "no_own": "Marque de préférence une voix comme la tienne dans la table de mixage, sinon rien n’est évalué quand tu travailles.",
+    "only_listen": "Seulement écouter"
   },
   "tuner": {
     "title": "Accorder",
@@ -347,8 +350,8 @@
     "mode": "À quoi sert ce cloud ?",
     "mode_sync": "Synchroniser",
     "mode_read": "Lecture seule",
-    "mode_sync_text": "La même chose sur tous tes appareils. MusicTrack lit et écrit dans un dossier. Si tu supprimes un morceau, il y est supprimé aussi, définitivement après {n} jours.",
-    "mode_read_text": "Voir et prendre des partitions, une par une ou des dossiers entiers toujours sur l’appareil. Rien n’est jamais modifié dans le cloud.",
+    "mode_sync_text": "Pareil sur tous les appareils, suppressions comprises",
+    "mode_read_text": "Voir et prendre des partitions",
     "choose_folder": "Choisir un dossier",
     "no_subfolders": "Il n’y a pas d’autres dossiers ici.",
     "target": "Dans quel dossier ?",
@@ -595,7 +598,8 @@
     "tone": "Comment une note évolue sur ton instrument. L’évaluation en tient compte.\n**Tenu :** le son garde la même intensité, par exemple à la flûte ou au violon. Toute la durée de la note compte autant.\n**Décroissant :** le son faiblit après l’attaque, par exemple au piano ou à la guitare. Le début compte davantage.",
     "cloud_address": "**Lien de partage :** quelqu’un t’a envoyé le lien vers un dossier, avec ou sans mot de passe. Cela marche avec Nextcloud, Google Drive, HiDrive (Strato, IONOS) et OneDrive. Tu n’as pas besoin de compte.\n**Ton propre cloud :** l’adresse que tu utilises aussi dans le navigateur.\n**Autre cloud :** l’adresse WebDAV. Elle figure en général dans l’aide du fournisseur.",
     "cloud_password": "De préférence un mot de passe d’application, réservé à MusicTrack. Dans Nextcloud, tu le trouves dans les paramètres, sous « Sécurité ».\nTu peux l’y supprimer à tout moment, sans changer ton vrai mot de passe.",
-    "cloud_path": "Un cloud contient souvent beaucoup d’autres choses. Le dossier de départ indique où se trouvent tes partitions, par exemple **Partitions/Orchestre**. MusicTrack ne regarde alors que là, y compris dans les sous-dossiers.\nTouche le dossier à droite pour le choisir. Tu n’as rien à saisir.\n**Lecture seule :** laisse le champ vide pour voir tout le cloud.\n**Synchroniser :** ce dossier et l’application restent identiques. Si le champ est vide, MusicTrack demande après la connexion.",
+    "cloud_mode": "**Lecture seule :** Voir et prendre des partitions, une par une ou des dossiers entiers toujours sur l’appareil. Rien n’est jamais modifié dans le cloud.\n**Synchroniser :** La même chose sur tous tes appareils. MusicTrack lit et écrit dans un dossier. Si tu supprimes un morceau, il y est supprimé aussi, définitivement après 30 jours.",
+    "cloud_path": "Un cloud contient souvent beaucoup d’autres choses. Le dossier de départ indique où se trouvent tes partitions, par exemple **Partitions/Orchestre**. MusicTrack ne regarde alors que là, y compris dans les sous-dossiers.\nTouche le dossier à droite pour le choisir. Tu n’as rien à saisir.",
     "pair": "Un appareil reçoit ainsi tes clouds avec le mot de passe, sans rien saisir. Peu importe quel appareil affiche le code et lequel le scanne.\nLe code ne contient aucun mot de passe. Les accès passent chiffrés d’un appareil à l’autre.\nSi tu connectes un autre cloud plus tard, associe simplement à nouveau. Seul ce qui manque est transmis.",
     "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi.",
     "two_voices": "Ces portées sont séparées en une voix du haut et une voix du bas, par exemple 1re et 2e trompette. Tu peux alors afficher, travailler et baisser chacune séparément.\nS’il n’y a qu’une note, elle appartient aux deux. De deux notes sur une même hampe, celle du haut va à la voix du haut, celle du bas à la voix du bas.\nSi une seule personne joue tout, par exemple des doubles cordes au violon, désactive la portée.",
@@ -620,12 +624,12 @@
       "play": {
         "title": "Lancer la lecture et jouer",
         "short": "Choisir l’instrument, jouer et marquer des points",
-        "steps": "Ouvre un morceau. Touche la **table de mixage** en bas et choisis **Travailler** pour ton instrument.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée. Tu préfères tout faire défiler de haut en bas ? Utilise en haut le bouton avec les deux flèches."
+        "steps": "Ouvre un morceau. Touche la **table de mixage** en bas et choisis **Ma voix** pour ton instrument.\nTouche **Lecture** et autorise le micro la première fois.\nJoue avec le morceau. Chaque note se colore : en **vert** si elle est juste, en **jaune** si elle est presque juste, en **rouge** si elle est fausse.\nÀ la fin, tu vois ton score de 0 à 100. Un casque est utile quand l’application joue le morceau.\nTouche deux fois rapidement l’écran, n’importe où, pour afficher ou masquer les barres. Cela marche aussi pendant la lecture : tu y trouves alors le son, **Du début** et la taille de la partition.\nPour tourner les pages, balaie vers la gauche ou la droite, même sans lancer le morceau. Le cadre dans la barre du bas montre la partie affichée. Tu préfères tout faire défiler de haut en bas ? Utilise en haut le bouton avec les deux flèches."
       },
       "modes": {
         "title": "Travailler, écouter, jouer sur scène",
         "short": "En rythme, à ton tempo, pour écouter ou pour la scène",
-        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**À ton tempo :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter :** le morceau est joué pour toi.\n**Sur scène :** seulement la partition, la mesure en cours est marquée. Dans un concert, le morceau suivant est prêt juste après.\nTu changes de mode en bas : touche **Tout** à côté du bouton de lecture. En haut, tu règles le tempo avec **BPM**.\n**Table de mixage :** Le bouton avec les trois curseurs règle le volume de chaque voix, même pendant la lecture. Tu peux aussi y activer les voix masquées : tu les entends sans voir leurs notes. Avec **Travailler** et l’œil, tu y choisis aussi ce qui est évalué et ce qui est affiché dans la partition."
+        "steps": "**En rythme :** une mesure de décompte, puis le temps défile. Tu t’entraînes ainsi à jouer avec les autres.\n**À ton tempo :** la suite ne vient que lorsque la note est juste. Tu apprends ainsi de nouvelles notes.\n**Écouter :** le morceau est joué pour toi.\n**Sur scène :** seulement la partition, la mesure en cours est marquée. Dans un concert, le morceau suivant est prêt juste après.\nTu changes de mode en bas : touche **Tout** à côté du bouton de lecture. En haut, tu règles le tempo avec **BPM**.\n**Table de mixage :** Le bouton avec les trois curseurs règle le volume de chaque voix, même pendant la lecture. Tu peux aussi y activer les voix masquées : tu les entends sans voir leurs notes. Avec **Ma voix** et l’œil, tu y choisis aussi ce qui est évalué et ce qui est affiché dans la partition."
       },
       "section": {
         "title": "Travailler un seul passage",
@@ -665,7 +669,7 @@
       "cloud": {
         "title": "Partitions du cloud",
         "short": "Récupérer depuis Nextcloud et d’autres clouds, ou synchroniser",
-        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Cherche un nom ou parcours les dossiers. Tu as déjà les morceaux cochés, les nouveaux sont mis en évidence. Touche le nom pour un aperçu ou la flèche pour télécharger, puis choisis le dossier. Rien n’est modifié dans le cloud. Le symbole à droite d’un dossier le garde toujours sur l’appareil, les nouveaux morceaux s’ajoutent alors tout seuls. Les morceaux pris restent à jour, et ils restent ici même s’ils sont supprimés dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Récupère-les sur l’autre appareil avec **Associer un appareil** et un QR code."
+        "steps": "Touche **Cloud** sur la page principale et saisis l’adresse et l’accès.\n**Lecture seule :** Cherche un nom ou parcours les dossiers. Tu as déjà les morceaux cochés, les nouveaux sont mis en évidence. Touche le nom pour un aperçu ou la flèche pour télécharger, puis choisis le dossier. Rien n’est modifié dans le cloud. Le symbole à droite d’un dossier le garde toujours sur l’appareil, les nouveaux morceaux s’ajoutent alors tout seuls. Les morceaux pris restent à jour, et ils restent ici même s’ils sont supprimés dans le cloud.\n**Synchroniser :** Choisis le dossier de ta collection. Partitions, dossiers, concerts, notes et points sont alors identiques sur tous les appareils. Sur l’ordinateur, tu peux simplement déposer ou déplacer des fichiers dans le dossier.\nCe que tu supprimes reste 30 jours dans le cloud, dans le dossier caché **.mtrack** sous **Papierkorb** (corbeille), puis est supprimé définitivement.\nLa langue et les connexions cloud sont aussi synchronisées, mais pas les mots de passe. Récupère-les sur l’autre appareil avec **Associer un appareil** dans les réglages et un code QR."
       }
     }
   },
@@ -699,7 +703,9 @@
     "given": "Transmis :",
     "nothing": "Les deux appareils ont déjà tous les accès.",
     "expired": "Le code n’est plus valable. Affiche-en un nouveau sur l’autre appareil.",
-    "cancelled": "L’association a été annulée."
+    "cancelled": "L’association a été annulée.",
+    "open": "Code QR",
+    "hint": "Transfère toutes tes connexions cloud, mots de passe compris, sur ton autre appareil."
   },
   "news": {
     "title": "Nouveautés de MusicTrack {version}",

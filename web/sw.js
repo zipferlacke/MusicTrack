@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.2.1';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = '01776af71f';
+const APP_BUILD = '2628737e05';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -29,6 +29,7 @@ const urlsToCache = [
     "css/colors.css",
     "css/concert.css",
     "css/controll.css",
+    "css/cloud.css",
     "css/index.css",
     "css/ink.css",
     "css/jam.css",

@@ -71,7 +71,7 @@ export async function inviteToCloud(cloud){
             const code = dialog.querySelector(".pair-qr");
             const toggle = dialog.querySelector("input");
             const link = () => inviteLink(cloud, Boolean(toggle?.checked));
-            toggle?.addEventListener("change", () => showQr(code, link()));
+            toggle?.addEventListener("change", () => showQr(code, link(), {logo:true}));
             dialog.querySelector("[data-image]").addEventListener("click", () => {
                 const picture = code.querySelector("canvas");
                 // Mit weißem Rand, sonst finden ihn manche Kameras nicht
@@ -92,7 +92,7 @@ export async function inviteToCloud(cloud){
                 await navigator.clipboard.writeText(link());
                 showBanner(t("cloud.link_copied"), "success", 3000);
             });
-            await showQr(code, link());
+            await showQr(code, link(), {logo:true});
         }
     });
 }

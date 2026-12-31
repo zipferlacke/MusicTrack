@@ -38,14 +38,15 @@ async function openMixer(engine){
         footer:false,
         content:`<div class="mixer">
             <div class="for-all">
-                <button type="button" class="button emphasize"><span class="msr">person_raised_hand</span>${t("mixer.emphasize")}</button>
+                <button type="button" class="button emphasize"><span class="msr">person</span>${t("mixer.emphasize")}</button>
                 <button type="button" class="button mute">${t("mixer.mute_all")}<span class="msr"></span></button>
             </div>
+            <div class="no-own" role="status" hidden><p>${t("mixer.no_own")}</p>${isIdle ? `<button type="button" class="button" data-listen><span class="msr">headphones</span>${t("mixer.only_listen")}</button>` : ""}</div>
             ${voices.map(instrument => ({id:instrument.id, name:escapeHtml(voiceName(instrument))})).map(({id, name}) => `
                 <div class="voice" data-voice="${id}">
                     <div class="name"><strong>${name}</strong><output></output></div>
                     <div class="use">
-                        <button type="button" class="button" data-use="analyse" aria-label="${t("mixer.practise", {name})}" title="${t("mixer.practise", {name})}" ${isIdle ? "" : "disabled"}><span class="msr">person_raised_hand</span>${t("play.practise")}</button>
+                        <button type="button" class="button" data-use="analyse" aria-label="${t("mixer.practise", {name})}" title="${t("mixer.practise", {name})}" ${isIdle ? "" : "disabled"}><span class="msr">person</span><span>${t("mixer.own")}</span></button>
                         <button type="button" class="button" data-use="visible" aria-label="${t("mixer.show", {name})}" title="${t("mixer.show", {name})}" ${isIdle ? "" : "disabled"}><span class="msr"></span></button>
                     </div>
                     <div class="wedge" role="slider" tabindex="0" aria-label="${t("mixer.volume", {name})}" aria-valuemin="0" aria-valuemax="100">
@@ -73,6 +74,12 @@ async function openMixer(engine){
             engine.addEventListener("sound", showAll, {signal:listeners.signal});
             // Im Konzert und in der Probe kann inzwischen das nächste Stück dran sein
             engine.addEventListener("sheet", () => closeDialog(dialog), {signal:listeners.signal});
+            // Ohne eigene Stimme gibt es beim Üben nichts zu bewerten
+            const hint = dialog.querySelector(".no-own");
+            const showHint = () => {hint.hidden = !engine.missesOwnVoice};
+            engine.addEventListener("mode", showHint, {signal:listeners.signal});
+            dialog.querySelector("[data-listen]")?.addEventListener("click", () => engine.setMode("listen"));
+            showHint();
             showAll();
             showEmphasis();
             emphasize.addEventListener("click", () => {
@@ -93,6 +100,7 @@ async function openMixer(engine){
                 engine.setVoiceUse(voice, {[use]:!voice[use]});
                 shows.forEach(show => show());
                 showEyes();
+                showHint();
             });
             dialog.querySelector(".manage")?.addEventListener("click", () => {
                 isManaging = true;

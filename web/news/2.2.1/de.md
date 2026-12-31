@@ -14,15 +14,21 @@ Beim Startordner legst du fest, welcher Ordner gezeigt wird, zum Beispiel nur de
 
 Tippe bei einer Cloud auf die drei Punkte und dann auf „Per QR-Code teilen“. Andere scannen den Code unter „Cloud verbinden“ oder öffnen den Link.
 
-Nutzername und Passwort sind nie dabei. Bei einem Freigabe-Link mit Passwort entscheidest du, ob es mitgeht.
+Nutzername und Passwort sind nie dabei. Bei einem Freigabe-Link mit Passwort entscheidest du, ob es mitgeht. „Gerät koppeln“ für deine eigenen Geräte findest du jetzt in den Einstellungen.
 
-### Übestimme hervorheben an- und ausschalten
+### Im Mischpult: „Meine Stimme“ statt „Üben“
 
-„Übestimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.
+Mit „Meine Stimme“ markierst du, welche Stimme du spielst. Ob du übst oder nur zuhörst, stellst du unten neben Start ein.
+
+Ist keine Stimme markiert, weist MusicTrack dich darauf hin, denn dann wird nichts bewertet.
+
+### Meine Stimme hervorheben an- und ausschalten
+
+„Meine Stimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.
 
 ## Behobene Fehler
 
-- **Fix 1:** Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Übestimme hervorheben“.
+- **Fix 1:** Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Meine Stimme hervorheben“.
 - **Fix 2:** Freigabe-Links von HiDrive (Strato, IONOS) brachen mit „Status 400“ ab.
 - **Fix 3:** Auf Touchgeräten blieb ein Knopf nach dem Antippen eingefärbt. Jetzt siehst du gleich, ob er an oder aus ist.
 - **Fix 4:** Auf iPhone und iPad war der oberste Rand der App noch etwas verschwommen.

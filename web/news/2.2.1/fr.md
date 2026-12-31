@@ -14,7 +14,13 @@ Le dossier de départ détermine quel dossier est affiché, par exemple seulemen
 
 Touche les trois points d’un cloud, puis « Partager par code QR ». Les autres scannent le code sous « Connecter un cloud » ou ouvrent le lien.
 
-Le nom d’utilisateur et le mot de passe ne sont jamais inclus. Pour un lien de partage avec mot de passe, tu décides s’il est inclus.
+Le nom d’utilisateur et le mot de passe ne sont jamais inclus. Pour un lien de partage avec mot de passe, tu décides s’il est inclus. « Associer un appareil » pour tes propres appareils se trouve maintenant dans les réglages.
+
+### Dans la table de mixage : « Ma voix » au lieu de « Travailler »
+
+« Ma voix » indique quelle voix tu joues. Travailler ou seulement écouter se choisit en bas, à côté de Démarrer.
+
+Si aucune voix n’est marquée, MusicTrack te le signale, car rien n’est alors évalué.
 
 ### Activer ou désactiver « Mettre ma voix en avant »
 

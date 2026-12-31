@@ -214,8 +214,11 @@
     "volume": "Volume {name}",
     "muted": "muted",
     "emphasize": "Emphasise my part",
-    "practise": "Practise {name}",
-    "show": "Show {name} in the music"
+    "practise": "{name} is my part",
+    "show": "Show {name} in the music",
+    "own": "My part",
+    "no_own": "It is best to mark one voice as yours in the mixer, otherwise nothing is scored when you practise.",
+    "only_listen": "Just listen"
   },
   "tuner": {
     "title": "Tuner",
@@ -347,8 +350,8 @@
     "mode": "What is this cloud for?",
     "mode_sync": "Sync",
     "mode_read": "Read only",
-    "mode_sync_text": "The same on all your devices. MusicTrack reads and writes in one folder. If you delete a piece, it is deleted there too, for good after {n} days.",
-    "mode_read_text": "View and get sheet music, one by one or whole folders always on the device. Nothing in the cloud is ever changed.",
+    "mode_sync_text": "The same on all devices, including deletions",
+    "mode_read_text": "View and get sheet music",
     "choose_folder": "Choose folder",
     "no_subfolders": "There are no more folders here.",
     "target": "Into which folder?",
@@ -595,7 +598,8 @@
     "tone": "How a note behaves on your instrument. The feedback takes this into account.\n**Sustained:** The note stays equally loud, for example on the flute or violin. Its whole length counts equally.\n**Decaying:** The note gets quieter once struck, for example on the piano or guitar. The beginning counts more.",
     "cloud_address": "**Share link:** Someone has sent you the link to a folder, with or without a password. This works with Nextcloud, Google Drive, HiDrive (Strato, IONOS) and OneDrive. You don’t need an account.\n**Your own cloud:** The address you also use in the browser.\n**Other cloud:** The WebDAV address. You will usually find it in the provider’s help.",
     "cloud_password": "Ideally an app password that is only used for MusicTrack. In Nextcloud you’ll find it in the settings under “Security”.\nYou can delete it there at any time without changing your real password.",
-    "cloud_path": "A cloud often holds many other things. The start folder tells MusicTrack where your sheets are, for example **Sheets/Orchestra**. MusicTrack then only looks there, including the folders inside.\nTap the folder on the right to choose it. You don’t have to type anything.\n**Read only:** Leave the field empty to see the whole cloud.\n**Sync:** This folder and the app stay the same. If you leave the field empty, MusicTrack asks after connecting.",
+    "cloud_mode": "**Read only:** View and get sheet music, one by one or whole folders always on the device. Nothing in the cloud is ever changed.\n**Sync:** The same on all your devices. MusicTrack reads and writes in one folder. If you delete a piece, it is deleted there too, for good after 30 days.",
+    "cloud_path": "A cloud often holds many other things. The start folder tells MusicTrack where your sheets are, for example **Sheets/Orchestra**. MusicTrack then only looks there, including the folders inside.\nTap the folder on the right to choose it. You don’t have to type anything.",
     "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred.",
     "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well.",
     "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off.",
@@ -620,12 +624,12 @@
       "play": {
         "title": "Press play and play along",
         "short": "Choose your instrument, let the app listen, score points",
-        "steps": "Open a piece. Tap the **mixer** at the bottom and choose **Practise** for your instrument.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music.\nSwipe left or right to turn pages, even without starting the piece. The frame in the bar at the bottom shows which part you are looking at. Would you rather scroll through everything from top to bottom? Use the button with the two arrows at the top."
+        "steps": "Open a piece. Tap the **mixer** at the bottom and choose **My part** for your instrument.\nTap **Play** and allow access to the microphone the first time.\nPlay along. Each note changes colour: **green** is a hit, **yellow** is close, **red** is off.\nAt the end you see your score from 0 to 100. Headphones help when the app is playing to you.\nTap twice quickly anywhere on the screen to show or hide the bars. This also works while playing, where you will then find sound, **From the top** and the size of the music.\nSwipe left or right to turn pages, even without starting the piece. The frame in the bar at the bottom shows which part you are looking at. Would you rather scroll through everything from top to bottom? Use the button with the two arrows at the top."
       },
       "modes": {
         "title": "Practise, listen, perform",
         "short": "In time, at your own tempo, to listen or for a performance",
-        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Own tempo:** It only moves on when the note is right. This is how you learn new music.\n**Listen:** The piece is played to you.\n**Perform:** Just the music, with the current bar marked. In a concert, the next piece is ready straight afterwards.\nYou can switch modes at the bottom: tap **All** next to the play button. At the top, set the tempo with **BPM**.\n**Mixer:** The button with the three sliders sets how loudly each part is played to you, even while the piece is running. You can switch on hidden parts there too, so you hear them without seeing their notes. With **Practise** and the eye you also decide there what is scored and what is shown in the music."
+        "steps": "**In time:** You get a one-bar count-in, then the clock is running. This is how you practise playing together.\n**Own tempo:** It only moves on when the note is right. This is how you learn new music.\n**Listen:** The piece is played to you.\n**Perform:** Just the music, with the current bar marked. In a concert, the next piece is ready straight afterwards.\nYou can switch modes at the bottom: tap **All** next to the play button. At the top, set the tempo with **BPM**.\n**Mixer:** The button with the three sliders sets how loudly each part is played to you, even while the piece is running. You can switch on hidden parts there too, so you hear them without seeing their notes. With **My part** and the eye you also decide there what is scored and what is shown in the music."
       },
       "section": {
         "title": "Practise just one spot",
@@ -665,7 +669,7 @@
       "cloud": {
         "title": "Sheet music from the cloud",
         "short": "Get from Nextcloud and other clouds, or sync",
-        "steps": "Tap **Cloud** on the main page and enter the address and login.\n**Read only:** Search for a name or click through the folders. You already have the pieces with a tick, new ones are highlighted. Tap the name for a preview or the arrow to download, then choose the folder. Nothing in the cloud is changed. The icon to the right of a folder keeps it on the device at all times, and new pieces are then added automatically. Pieces you have got stay up to date, and they stay here even if they are deleted in the cloud.\n**Sync:** Choose the folder with your collection. Sheets, folders, concerts, notes and scores are then the same on all devices. On your computer you can simply put files into the folder or move them.\nWhat you delete stays in the cloud for 30 days, in the hidden folder **.mtrack** under **Papierkorb** (bin), and is then deleted for good.\nLanguage and cloud connections are synced too, but not the passwords. Get them on the other device with **Pair device** and a QR code."
+        "steps": "Tap **Cloud** on the main page and enter the address and login.\n**Read only:** Search for a name or click through the folders. You already have the pieces with a tick, new ones are highlighted. Tap the name for a preview or the arrow to download, then choose the folder. Nothing in the cloud is changed. The icon to the right of a folder keeps it on the device at all times, and new pieces are then added automatically. Pieces you have got stay up to date, and they stay here even if they are deleted in the cloud.\n**Sync:** Choose the folder with your collection. Sheets, folders, concerts, notes and scores are then the same on all devices. On your computer you can simply put files into the folder or move them.\nWhat you delete stays in the cloud for 30 days, in the hidden folder **.mtrack** under **Papierkorb** (bin), and is then deleted for good.\nLanguage and cloud connections are synced too, but not the passwords. Get them on the other device with **Pair device** in the settings and a QR code."
       }
     }
   },
@@ -699,7 +703,9 @@
     "given": "Passed on:",
     "nothing": "Both devices already have all logins.",
     "expired": "The code is no longer valid. Show a new one on the other device.",
-    "cancelled": "Pairing was cancelled."
+    "cancelled": "Pairing was cancelled.",
+    "open": "QR code",
+    "hint": "Brings all your cloud connections, including passwords, to your other device."
   },
   "news": {
     "title": "New in MusicTrack {version}",
