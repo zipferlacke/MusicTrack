@@ -32,7 +32,7 @@ Står papirstørrelse, marginer, afstande og ombrydninger i filen, ser papirside
 
 ### Enkelte linjer mindre
 
-I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre.
+I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre. Hver har sin egen størrelse, 70 % fra starten.
 
 ## Fejlrettelser
 

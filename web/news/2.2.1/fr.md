@@ -32,7 +32,7 @@ Si le fichier contient le format, les marges, les espacements et les sauts, la p
 
 ### Réduire certaines portées
 
-Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place.
+Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place. Chacune a sa propre taille, 70 % au départ.
 
 ## Corrections
 

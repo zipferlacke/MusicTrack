@@ -605,7 +605,7 @@
     "stage_notes": "Ved optræden fremhæves kun den aktuelle takt, det distraherer mindre. Slået til lyser hver node også op.",
     "two_voices": "Disse linjer deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Så kan du vise, øve og skrue ned for dem hver for sig.\nStår der kun én node, hører den til begge. Af to noder på samme hals hører den øverste til den øvre stemme og den nederste til den nedre.\nSpiller én person det hele, for eksempel dobbeltgreb på violin, så slå linjen fra.",
     "legend": "Farverne viser, hvor præcist du ramte tonen:\n**præcist:** op til 10 cent ved siden af\n**næsten:** op til 25 cent\n**ved siden af:** længere væk eller slet ikke spillet\n100 cent er afstanden mellem to halvtoner. I bjælken nederst har hver takt sin farve, grå betyder: ikke spillet.",
-    "small_staffs": "Disse instrumenter vises i mindre nodelinjer. Så er der mere plads til din stemme, og du kan stadig se de andre.\nDet gælder kun for dette stykke, i alle visninger."
+    "small_staffs": "Disse instrumenter vises i mindre nodelinjer. Så er der mere plads til din stemme, og du kan stadig se de andre.\nValgte linjer er først 70 % så store som de andre. Du kan ændre størrelsen for hver enkelt nedenunder, fra 40 til 100 %.\nDet gælder kun for dette stykke, i alle visninger."
   },
   "help": {
     "title": "Hjælp",

@@ -605,7 +605,7 @@
     "stage_notes": "En concert, seule la mesure en cours est mise en évidence, c’est moins distrayant. Si l’option est activée, chaque note s’allume aussi.",
     "two_voices": "Ces portées sont séparées en une voix du haut et une voix du bas, par exemple 1re et 2e trompette. Tu peux alors afficher, travailler et baisser chacune séparément.\nS’il n’y a qu’une note, elle appartient aux deux. De deux notes sur une même hampe, celle du haut va à la voix du haut, celle du bas à la voix du bas.\nSi une seule personne joue tout, par exemple des doubles cordes au violon, désactive la portée.",
     "legend": "Les couleurs montrent avec quelle justesse tu as joué la note :\n**juste :** jusqu’à 10 cents d’écart\n**presque :** jusqu’à 25 cents\n**à côté :** plus loin ou pas joué du tout\n100 cents correspondent à un demi-ton. Dans la barre du bas, chaque mesure a sa couleur, le gris signifie : pas joué.",
-    "small_staffs": "Ces instruments apparaissent sur des portées plus petites. Il reste ainsi plus de place pour ta voix, et tu vois quand même les autres.\nCela ne vaut que pour ce morceau, dans toutes les vues."
+    "small_staffs": "Ces instruments apparaissent sur des portées plus petites. Il reste ainsi plus de place pour ta voix, et tu vois quand même les autres.\nLes portées choisies font d’abord 70 % de la taille normale. Tu peux modifier la taille de chacune en dessous, de 40 à 100 %.\nCela ne vaut que pour ce morceau, dans toutes les vues."
   },
   "help": {
     "title": "Aide",

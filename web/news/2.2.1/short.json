@@ -111,13 +111,13 @@
     "sv": "Enstaka rader mindre"
    },
    "text": {
-    "da": "I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre.",
-    "de": "In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen.",
-    "en": "In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space.",
-    "fr": "Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place.",
-    "nb": "I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass.",
-    "pl": "W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca.",
-    "sv": "I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats."
+    "da": "I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre. Hver har sin egen størrelse, 70 % fra starten.",
+    "de": "In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen. Jede hat ihre eigene Größe, am Anfang 70 %.",
+    "en": "In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space. Each has its own size, 70 % to start with.",
+    "fr": "Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place. Chacune a sa propre taille, 70 % au départ.",
+    "nb": "I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass. Hver har sin egen størrelse, 70 % fra start.",
+    "pl": "W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca. Każda ma własną wielkość, na początku 70 %.",
+    "sv": "I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats. Var och en har sin egen storlek, 70 % från början."
    }
   }
  ],

@@ -32,7 +32,7 @@ Stehen in der Datei Papiergröße, Ränder, Abstände und Umbrüche, sieht die P
 
 ### Einzelne Zeilen kleiner
 
-In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen.
+In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen. Jede hat ihre eigene Größe, am Anfang 70 %.
 
 ## Behobene Fehler
 

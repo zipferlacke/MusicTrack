@@ -30,8 +30,9 @@ import * as Types from "./types.js";
 const AHEAD_MS = 500;
 /** Zählt hoch, wenn sich die Aufteilung auf Papierseiten ändert */
 const PAPER_VERSION = 3;
-/** Größe der Zeilen, die in den Einstellungen vom Stück als klein gewählt sind */
-const SMALL_STAFF = "70%";
+/** Größe der Zeilen in %, die in den Einstellungen vom Stück als kleiner gewählt sind */
+const SMALL_STAFF = 70;
+const STAFF_LIMITS = [40, 100];
 /** Mehr Verzögerung wird nicht ausgeglichen, dann ist die Angabe vom Browser unglaubwürdig */
 const MAX_LATENCY_MS = 350;
 /** Länger wartet der Start nicht auf die Klänge */
@@ -1625,8 +1626,11 @@ export class MusicEngine extends EventTarget{
         // Manche Dateien drucken einzelne Zeilen kleiner. Am Bildschirm wären sie schlecht zu lesen, auf der Papierseite bleibt es wie gedruckt
         if(this.options.view != "paper") xml.querySelectorAll("staffDef[scale]").forEach(elm => elm.removeAttribute("scale"));
         // Selbst gewählt gilt es überall
-        const smallStaffs = this.sheetData.instruments.filter(({id}) => this.sheetData.options.smallStaffs?.includes(id)).flatMap(({staffNumbers}) => staffNumbers);
-        for(const elm of xml.querySelectorAll("staffDef")) if(smallStaffs.includes(Number(elm.getAttribute("n")))) elm.setAttribute("scale", SMALL_STAFF);
+        const staffSizes = new Map(this.sheetData.instruments.flatMap(({id, staffNumbers}) => staffNumbers.map(staff => [staff, this.sheetData.options.staffSizes?.[id]])).filter(([, size]) => size));
+        for(const elm of xml.querySelectorAll("staffDef")){
+            const size = staffSizes.get(Number(elm.getAttribute("n")));
+            if(size) elm.setAttribute("scale", `${size}%`);
+        }
 
         // Lösche temporär alle Instrumnte die ausgeblendet werden aus mei-Datei
 
@@ -1704,6 +1708,7 @@ export class MusicEngine extends EventTarget{
         const toggle = (key, name, info) => field(name, info, `<input type="checkbox" name="${key}" aria-label="${name}" data-shape="toggle" ${options[key] ? "checked" : ""}>`, "switch");
         const select = (id, name, values, selected) => `<select id="${id}" name="${name}">${Object.entries(values).map(([value, text]) => `<option value="${value}" ${value == selected ? "selected" : ""}>${text}</option>`).join("")}</select>`;
         const voices = (id, isSelected) => `<select id="${id}" name="${id}" multiple>${instruments.map(instrument => `<option value="${instrument.id}" ${isSelected(instrument) ? "selected" : ""}>${escapeHtml(voiceName(instrument))}</option>`).join("")}</select>`;
+        const staffs = instruments.filter(({part}) => part != "lower");
         const html = `<div class="sheet-settings">
             <section>
                 <h2>${t("sheet.instruments")}</h2>
@@ -1715,7 +1720,9 @@ export class MusicEngine extends EventTarget{
             <section>
                 <h2>${t("sheet.display")}</h2>
                 ${field(t("sheet.view"), "view", select("sheet_view", "view", {auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")}, getView()))}
-                ${all > 1 ? field(t("sheet.small_staffs"), "small_staffs", `<select id="smallStaffs" name="smallStaffs" multiple>${instruments.filter(({part}) => part != "lower").map(({id, name}) => `<option value="${id}" ${options.smallStaffs?.includes(id) ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`) : ""}
+                ${all > 1 ? field(t("sheet.small_staffs"), "small_staffs", `<select id="smallStaffs" name="smallStaffs" multiple>${staffs.map(({id, name}) => `<option value="${id}" ${options.staffSizes?.[id] ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`) : ""}
+                ${all > 1 ? `<div class="transpose wide staff-sizes">${staffs.map(({id, name}) => `
+                    <div data-staff="${id}"><span>${escapeHtml(name)} (%)</span><input type="number" name="staffSizes[][size]" value="${options.staffSizes?.[id] ?? SMALL_STAFF}" min="${STAFF_LIMITS[0]}" max="${STAFF_LIMITS[1]}" step="5" aria-label="${escapeHtml(name)} (%)"><input type="hidden" name="staffSizes[][id]" value="${id}"></div>`).join("")}</div>` : ""}
                 ${field(t("sheet.rests"), "skip_rests", this.options.together ? `<p id="sheet_skipRest_together">${t("sheet.skip_never")}</p>` : select("sheet_rests", "skipRest", {auto:t("sheet.skip_auto"), ask:t("sheet.skip_ask"), never:t("sheet.skip_never")}, options.skipRest))}
                 ${toggle("showReview", t("sheet.show_feedback"), "feedback")}
                 ${toggle("showStageNotes", t("sheet.stage_notes"), "stage_notes")}
@@ -1743,6 +1750,15 @@ export class MusicEngine extends EventTarget{
             };
             const titles = {showNoteNames:t("sheet.note_names"), smallStaffs:t("sheet.small_staffs"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
             for(const select of dialog.querySelectorAll("select")) picker.create(select, {title:titles[select.id], ...(select.multiple ? {summary} : {})});
+
+            // Nur die gewählten Zeilen haben eine Größe
+            const small = dialog.querySelector("#smallStaffs");
+            const showSizes = () => {
+                const chosen = [...small.selectedOptions].map(({value}) => value);
+                for(const elm of dialog.querySelectorAll("[data-staff]")) elm.hidden = !chosen.includes(elm.dataset.staff);
+            };
+            small?.addEventListener("change", showSizes);
+            if(small) showSizes();
         };
 
         const {submit, data} = await userDialog({
@@ -1759,7 +1775,9 @@ export class MusicEngine extends EventTarget{
         if(!this.options.together) options.skipRest = data.skipRest;
         options.noteAnalyse = data.noteAnalyse;
         options.showNoteNames = (data.showNoteNames ?? []).map(Number);
-        options.smallStaffs = (data.smallStaffs ?? []).map(Number);
+        const small = (data.smallStaffs ?? []).map(Number);
+        options.staffSizes = Object.fromEntries((data.staffSizes ?? []).filter(({id}) => small.includes(Number(id)))
+            .map(({id, size}) => [id, Math.min(Math.max(Math.round(Number(size)) || SMALL_STAFF, STAFF_LIMITS[0]), STAFF_LIMITS[1])]));
         for(const key of ["showNoteDiagramsOnAnalyse", "showNoteDiagramOnTab", "showReview", "showStageNotes"]) options[key] = data[key];
         // Zwei Stimmen in einer Zeile spielen in derselben Stimmung
         for(const {id, transSemi} of data.transSemi) for(const instrument of this.#instrumentsOn(instruments[id].staffNumbers[0])) instrument.transSemi = Number(transSemi) || 0;

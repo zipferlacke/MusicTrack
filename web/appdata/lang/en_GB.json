@@ -605,7 +605,7 @@
     "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well.",
     "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off.",
     "legend": "The colours show how closely you hit the note:\n**spot on:** up to 10 cents off\n**close:** up to 25 cents\n**off:** further away or not played at all\n100 cents are the distance between two semitones. In the bar at the bottom every measure has its colour, grey means not played.",
-    "small_staffs": "These instruments appear in smaller staves. That leaves more room for your part while you can still see the others.\nThis only applies to this piece, in all views."
+    "small_staffs": "These instruments appear in smaller staves. That leaves more room for your part while you can still see the others.\nSelected staves start at 70 % of the normal size. You can change the size of each one below, from 40 to 100 %.\nThis only applies to this piece, in all views."
   },
   "help": {
     "title": "Help",

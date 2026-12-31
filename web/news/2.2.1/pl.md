@@ -32,7 +32,7 @@ Jeśli plik zawiera format papieru, marginesy, odstępy i podziały, strona papi
 
 ### Pojedyncze pięciolinie mniejsze
 
-W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca.
+W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca. Każda ma własną wielkość, na początku 70 %.
 
 ## Poprawki
 

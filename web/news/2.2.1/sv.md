@@ -32,7 +32,7 @@ Finns pappersstorlek, marginaler, avstånd och brytningar i filen ser papperssid
 
 ### Enstaka rader mindre
 
-I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats.
+I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats. Var och en har sin egen storlek, 70 % från början.
 
 ## Rättningar
 

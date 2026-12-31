@@ -382,6 +382,8 @@
             grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
             gap: 0.375rem 0.625rem;
             div{min-width: 0;}
+            [hidden]{display: none;}
+            &.staff-sizes:not(:has(> :not([hidden]))){display: none;}
             span{display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; color: var(--clr-neutral-700);}
         }
         p{margin: 0; line-height: var(--input-height);}

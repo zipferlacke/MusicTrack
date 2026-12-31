@@ -32,7 +32,7 @@ If the file contains paper size, margins, spacing and breaks, the paper page now
 
 ### Make single lines smaller
 
-In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space.
+In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space. Each has its own size, 70 % to start with.
 
 ## Fixes
 

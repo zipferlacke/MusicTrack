@@ -32,7 +32,7 @@ Står papirstørrelse, marger, avstander og brytninger i filen, ser papirsiden n
 
 ### Enkelte linjer mindre
 
-I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass.
+I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass. Hver har sin egen størrelse, 70 % fra start.
 
 ## Feilrettinger
 

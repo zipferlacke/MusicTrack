@@ -605,7 +605,7 @@
     "stage_notes": "Beim Auftritt wird nur der aktuelle Takt hinterlegt, das lenkt weniger ab. Eingeschaltet leuchtet zusätzlich jede Note auf.",
     "two_voices": "Diese Zeilen werden in eine obere und eine untere Stimme geteilt, zum Beispiel 1. und 2. Trompete. Du kannst sie dann einzeln anzeigen, üben und leiser stellen.\nSteht nur eine Note da, gehört sie beiden. Von zwei Noten an einem Hals gehört die obere zur oberen Stimme, die untere zur unteren.\nSpielt eine Person alles, etwa Doppelgriffe auf der Geige, schalte die Zeile aus.",
     "legend": "Die Farben zeigen, wie genau du den Ton getroffen hast:\n**genau:** bis 10 Cent daneben\n**fast:** bis 25 Cent\n**daneben:** weiter weg oder gar nicht gespielt\n100 Cent sind der Abstand zwischen zwei Halbtönen. Unten im Balken hat jeder Takt seine Farbe, Grau heißt: nicht gespielt.",
-    "small_staffs": "Diese Instrumente erscheinen in kleineren Notenzeilen. So bleibt mehr Platz für deine Stimme, und du siehst die anderen trotzdem.\nDas gilt nur für dieses Stück, in allen Ansichten."
+    "small_staffs": "Diese Instrumente erscheinen in kleineren Notenzeilen. So bleibt mehr Platz für deine Stimme, und du siehst die anderen trotzdem.\nAusgewählte Zeilen sind erst 70 % so groß wie die anderen. Für jede kannst du die Größe darunter ändern, von 40 bis 100 %.\nDas gilt nur für dieses Stück, in allen Ansichten."
   },
   "help": {
     "title": "Hilfe",
