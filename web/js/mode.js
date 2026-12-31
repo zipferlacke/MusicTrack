@@ -33,6 +33,8 @@ export function initMode(engine, elm){
     // Zum Anhören geht der Ton von selbst an und danach wieder aus
     let wasSilent = false;
     let last = null;
+    // Alle Namen liegen übereinander, dann ist der Knopf bei jedem Modus gleich breit
+    elm.querySelector(".mode_label").innerHTML = Object.entries(list).map(([mode, {icon, name}]) => `<span data-label="${mode}">${icon}<span>${name}</span></span>`).join("");
     const show = () => {
         const {mode} = engine;
         const isListening = mode == "listen";
@@ -44,7 +46,7 @@ export function initMode(engine, elm){
         if(mode == "perform" && last != "perform" && engine.options.sound) engine.setSound(false);
         last = mode;
         document.body.dataset.way = mode;
-        elm.querySelector(".mode_label").innerHTML = `${list[mode].icon}<span>${list[mode].name}</span>`;
+        elm.querySelectorAll(".mode_label [data-label]").forEach(label => label.toggleAttribute("data-current", label.dataset.label == mode));
         elm.querySelectorAll("[data-mode]").forEach(button => button.setAttribute("aria-checked", button.dataset.mode == mode));
     };
     elm.addEventListener("click", (e) => {

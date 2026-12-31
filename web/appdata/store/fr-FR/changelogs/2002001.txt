@@ -1,0 +1,4 @@
+• Table de mixage : « Mettre ma voix en avant » s’active et se désactive
+• Correctif : on voit clairement quand tout est muet
+• Correctif : liens de partage HiDrive
+• Correctif : les boutons ne restent plus colorés après un appui

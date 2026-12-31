@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Mixer",
-    "all": "Everything",
+    "mute_all": "Mute all",
     "mute": "Mute {name}",
     "volume": "Volume {name}",
     "muted": "muted",
@@ -508,7 +508,7 @@
     "tuning_hint": "Applies to all pieces. 440 to 443 is usual.",
     "emphasis_own": "My part",
     "emphasis_others": "Others",
-    "emphasis_hint": "How loud the voices become when you tap it in the mixer.",
+    "emphasis_hint": "How loud the voices are while this is on in the mixer. When it is off, all are as loud as your part.",
     "tuning_range": "Possible values are {min} to {max} Hz.",
     "version": "Version",
     "current": "current",

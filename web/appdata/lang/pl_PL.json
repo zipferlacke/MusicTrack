@@ -217,7 +217,7 @@
   },
   "mixer": {
     "title": "Mikser",
-    "all": "Wszystko",
+    "mute_all": "Wycisz wszystko",
     "mute": "Wycisz: {name}",
     "volume": "Głośność: {name}",
     "muted": "wyciszony",
@@ -522,7 +522,7 @@
     "tuning_hint": "Dotyczy wszystkich utworów. Zwykle od 440 do 443.",
     "emphasis_own": "Mój głos",
     "emphasis_others": "Inne",
-    "emphasis_hint": "Tak głośne będą głosy, gdy dotkniesz tego w mikserze.",
+    "emphasis_hint": "Tak głośne są głosy, gdy ta opcja jest włączona w mikserze. Gdy jest wyłączona, wszystkie są tak głośne jak twój głos.",
     "tuning_range": "Możliwe wartości: od {min} do {max} Hz.",
     "version": "Wersja",
     "current": "aktualna",

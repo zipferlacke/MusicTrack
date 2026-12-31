@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Mikser",
-    "all": "Alt",
+    "mute_all": "Demp alt",
     "mute": "Demp {name}",
     "volume": "Volum {name}",
     "muted": "dempet",
@@ -508,7 +508,7 @@
     "tuning_hint": "Gjelder for alle stykker. Vanlig er 440 til 443.",
     "emphasis_own": "Min stemme",
     "emphasis_others": "Andre",
-    "emphasis_hint": "Så høye blir stemmene når du trykker på det i mikseren.",
+    "emphasis_hint": "Så høye er stemmene når dette er på i mikseren. Er det av, er alle like høye som din stemme.",
     "tuning_range": "Du kan velge fra {min} til {max} Hz.",
     "version": "Versjon",
     "current": "gjeldende",

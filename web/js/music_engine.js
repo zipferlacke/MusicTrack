@@ -1229,11 +1229,26 @@ export class MusicEngine extends EventTarget{
         this.#loadBackground();
     }
 
-    /** Die geübten Stimmen lauter als die anderen, wie in den Einstellungen der App gewählt. Was stumm ist, bleibt stumm. */
-    emphasizePractised(){
+    /** Ob die geübten Stimmen lauter gestellt sind als die anderen */
+    get isEmphasized(){
+        const {instruments, options} = this.sheetData;
+        if(options.emphasize !== undefined) return options.emphasize;
+        // Bis 2.2.0 wurden nur die Lautstärken gesetzt
         const {own, others} = getEmphasis();
-        for(const instrument of this.sheetData.instruments) instrument.volume = instrument.analyse ? own : others;
+        return own != others && instruments.some(({analyse}) => analyse) && instruments.every(({analyse, volume}) => volume === (analyse ? own : others));
+    }
+
+    /**
+     * An: die geübten Stimmen lauter als die anderen, wie in den Einstellungen der App gewählt. Aus: alle so laut wie die geübte.
+     * Was stumm ist, bleibt stumm.
+     */
+    async emphasizePractised(isOn){
+        const {own, others} = getEmphasis();
+        const {sheetId, options, instruments} = this.sheetData;
+        options.emphasize = isOn;
+        for(const instrument of instruments) instrument.volume = instrument.analyse || !isOn ? own : others;
         this.#applyVolumes();
+        await this.db_helper.setSheetOptions(sheetId, options);
         return this.saveVoices();
     }
 
@@ -1353,6 +1368,8 @@ export class MusicEngine extends EventTarget{
      * @param {{visible?:boolean, analyse?:boolean}} param1
      */
     setVoiceUse(instrument, {visible, analyse}){
+        const {isEmphasized} = this;
+        const before = instrument.analyse;
         // Üben lässt sich nur, was zu sehen ist
         if(visible !== undefined){
             instrument.visible = visible;
@@ -1362,6 +1379,7 @@ export class MusicEngine extends EventTarget{
             instrument.analyse = analyse;
             if(analyse) instrument.visible = true;
         }
+        if(isEmphasized && instrument.analyse != before) instrument.volume = getEmphasis()[instrument.analyse ? "own" : "others"];
         this.#applyVolumes();
         return this.saveVoices();
     }

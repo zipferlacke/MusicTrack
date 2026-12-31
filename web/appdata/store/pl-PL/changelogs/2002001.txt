@@ -1,0 +1,4 @@
+• Mikser: włączanie i wyłączanie „Wyróżnij mój głos”
+• Poprawka: wyraźnie widać, gdy wszystko jest wyciszone
+• Poprawka: linki udostępniania HiDrive
+• Poprawka: przyciski nie pozostają podświetlone po dotknięciu

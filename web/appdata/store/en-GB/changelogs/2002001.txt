@@ -1,0 +1,4 @@
+• Mixer: switch “Emphasise my part” on and off
+• Fix: clear to see when everything is muted
+• Fix: HiDrive share links
+• Fix: buttons no longer stay coloured after a tap

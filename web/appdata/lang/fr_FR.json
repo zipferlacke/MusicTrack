@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Table de mixage",
-    "all": "Tout",
+    "mute_all": "Tout couper",
     "mute": "Couper le son : {name}",
     "volume": "Volume : {name}",
     "muted": "muet",
@@ -508,7 +508,7 @@
     "tuning_hint": "Valable pour tous les morceaux. En général entre 440 et 443.",
     "emphasis_own": "Ma voix",
     "emphasis_others": "Autres",
-    "emphasis_hint": "Volume des voix quand tu l’actives dans la table de mixage.",
+    "emphasis_hint": "Volume des voix quand l’option est activée dans la table de mixage. Sinon, toutes sont aussi fortes que ta voix.",
     "tuning_range": "Valeurs possibles : de {min} à {max} Hz.",
     "version": "Version",
     "current": "actuelle",

@@ -1,0 +1,80 @@
+{
+ "new": [
+  {
+   "title": {
+    "da": "Slå „Fremhæv min stemme“ til og fra",
+    "de": "Übestimme hervorheben an- und ausschalten",
+    "en": "Switch “Emphasise my part” on and off",
+    "fr": "Activer ou désactiver « Mettre ma voix en avant »",
+    "nb": "Slå «Fremhev min stemme» av og på",
+    "pl": "Włączanie i wyłączanie „Wyróżnij mój głos”",
+    "sv": "Slå på och av ”Framhäv min stämma”"
+   },
+   "text": {
+    "da": "„Fremhæv min stemme“ er nu en kontakt i mixeren: Til er din stemme højere end de andre, fra er alle lige høje.",
+    "de": "„Übestimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.",
+    "en": "“Emphasise my part” is now a switch in the mixer: on, your part is louder than the others; off, all are equally loud.",
+    "fr": "« Mettre ma voix en avant » est maintenant un interrupteur dans la table de mixage : activé, ta voix est plus forte que les autres ; désactivé, toutes sont au même volume.",
+    "nb": "«Fremhev min stemme» er nå en bryter i mikseren: På er stemmen din høyere enn de andre, av er alle like høye.",
+    "pl": "„Wyróżnij mój głos” to teraz przełącznik w mikserze: włączony – twój głos jest głośniejszy od innych, wyłączony – wszystkie są tak samo głośne.",
+    "sv": "”Framhäv min stämma” är nu en knapp för av och på i mixern: På är din stämma högre än de andra, av är alla lika höga."
+   }
+  }
+ ],
+ "fix": [
+  {
+   "da": "Er alt slået fra i mixeren, bliver alt, der har med lyden at gøre, nu gråt, og ved hver stemme står der, at den er lydløs. Knappen er større og står ved siden af „Fremhæv min stemme“.",
+   "de": "Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Übestimme hervorheben“.",
+   "en": "When everything is muted in the mixer, everything to do with sound now turns grey and each voice says “muted”. The button for it is larger and sits next to “Emphasise my part”.",
+   "fr": "Quand tout est muet dans la table de mixage, tout ce qui concerne le son devient gris et chaque voix est indiquée comme muette. Le bouton est plus grand et se trouve à côté de « Mettre ma voix en avant ».",
+   "nb": "Er alt dempet i mikseren, blir alt som har med lyden å gjøre nå grått, og ved hver stemme står det at den er dempet. Knappen er større og står ved siden av «Fremhev min stemme».",
+   "pl": "Gdy w mikserze wszystko jest wyciszone, wszystko, co dotyczy dźwięku, robi się szare, a przy każdym głosie widać, że jest wyciszony. Przycisk jest większy i znajduje się obok „Wyróżnij mój głos”.",
+   "sv": "Är allt tystat i mixern blir allt som har med ljudet att göra nu grått, och vid varje stämma står det att den är tystad. Knappen är större och finns bredvid ”Framhäv min stämma”."
+  },
+  {
+   "da": "Delingslinks fra HiDrive (Strato, IONOS) stoppede med „Status 400“.",
+   "de": "Freigabe-Links von HiDrive (Strato, IONOS) brachen mit „Status 400“ ab.",
+   "en": "HiDrive share links (Strato, IONOS) stopped with “Status 400”.",
+   "fr": "Les liens de partage HiDrive (Strato, IONOS) échouaient avec « Status 400 ».",
+   "nb": "Delingslenker fra HiDrive (Strato, IONOS) stoppet med «Status 400».",
+   "pl": "Linki udostępniania HiDrive (Strato, IONOS) kończyły się błędem „Status 400”.",
+   "sv": "Delningslänkar från HiDrive (Strato, IONOS) avbröts med ”Status 400”."
+  },
+  {
+   "da": "På touchenheder forblev en knap farvet efter et tryk. Nu ser du med det samme, om den er til eller fra.",
+   "de": "Auf Touchgeräten blieb ein Knopf nach dem Antippen eingefärbt. Jetzt siehst du gleich, ob er an oder aus ist.",
+   "en": "On touch devices a button stayed coloured after a tap. Now you see right away whether it is on or off.",
+   "fr": "Sur les appareils tactiles, un bouton restait coloré après un appui. Tu vois maintenant tout de suite s’il est activé ou non.",
+   "nb": "På berøringsenheter ble en knapp værende farget etter et trykk. Nå ser du med en gang om den er på eller av.",
+   "pl": "Na urządzeniach dotykowych przycisk po dotknięciu pozostawał podświetlony. Teraz od razu widać, czy jest włączony.",
+   "sv": "På pekskärmar förblev en knapp färgad efter ett tryck. Nu ser du direkt om den är på eller av."
+  },
+  {
+   "da": "På iPhone og iPad var den øverste kant af appen stadig lidt sløret.",
+   "de": "Auf iPhone und iPad war der oberste Rand der App noch etwas verschwommen.",
+   "en": "On iPhone and iPad the very top of the app was still slightly blurred.",
+   "fr": "Sur iPhone et iPad, le bord supérieur de l’app était encore un peu flou.",
+   "nb": "På iPhone og iPad var den øverste kanten av appen fortsatt litt uskarp.",
+   "pl": "Na iPhonie i iPadzie górna krawędź aplikacji była nadal trochę rozmyta.",
+   "sv": "På iPhone och iPad var appens överkant fortfarande lite suddig."
+  },
+  {
+   "da": "Knappen ved siden af Start er nu lige bred i alle tilstande.",
+   "de": "Der Knopf neben Start ist jetzt bei jedem Modus gleich breit.",
+   "en": "The button next to Start now has the same width in every mode.",
+   "fr": "Le bouton à côté de Démarrer garde la même largeur dans tous les modes.",
+   "nb": "Knappen ved siden av Start er nå like bred i alle moduser.",
+   "pl": "Przycisk obok Start ma teraz w każdym trybie tę samą szerokość.",
+   "sv": "Knappen bredvid Start är nu lika bred i alla lägen."
+  }
+ ],
+ "files": [
+  "da.md",
+  "de.md",
+  "en.md",
+  "fr.md",
+  "nb.md",
+  "pl.md",
+  "sv.md"
+ ]
+}

@@ -166,12 +166,12 @@ function googleFile(string $file): string {
 
 function hidriveToken(string $share, string $password): string {
     $query = ['id' => $share] + ($password === '' ? [] : ['password' => $password]);
-    $data = json(fetchUrl('hidrive', HIDRIVE . '/share/token?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986), ['Content-Type: application/x-www-form-urlencoded'], ''));
+    $data = json(fetchUrl('hidrive', HIDRIVE . '/share/token', ['Content-Type: application/x-www-form-urlencoded'], http_build_query($query)));
     return is_string($data['access_token'] ?? null) ? $data['access_token'] : fail(502, 'Unerwartete Antwort der Cloud');
 }
 
 function hidrive(string $path, array $query, string $share, string $password, string &$token): array {
-    $url = HIDRIVE . $path . '?' . http_build_query(array_filter($query, fn($value) => $value !== ''), '', '&', PHP_QUERY_RFC3986);
+    $url = HIDRIVE . $path . '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
     $isFresh = $token === '';
     if ($isFresh) $token = hidriveToken($share, $password);
     $answer = fetchUrl('hidrive', $url, ["Authorization: Bearer $token"]);
@@ -184,7 +184,8 @@ function hidrive(string $path, array $query, string $share, string $password, st
 }
 
 function hidriveList(string $folder, string $share, string $password, string &$token): array {
-    $data = json(hidrive('/dir', ['pid' => $folder, 'members' => 'all', 'limit' => '5000', 'fields' => 'members.id,members.name,members.type,members.size,members.mtime'], $share, $password, $token));
+    // Ohne Pfad und ohne Id antwortet HiDrive mit 400. „/“ ist der freigegebene Ordner selbst
+    $data = json(hidrive('/dir', ($folder === '' ? ['path' => '/'] : ['pid' => $folder]) + ['members' => 'all', 'limit' => '5000', 'fields' => 'members.id,members.name,members.type,members.size,members.mtime'], $share, $password, $token));
     $entries = [];
     foreach ($data['members'] ?? [] as $member) {
         if (!in_array($member['type'] ?? '', ['dir', 'file'], true)) continue;

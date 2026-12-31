@@ -1,55 +1,48 @@
 <de-DE>
-• Mischpult: je Stimme üben, anzeigen und hervorheben
-• Modus direkt neben Start, Feedback Takt für Takt
-• In der Pause blättern, Noten mit zwei Fingern vergrößern
-• Klänge deutlich lauter, Gesang klingt nach Gesang
-• Fix: Die Papierseite nutzt die ganze Breite
+• Mischpult: „Übestimme hervorheben“ zum An- und Ausschalten
+• Fix: „Alles stumm“ im Mischpult klar zu erkennen
+• Fix: Freigabe-Links von HiDrive
+• Fix: Knöpfe bleiben nach dem Antippen nicht mehr eingefärbt
 </de-DE>
 
 <en-GB>
-• Mixer: practise, show and emphasise each voice
-• Mode right next to Start, feedback bar by bar
-• Turn pages while paused, zoom with two fingers
-• Much louder sounds, vocal parts sound like singing
-• Fix: the paper page uses the full width
+• Mixer: switch “Emphasise my part” on and off
+• Fix: clear to see when everything is muted
+• Fix: HiDrive share links
+• Fix: buttons no longer stay coloured after a tap
 </en-GB>
 
 <da-DK>
-• Mixer: øv, vis og fremhæv hver stemme
-• Tilstand ved siden af Start, feedback takt for takt
-• Bladr i pausen, forstør noderne med to fingre
-• Meget højere lyde, sang lyder som sang
-• Rettet: papirsiden bruger hele bredden
+• Mixer: slå „Fremhæv min stemme“ til og fra
+• Rettet: tydeligt, når alt er slået fra
+• Rettet: delingslinks fra HiDrive
+• Rettet: knapper forbliver ikke farvede efter et tryk
 </da-DK>
 
 <fr-FR>
-• Table de mixage : travailler, afficher et mettre en avant chaque voix
-• Mode à côté de Démarrer, retour mesure par mesure
-• Tourner les pages en pause, agrandir avec deux doigts
-• Sons nettement plus forts, le chant sonne comme du chant
-• Correctif : la page papier utilise toute la largeur
+• Table de mixage : « Mettre ma voix en avant » s’active et se désactive
+• Correctif : on voit clairement quand tout est muet
+• Correctif : liens de partage HiDrive
+• Correctif : les boutons ne restent plus colorés après un appui
 </fr-FR>
 
 <no-NO>
-• Mikser: øv, vis og fremhev hver stemme
-• Modus ved siden av Start, tilbakemelding takt for takt
-• Bla i pausen, forstørr notene med to fingre
-• Mye høyere lyder, sang høres ut som sang
-• Rettet: papirsiden bruker hele bredden
+• Mikser: slå «Fremhev min stemme» av og på
+• Rettet: tydelig når alt er dempet
+• Rettet: delingslenker fra HiDrive
+• Rettet: knapper blir ikke værende farget etter et trykk
 </no-NO>
 
 <pl-PL>
-• Mikser: ćwicz, pokaż i wyróżnij każdy głos
-• Tryb obok przycisku Start, ocena takt po takcie
-• Przewracanie stron podczas pauzy, powiększanie dwoma palcami
-• Znacznie głośniejsze dźwięki, śpiew brzmi jak śpiew
-• Poprawka: strona papierowa wykorzystuje całą szerokość
+• Mikser: włączanie i wyłączanie „Wyróżnij mój głos”
+• Poprawka: wyraźnie widać, gdy wszystko jest wyciszone
+• Poprawka: linki udostępniania HiDrive
+• Poprawka: przyciski nie pozostają podświetlone po dotknięciu
 </pl-PL>
 
 <sv-SE>
-• Mixer: öva, visa och framhäv varje stämma
-• Läget bredvid Start, återkoppling takt för takt
-• Bläddra i pausen, förstora med två fingrar
-• Mycket starkare ljud, sång låter som sång
-• Rättat: papperssidan använder hela bredden
+• Mixer: slå på och av ”Framhäv min stämma”
+• Rättat: tydligt när allt är tystat
+• Rättat: delningslänkar från HiDrive
+• Rättat: knappar förblir inte färgade efter ett tryck
 </sv-SE>

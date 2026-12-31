@@ -1,0 +1,4 @@
+• Mikser: slå «Fremhev min stemme» av og på
+• Rettet: tydelig når alt er dempet
+• Rettet: delingslenker fra HiDrive
+• Rettet: knapper blir ikke værende farget etter et trykk

@@ -37,8 +37,10 @@ async function openMixer(engine){
         title:t("mixer.title"),
         footer:false,
         content:`<div class="mixer">
-            <div class="voice all"><strong>${t("mixer.all")}</strong>${muteButton(t("mixer.all"))}</div>
-            <button type="button" class="button emphasize"><span class="msr">person_raised_hand</span>${t("mixer.emphasize")}</button>
+            <div class="for-all">
+                <button type="button" class="button emphasize"><span class="msr">person_raised_hand</span>${t("mixer.emphasize")}</button>
+                <button type="button" class="button mute">${t("mixer.mute_all")}<span class="msr"></span></button>
+            </div>
             ${voices.map(instrument => ({id:instrument.id, name:escapeHtml(voiceName(instrument))})).map(({id, name}) => `
                 <div class="voice" data-voice="${id}">
                     <div class="name"><strong>${name}</strong><output></output></div>
@@ -55,20 +57,28 @@ async function openMixer(engine){
         </div>`,
         onInsert:(dialogId) => {
             const dialog = document.getElementById(dialogId);
-            const all = dialog.querySelector(".all .mute");
+            const all = dialog.querySelector(".for-all .mute");
+            const emphasize = dialog.querySelector(".emphasize");
+            const shows = voices.map(voice => initVoice(engine, voice, dialog.querySelector(`[data-voice="${voice.id}"]`)));
+            // Ist alles stumm, ruht alles, was mit dem Ton zu tun hat. Üben und Zeigen geht weiter
             const showAll = () => {
-                all.setAttribute("aria-pressed", !engine.options.sound);
-                dialog.querySelector(".mixer").toggleAttribute("data-silent", !engine.options.sound);
+                const isSilent = !engine.options.sound;
+                all.setAttribute("aria-pressed", isSilent);
+                dialog.querySelector(".mixer").toggleAttribute("data-silent", isSilent);
+                for(const elm of dialog.querySelectorAll(".emphasize, .wedge, .voice .mute")) elm.inert = isSilent;
+                shows.forEach(show => show());
             };
+            const showEmphasis = () => emphasize.setAttribute("aria-pressed", engine.isEmphasized);
             all.addEventListener("click", () => engine.setSound(!engine.options.sound));
             engine.addEventListener("sound", showAll, {signal:listeners.signal});
             // Im Konzert und in der Probe kann inzwischen das nächste Stück dran sein
             engine.addEventListener("sheet", () => closeDialog(dialog), {signal:listeners.signal});
             showAll();
-            const shows = voices.map(voice => initVoice(engine, voice, dialog.querySelector(`[data-voice="${voice.id}"]`)));
-            dialog.querySelector(".emphasize").addEventListener("click", () => {
-                engine.emphasizePractised();
+            showEmphasis();
+            emphasize.addEventListener("click", () => {
+                engine.emphasizePractised(!engine.isEmphasized);
                 shows.forEach(show => show());
+                showEmphasis();
             });
             // Mindestens eine Stimme bleibt zu sehen
             const showEyes = () => {
@@ -114,7 +124,7 @@ function initVoice(engine, voice, elm){
         const isMuted = !engine.isHeard(voice);
         elm.toggleAttribute("data-muted", isMuted);
         mute.setAttribute("aria-pressed", isMuted);
-        const text = isMuted ? t("mixer.muted") : `${volume()} %`;
+        const text = isMuted || !engine.options.sound ? t("mixer.muted") : `${volume()} %`;
         elm.querySelector("output").textContent = text;
         elm.querySelector(`[data-use="analyse"]`).setAttribute("aria-pressed", Boolean(voice.analyse && voice.visible));
         const eye = elm.querySelector(`[data-use="visible"]`);
@@ -128,7 +138,6 @@ function initVoice(engine, voice, elm){
     // Wer am Regler zieht, will die Stimme auch hören
     const change = (value) => {
         engine.setVoice(voice, {volume:Math.round(Math.min(Math.max(value, 0), 100)), muted:false});
-        if(!engine.options.sound) engine.setSound(true);
         show();
     };
 

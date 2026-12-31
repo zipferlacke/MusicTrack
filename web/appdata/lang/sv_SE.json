@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Mixer",
-    "all": "Allt",
+    "mute_all": "Tysta allt",
     "mute": "Tysta {name}",
     "volume": "Volym {name}",
     "muted": "tyst",
@@ -508,7 +508,7 @@
     "tuning_hint": "Gäller för alla stycken. Vanligt är 440 till 443.",
     "emphasis_own": "Min stämma",
     "emphasis_others": "Andra",
-    "emphasis_hint": "Så höga blir stämmorna när du trycker på det i mixern.",
+    "emphasis_hint": "Så höga är stämmorna när det är på i mixern. Är det av är alla lika höga som din stämma.",
     "tuning_range": "Du kan välja från {min} till {max} Hz.",
     "version": "Version",
     "current": "aktuell",

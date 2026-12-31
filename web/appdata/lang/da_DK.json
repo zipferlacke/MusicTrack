@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Mixer",
-    "all": "Alt",
+    "mute_all": "Slå alt fra",
     "mute": "Slå lyden fra for {name}",
     "volume": "Lydstyrke {name}",
     "muted": "lydløs",
@@ -508,7 +508,7 @@
     "tuning_hint": "Gælder for alle stykker. 440 til 443 er normalt.",
     "emphasis_own": "Min stemme",
     "emphasis_others": "Andre",
-    "emphasis_hint": "Så høje bliver stemmerne, når du trykker på det i mixeren.",
+    "emphasis_hint": "Så høje er stemmerne, når det er slået til i mixeren. Er det slået fra, er alle lige så høje som din stemme.",
     "tuning_range": "Du kan vælge fra {min} til {max} Hz.",
     "version": "Version",
     "current": "aktuel",

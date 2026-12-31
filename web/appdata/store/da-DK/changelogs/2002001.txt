@@ -1,0 +1,4 @@
+• Mixer: slå „Fremhæv min stemme“ til og fra
+• Rettet: tydeligt, når alt er slået fra
+• Rettet: delingslinks fra HiDrive
+• Rettet: knapper forbliver ikke farvede efter et tryk

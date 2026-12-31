@@ -209,7 +209,7 @@
   },
   "mixer": {
     "title": "Mischpult",
-    "all": "Alles",
+    "mute_all": "Alles stumm",
     "mute": "{name} stummschalten",
     "volume": "Lautstärke {name}",
     "muted": "stumm",
@@ -508,7 +508,7 @@
     "tuning_hint": "Gilt für alle Stücke. Üblich sind 440 bis 443.",
     "emphasis_own": "Übestimme",
     "emphasis_others": "Andere",
-    "emphasis_hint": "So laut werden die Stimmen, wenn du im Mischpult darauf tippst.",
+    "emphasis_hint": "So laut sind die Stimmen, wenn das im Mischpult an ist. Ist es aus, sind alle so laut wie die Übestimme.",
     "tuning_range": "Möglich sind {min} bis {max} Hz.",
     "version": "Version",
     "current": "aktuell",
