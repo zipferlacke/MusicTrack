@@ -1,8 +1,20 @@
 # MusicTrack 2.2.1
 
-Mixern är tydligare och HiDrive-länkar fungerar.
+Du ansluter nu moln med bara ett fält och kan dela dem med QR-kod.
 
 ## Nyheter
+
+### Anslut moln: bara ett fält
+
+Klistra in länken eller adressen. MusicTrack identifierar leverantören och visar bara det som behövs. Blir det fel ändrar du med ett tryck.
+
+Med startmappen bestämmer du vilken mapp som visas, till exempel bara den med noterna.
+
+### Dela ett moln med QR-kod
+
+Tryck på de tre prickarna vid ett moln och sedan på ”Dela med QR-kod”. Andra skannar koden under ”Anslut moln” eller öppnar länken.
+
+Användarnamn och lösenord ingår aldrig. För en delningslänk med lösenord bestämmer du om det ska följa med.
 
 ### Slå på och av ”Framhäv min stämma”
 

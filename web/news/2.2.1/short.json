@@ -2,6 +2,46 @@
  "new": [
   {
    "title": {
+    "da": "Forbind cloud: kun ét felt",
+    "de": "Cloud verbinden: nur noch ein Feld",
+    "en": "Connect a cloud: just one field",
+    "fr": "Connecter un cloud : un seul champ",
+    "nb": "Koble til sky: bare ett felt",
+    "pl": "Łączenie chmury: tylko jedno pole",
+    "sv": "Anslut moln: bara ett fält"
+   },
+   "text": {
+    "da": "Indsæt linket eller adressen. MusicTrack genkender udbyderen og viser kun det nødvendige. Er den forkert, skifter du den med et tryk.",
+    "de": "Füg den Link oder die Adresse ein. MusicTrack erkennt den Anbieter und zeigt nur, was dafür nötig ist. Stimmt er nicht, änderst du ihn mit einem Tipp.",
+    "en": "Paste the link or address. MusicTrack recognises the provider and only shows what it needs. If it is wrong, change it with one tap.",
+    "fr": "Colle le lien ou l’adresse. MusicTrack reconnaît le fournisseur et n’affiche que le nécessaire. S’il se trompe, tu le modifies d’un seul geste.",
+    "nb": "Lim inn lenken eller adressen. MusicTrack gjenkjenner leverandøren og viser bare det som trengs. Er den feil, endrer du den med ett trykk.",
+    "pl": "Wklej link lub adres. MusicTrack rozpoznaje dostawcę i pokazuje tylko to, co potrzebne. Jeśli się pomyli, zmienisz go jednym dotknięciem.",
+    "sv": "Klistra in länken eller adressen. MusicTrack identifierar leverantören och visar bara det som behövs. Blir det fel ändrar du med ett tryck."
+   }
+  },
+  {
+   "title": {
+    "da": "Del en cloud med QR-kode",
+    "de": "Eine Cloud per QR-Code teilen",
+    "en": "Share a cloud by QR code",
+    "fr": "Partager un cloud par code QR",
+    "nb": "Del en sky med QR-kode",
+    "pl": "Udostępnianie chmury kodem QR",
+    "sv": "Dela ett moln med QR-kod"
+   },
+   "text": {
+    "da": "Tryk på de tre prikker ved en cloud og så på „Del med QR-kode“. Andre scanner koden under „Forbind cloud“ eller åbner linket.",
+    "de": "Tippe bei einer Cloud auf die drei Punkte und dann auf „Per QR-Code teilen“. Andere scannen den Code unter „Cloud verbinden“ oder öffnen den Link.",
+    "en": "Tap the three dots on a cloud, then “Share by QR code”. Others scan the code under “Connect cloud” or open the link.",
+    "fr": "Touche les trois points d’un cloud, puis « Partager par code QR ». Les autres scannent le code sous « Connecter un cloud » ou ouvrent le lien.",
+    "nb": "Trykk på de tre prikkene ved en sky og så på «Del med QR-kode». Andre skanner koden under «Koble til sky» eller åpner lenken.",
+    "pl": "Dotknij trzech kropek przy chmurze, a potem „Udostępnij kodem QR”. Inni skanują kod w „Połącz chmurę” lub otwierają link.",
+    "sv": "Tryck på de tre prickarna vid ett moln och sedan på ”Dela med QR-kod”. Andra skannar koden under ”Anslut moln” eller öppnar länken."
+   }
+  },
+  {
+   "title": {
     "da": "Slå „Fremhæv min stemme“ til og fra",
     "de": "Übestimme hervorheben an- und ausschalten",
     "en": "Switch “Emphasise my part” on and off",

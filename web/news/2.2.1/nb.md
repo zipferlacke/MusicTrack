@@ -1,8 +1,20 @@
 # MusicTrack 2.2.1
 
-Mikseren er tydeligere, og HiDrive-lenker virker.
+Du kobler nå til skyer med bare ett felt, og du kan dele dem med QR-kode.
 
 ## Nyheter
+
+### Koble til sky: bare ett felt
+
+Lim inn lenken eller adressen. MusicTrack gjenkjenner leverandøren og viser bare det som trengs. Er den feil, endrer du den med ett trykk.
+
+Med startmappen bestemmer du hvilken mappe som vises, for eksempel bare den med notene.
+
+### Del en sky med QR-kode
+
+Trykk på de tre prikkene ved en sky og så på «Del med QR-kode». Andre skanner koden under «Koble til sky» eller åpner lenken.
+
+Brukernavn og passord er aldri med. For en delingslenke med passord bestemmer du om det skal være med.
 
 ### Slå «Fremhev min stemme» av og på
 

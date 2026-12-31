@@ -1,8 +1,20 @@
 # MusicTrack 2.2.1
 
-Das Mischpult ist klarer, und HiDrive-Links funktionieren.
+Clouds verbindest du jetzt mit nur einem Feld, und du kannst sie per QR-Code teilen.
 
 ## Neuerungen
+
+### Cloud verbinden: nur noch ein Feld
+
+Füg den Link oder die Adresse ein. MusicTrack erkennt den Anbieter und zeigt nur, was dafür nötig ist. Stimmt er nicht, änderst du ihn mit einem Tipp.
+
+Beim Startordner legst du fest, welcher Ordner gezeigt wird, zum Beispiel nur der mit den Noten.
+
+### Eine Cloud per QR-Code teilen
+
+Tippe bei einer Cloud auf die drei Punkte und dann auf „Per QR-Code teilen“. Andere scannen den Code unter „Cloud verbinden“ oder öffnen den Link.
+
+Nutzername und Passwort sind nie dabei. Bei einem Freigabe-Link mit Passwort entscheidest du, ob es mitgeht.
 
 ### Übestimme hervorheben an- und ausschalten
 

@@ -1,8 +1,20 @@
 # MusicTrack 2.2.1
 
-Mixeren er tydeligere, og HiDrive-links virker.
+Du forbinder nu clouds med kun ét felt, og du kan dele dem med QR-kode.
 
 ## Nyheder
+
+### Forbind cloud: kun ét felt
+
+Indsæt linket eller adressen. MusicTrack genkender udbyderen og viser kun det nødvendige. Er den forkert, skifter du den med et tryk.
+
+Med startmappen bestemmer du, hvilken mappe der vises, for eksempel kun den med noderne.
+
+### Del en cloud med QR-kode
+
+Tryk på de tre prikker ved en cloud og så på „Del med QR-kode“. Andre scanner koden under „Forbind cloud“ eller åbner linket.
+
+Brugernavn og adgangskode er aldrig med. Ved et delingslink med adgangskode bestemmer du, om den skal med.
 
 ### Slå „Fremhæv min stemme“ til og fra
 

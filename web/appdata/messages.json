@@ -5,10 +5,12 @@
     "changelog":[
         {
             "version":"2.2.1",
-            "build":"df86efa427",
+            "build":"01776af71f",
             "date":"2026-12-31",
             "news":true,
             "changes":[
+                "- Cloud verbinden mit nur einem Feld",
+                "- Einzelne Cloud per QR-Code teilen",
                 "- Übestimme hervorheben als Schalter",
                 "- Alles stumm im Mischpult klarer",
                 "- Freigabe-Links von HiDrive gehen wieder"

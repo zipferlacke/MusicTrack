@@ -13,6 +13,8 @@ const PROVIDERS = {
     onedrive:{label:"OneDrive", hosts:["1drv.ms", "onedrive.live.com"], hasPassword:false},
 };
 
+/** @param {string} host @returns {string|undefined} Dienst mit eigenen Freigabe-Links */
+export const shareHost = (host) => providerAt(host);
 const providerAt = (host) => Object.keys(PROVIDERS).find(name => PROVIDERS[name].hosts.includes(host));
 
 /**

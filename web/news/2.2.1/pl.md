@@ -1,8 +1,20 @@
 # MusicTrack 2.2.1
 
-Mikser jest czytelniejszy, a linki HiDrive działają.
+Chmury łączysz teraz za pomocą jednego pola i możesz je udostępniać kodem QR.
 
 ## Nowości
+
+### Łączenie chmury: tylko jedno pole
+
+Wklej link lub adres. MusicTrack rozpoznaje dostawcę i pokazuje tylko to, co potrzebne. Jeśli się pomyli, zmienisz go jednym dotknięciem.
+
+Folder startowy określa, który folder jest pokazywany, na przykład tylko ten z nutami.
+
+### Udostępnianie chmury kodem QR
+
+Dotknij trzech kropek przy chmurze, a potem „Udostępnij kodem QR”. Inni skanują kod w „Połącz chmurę” lub otwierają link.
+
+Nazwa użytkownika i hasło nigdy nie są dołączane. Przy linku udostępniania z hasłem decydujesz, czy je dołączyć.
 
 ### Włączanie i wyłączanie „Wyróżnij mój głos”
 

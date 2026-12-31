@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.2.1';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = 'df86efa427';
+const APP_BUILD = '01776af71f';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -50,6 +50,8 @@ const urlsToCache = [
     "js/drag_sort.js",
     "js/emphasis.js",
     "js/singing.js",
+    "js/cloud_detect.js",
+    "js/cloud_invite.js",
     "js/cloud_share.js",
     "js/cloud_local.js",
     "js/help.js",
