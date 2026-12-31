@@ -74,7 +74,7 @@ async function openMixer(engine){
             engine.addEventListener("sound", showAll, {signal:listeners.signal});
             // Im Konzert und in der Probe kann inzwischen das nächste Stück dran sein
             engine.addEventListener("sheet", () => closeDialog(dialog), {signal:listeners.signal});
-            // Ohne eigene Stimme gibt es beim Üben nichts zu bewerten
+            // Zum Üben gehört eine eigene Stimme
             const hint = dialog.querySelector(".no-own");
             const showHint = () => {hint.hidden = !engine.missesOwnVoice};
             engine.addEventListener("mode", showHint, {signal:listeners.signal});

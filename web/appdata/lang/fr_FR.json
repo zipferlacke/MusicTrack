@@ -217,7 +217,7 @@
     "practise": "{name} est ma voix",
     "show": "Afficher {name} dans la partition",
     "own": "Ma voix",
-    "no_own": "Marque de préférence une voix comme la tienne dans la table de mixage, sinon rien n’est évalué quand tu travailles.",
+    "no_own": "Quelle voix joues-tu ? Choisis-la dans la table de mixage avec « Ma voix ».",
     "only_listen": "Seulement écouter"
   },
   "tuner": {

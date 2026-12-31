@@ -612,7 +612,7 @@ export class MusicEngine extends EventTarget{
 
         this.sheetData.htmlElm.sheetNotes.dataset.playing = true;
         if(this.options.state == "idle"){
-            if(this.missesOwnVoice) showBanner(t("mixer.no_own"), "warning", 5000);
+            if(this.missesOwnVoice) showBanner(t("mixer.no_own"), "info", 5000);
             this.#setState("running");
             this.refresh();
             this.musicSheet.all(".note").forEach(noteElm => noteElm.style.removeProperty('--note-color'));
@@ -1567,7 +1567,9 @@ export class MusicEngine extends EventTarget{
         const staffs = [...new Set(this.sheetData.instruments.flatMap(({staffNumbers}) => staffNumbers))];
         // Eine Zeile verschwindet oder wird grau, wenn das für alle Stimmen darin gilt
         const hiddenInstruments = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible}) => !visible));
-        let cssSelectors = staffs.filter(staff => this.#instrumentsOn(staff).every(({visible, analyse}) => !visible || !analyse));
+        // Ist keine Stimme die eigene, bleiben alle kräftig
+        const hasOwn = this.sheetData.instruments.some(({visible, analyse}) => visible && analyse);
+        const otherStaffs = !hasOwn ? [] : staffs.filter(staff => this.#instrumentsOn(staff).every(({visible, analyse}) => !visible || !analyse));
         this.measures = [...xml.querySelectorAll("measure")].map((measure, index) => ({id:measure.getAttribute("xml:id"), n:measure.getAttribute("n") || String(index+1)}));
         
         // Plaziere ggf. Notennamen
@@ -1594,7 +1596,7 @@ export class MusicEngine extends EventTarget{
             if(hiddenInstruments.includes(staff)) continue;
             const hidden = this.#instrumentsOn(staff).find(({visible}) => !visible);
             if(hidden) hiddenVoices.set(staff, hidden.part);
-            if(!cssSelectors.includes(staff)) mixedStaffs.add(staff);
+            if(hasOwn && !otherStaffs.includes(staff)) mixedStaffs.add(staff);
         }
         hideVoices(xml, parts, hiddenVoices);
         if(mixedStaffs.size > 0) markOthers(xml, parts, mixedStaffs, (id, staff) => !this.#isPractised(id, staff));
@@ -1649,8 +1651,12 @@ export class MusicEngine extends EventTarget{
             return acc;
         }, {});
 
-        cssSelectors = [...cssSelectors.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"].join(", ")
-        this.sheetData.style.noAnalyseCSS.textContent = `${cssSelectors}{fill:rgb(120 120 120)}`;
+        // Die eigenen Noten bekommen dazu einen dünnen Rand. Halbe und ganze sind innen hohl und fallen sonst kaum auf
+        const others = [...otherStaffs.filter(e => staffInstrumentMapRev[e]).map(e => `[data-n="${staffInstrumentMapRev[e]}"]`), ".other-voice"];
+        const hasOthers = otherStaffs.some(staff => staffInstrumentMapRev[staff]) || [...mixedStaffs].some(staff => this.#instrumentsOn(staff).some(({visible, analyse}) => visible && !analyse));
+        this.sheetData.style.noAnalyseCSS.textContent = !hasOthers ? "" : `
+            ${others.join(", ")}{fill:light-dark(rgb(180 180 180), rgb(95 95 95))}
+            :is(g.note, g.chord):not(${others.flatMap(selector => [selector, `${selector} *`]).join(", ")}) :is(.notehead use, .stem path, .stem rect){color:var(--note-color, var(--text-clr)); stroke:currentColor; stroke-width:30px}`;
 
         this.musicSheet.view = this.options.view;
         await this.musicSheet.loadMusic(serializer.serializeToString(xml), this.sheetData.options.bpm/this.sheetData.options.defaultBPM);

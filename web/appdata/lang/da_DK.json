@@ -217,7 +217,7 @@
     "practise": "{name} er min stemme",
     "show": "Vis {name} i noderne",
     "own": "Min stemme",
-    "no_own": "Markér helst en stemme som din i mixeren, ellers bedømmes intet, når du øver.",
+    "no_own": "Hvilken stemme spiller du? Vælg den i mixeren med „Min stemme“.",
     "only_listen": "Bare lytte"
   },
   "tuner": {

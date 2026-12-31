@@ -20,7 +20,7 @@ Nutzername und Passwort sind nie dabei. Bei einem Freigabe-Link mit Passwort ent
 
 Mit „Meine Stimme“ markierst du, welche Stimme du spielst. Ob du übst oder nur zuhörst, stellst du unten neben Start ein.
 
-Ist keine Stimme markiert, weist MusicTrack dich darauf hin, denn dann wird nichts bewertet.
+Ist noch keine gewählt, erinnert dich MusicTrack daran, und alle Stimmen sind gleich kräftig zu sehen.
 
 ### Meine Stimme hervorheben an- und ausschalten
 
@@ -33,3 +33,4 @@ Ist keine Stimme markiert, weist MusicTrack dich darauf hin, denn dann wird nich
 - **Fix 3:** Auf Touchgeräten blieb ein Knopf nach dem Antippen eingefärbt. Jetzt siehst du gleich, ob er an oder aus ist.
 - **Fix 4:** Auf iPhone und iPad war der oberste Rand der App noch etwas verschwommen.
 - **Fix 5:** Der Knopf neben Start ist jetzt bei jedem Modus gleich breit.
+- **Fix 6:** Die eigene Stimme hebt sich in den Noten deutlicher ab, auch bei halben Noten und wenn zwei Stimmen in einer Zeile stehen.

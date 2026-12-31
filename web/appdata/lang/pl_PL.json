@@ -225,7 +225,7 @@
     "practise": "{name} to mój głos",
     "show": "Pokaż w nutach: {name}",
     "own": "Mój głos",
-    "no_own": "Najlepiej oznacz w mikserze jeden głos jako swój, inaczej podczas ćwiczenia nic nie będzie oceniane.",
+    "no_own": "Który głos grasz? Wybierz go w mikserze przyciskiem „Mój głos”.",
     "only_listen": "Tylko słuchać"
   },
   "tuner": {

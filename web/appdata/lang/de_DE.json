@@ -217,7 +217,7 @@
     "practise": "{name} ist meine Stimme",
     "show": "{name} in den Noten zeigen",
     "own": "Meine Stimme",
-    "no_own": "Markier im Mischpult am besten eine Stimme als deine, sonst wird beim Üben nichts bewertet.",
+    "no_own": "Welche Stimme spielst du? Wähl sie im Mischpult mit „Meine Stimme“ aus.",
     "only_listen": "Nur anhören"
   },
   "tuner": {

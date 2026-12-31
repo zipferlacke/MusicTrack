@@ -217,7 +217,7 @@
     "practise": "{name} är min stämma",
     "show": "Visa {name} i noterna",
     "own": "Min stämma",
-    "no_own": "Markera helst en stämma som din i mixern, annars bedöms inget när du övar.",
+    "no_own": "Vilken stämma spelar du? Välj den i mixern med ”Min stämma”.",
     "only_listen": "Bara lyssna"
   },
   "tuner": {

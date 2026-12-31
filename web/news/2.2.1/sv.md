@@ -20,7 +20,7 @@ Användarnamn och lösenord ingår aldrig. För en delningslänk med lösenord b
 
 Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller bara lyssnar väljer du längst ner bredvid Start.
 
-Är ingen stämma markerad säger MusicTrack till, för då bedöms inget.
+Är ingen vald ännu påminner MusicTrack dig, och alla stämmor visas lika tydligt.
 
 ### Slå på och av ”Framhäv min stämma”
 
@@ -33,3 +33,4 @@ Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller ba
 - **Fix 3:** På pekskärmar förblev en knapp färgad efter ett tryck. Nu ser du direkt om den är på eller av.
 - **Fix 4:** På iPhone och iPad var appens överkant fortfarande lite suddig.
 - **Fix 5:** Knappen bredvid Start är nu lika bred i alla lägen.
+- **Fix 6:** Din egen stämma framträder tydligare i noterna, även vid halvnoter och två stämmor på en rad.

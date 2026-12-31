@@ -217,7 +217,7 @@
     "practise": "{name} is my part",
     "show": "Show {name} in the music",
     "own": "My part",
-    "no_own": "It is best to mark one voice as yours in the mixer, otherwise nothing is scored when you practise.",
+    "no_own": "Which part do you play? Choose it in the mixer with “My part”.",
     "only_listen": "Just listen"
   },
   "tuner": {

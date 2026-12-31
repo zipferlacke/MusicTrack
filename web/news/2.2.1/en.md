@@ -20,7 +20,7 @@ User name and password are never included. For a share link with a password, you
 
 “My part” marks which voice you play. Whether you practise or just listen is set at the bottom next to Start.
 
-If no voice is marked, MusicTrack tells you, because nothing is scored then.
+If none is chosen yet, MusicTrack reminds you, and all parts are shown equally strong.
 
 ### Switch “Emphasise my part” on and off
 
@@ -33,3 +33,4 @@ If no voice is marked, MusicTrack tells you, because nothing is scored then.
 - **Fix 3:** On touch devices a button stayed coloured after a tap. Now you see right away whether it is on or off.
 - **Fix 4:** On iPhone and iPad the very top of the app was still slightly blurred.
 - **Fix 5:** The button next to Start now has the same width in every mode.
+- **Fix 6:** Your own part stands out more clearly in the sheet music, including half notes and two voices on one line.

@@ -20,7 +20,7 @@ Nazwa użytkownika i hasło nigdy nie są dołączane. Przy linku udostępniania
 
 „Mój głos” oznacza, który głos grasz. To, czy ćwiczysz, czy tylko słuchasz, ustawiasz na dole obok Start.
 
-Jeśli żaden głos nie jest oznaczony, MusicTrack o tym poinformuje, bo wtedy nic nie jest oceniane.
+Jeśli żaden nie jest jeszcze wybrany, MusicTrack o tym przypomni, a wszystkie głosy są widoczne tak samo wyraźnie.
 
 ### Włączanie i wyłączanie „Wyróżnij mój głos”
 
@@ -33,3 +33,4 @@ Jeśli żaden głos nie jest oznaczony, MusicTrack o tym poinformuje, bo wtedy n
 - **Fix 3:** Na urządzeniach dotykowych przycisk po dotknięciu pozostawał podświetlony. Teraz od razu widać, czy jest włączony.
 - **Fix 4:** Na iPhonie i iPadzie górna krawędź aplikacji była nadal trochę rozmyta.
 - **Fix 5:** Przycisk obok Start ma teraz w każdym trybie tę samą szerokość.
+- **Fix 6:** Własny głos wyraźniej wyróżnia się w nutach, także przy półnutach i dwóch głosach na jednej pięciolinii.

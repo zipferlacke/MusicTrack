@@ -20,7 +20,7 @@ Brukernavn og passord er aldri med. For en delingslenke med passord bestemmer du
 
 Med «Min stemme» merker du hvilken stemme du spiller. Om du øver eller bare lytter, velger du nederst ved siden av Start.
 
-Er ingen stemme merket, sier MusicTrack fra, for da vurderes ingenting.
+Er ingen valgt ennå, minner MusicTrack deg på det, og alle stemmer vises like kraftig.
 
 ### Slå «Fremhev min stemme» av og på
 
@@ -33,3 +33,4 @@ Er ingen stemme merket, sier MusicTrack fra, for da vurderes ingenting.
 - **Fix 3:** På berøringsenheter ble en knapp værende farget etter et trykk. Nå ser du med en gang om den er på eller av.
 - **Fix 4:** På iPhone og iPad var den øverste kanten av appen fortsatt litt uskarp.
 - **Fix 5:** Knappen ved siden av Start er nå like bred i alle moduser.
+- **Fix 6:** Din egen stemme skiller seg tydeligere ut i notene, også ved halvnoter og to stemmer på én linje.

@@ -20,7 +20,7 @@ Le nom d’utilisateur et le mot de passe ne sont jamais inclus. Pour un lien de
 
 « Ma voix » indique quelle voix tu joues. Travailler ou seulement écouter se choisit en bas, à côté de Démarrer.
 
-Si aucune voix n’est marquée, MusicTrack te le signale, car rien n’est alors évalué.
+Si aucune n’est encore choisie, MusicTrack te le rappelle et toutes les voix sont affichées avec la même intensité.
 
 ### Activer ou désactiver « Mettre ma voix en avant »
 
@@ -33,3 +33,4 @@ Si aucune voix n’est marquée, MusicTrack te le signale, car rien n’est alor
 - **Fix 3:** Sur les appareils tactiles, un bouton restait coloré après un appui. Tu vois maintenant tout de suite s’il est activé ou non.
 - **Fix 4:** Sur iPhone et iPad, le bord supérieur de l’app était encore un peu flou.
 - **Fix 5:** Le bouton à côté de Démarrer garde la même largeur dans tous les modes.
+- **Fix 6:** Ta propre voix ressort mieux dans la partition, même pour les blanches et quand deux voix partagent une portée.

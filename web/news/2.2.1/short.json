@@ -126,6 +126,15 @@
    "nb": "Knappen ved siden av Start er nå like bred i alle moduser.",
    "pl": "Przycisk obok Start ma teraz w każdym trybie tę samą szerokość.",
    "sv": "Knappen bredvid Start är nu lika bred i alla lägen."
+  },
+  {
+   "da": "Din egen stemme træder tydeligere frem i noderne, også ved halvnoder og to stemmer på én linje.",
+   "de": "Die eigene Stimme hebt sich in den Noten deutlicher ab, auch bei halben Noten und wenn zwei Stimmen in einer Zeile stehen.",
+   "en": "Your own part stands out more clearly in the sheet music, including half notes and two voices on one line.",
+   "fr": "Ta propre voix ressort mieux dans la partition, même pour les blanches et quand deux voix partagent une portée.",
+   "nb": "Din egen stemme skiller seg tydeligere ut i notene, også ved halvnoter og to stemmer på én linje.",
+   "pl": "Własny głos wyraźniej wyróżnia się w nutach, także przy półnutach i dwóch głosach na jednej pięciolinii.",
+   "sv": "Din egen stämma framträder tydligare i noterna, även vid halvnoter och två stämmor på en rad."
   }
  ],
  "files": [
