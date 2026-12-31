@@ -795,6 +795,25 @@
                 background-color: light-dark(white, var(--clr-neutral-100));
                 box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 0.15);
             }
+            /* Titel wie auf dem gedruckten Blatt, in dem Platz über der ersten Zeile */
+            header {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                box-sizing: border-box;
+                padding: 2% 7% 0;
+                overflow: hidden;
+                font-family: Times, serif;
+                b {
+                    font-size: 2.1em;
+                    line-height: 1.15;
+                    text-align: center;
+                }
+                small {
+                    font-size: 1em;
+                    text-align: right;
+                }
+            }
             span {
                 position: absolute;
                 inset: auto 0 0.25rem;

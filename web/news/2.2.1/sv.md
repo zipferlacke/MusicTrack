@@ -26,6 +26,14 @@ Med ”Min stämma” markerar du vilken stämma du spelar. Om du övar eller ba
 
 ”Framhäv min stämma” är nu en knapp för av och på i mixern: På är din stämma högre än de andra, av är alla lika höga.
 
+### Papperssidan närmare originalet
+
+Finns pappersstorlek, marginaler, avstånd och brytningar i filen ser papperssidan nu nästan ut som utskriften, med titeln ovanför första raden.
+
+### Enstaka rader mindre
+
+I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats.
+
 ## Rättningar
 
 - **Fix 1:** Är allt tystat i mixern blir allt som har med ljudet att göra nu grått, och vid varje stämma står det att den är tystad. Knappen är större och finns bredvid ”Framhäv min stämma”.

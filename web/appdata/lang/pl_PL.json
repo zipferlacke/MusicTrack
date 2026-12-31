@@ -285,7 +285,8 @@
     "stage_notes": "Zaznaczaj nuty podczas występu",
     "all_voices": "wszystkie {n}",
     "voice_upper": "{name} (górny głos)",
-    "voice_lower": "{name} (dolny głos)"
+    "voice_lower": "{name} (dolny głos)",
+    "small_staffs": "Mniejsze pięciolinie"
   },
   "ink": {
     "open": "Rozwiń pasek narzędzi",
@@ -617,7 +618,8 @@
     "pair": "W ten sposób urządzenie otrzymuje twoje chmury wraz z hasłem, bez wpisywania czegokolwiek. Nie ma znaczenia, które urządzenie pokazuje kod, a które go skanuje.\nKod nie zawiera hasła. Dane dostępu są przesyłane między urządzeniami w formie zaszyfrowanej.\nJeśli później połączysz kolejną chmurę, po prostu połącz urządzenia ponownie. Przesyłane jest tylko to, czego brakuje.",
     "stage_notes": "Podczas występu podświetlany jest tylko bieżący takt, co mniej rozprasza. Po włączeniu podświetla się też każda nuta.",
     "two_voices": "Te pięciolinie są dzielone na głos górny i dolny, na przykład 1. i 2. trąbkę. Możesz je wtedy osobno pokazywać, ćwiczyć i ściszać.\nJeśli jest tylko jedna nuta, należy do obu. Z dwóch nut na jednej lasce górna należy do głosu górnego, a dolna do dolnego.\nJeśli wszystko gra jedna osoba, na przykład dwudźwięki na skrzypcach, wyłącz pięciolinię.",
-    "legend": "Kolory pokazują, jak dokładnie udało się trafić w dźwięk:\n**dokładnie:** do 10 centów różnicy\n**prawie:** do 25 centów\n**obok:** dalej albo wcale niezagrane\n100 centów to odległość między dwoma półtonami. Na pasku u dołu każdy takt ma swój kolor, szary oznacza: niezagrany."
+    "legend": "Kolory pokazują, jak dokładnie udało się trafić w dźwięk:\n**dokładnie:** do 10 centów różnicy\n**prawie:** do 25 centów\n**obok:** dalej albo wcale niezagrane\n100 centów to odległość między dwoma półtonami. Na pasku u dołu każdy takt ma swój kolor, szary oznacza: niezagrany.",
+    "small_staffs": "Te instrumenty są pokazywane na mniejszych pięcioliniach. Dzięki temu zostaje więcej miejsca na twój głos, a pozostałe nadal widać.\nDotyczy to tylko tego utworu, we wszystkich widokach."
   },
   "help": {
     "title": "Pomoc",

@@ -1,6 +1,6 @@
 const APP_VERSION = 'v2.2.1';
 /** Hashwert über alle Dateien dieser Version, trägt tools/version.mjs ein */
-const APP_BUILD = '1bf42fe8cd';
+const APP_BUILD = '605136606a';
 /** Jede Fassung hat ihren eigenen Speicher, auch eine Korrektur mit derselben Nummer */
 const CACHE = `${APP_VERSION}-${APP_BUILD}`;
 const LIST = "appdata/sw-files.json";
@@ -93,6 +93,7 @@ const urlsToCache = [
     "js/page_view.js",
     "js/pair.js",
     "js/paper_pages.js",
+    "js/paper_size.js",
     "js/piece.js",
     "js/search.js",
     "js/sheet_refs.js",

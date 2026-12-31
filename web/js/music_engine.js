@@ -14,6 +14,8 @@ import {MusicDiagrams} from "./music_digramms.js";
 import {WrongNote} from "./wrong_note.js";
 import {BackgroundVoices} from "./background_voices.js";
 import {readParts, splitInstruments, hideVoices, markOthers, markOtherSigns, voiceName} from "./voice_parts.js";
+import {FileHelper} from "./music_metadata_extender.js";
+import {readPaperSize} from "./paper_size.js";
 import {PaperPages} from "./paper_pages.js";
 import {Speaker} from "./speaker.js";
 import {getEmphasis} from "./emphasis.js";
@@ -27,7 +29,9 @@ import * as Types from "./types.js";
 /** So viel früher als sie erklingen, werden Töne an das Audiosystem übergeben */
 const AHEAD_MS = 500;
 /** Zählt hoch, wenn sich die Aufteilung auf Papierseiten ändert */
-const PAPER_VERSION = 2;
+const PAPER_VERSION = 3;
+/** Größe der Zeilen, die in den Einstellungen vom Stück als klein gewählt sind */
+const SMALL_STAFF = "70%";
 /** Mehr Verzögerung wird nicht ausgeglichen, dann ist die Angabe vom Browser unglaubwürdig */
 const MAX_LATENCY_MS = 350;
 /** Länger wartet der Start nicht auf die Klänge */
@@ -326,6 +330,7 @@ export class MusicEngine extends EventTarget{
             const isCurrent = rawSheetMataData.paperVersion === PAPER_VERSION;
             this.sheetData.paperPages = isCurrent ? rawSheetMataData.paperPages ?? null : null;
             this.sheetData.paperLines = isCurrent ? rawSheetMataData.paperLines ?? null : null;
+            this.musicSheet.paperSize = isCurrent ? rawSheetMataData.paperSize ?? null : null;
             this.musicSheet.paperShrink = 1;
             this.#paper = null;
             this.section = null;
@@ -419,7 +424,7 @@ export class MusicEngine extends EventTarget{
     /** Papierseiten vom aktuellen Stück, mit allen Stimmen */
     async openPaper(){
         const {sheetId} = this.sheetData;
-        this.#paper ??= new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer);
+        this.#paper ??= new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer, this.musicSheet.paperSize);
         return this.#paper;
     }
 
@@ -430,12 +435,28 @@ export class MusicEngine extends EventTarget{
     async paperLayout(){
         const {sheetId} = this.sheetData;
         if(!this.sheetData.paperPages || !this.sheetData.paperLines){
-            const {pages, lines} = await (await this.openPaper()).layout();
-            await this.db_helper.updateSheet(sheetId, sheet => {sheet.paperPages = pages; sheet.paperLines = lines; sheet.paperVersion = PAPER_VERSION});
-            if(sheetId === this.sheetData.sheetId) Object.assign(this.sheetData, {paperPages:pages, paperLines:lines});
+            const size = await this.#readPaperSize(sheetId);
+            const {pages, lines} = await new PaperPages((await this.db_helper.getSheetBuffer(sheetId)).sheetBuffer, size).layout();
+            await this.db_helper.updateSheet(sheetId, sheet => {sheet.paperPages = pages; sheet.paperLines = lines; sheet.paperSize = size; sheet.paperVersion = PAPER_VERSION});
+            if(sheetId === this.sheetData.sheetId){
+                Object.assign(this.sheetData, {paperPages:pages, paperLines:lines});
+                this.musicSheet.paperSize = size;
+                this.#paper = null;
+            }
             return {pages, lines};
         }
         return {pages:this.sheetData.paperPages, lines:this.sheetData.paperLines};
+    }
+
+    /** Die Maße stehen nur in der ursprünglichen Datei */
+    async #readPaperSize(sheetId){
+        try{
+            const original = await this.db_helper.getOriginal(sheetId);
+            return original ? readPaperSize(await new FileHelper().convertFiletoSting(original.name, original.data)) : null;
+        }catch(error){
+            console.warn("Papiermaße nicht gelesen:", error);
+            return null;
+        }
     }
 
     #clampBPM(bpm){
@@ -1603,6 +1624,9 @@ export class MusicEngine extends EventTarget{
         if(hasOwn) markOtherSigns(xml, otherStaffs);
         // Manche Dateien drucken einzelne Zeilen kleiner. Am Bildschirm wären sie schlecht zu lesen, auf der Papierseite bleibt es wie gedruckt
         if(this.options.view != "paper") xml.querySelectorAll("staffDef[scale]").forEach(elm => elm.removeAttribute("scale"));
+        // Selbst gewählt gilt es überall
+        const smallStaffs = this.sheetData.instruments.filter(({id}) => this.sheetData.options.smallStaffs?.includes(id)).flatMap(({staffNumbers}) => staffNumbers);
+        for(const elm of xml.querySelectorAll("staffDef")) if(smallStaffs.includes(Number(elm.getAttribute("n")))) elm.setAttribute("scale", SMALL_STAFF);
 
         // Lösche temporär alle Instrumnte die ausgeblendet werden aus mei-Datei
 
@@ -1641,6 +1665,7 @@ export class MusicEngine extends EventTarget{
         // Auf Papierseiten stehen dieselben Takte in einer Zeile wie auf Papier
         if(this.options.view == "paper"){
             const {lines} = await this.paperLayout();
+            this.musicSheet.hasPrintedLines = lines.length > 1 && this.musicSheet.paperSize?.lines.join() === lines.join();
             const measures = xml.querySelectorAll("measure");
             xml.querySelectorAll("sb, pb").forEach(elm => elm.remove());
             for(const index of lines) if(index > 0) measures[index]?.before(xml.createElementNS("http://www.music-encoding.org/ns/mei", "sb"));
@@ -1690,6 +1715,7 @@ export class MusicEngine extends EventTarget{
             <section>
                 <h2>${t("sheet.display")}</h2>
                 ${field(t("sheet.view"), "view", select("sheet_view", "view", {auto:t("sheet.view_auto"), paper:t("sheet.view_paper"), line:t("sheet.view_line")}, getView()))}
+                ${all > 1 ? field(t("sheet.small_staffs"), "small_staffs", `<select id="smallStaffs" name="smallStaffs" multiple>${instruments.filter(({part}) => part != "lower").map(({id, name}) => `<option value="${id}" ${options.smallStaffs?.includes(id) ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}</select>`) : ""}
                 ${field(t("sheet.rests"), "skip_rests", this.options.together ? `<p id="sheet_skipRest_together">${t("sheet.skip_never")}</p>` : select("sheet_rests", "skipRest", {auto:t("sheet.skip_auto"), ask:t("sheet.skip_ask"), never:t("sheet.skip_never")}, options.skipRest))}
                 ${toggle("showReview", t("sheet.show_feedback"), "feedback")}
                 ${toggle("showStageNotes", t("sheet.stage_notes"), "stage_notes")}
@@ -1715,7 +1741,7 @@ export class MusicEngine extends EventTarget{
                 const names = chosen.map(option => option.textContent.trim());
                 return names.length > 2 ? `${names.slice(0, 2).join(", ")} +${names.length - 2}` : names.join(", ");
             };
-            const titles = {showNoteNames:t("sheet.note_names"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
+            const titles = {showNoteNames:t("sheet.note_names"), smallStaffs:t("sheet.small_staffs"), sheet_tone:t("sheet.tone"), sheet_view:t("sheet.view"), sheet_rests:t("sheet.rests")};
             for(const select of dialog.querySelectorAll("select")) picker.create(select, {title:titles[select.id], ...(select.multiple ? {summary} : {})});
         };
 
@@ -1733,6 +1759,7 @@ export class MusicEngine extends EventTarget{
         if(!this.options.together) options.skipRest = data.skipRest;
         options.noteAnalyse = data.noteAnalyse;
         options.showNoteNames = (data.showNoteNames ?? []).map(Number);
+        options.smallStaffs = (data.smallStaffs ?? []).map(Number);
         for(const key of ["showNoteDiagramsOnAnalyse", "showNoteDiagramOnTab", "showReview", "showStageNotes"]) options[key] = data[key];
         // Zwei Stimmen in einer Zeile spielen in derselben Stimmung
         for(const {id, transSemi} of data.transSemi) for(const instrument of this.#instrumentsOn(instruments[id].staffNumbers[0])) instrument.transSemi = Number(transSemi) || 0;

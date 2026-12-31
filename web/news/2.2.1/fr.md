@@ -26,6 +26,14 @@ Si aucune n’est encore choisie, MusicTrack te le rappelle et toutes les voix s
 
 « Mettre ma voix en avant » est maintenant un interrupteur dans la table de mixage : activé, ta voix est plus forte que les autres ; désactivé, toutes sont au même volume.
 
+### Page papier plus proche de l’original
+
+Si le fichier contient le format, les marges, les espacements et les sauts, la page papier ressemble maintenant presque à l’impression, avec le titre au-dessus de la première ligne.
+
+### Réduire certaines portées
+
+Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place.
+
 ## Corrections
 
 - **Fix 1:** Quand tout est muet dans la table de mixage, tout ce qui concerne le son devient gris et chaque voix est indiquée comme muette. Le bouton est plus grand et se trouve à côté de « Mettre ma voix en avant ».

@@ -26,6 +26,14 @@ Er ingen valgt ennå, minner MusicTrack deg på det, og alle stemmer vises like 
 
 «Fremhev min stemme» er nå en bryter i mikseren: På er stemmen din høyere enn de andre, av er alle like høye.
 
+### Papirsiden nærmere originalen
+
+Står papirstørrelse, marger, avstander og brytninger i filen, ser papirsiden nå nesten ut som utskriften, med tittelen over første linje.
+
+### Enkelte linjer mindre
+
+I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass.
+
 ## Feilrettinger
 
 - **Fix 1:** Er alt dempet i mikseren, blir alt som har med lyden å gjøre nå grått, og ved hver stemme står det at den er dempet. Knappen er større og står ved siden av «Fremhev min stemme».

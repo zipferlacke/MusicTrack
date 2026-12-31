@@ -277,7 +277,8 @@
     "stage_notes": "Markera noter vid framträdande",
     "all_voices": "alla {n}",
     "voice_upper": "{name} (övre)",
-    "voice_lower": "{name} (undre)"
+    "voice_lower": "{name} (undre)",
+    "small_staffs": "Mindre rader"
   },
   "ink": {
     "open": "Öppna verktygsfältet",
@@ -603,7 +604,8 @@
     "pair": "Så får en enhet dina moln med lösenord, utan att du skriver något. Det spelar ingen roll vilken enhet som visar koden och vilken som skannar den.\nKoden innehåller inget lösenord. Inloggningarna skickas krypterat från enhet till enhet.\nAnsluter du ett till moln senare kopplar du bara igen. Bara det som saknas överförs.",
     "stage_notes": "Vid framträdanden markeras bara den aktuella takten, det stör mindre. Påslaget lyser även varje not upp.",
     "two_voices": "De här raderna delas i en övre och en undre stämma, till exempel 1:a och 2:a trumpet. Då kan du visa, öva och sänka dem var för sig.\nFinns det bara en not hör den till båda. Av två noter på samma skaft hör den övre till den övre stämman och den undre till den undre.\nSpelar en person allt, till exempel dubbelgrepp på fiol, slår du av raden.",
-    "legend": "Färgerna visar hur exakt du träffade tonen:\n**exakt:** upp till 10 cent fel\n**nästan:** upp till 25 cent\n**miss:** längre bort eller inte spelad alls\n100 cent är avståndet mellan två halvtoner. I fältet längst ner har varje takt sin färg, grått betyder: inte spelad."
+    "legend": "Färgerna visar hur exakt du träffade tonen:\n**exakt:** upp till 10 cent fel\n**nästan:** upp till 25 cent\n**miss:** längre bort eller inte spelad alls\n100 cent är avståndet mellan två halvtoner. I fältet längst ner har varje takt sin färg, grått betyder: inte spelad.",
+    "small_staffs": "De här instrumenten visas i mindre notrader. Då blir det mer plats för din stämma, och du ser ändå de andra.\nDet gäller bara det här stycket, i alla vyer."
   },
   "help": {
     "title": "Hjälp",

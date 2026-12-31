@@ -2,14 +2,13 @@ import createVerovioModule from './libs/node_modules/verovio/dist/verovio-module
 import { VerovioToolkit } from './libs/node_modules/verovio/dist/verovio.mjs';
 import {createBoxes, union} from "./svg_boxes.js";
 import {fitLyrics, loadLyricFont} from "./lyrics.js";
+import {paperOptions} from "./paper_size.js";
 import {getZoom} from "./zoom.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const BASE_SCALE = 45;
 /** Höher kann Verovio eine Seite nicht zeichnen */
 const MAX_HEIGHT = 60000;
-/** A4 wie in paper_pages.js, in 1/10 mm */
-const A4_WIDTH = 2100;
 
 /**
  * Zeile oder Takt, liegt nur auf der Seite, solange man es sieht
@@ -29,6 +28,10 @@ export class MusicSheet{
     #timemap = null;
     /** Wie viel kleiner die Noten auf einer Papierseite sind, damit alles darauf passt */
     paperShrink = 1;
+    /** @type {import("./paper_size.js").PaperSize|null} Maße aus der Datei */
+    paperSize = null;
+    /** Ob die Zeilen genau so umbrechen wie in der Datei, dann passen sie auch in die Breite */
+    hasPrintedLines = false;
     /** @type {"auto"|"paper"|"line"} */
     view = "auto";
     /** Verkleinerung, damit auch eine hohe Partitur auf den Bildschirm passt */
@@ -116,19 +119,13 @@ export class MusicSheet{
         if(this.view == "line") return {...common, breaks:"none", pageMarginLeft:0, pageMarginRight:0, scale};
         if(this.view == "paper") return {
             ...common,
-            // Abstände wie auf dem Papier
-            spacingStaff:12,
-            spacingBraceGroup:12,
-            spacingBracketGroup:12,
-            // Umbruch nach den Zeilen aus paper_pages.js und überall, wo es sonst zu eng wird
-            breaks:"smart",
-            breaksSmartSb:0,
-            // Eng bedruckte Seiten haben auch auf Papier kleinere Noten, die Zeilen bleiben so breit wie das Blatt
-            pageWidth:Math.round(A4_WIDTH/this.paperShrink),
-            pageMarginLeft:Math.round(50/this.paperShrink),
-            pageMarginRight:Math.round(50/this.paperShrink),
+            // Größe und Abstände wie auf dem Papier. Eng bedruckte Seiten haben auch dort kleinere Noten, die Zeilen bleiben so breit wie das Blatt.
             // Wie groß die Seite erscheint, legt page_view.js fest
-            scale:40
+            ...paperOptions(this.paperSize, this.paperShrink),
+            pageHeight:MAX_HEIGHT,
+            // Umbruch nach den Zeilen aus paper_pages.js. Stammen sie nicht aus der Datei, auch überall, wo es sonst zu eng wird
+            breaks:this.hasPrintedLines ? "encoded" : "smart",
+            breaksSmartSb:0
         };
         const {sheetElm} = this.#sheetData.htmlElemts;
         const {paddingLeft, paddingRight} = getComputedStyle(sheetElm);

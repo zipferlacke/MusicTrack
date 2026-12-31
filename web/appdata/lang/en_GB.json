@@ -277,7 +277,8 @@
     "stage_notes": "Mark notes when performing",
     "all_voices": "all {n}",
     "voice_upper": "{name} (upper)",
-    "voice_lower": "{name} (lower)"
+    "voice_lower": "{name} (lower)",
+    "small_staffs": "Smaller lines"
   },
   "ink": {
     "open": "Expand toolbar",
@@ -603,7 +604,8 @@
     "pair": "This gives a device your clouds including the password, without typing anything. It does not matter which device shows the code and which one scans it.\nThe code contains no password. The logins go from device to device encrypted.\nIf you connect another cloud later, just pair again. Only what is missing is transferred.",
     "stage_notes": "When performing, only the current bar is highlighted, which is less distracting. Switched on, every note lights up as well.",
     "two_voices": "These lines are split into an upper and a lower voice, for example 1st and 2nd trumpet. You can then show, practise and turn down each one separately.\nIf there is only one note, it belongs to both. Of two notes on one stem, the upper one belongs to the upper voice and the lower one to the lower voice.\nIf one person plays everything, such as double stops on the violin, switch the line off.",
-    "legend": "The colours show how closely you hit the note:\n**spot on:** up to 10 cents off\n**close:** up to 25 cents\n**off:** further away or not played at all\n100 cents are the distance between two semitones. In the bar at the bottom every measure has its colour, grey means not played."
+    "legend": "The colours show how closely you hit the note:\n**spot on:** up to 10 cents off\n**close:** up to 25 cents\n**off:** further away or not played at all\n100 cents are the distance between two semitones. In the bar at the bottom every measure has its colour, grey means not played.",
+    "small_staffs": "These instruments appear in smaller staves. That leaves more room for your part while you can still see the others.\nThis only applies to this piece, in all views."
   },
   "help": {
     "title": "Help",

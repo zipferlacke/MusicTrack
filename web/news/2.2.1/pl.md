@@ -26,6 +26,14 @@ Jeśli żaden nie jest jeszcze wybrany, MusicTrack o tym przypomni, a wszystkie 
 
 „Wyróżnij mój głos” to teraz przełącznik w mikserze: włączony – twój głos jest głośniejszy od innych, wyłączony – wszystkie są tak samo głośne.
 
+### Strona papierowa bliższa oryginałowi
+
+Jeśli plik zawiera format papieru, marginesy, odstępy i podziały, strona papierowa wygląda teraz prawie jak wydruk, z tytułem nad pierwszą linią.
+
+### Pojedyncze pięciolinie mniejsze
+
+W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca.
+
 ## Poprawki
 
 - **Fix 1:** Gdy w mikserze wszystko jest wyciszone, wszystko, co dotyczy dźwięku, robi się szare, a przy każdym głosie widać, że jest wyciszony. Przycisk jest większy i znajduje się obok „Wyróżnij mój głos”.

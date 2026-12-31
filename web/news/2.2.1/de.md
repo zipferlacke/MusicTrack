@@ -26,6 +26,14 @@ Ist noch keine gewählt, erinnert dich MusicTrack daran, und alle Stimmen sind g
 
 „Meine Stimme hervorheben“ ist im Mischpult jetzt ein Schalter: An ist deine Stimme lauter als die anderen, aus sind alle gleich laut.
 
+### Papierseite näher am Original
+
+Stehen in der Datei Papiergröße, Ränder, Abstände und Umbrüche, sieht die Papierseite jetzt fast so aus wie ausgedruckt, mit dem Titel über der ersten Zeile.
+
+### Einzelne Zeilen kleiner
+
+In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen.
+
 ## Behobene Fehler
 
 - **Fix 1:** Ist im Mischpult alles stumm, wird jetzt auch alles grau, was mit dem Ton zu tun hat, und bei jeder Stimme steht „stumm“. Der Knopf dafür ist größer und steht neben „Meine Stimme hervorheben“.

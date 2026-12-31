@@ -48,6 +48,13 @@ const HOLD_MS = 500;
 const EDGE_PX = 36;
 const EDGE_MS = 600;
 
+/** Höhe über einer Notenlinie in Noteneinheiten: oberste und unterste Linie einer Partiturzeile */
+function staffLines(elm){
+    const heights = [...elm.querySelectorAll("g.measure")].slice(0, 1).flatMap(measure => [...measure.querySelectorAll("g.staff > path")])
+        .map(path => Number(path.getAttribute("d")?.match(/^M[\d.-]+[ ,]([\d.-]+)/)?.[1])).filter(Number.isFinite);
+    return heights.length > 0 ? {first:Math.min(...heights), last:Math.max(...heights)} : null;
+}
+
 /** @returns {"auto"|"paper"|"line"} */
 export function getView(){
     const view = localStorage.getItem(VIEW_KEY);
@@ -448,16 +455,16 @@ export class PageView{
         let paper = null;
         if(this.#view == "paper"){
             const full = this.#notes.clientHeight - 2*MARGIN;
-            const fit = (columns) => Math.min((space - (columns-1)*PAPER_GAP)/columns, full/PAPER_RATIO);
+            const fit = (columns) => Math.min((space - (columns-1)*PAPER_GAP)/columns, full/this.#ratio);
             // Zwei Seiten nebeneinander, wenn sie dabei kaum kleiner werden
             const columns = fit(2) > fit(1)*0.85 ? 2 : 1;
             // Beim Spielen ist immer die ganze Seite zu sehen
             const page = Math.floor(fit(columns)*(this.#isPlaying ? 1 : getZoom("paper")/100));
             const wide = columns*page + (columns-1)*PAPER_GAP;
-            paper = {columns, width:page, height:page*PAPER_RATIO, left:Math.max((space - wide)/2, 0), wide:Math.max(wide, space)};
+            paper = {columns, width:page, height:page*this.#ratio, left:Math.max((space - wide)/2, 0), wide:Math.max(wide, space)};
             // Ausgeblendete Tonnamen oder Notizen können eine Seite höher machen als das Papier
             const tallest = Math.max(...this.#paperGroups().map(([first, last]) => this.#systems[last].bottom - this.#systems[first].top));
-            const room = width*PAPER_RATIO*(1 - 2*PAPER_MARGIN);
+            const room = width*this.#ratio*this.#usable;
             this.#unit = page/width*Math.min(1, room/tallest);
         }else this.#unit = parseFloat(svg.getAttribute("width"))/width;
         inner.setAttribute("width", width*this.#unit);
@@ -530,7 +537,7 @@ export class PageView{
         const {musicSheet} = this.#engine;
         const {width} = this.#notes.querySelector(":scope > svg > svg").viewBox.baseVal;
         const tallest = Math.max(...this.#paperGroups().map(([first, last]) => this.#systems[last].bottom - this.#systems[first].top));
-        const room = width*PAPER_RATIO*(1 - 2*PAPER_MARGIN)*musicSheet.paperShrink;
+        const room = width*this.#ratio*this.#usable*musicSheet.paperShrink;
         const wanted = Math.min(1, Math.max(room/tallest, MIN_SHRINK));
         // Etwas zu hohe Seiten verkleinert #measure
         if(wanted >= musicSheet.paperShrink*0.97 || this.#fitting > 2) return false;
@@ -547,6 +554,52 @@ export class PageView{
         return groups.map(group => [group[0] ?? 0, group.at(-1) ?? 0]);
     }
 
+    /** Maße der Seite aus der Datei, sonst A4 */
+    get #paperSize(){
+        return this.#engine.musicSheet.paperSize;
+    }
+
+    get #ratio(){
+        return this.#paperSize ? this.#paperSize.height/this.#paperSize.width : PAPER_RATIO;
+    }
+
+    /** Anteil der Höhe zwischen den Rändern */
+    get #usable(){
+        const size = this.#paperSize;
+        return size ? 1 - (size.top + size.bottom)/size.height : 1 - 2*PAPER_MARGIN;
+    }
+
+    /**
+     * Höhe der Zeilen auf einer Papierseite in px. Stehen die Abstände in der Datei, gelten sie. Fehlen Stimmen oder
+     * passt es so nicht, stehen die Zeilen so eng, wie Verovio sie setzt.
+     */
+    #paperLines([begin, last], width){
+        const size = this.#paperSize;
+        const height = width*this.#ratio;
+        const stacked = [];
+        for(let system = begin; system <= last; system++) stacked.push((size ? size.top/size.height : PAPER_MARGIN)*height + (this.#systems[system].top - this.#systems[begin].top)*this.#unit);
+        if(!size || this.#engine.sheetData.instruments.some(({visible}) => !visible)) return stacked;
+
+        const tenth = width/size.width;
+        const gaps = new Map(size.systems);
+        const placed = [];
+        let end = size.top*tenth;
+        let free = 0;
+        for(let system = begin; system <= last; system++){
+            const {elm, from, shift, top, bottom} = this.#systems[system];
+            const lines = staffLines(elm);
+            const gap = gaps.get(from);
+            if(!lines || gap === undefined) return stacked;
+            const above = (lines.first + shift - top)*this.#unit;
+            // Hohe Noten und Text dürfen nicht in die Zeile darüber ragen
+            const y = Math.max(end + gap*tenth - above, free);
+            placed.push(y);
+            end = y + (lines.last + shift - top)*this.#unit;
+            free = y + (bottom - top)*this.#unit;
+        }
+        return free <= height ? placed : stacked;
+    }
+
     /** @returns {Screen[]} je Bildschirm eine oder zwei ganze Papierseiten */
     #paperScreens({columns, width, height, left}){
         const groups = this.#paperGroups();
@@ -558,9 +611,10 @@ export class PageView{
             const end = Math.min(first + columns, groups.length);
             for(let page = first; page < end; page++){
                 const x = left + (page - first)*(width + PAPER_GAP);
-                sheets.push({x, y:MARGIN, page});
-                const [begin, last] = groups[page];
-                for(let system = begin; system <= last; system++) lines.push({system, x:x + inset + this.#origin.x, y:MARGIN + height*PAPER_MARGIN + (this.#systems[system].top - this.#systems[begin].top)*this.#unit});
+                const heights = this.#paperLines(groups[page], width);
+                // Über der ersten Zeile steht auf Papier der Titel
+                sheets.push({x, y:MARGIN, page, title:page == 0 && heights[0] > height*0.07 ? heights[0] : 0});
+                heights.forEach((y, index) => lines.push({system:groups[page][0] + index, x:x + inset + this.#origin.x, y:MARGIN + y}));
             }
             screens.push({from:this.#pages[first], to:(this.#pages[end] ?? this.#engine.measures.length) - 1, height:height + 2*MARGIN, lines, sheets, paper:{width, height}});
         }
@@ -627,7 +681,9 @@ export class PageView{
         if(this.#sheets.dataset.shown === key) return;
         this.#sheets.dataset.shown = key;
         const {width, height} = this.#screens[0]?.paper ?? {};
-        this.#sheets.innerHTML = sheets.map(({x, y, page}) => `<div style="left:${x}px; top:${y}px; width:${width}px; height:${height}px"><span>${page+1}</span></div>`).join("");
+        const {sheetTitle, sheetComposer} = this.#engine.sheetData.htmlElm;
+        const head = (space) => `<header style="height:${space}px; font-size:${width/50}px"><b>${escapeHtml(sheetTitle.textContent)}</b><small>${escapeHtml(sheetComposer.textContent)}</small></header>`;
+        this.#sheets.innerHTML = sheets.map(({x, y, page, title}) => `<div style="left:${x}px; top:${y}px; width:${width}px; height:${height}px">${title ? head(title) : ""}<span>${page+1}</span></div>`).join("");
     }
 
     /** Eine lange Zeile, in der Höhe mittig. Beim Spielen schiebt die Engine sie weiter. */

@@ -79,6 +79,46 @@
     "pl": "„Wyróżnij mój głos” to teraz przełącznik w mikserze: włączony – twój głos jest głośniejszy od innych, wyłączony – wszystkie są tak samo głośne.",
     "sv": "”Framhäv min stämma” är nu en knapp för av och på i mixern: På är din stämma högre än de andra, av är alla lika höga."
    }
+  },
+  {
+   "title": {
+    "da": "Papirsiden tættere på originalen",
+    "de": "Papierseite näher am Original",
+    "en": "Paper page closer to the original",
+    "fr": "Page papier plus proche de l’original",
+    "nb": "Papirsiden nærmere originalen",
+    "pl": "Strona papierowa bliższa oryginałowi",
+    "sv": "Papperssidan närmare originalet"
+   },
+   "text": {
+    "da": "Står papirstørrelse, marginer, afstande og ombrydninger i filen, ser papirsiden nu næsten ud som udskriften, med titlen over første linje.",
+    "de": "Stehen in der Datei Papiergröße, Ränder, Abstände und Umbrüche, sieht die Papierseite jetzt fast so aus wie ausgedruckt, mit dem Titel über der ersten Zeile.",
+    "en": "If the file contains paper size, margins, spacing and breaks, the paper page now looks almost like the printout, with the title above the first line.",
+    "fr": "Si le fichier contient le format, les marges, les espacements et les sauts, la page papier ressemble maintenant presque à l’impression, avec le titre au-dessus de la première ligne.",
+    "nb": "Står papirstørrelse, marger, avstander og brytninger i filen, ser papirsiden nå nesten ut som utskriften, med tittelen over første linje.",
+    "pl": "Jeśli plik zawiera format papieru, marginesy, odstępy i podziały, strona papierowa wygląda teraz prawie jak wydruk, z tytułem nad pierwszą linią.",
+    "sv": "Finns pappersstorlek, marginaler, avstånd och brytningar i filen ser papperssidan nu nästan ut som utskriften, med titeln ovanför första raden."
+   }
+  },
+  {
+   "title": {
+    "da": "Enkelte linjer mindre",
+    "de": "Einzelne Zeilen kleiner",
+    "en": "Make single lines smaller",
+    "fr": "Réduire certaines portées",
+    "nb": "Enkelte linjer mindre",
+    "pl": "Pojedyncze pięciolinie mniejsze",
+    "sv": "Enstaka rader mindre"
+   },
+   "text": {
+    "da": "I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre.",
+    "de": "In den Einstellungen vom Stück wählst du unter „Kleinere Zeilen“ die Instrumente aus, die weniger Platz brauchen sollen.",
+    "en": "In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space.",
+    "fr": "Dans les réglages du morceau, « Portées plus petites » permet de choisir les instruments qui doivent prendre moins de place.",
+    "nb": "I innstillingene for stykket velger du under «Mindre linjer» instrumentene som skal ta mindre plass.",
+    "pl": "W ustawieniach utworu w „Mniejsze pięciolinie” wybierasz instrumenty, które mają zajmować mniej miejsca.",
+    "sv": "I styckets inställningar väljer du under ”Mindre rader” vilka instrument som ska ta mindre plats."
+   }
   }
  ],
  "fix": [

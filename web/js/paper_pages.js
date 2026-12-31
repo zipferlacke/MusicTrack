@@ -1,29 +1,39 @@
 import createVerovioModule from "./libs/node_modules/verovio/dist/verovio-module.mjs";
 import {VerovioToolkit} from "./libs/node_modules/verovio/dist/verovio.mjs";
+import {paperOptions} from "./paper_size.js";
 
 /** Kommen auf eine Seite aus der Datei so viel mehr Takte als auf A4 passen, stimmen die Umbrüche nicht */
 const MAX_FULL = 3;
 
-/** A4 in 1/10 mm, damit jedes Gerät gleich umbricht */
-const A4 = {pageWidth:2100, pageHeight:2970, scale:40};
-
 /**
  * Seiten wie auf Papier. Sie hängen an den Takten der ganzen Partitur und nicht am Bildschirm,
- * deshalb ist „Seite 4“ auf jedem Gerät dieselbe Stelle.
+ * deshalb ist „Seite 4“ auf jedem Gerät dieselbe Stelle. Ohne Maße aus der Datei gilt A4.
  *
  * Stehen brauchbare Seitenumbrüche in den Noten, gelten diese. Sonst wird auf A4 aufgeteilt.
  */
 export class PaperPages{
     #mei;
+    #size;
     #toolkit = null;
     #amount;
     #encoded;
     #hasLines;
 
-    /** @param {string} mei Noten mit allen Stimmen */
-    constructor(mei){
+    /**
+     * @param {string} mei Noten mit allen Stimmen
+     * @param {import("./paper_size.js").PaperSize|null} size
+     */
+    constructor(mei, size){
         this.#mei = mei;
+        this.#size = size;
         const xml = new DOMParser().parseFromString(mei, "text/xml");
+        const measures = xml.querySelectorAll("measure");
+        if(size?.lines.length > 1 && size.measures == measures.length){
+            // Verovio verschiebt beim Umwandeln Umbrüche, die in einer Wiederholungsklammer stehen
+            xml.querySelectorAll("sb, pb").forEach(elm => elm.remove());
+            for(const index of size.lines) if(index > 0) measures[index].before(xml.createElementNS("http://www.music-encoding.org/ns/mei", size.pages.includes(index) ? "pb" : "sb"));
+            this.#mei = new XMLSerializer().serializeToString(xml);
+        }
         this.#encoded = [];
         this.#hasLines = xml.querySelector("sb") !== null;
         this.#amount = 0;
@@ -47,7 +57,7 @@ export class PaperPages{
     async #load(){
         if(this.#toolkit) return this.#toolkit;
         this.#toolkit = new VerovioToolkit(await createVerovioModule());
-        this.#toolkit.setOptions({...A4, breaks:"auto", header:"none", footer:"none"});
+        this.#toolkit.setOptions({...paperOptions(this.#size), breaks:"auto", header:"none", footer:"none"});
         if(!this.#toolkit.loadData(this.#mei)) throw new Error("Noten nicht lesbar");
         if(this.#fromFile){
             // Manche Dateien haben nur einen einzigen Umbruch mittendrin

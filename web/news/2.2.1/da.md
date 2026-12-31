@@ -26,6 +26,14 @@ Er ingen valgt endnu, minder MusicTrack dig om det, og alle stemmer vises lige k
 
 „Fremhæv min stemme“ er nu en kontakt i mixeren: Til er din stemme højere end de andre, fra er alle lige høje.
 
+### Papirsiden tættere på originalen
+
+Står papirstørrelse, marginer, afstande og ombrydninger i filen, ser papirsiden nu næsten ud som udskriften, med titlen over første linje.
+
+### Enkelte linjer mindre
+
+I stykkets indstillinger vælger du under „Mindre linjer“ de instrumenter, der skal fylde mindre.
+
 ## Fejlrettelser
 
 - **Fix 1:** Er alt slået fra i mixeren, bliver alt, der har med lyden at gøre, nu gråt, og ved hver stemme står der, at den er lydløs. Knappen er større og står ved siden af „Fremhæv min stemme“.

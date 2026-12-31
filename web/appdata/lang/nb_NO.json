@@ -277,7 +277,8 @@
     "stage_notes": "Marker noter ved opptreden",
     "all_voices": "alle {n}",
     "voice_upper": "{name} (øvre)",
-    "voice_lower": "{name} (nedre)"
+    "voice_lower": "{name} (nedre)",
+    "small_staffs": "Mindre linjer"
   },
   "ink": {
     "open": "Åpne verktøylinjen",
@@ -603,7 +604,8 @@
     "pair": "Slik får en enhet skyene dine med passord, uten at du skriver noe. Det spiller ingen rolle hvilken enhet som viser koden, og hvilken som skanner den.\nKoden inneholder ikke noe passord. Tilgangene går kryptert fra enhet til enhet.\nKobler du til en sky til senere, kobler du bare enhetene på nytt. Bare det som mangler, overføres.",
     "stage_notes": "Ved opptreden fremheves bare den aktuelle takten, det distraherer mindre. Slått på lyser hver note også opp.",
     "two_voices": "Disse linjene deles i en øvre og en nedre stemme, for eksempel 1. og 2. trompet. Da kan du vise, øve og skru ned hver av dem for seg.\nStår det bare én note, hører den til begge. Av to noter på samme hals hører den øverste til den øvre stemmen og den nederste til den nedre.\nSpiller én person alt, for eksempel dobbeltgrep på fiolin, slår du av linjen.",
-    "legend": "Fargene viser hvor presist du traff tonen:\n**presist:** opptil 10 cent unna\n**nesten:** opptil 25 cent\n**bom:** lenger unna eller ikke spilt i det hele tatt\n100 cent er avstanden mellom to halvtoner. I feltet nederst har hver takt sin farge, grått betyr: ikke spilt."
+    "legend": "Fargene viser hvor presist du traff tonen:\n**presist:** opptil 10 cent unna\n**nesten:** opptil 25 cent\n**bom:** lenger unna eller ikke spilt i det hele tatt\n100 cent er avstanden mellom to halvtoner. I feltet nederst har hver takt sin farge, grått betyr: ikke spilt.",
+    "small_staffs": "Disse instrumentene vises i mindre notelinjer. Da blir det mer plass til stemmen din, og du ser fortsatt de andre.\nDet gjelder bare for dette stykket, i alle visninger."
   },
   "help": {
     "title": "Hjelp",

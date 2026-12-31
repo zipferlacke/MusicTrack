@@ -26,6 +26,14 @@ If none is chosen yet, MusicTrack reminds you, and all parts are shown equally s
 
 “Emphasise my part” is now a switch in the mixer: on, your part is louder than the others; off, all are equally loud.
 
+### Paper page closer to the original
+
+If the file contains paper size, margins, spacing and breaks, the paper page now looks almost like the printout, with the title above the first line.
+
+### Make single lines smaller
+
+In the settings of a piece, “Smaller lines” lets you choose the instruments that should take up less space.
+
 ## Fixes
 
 - **Fix 1:** When everything is muted in the mixer, everything to do with sound now turns grey and each voice says “muted”. The button for it is larger and sits next to “Emphasise my part”.
